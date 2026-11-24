@@ -14,7 +14,7 @@
 | Target platforms: iOS and Android | Approved | D-002 |
 | Proposed primary differentiators: Cross-Sport Challenges and Crews | **Open** — the brief calls them "proposed" | OQ-002 |
 
-Target users, problem statement and positioning: `TBD` (owner: B1/G1).
+Target users, problem statement and positioning: `Proposed` draft in [../design/brand/BRAND_STRATEGY.md](../design/brand/BRAND_STRATEGY.md) §3–4 (owner: B1/G1). Pending OQ-008; audience assumptions not yet validated by interviews.
 
 ## 2. Core navigation
 

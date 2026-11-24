@@ -15,4 +15,6 @@ Likelihood and impact: Low / Medium / High. These are qualitative judgments made
 | RK-006 | Food database licensing and accuracy for calorie/macro tracking | Medium | High | E1 to evaluate data sources and licences in Phase 2 | E1 | Open |
 | RK-007 | Scope too large for initial release (5 tabs + challenges + crews + nutrition) | Medium | High | Founder-approved v1 cut list in Phase 1 | Founder | Open |
 | RK-008 | Legacy BI branding leaks into new product due to undefined boundary | Low | Medium | Resolve OQ-004 | B1 | Open |
+| RK-010 | Category saturation: cross-sport scoring already offered by Montera, FitHalo, GoJoe, GymRats (B1, BRAND_STRATEGY §2.2); weak differentiation and App Review 4.3 (spam/duplicate) exposure | Medium | High | Differentiate on own-baseline scoring, transparent scoring, private integrated Fuel; validate in G1 E1/E3 | B1/G1 | Open |
+| RK-011 | Baseline sandbagging: users enter a low starting baseline to win own-baseline races, undermining the fairness promise | Medium | High | Calibration period; limits on changing baseline mid-challenge; anomaly checks | C1 | Open |
 | RK-009 | Prize-based challenges classified as contests/gambling (guideline 5.3) | Low | High | No real-money or prize challenges without Founder approval and legal review | C1/G1 | Open |
