@@ -1,18 +1,19 @@
 # Product Requirements Document — Project Next
 
 - **Maintainer:** Founder (drafting support: governance session)
-- **Document status:** Draft skeleton. Only items marked `Approved` are binding.
-- **Last updated:** 2026-11-24
+- **Document status:** Draft. Only items marked `Approved` are binding.
+- **Last updated:** 2026-11-24 (Founder Decision Resolution v1.0 applied)
 
-> This PRD currently contains only what the Founder's governance brief (2026-11-24) states. Every section marked `TBD` must be proposed by the owning workstream and approved by the Founder. No user research, market data or metrics have been collected yet; none are stated here.
+> This PRD contains only Founder-stated decisions and clearly labelled proposals. No user research has been conducted yet; audience statements are assumptions.
 
 ## 1. Product summary
 
 | Item | Status | Source |
 |---|---|---|
 | Challenge-first fitness and nutrition platform | Approved | D-001 |
+| Independent product; nothing from legacy BI carried over | Approved | D-020 |
 | Target platforms: iOS and Android | Approved | D-002 |
-| Proposed primary differentiators: Cross-Sport Challenges and Crews | **Open** — the brief calls them "proposed" | OQ-002 |
+| Cross-Sport Challenges and Crews in core scope | Approved scope / validation required | D-018 |
 
 Target users, problem statement and positioning: `Proposed` draft in [../design/brand/BRAND_STRATEGY.md](../design/brand/BRAND_STRATEGY.md) §3–4 (owner: B1/G1). Pending OQ-008; audience assumptions not yet validated by interviews.
 
@@ -21,27 +22,36 @@ Target users, problem statement and positioning: `Proposed` draft in [../design/
 | Tab | Purpose (draft wording, to be approved) | Status |
 |---|---|---|
 | Home | Personal overview and entry point to active challenges | Approved (tab exists); purpose `Proposed` |
-| Arena | Challenges and competition, incl. Cross-Sport Challenges | Approved (tab exists); purpose `Proposed` |
-| Track | Workout and activity logging | Approved (tab exists); purpose `Proposed` |
-| Fuel | Nutrition logging: calories and macros | Approved (tab exists); purpose `Proposed` |
+| Arena | Challenges and competition, incl. Cross-Sport Challenges and Crews | Approved (tab exists); purpose `Proposed` |
+| Track | Workout and activity logging: manual + HealthKit / Health Connect | Approved (tab exists); purpose `Proposed` |
+| Fuel | Personal nutrition logging: calories and macros; never competitive | Approved (tab exists); purpose `Proposed` |
 | Profile | Account, Crews, privacy and settings | Approved (tab exists); purpose `Proposed` |
 
 Source: D-006.
 
 ## 3. Initial public release (v1) requirements
 
-| ID | Requirement | Status | Owner |
-|---|---|---|---|
-| R-001 | Calorie tracking | Approved | E/B |
-| R-002 | Macro tracking (protein, carbohydrate, fat) | Approved (macro set `Proposed`) | E/B |
-| R-003 | Health and nutrition data private by default | Approved | E/B |
-| R-004 | Apple App Store compliance throughout development | Approved | All |
-| R-005 | No competitive calorie restriction or rapid weight-loss mechanics | Approved | C/B |
-| R-006 | No legacy BI branding or workflows | Approved (definition **Open**, OQ-004) | B |
-| R-007 | Cross-Sport Challenges | **Open** (OQ-002) | C |
-| R-008 | Crews | **Open** (OQ-002) | C/E |
+| ID | Requirement | Status | Source | Owner |
+|---|---|---|---|---|
+| R-001 | Calorie tracking (free tier) | Approved | D-007, D-021 | E/B |
+| R-002 | Macro tracking (free tier; macro set `Proposed`: protein, carbohydrate, fat) | Approved | D-007, D-021 | E/B |
+| R-003 | Health and nutrition data private by default | Approved | D-008, D-017 | E/B |
+| R-004 | Apple App Store compliance throughout development | Approved | D-009 | All |
+| R-005 | No competitive calorie restriction or rapid weight-loss mechanics | Approved | D-011, D-017 | C/B |
+| R-006 | No legacy BI brand, positioning, UI/UX, island/coin/decoration mechanics, workflows, database, Firebase architecture, user data or app identity | Approved | D-020 | All |
+| R-007 | Cross-Sport Challenges | Approved scope / validation required | D-018 | C/G |
+| R-008 | Crews | Approved scope / validation required | D-018 | C/E/G |
+| R-009 | Nutrition data never counts toward competitive leaderboard scores (calories, macros, weight, deficit, nutrition goals) | Approved | D-017 | C/E |
+| R-010 | Nutrition logging consistency MAY earn personal, non-competitive XP/badges; no competitive advantage; no mechanics that push excessive or obsessive logging | Approved | D-017 | C/B |
+| R-011 | Apple HealthKit integration: steps, workouts, activity duration, distance, source metadata | Approved for v1 / feasibility required | D-019 | E |
+| R-012 | Android Health Connect integration: same data types | Approved for v1 / feasibility required | D-019 | E |
+| R-013 | Manual activity logging | Approved | D-019 | E/B |
+| R-014 | Device-sourced data is not treated as automatically fraud-proof | Approved | D-019 | C/E |
+| R-015 | Free tier includes core calorie, macro, activity and challenge participation features | Approved | D-021 | G/E/B |
+| R-016 | Private Beta is free | Approved | D-021 | G |
+| R-017 | Premium tier contents and price | `TBD` — price hypotheses TRY 79.90 / 99.90 / 129.90 per month under test | D-021, OQ-006 | G |
 
-Further requirements (onboarding, accounts, notifications, food database, wearable integrations, monetization): `TBD`.
+Further requirements (onboarding, accounts, notifications, food database): `TBD`.
 
 ## 4. Technical constraints
 
@@ -50,14 +60,23 @@ Further requirements (onboarding, accounts, notifications, food database, wearab
 | Mobile client: Flutter | Approved | D-003 |
 | Backend: FastAPI | Approved | D-004 |
 | Database: PostgreSQL | Approved | D-005 |
+| New repository, new architecture, new database; no legacy Firebase backend | Approved | D-020 |
+| Reuse of any standalone legacy code component needs technical review + Founder approval | Approved | D-020 |
 
-Hosting, authentication provider, food data source, analytics: `TBD` (owner: E1).
+Proposed architecture: [../engineering/ARCHITECTURE.md](../engineering/ARCHITECTURE.md). Hosting, auth provider, food data source, analytics: `TBD` (owner: E1).
 
-## 5. Out of scope / prohibited
+## 5. Out of scope for v1 / prohibited
 
-- Competitive calorie restriction (e.g. "who eats least" challenges, calorie-deficit leaderboards). R-005
-- Rapid weight-loss mechanics. R-005
-- Legacy BI branding or workflows. R-006
+| Item | Type | Source |
+|---|---|---|
+| Competitive calorie restriction; calorie-deficit or weight leaderboards | Prohibited | D-011, D-017 |
+| Rapid weight-loss mechanics | Prohibited | D-011, D-017 |
+| Mechanics that encourage excessive/obsessive logging | Prohibited | D-017 |
+| Anything from legacy BI (see R-006) | Prohibited | D-020 |
+| Dietitian panel | Out of v1 | D-020 |
+| Live GPS routes | Not required for v1 | D-019 |
+| Standalone smartwatch apps | Not required for v1 | D-019 |
+| Real-money or prize challenges | Prohibited pending Founder + legal review | RK-009 |
 
 ## 6. Success metrics
 
@@ -65,4 +84,4 @@ Hosting, authentication provider, food data source, analytics: `TBD` (owner: E1)
 
 ## 7. Open questions
 
-See `DECISION_LOG.md` → Open Questions.
+See `DECISION_LOG.md` → Open questions (OQ-006 final price, OQ-008, OQ-009, OQ-010).

@@ -1,0 +1,45 @@
+# Challenge Engine — Decision Log
+
+| Field | Value |
+|---|---|
+| Document | `docs/challenge/DECISION_LOG.md` |
+| Maintainer | Challenge Engine session (C) |
+| Status | All entries **Proposed** until Founder approval of C1 |
+| Prefix | `CD-` (challenge decisions), so IDs don't collide with product `D-` entries |
+
+Rules: append-only. A change to an approved entry creates a new entry that supersedes it. Product-level decisions are proposed to the governance session, which maintains `docs/product/DECISION_LOG.md` (D-016).
+
+## Version history
+
+| Version | Date | Change |
+|---|---|---|
+| `rules-1.0.0-draft` | 2026-11-24 | Initial C1 specification: `CHALLENGE_RULES.md`, `STATE_MACHINE.md`, `COMPETITIVE_ANALYSIS.md` |
+
+## Decisions
+
+| ID | Decision | Rationale | Alternatives rejected | Status | Ref |
+|---|---|---|---|---|---|
+| CD-001 | Three v1 modes only: Personal Goal Race, Consistency, Crew Goal | Founder-approved modes in the C brief | More modes now | Proposed (depends on OQ-002) | §7–9 |
+| CD-002 | Rank goal completion / consistency, never cross-sport performance | Core product principle (P1) | Effort-normalised scores (METs, calories) | Proposed | P1 |
+| CD-003 | No nutrition metric in any v1 challenge | D-011; eating-disorder risk; stricter than the OQ-001 recommendation | Private logging streaks in v1 | Proposed (pending OQ-001) | §3.1 |
+| CD-004 | No money, stakes or prizes | RK-009, Apple 5.3, likely gambling restrictions in TR | StepBet-style pots | Proposed | P9 |
+| CD-005 | Evaluate each participant in their own locked time zone; every on-time participant gets exactly D local days | Equal-length windows; deterministic attribution | Single challenge time zone (unequal local days) | Proposed | R-TIME-2/3 |
+| CD-006 | No same-day start; start ≥ tomorrow | Prevents starting after a known big session | Immediate start | Proposed | §5.1 |
+| CD-007 | Late joiner window starts the day after setup | Prevents joining after the activity and setting a target already met | Count the join day | Proposed | R-LATE-2 |
+| CD-008 | Metric and target are visible to all participants | Transparency is the main social anti-sandbagging tool in v1 | Hidden targets | Proposed | R-MET-3 |
+| CD-009 | Ties are shared (standard competition ranking 1,1,3); no time-to-finish tiebreak | Time tiebreaks reward cramming | First-to-100 % wins | Proposed (OD-04 open) | R-PGR-5/6 |
+| CD-010 | Template-only challenge creation in v1 | Every live configuration is validated in advance | Free-form custom challenges | Proposed | R-TPL-2 |
+| CD-011 | Minimum challenge age 18+ in v1 | Minors + competition + nutrition app = elevated risk | 13+/16+ | Proposed (OD-06 open) | §5.2 |
+| CD-012 | `ACTIVE_MINUTES` = workout session durations only, not device exercise minutes | Avoids double counting | Device exercise-minute aggregates | Proposed | §4.1 |
+| CD-013 | Activities crossing midnight count entirely on their start day | Simple, deterministic | Pro-rata split | Proposed | R-TIME-5 |
+| CD-014 | PGR daily counting cap scales with declared planned active days per week | Counterexample: a fixed `T/D` cap made 2×75 min/week toward 150 min impossible to complete | Cap on `T/D` only; no cap | Proposed (constants in C2) | R-PGR-1 |
+| CD-015 | Weekly consistency target capped at 6 days | Rest built in | 7 days allowed | Proposed | R-CON, §8.2 |
+| CD-016 | When a member leaves Crew Goal, counted contributions remain and the target shrinks by their remaining share | Leaving never hurts those who stay; past effort counts | Remove contributions; keep target | Proposed | R-CREW-2 |
+| CD-017 | Crew Goal individual contributions private by default | Inclusion of beginners; D-008 | Public shares | Proposed (OD-09 open) | §9.5 |
+| CD-018 | No target edits after lock; only pauses and health withdrawal | Mid-challenge edits are the easiest manipulation vector (RK-011) | Allow lowering for injury | Proposed | R-LOCK-2 |
+| CD-019 | No retroactive pauses; today only if nothing counted yet | Prevents erasing weak days | Pause any past day | Proposed | R-PAUSE-1 |
+| CD-020 | One activity counts in every eligible concurrent challenge | Simplicity; no penalty for joining several | Activity "spent" in one challenge | Proposed | R-ACT-2 |
+
+## Open decisions (Founder, via governance)
+
+OD-01 … OD-14 are listed in `CHALLENGE_RULES.md` §14.

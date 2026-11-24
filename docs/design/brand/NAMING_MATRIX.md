@@ -2,7 +2,7 @@
 
 Status: **DRAFT — no name is final until Founder approval and professional trademark clearance**
 Date: 2026-11-24
-Related: [BRAND_STRATEGY.md](BRAND_STRATEGY.md) · [Design Decision Log](../DESIGN_DECISION_LOG.md)
+Related: [BRAND_STRATEGY.md](BRAND_STRATEGY.md) · [Design Decision Log](../DESIGN_DECISION_LOG.md) · [Linguistic screen](LINGUISTIC_SCREEN.md)
 
 > **Legal disclaimer.** The conflict checks below are a desk scan of public web results, App Store listings and DNS records on 2026-11-24. They are **not** a trademark search or legal clearance. Before any spend on identity, run a professional search (USPTO, EUIPO, WIPO Global Brand DB, TÜRKPATENT) in Nice classes 9, 41, 42 and 44.
 

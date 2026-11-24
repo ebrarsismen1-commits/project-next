@@ -1,7 +1,8 @@
 # PROJECT NEXT — G1 Validation Plan
 
-**Status:** Draft, awaiting Founder approval. **Nothing in this plan has been executed.** No outreach has been sent, nothing published, no money spent.
+**Status:** Proposed. E0 desk review and E1/E3 material preparation are approved under D-015. Spend, recruiting, publishing and account creation await the Founder (OQ-007). **Nothing has been executed:** no outreach sent, nothing published, no money spent.
 **Linked from:** [MARKET_RESEARCH.md](MARKET_RESEARCH.md) · results go to [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md)
+**Operational kits:** [E1_INTERVIEW_KIT.md](E1_INTERVIEW_KIT.md) · [E3_CONCIERGE_TEST.md](E3_CONCIERGE_TEST.md)
 
 ---
 

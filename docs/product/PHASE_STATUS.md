@@ -5,41 +5,34 @@
 
 ## Current phase
 
-**Phase 0 — Governance setup** · Gate status: `Awaiting Founder approval`
+**Phase 0 — Governance setup** · Gate status: `Awaiting Founder review of IMPACT_REPORT_FDR_v1.md`
 
 ### Objective
-Create the shared source-of-truth documents with a status lifecycle (Proposed / Approved / Implemented / Verified), record the Founder's governance brief as approved decisions, and list open questions.
+Create the shared source-of-truth documents, record Founder decisions, consolidate workstream outputs into one repository, and report the impact of Founder Decision Resolution v1.0.
 
-### Deliverables and acceptance criteria
+### Deliverables
 
-| Deliverable | Acceptance criterion | Status |
-|---|---|---|
-| `docs/product/PRD.md` | Contains only Founder-stated items as Approved; rest TBD | Implemented |
-| `docs/product/MASTER_ROADMAP.md` | Draft phases marked Proposed, no committed dates | Implemented |
-| `docs/product/DECISION_LOG.md` | Brief recorded as D-entries; open questions listed | Implemented |
-| `docs/product/PHASE_STATUS.md` | This file | Implemented |
-| `docs/product/RISK_REGISTER.md` | Initial risks with owners TBD | Implemented |
-| `docs/compliance/APPLE_COMPLIANCE_MATRIX.md` | Relevant guideline areas listed, all "Not assessed" | Implemented |
-| `docs/governance/CHANGE_REQUEST_TEMPLATE.md` | Contains all required CR fields | Implemented |
+| Deliverable | Status |
+|---|---|
+| Shared docs (PRD, roadmap, decision log, phase status, risk register, Apple matrix, CR template) | Implemented |
+| Founder Decision Resolution v1.0 applied (D-017–D-022) | Implemented |
+| Impact report ([IMPACT_REPORT_FDR_v1.md](IMPACT_REPORT_FDR_v1.md)) | Implemented — awaiting Founder review |
+| Workstream outputs consolidated into repo (D-016) | Implemented for G, B, C; E partial (2 referenced files missing) |
 
 ### Tests
-Documentation-only phase. No code, no automated tests.
-
-### Blockers
-- Workstream sessions were working in temporary folders; instructed on 2026-11-24 to copy outputs into this repo (D-016). Pending confirmation.
+Documentation-only phase. No code, no automated tests run.
 
 ### Workstream sessions
 
-| Workstream | Session | Output folder | Last known state (2026-11-24) |
+| Workstream | Session | Output folder | State (2026-11-24) |
 |---|---|---|---|
-| Engineering | PROJECT NEXT technical architecture | docs/engineering/ | Working; rules sent |
-| Brand & Product Design | PROJECT NEXT brand ve ürün tasarımı | docs/design/ | Working; rules sent |
-| Challenge Engine | PROJECT NEXT Challenge Engine Design | docs/challenge/ | Working; rules sent |
-| Growth & Launch | PROJECT NEXT Growth Strategy | docs/growth/ | G1 research done; awaiting OQ-006/OQ-007 |
+| Engineering | PROJECT NEXT technical architecture | docs/engineering/ | ARCHITECTURE, ENVIRONMENT_ASSESSMENT, ADRs in repo; PRIVACY_BY_DEFAULT and FOOD_DATA_SOURCES missing |
+| Brand & Product Design | PROJECT NEXT brand ve ürün tasarımı | docs/design/ | B1 done incl. refinements; B2 blocked on OQ-008/009 |
+| Challenge Engine | PROJECT NEXT Challenge Engine Design | docs/challenge/ | C1 rules draft in repo; OD-01…14 → OQ-010 |
+| Growth & Launch | PROJECT NEXT Growth Strategy | docs/growth/ | G1 research + E1/E3 kits; outreach/spend not started |
 
-### Decisions requiring Founder approval
-- OQ-001, OQ-002, OQ-003, OQ-004, OQ-006, OQ-007 in `DECISION_LOG.md`.
-- Approval of the proposed phase structure in `MASTER_ROADMAP.md`.
+### Blockers and decisions requiring Founder approval
+See IMPACT_REPORT_FDR_v1.md §5 and §7.
 
 ## Phase history
 

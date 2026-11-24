@@ -53,6 +53,8 @@ Recommended name (pending approval and legal check): **OnPar**. Close alternativ
 
 ### 2.3 UX pattern notes (inputs for B3)
 
+Hands-on validation plan: [../research/COMPETITOR_AUDIT_PLAN.md](../research/COMPETITOR_AUDIT_PLAN.md). Scoring explainer copy: [PAR_EXPLAINER_COPY.md](PAR_EXPLAINER_COPY.md).
+
 These are research notes. Anything about "feel" stays [A] until a hands-on audit in B3.
 
 - **Visual hierarchy:** Strava and Hevy lead with the feed; MFP leads with the daily calorie equation. A challenge app needs a third model, *"Where do I stand today?"* first [A].
