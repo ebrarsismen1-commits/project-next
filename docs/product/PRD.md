@@ -15,7 +15,10 @@
 | Target platforms: iOS and Android | Approved | D-002 |
 | Cross-Sport Challenges and Crews in core scope | Approved scope / validation required | D-018 |
 
-Target users, problem statement and positioning: `Proposed` draft in [../design/brand/BRAND_STRATEGY.md](../design/brand/BRAND_STRATEGY.md) §3–4 (owner: B1/G1). Pending OQ-008; audience assumptions not yet validated by interviews.
+| Positioning: "The Fair Race" — compete against your own baseline (par) | Approved (delegated) | D-031 |
+| Working name: Evenfield (provisional, pending trademark clearance) | Approved (provisional) | D-032 |
+
+Target users and problem statement: `Proposed` draft in [../design/brand/BRAND_STRATEGY.md](../design/brand/BRAND_STRATEGY.md) §3–4. Audience assumptions not yet validated by interviews.
 
 ## 2. Core navigation
 
@@ -49,6 +52,7 @@ Source: D-006.
 | R-014 | Device-sourced data is not treated as automatically fraud-proof | Approved | D-019 | C/E |
 | R-015 | Free tier includes core calorie, macro, activity and challenge participation features | Approved | D-021 | G/E/B |
 | R-016 | Private Beta is free | Approved | D-021 | G |
+| R-020 | Challenge rules per CHALLENGE_RULES rules-1.1.0 (completion capped at 100 %; par system-derived) | Approved (delegated) | D-033–D-035 | C/E |
 | R-018 | Minimum user age 16+, enforced by age gate | Approved | D-027 | E/C |
 | R-019 | Target regions: TR, Europe, Americas, Arab countries; Arabic RTL support | Approved | D-025 | All |
 | R-017 | Premium tier contents and price | `TBD` — price hypotheses TRY 79.90 / 99.90 / 129.90 per month under test | D-021, OQ-006 | G |
@@ -88,4 +92,4 @@ Proposed architecture: [../engineering/ARCHITECTURE.md](../engineering/ARCHITECT
 
 ## 7. Open questions
 
-See `DECISION_LOG.md` → Open questions (OQ-006 final price, OQ-008, OQ-009, OQ-010).
+See `DECISION_LOG.md` → Open questions (OQ-006 final price; OQ-009 trademark clearance).

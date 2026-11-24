@@ -12,15 +12,15 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 
 ### Dependencies
 - Approved: D-001…D-029 (DECISION_LOG.md).
-- Open Founder decisions: OQ-008 positioning, OQ-009 name + trademark search, OQ-010 C1 rules approval + OD-01..04, OD-08..14.
+- Product decisions delegated and made (D-030–D-035). Remaining Founder actions (cannot be delegated): pay for trademark search; engage legal review of consent texts; approve/execute other spend.
 
 ### Deliverables and acceptance criteria
 
 | # | Deliverable | Owner | Acceptance criterion | Status |
 |---|---|---|---|---|
-| 1 | Brand positioning decision | Founder / B1 | OQ-008 resolved in DECISION_LOG | Open |
-| 2 | Brand name shortlist re-scored for D-025 regions; trademark search decision | B1 / Founder | Revised NAMING_MATRIX; OQ-009 resolved or search approved | Draft implemented; Founder decision pending |
-| 3 | C1 challenge rules approved; 16+ rules; par parameter proposal | C1 / Founder | OQ-010 resolved; CHALLENGE_RULES updated for D-027 | Drafts implemented (rules-1.1.0); Founder approval pending |
+| 1 | Brand positioning decision | Founder / B1 | OQ-008 resolved in DECISION_LOG | Done (D-031) |
+| 2 | Brand name shortlist re-scored for D-025 regions; trademark search decision | B1 / Founder | Revised NAMING_MATRIX; OQ-009 resolved or search approved | Working name set (D-032); trademark search awaits Founder action |
+| 3 | C1 challenge rules approved; 16+ rules; par parameter proposal | C1 / Founder | OQ-010 resolved; CHALLENGE_RULES updated for D-027 | Done (D-033–D-035) |
 | 4 | Joint G+C validation design (E3) aligned with C rules | G1 / C1 | E3 uses CHALLENGE_RULES user-facing rules; RK-019 closed | Implemented (E3_CONCIERGE_TEST.md) |
 | 5 | Interview programme ready (script, screener, consent) | G1 | Consent text legally reviewed before any use (RK-017) | In progress (legal review pending) |
 | 6 | Pricing research re-based on D-021 incl. regional pricing | G1 | Docs updated; no price marked Approved | Implemented (incl. regional bands, hypotheses only) |
@@ -30,7 +30,7 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 
 ### Risks and assumptions for this phase
 - Interviews cannot start until consent text is legally reviewed and outreach is approved (D-022, RK-017).
-- Brand name may change after trademark search (RK-018); B2 must not start before OQ-009.
+- Brand name may change after trademark search (RK-018); B2 limited to name-independent work until clearance (D-032).
 - Pending Founder spend approvals: trademark search (OQ-009), Arabic+Turkish font licence for B2 (DD-014), native-speaker reviewers, interview incentives.
 - Feasibility results from emulator do not prove Android device behaviour (RK-021).
 
