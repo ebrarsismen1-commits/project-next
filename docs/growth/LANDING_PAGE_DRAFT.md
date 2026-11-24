@@ -64,7 +64,7 @@ All three share the same subheadline, body and form, so that only the headline v
 > **Is it free?** The core app will be free: tracking, food logging, crews and challenges. We may offer an optional Pro plan later. Nothing is decided yet.
 > **Who is it for?** Friends who train differently and want a challenge the fittest person doesn't automatically win.
 > **What do you do with my email?** We use it only to tell you about the beta. You can unsubscribe at any time. See our privacy notice. *[link — notice requires legal approval]*
-> **Do I need a smartwatch?** No. You'll be able to log activity by hand, or connect Apple Health / Health Connect. *(D-019; confirm with Engineering before publication.)*
+> **Do I need a smartwatch?** No. You'll be able to log activity by hand or, with your permission, connect Apple Health or Health Connect on supported phones. *(D-019; Engineering confirmed 2026-11-25. Never name or imply support for specific watch brands.)*
 
 **Footer**
 > {Brand} is in development. Features may change before launch. · Privacy notice · Contact *[address TBD]*
@@ -99,7 +99,7 @@ All three share the same subheadline, body and form, so that only the headline v
 > **Ücretsiz mi?** Temel uygulama ücretsiz olacak: takip, yemek kaydı, ekipler ve challenge'lar. İleride isteğe bağlı bir Pro plan sunabiliriz; henüz hiçbir şey kesinleşmedi.
 > **Kimin için?** Farklı sporlar yapan ve en fit kişinin hep kazanmadığı bir challenge isteyen arkadaşlar için.
 > **E-postamla ne yapacaksınız?** Yalnızca beta hakkında haber vermek için kullanırız. İstediğin an listeden çıkabilirsin. Aydınlatma metni: *[link — hukuki onay gerekli]*
-> **Akıllı saat gerekli mi?** Hayır. Aktiviteyi elle girebilecek ya da Apple Health / Health Connect bağlayabileceksin.
+> **Akıllı saat gerekli mi?** Hayır. Aktiviteyi elle girebilecek ya da izin verirsen, desteklenen telefonlarda Apple Health veya Health Connect'i bağlayabileceksin.
 
 **Alt bilgi**
 > {Brand} geliştirme aşamasındadır. Özellikler lansmandan önce değişebilir. · Aydınlatma metni · İletişim
@@ -151,5 +151,5 @@ All three share the same subheadline, body and form, so that only the headline v
 | 3 | Publication approval: hosting on a free subdomain or an approved domain | Founder (D-022) | Page live |
 | 4 | B review of [G] lines: done 2026-11-24, edits applied. Final tagline (B2) still open | Brand via governance | Copy final |
 | 5 | "Par Challenge" mode name (MODE_NAMING.md, pending governance) | B / governance | Any mention of the mode name |
-| 6 | Engineering confirms the manual-logging and Health integration claims in the FAQ | E via governance | FAQ |
+| 6 | ~~Engineering confirms the manual-logging and Health integration claims in the FAQ~~ Done 2026-11-25: matches D-019, wording qualified | E via governance | — |
 | 7 | Arabic native copy | Founder (external/spend) | AR page |

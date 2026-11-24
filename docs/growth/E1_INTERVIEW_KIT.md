@@ -121,6 +121,16 @@ Mirrors VALIDATION_PLAN §1.5. **Don't show or describe the product before secti
 21. Bu konuda konuşmaktan keyif alacak biri aklına geliyor mu? *(Formu ilet; iletişim bilgisi alma.)*
 22. *(İsteğe bağlı, yalnızca P1/P2 için)* İki hafta sürecek, arkadaş grubunla WhatsApp üzerinden yapılacak küçük bir deneye katılmak ister misin? → E3 recruitment, only after Founder approval (D-022). All group members must be 18+.
 
+**H. Terim kontrolü (2 dk; yalnızca TR görüşmelerinde, görüşme kapandıktan ve kayıt durduktan sonra)**
+Purpose: Brand wants to check whether the TR product term "par" works or is misheard as "para" (LANDING_PAGE_DRAFT §3). This is a wording check, not a product pitch. Ask it only after Q20–22, so it can't influence the interview.
+> Son olarak küçük bir kelime testi yapacağım. Sana bir cümle okuyacağım, ilk aklına geleni söyle.
+> *(Read aloud, don't show the text:)* **"Bu hafta parının yüzde sekseninde kaldın."**
+> 1. Bu cümleden ne anladın?
+> 2. *(Only if the answer isn't clear)* "Par" kelimesi sana ne çağrıştırdı?
+> 3. *(Then show the text with the gloss)* "Parın (kendi çıtan)": bu şekilde yazınca anlamı değişti mi?
+
+Record it in the note template as `TERM-PAR: understood / misheard as "para" / unclear` plus a verbatim quote. **Decision rule (B):** if interviewees stumble or hear "para", B switches the TR term to "çıta". Report the count to B via governance.
+
 **Probes:** "Biraz daha anlatır mısın?" · "En son ne zaman oldu?" · "O an ne yaptın?" · "Neden?" (max twice in a row) · 3–5 seconds of silence.
 **Never say:** "Kullanır mıydın?" · "Para öder miydin?" · "Branşlar arası adil puanlama ister miydin?" · "Bu iyi bir fikir mi?"
 
@@ -185,6 +195,7 @@ KEY STORIES (verbatim quotes marked [Q])
 - Cancelled:                         (what, why)
 - Monthly subscriptions total: ₺
 TOP 3 APPS KEPT:
+TERM-PAR (TR only, section H): understood / misheard as "para" / unclear — quote:
 SURPRISES / CONTRADICTIONS TO OUR HYPOTHESES:
 [ ] No health conditions, weight or medical info recorded
 ```
@@ -200,6 +211,7 @@ SURPRISES / CONTRADICTIONS TO OUR HYPOTHESES:
 | Quit exercise after losing motivation within 2–4 weeks | QUIT-MOT | | | | | A1 |
 | Uses ≥2 separate apps for activity + food | STACK-2 | | | | | A4 |
 | Reports missing/incorrect Turkish food in app | FOOD-TR | | | | | A11 |
+| TR term "par" misheard as "para" or unclear (section H) | TERM-PAR | /7 | /5 | /4 | /2 | B wording (LANDING_PAGE_DRAFT §3) |
 | Has paid for a fitness/nutrition app or service | PAID | | | | | A8 |
 | Monthly subscription spend (median ₺) | SUB-₺ | | | | | A8 |
 

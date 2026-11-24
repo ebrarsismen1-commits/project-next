@@ -11,11 +11,11 @@
 
 ## 1. Goal and hypotheses
 
-Can mixed-sport friend groups run a 14-day **Personal Goal Race on a weekly par** (C's riskiest hypothesis), perceive it as fair, and want to go again, before any engineering? It also tests open decision **OD-15** (cap 100 % vs bounded 120 %).
+Can mixed-sport friend groups run a 14-day **Par Challenge on a weekly par** (formerly "Personal Goal Race", renamed by D-037) (C's riskiest hypothesis), perceive it as fair, and want to go again, before any engineering? It also tests open decision **OD-15** (cap 100 % vs bounded 120 %).
 
 | ID | Hypothesis | Source | Metric (§2) | Pass | Fail |
 |---|---|---|---|---|---|
-| G-H1 | Groups complete the race | VALIDATION_PLAN E3 | Group completion rate | ≥ 50% | < 25% |
+| G-H1 | Groups complete the challenge | VALIDATION_PLAN E3 | Group completion rate | ≥ 50% | < 25% |
 | G-H2 / **C-H1** | "% of my own par" feels fair across sports | E3 + COMPETITIVE_ANALYSIS H1 | Fairness score (Q1) overall, by primary sport and by variant | ≥ 3.8 / 5, no sport ≥ 1 point below others | < 3.0, or a sport group clearly disadvantaged |
 | **C-H2** | Co-winners are acceptable | COMPETITIVE_ANALYSIS H2 | Q6 (variant A) | majority 4–5 | majority 1–2 / ask for tiebreak |
 | **C-H3** | The daily cap is acceptable | COMPETITIVE_ANALYSIS H3 | Q7 + capped drop-off | majority not bothered (Q7 1–2 = "not bothered", see §8) and no extra drop-off | majority bothered, or capped members stop logging |
@@ -48,7 +48,7 @@ Can mixed-sport friend groups run a 14-day **Personal Goal Race on a weekly par*
 
 **Groups:** 4–6 existing friend groups, 3–8 people each, with **≥ 2 different primary activities** per group. Groups are recruited via interviewees (E1 Q22) who invite their own friends. We never contact friends directly.
 
-**Mode (cycle 1):** Personal Goal Race on weekly par, 14 days = 2 race weeks (E3_SCORING_INPUT §2). No Crew Goal view in cycle 1: shown in only some groups it would be confounded with the A/B variant and with the fairness answers (C, 2026-11-24).
+**Mode (cycle 1):** Par Challenge on weekly par, 14 days = 2 challenge weeks (E3_SCORING_INPUT §2). No Crew Goal view in cycle 1: shown in only some groups it would be confounded with the A/B variant and with the fairness answers (C, 2026-11-24).
 
 **Variants (OD-15):** whole groups, not individuals.
 - **A:** progress capped at 100 %, co-winners.
@@ -56,13 +56,13 @@ Can mixed-sport friend groups run a 14-day **Personal Goal Race on a weekly par*
 
 Assignment **alternates in recruitment order** (1st group → A, 2nd → B, …), as C recommends. The order and assignment are recorded in the Groups tab before day −2.
 
-**Cycle 2 (only if a group asks):** offer the same race with re-computed pars, or one of C's other modes (Consistency §8.7, Crew Goal §9.7). Record the choice as data.
+**Cycle 2 (only if a group asks):** offer the same Par Challenge with re-computed pars, or one of C's other modes (Consistency §8.7, Crew Goal §9.7). Record the choice as data.
 
 **Eligibility:** **18+ only.** The product minimum is 16+ (D-027), but research with minors needs guardian consent and an ethics setup that doesn't exist (RK-017, RK-022). Participants opt in via the kickoff form with consent.
 
 **Channel:** the group's own WhatsApp group with the Founder as moderator, or a new group the participant organiser creates. Per-member notices (setup confirmation, "counted X of Y") are sent privately, and only to members who agreed to that.
 
-**Timeline:** day −2…0 kickoff and par setup → par posting and lock before day 1 → days 1–14 race → 48 h grace → days 15–17 exit survey → days 18–21 organiser debrief.
+**Timeline:** day −2…0 kickoff and par setup → par posting and lock before day 1 → days 1–14 challenge → 48 h grace → days 15–17 exit survey → days 18–21 organiser debrief.
 
 **Daily post:** 21:00 in the group's time zone. C confirmed this is fine for adults (R-COPY-3).
 
@@ -128,13 +128,13 @@ Columns dropped from the earlier draft: `intensity` and `activity_points`, which
 
 - Computed only for members who opt in to report intensity (kolay / orta / zor) with each session.
 - Formula: `points = min(duration, 90) × {1.0, 1.5, 2.0}`, daily cap 150, +20 per active day.
-- Never posted during the race. In the debrief, the organiser and opt-in respondents see their group's final par board next to the V-RPE board for the same data, and answer Q9.
+- Never posted during the challenge. In the debrief, the organiser and opt-in respondents see their group's final par board next to the V-RPE board for the same data, and answer Q9.
 - Reported separately. Never used to calibrate C's parameters without C's agreement.
 
 ## 7. Message templates (TR) — sent only after approval, inside opted-in groups
 
 **Kickoff (day −2).** Rule text taken from E3_SCORING_INPUT §5 (C's faithful translation of §7.7). Growth owns the final copy.
-> Herkese merhaba! 👋 Önümüzdeki 2 hafta küçük bir deney yapıyoruz: farklı sporlar yapan arkadaşlar adil şekilde yarışabilir mi?
+> Herkese merhaba! 👋 Önümüzdeki 2 hafta küçük bir deney yapıyoruz: farklı sporlar yapan arkadaşlar aynı challenge'da adil şekilde karşılaşabilir mi?
 > **Nasıl işliyor:** Herkes kendi birimini seçer (adım, km, antrenman sayısı ya da dakika). Son 4 haftana göre bir haftalık **par** belirliyoruz. Bu senin kendi standardın. Par 14 gün boyunca değişmez.
 > **Sıralama:** Kendi parının yüzde kaçını tamamladığına bakıyoruz. %100'e ulaşan herkes zirveyi paylaşır. *[Only in B groups: "Bu grupta en fazla %120 sayılır."]*
 > **Günlük sınır:** Bir günde sayılan miktarın bir üst sınırı var, yani aktiviteyi haftaya yaymak tek dev günden daha iyi.
@@ -169,8 +169,8 @@ Columns dropped from the earlier draft: `intensity` and `activity_points`, which
 
 Questions 1–5 come from the earlier draft. Q6 and Q7 are C's new items (E3_SCORING_INPUT §6).
 
-1. "Bu yarışın kuralları, farklı spor yapan kişilere karşı adildi." 1 (Hiç katılmıyorum) – 5 (Tamamen katılıyorum) → **C-H1 / G-H2**
-2. "Sence bu yarışta en çok kim avantajlıydı? Neden?" (open) → C-H1 themes; code "didn't earn it" and par complaints (C-H4)
+1. "Bu challenge'ın kuralları, farklı spor yapan kişilere karşı adildi." 1 (Hiç katılmıyorum) – 5 (Tamamen katılıyorum) → **C-H1 / G-H2**
+2. "Sence bu challenge'da en çok kim avantajlıydı? Neden?" (open) → C-H1 themes; code "didn't earn it" and par complaints (C-H4)
 3. "Sıralama seni bu iki haftada normalden daha fazla hareket etmeye itti mi?" Daha az / Aynı / Biraz daha fazla / Çok daha fazla
 4. "Kendi parın sana nasıl geldi?" Çok kolay / Biraz kolay / Tam yerinde / Biraz zor / Çok zor → par calibration (history vs starter)
 5. "Aktivite paylaşmak ne kadar zahmetliydi?" 1 (Çok zahmetli) – 5 (Hiç zahmetli değil)
@@ -191,7 +191,7 @@ Questions 1–5 come from the earlier draft. Q6 and Q7 are C's new items (E3_SCO
 3. Günlük sınır ya da ortak birincilik konuşuldu mu? Ne dendi?
 4. Grubu toparlamak için ne kadar uğraştın?
 5. *(V-RPE opt-in)* Show both boards: Hangisi grubunuz için daha anlamlı? Neden?
-6. *(If they asked for round 2)* Neden tekrar yapmak istediniz? Aynı yarış mı, başka bir mod mu?
+6. *(If they asked for round 2)* Neden tekrar yapmak istediniz? Aynı challenge mı, başka bir mod mu?
 
 ## 10. Safety, privacy and ethics
 - 18+ only (kickoff form).
