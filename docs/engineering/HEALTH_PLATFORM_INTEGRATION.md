@@ -85,14 +85,37 @@ Prototype: `prototypes/health-feasibility/` (throwaway; Flutter 3.47.2, `health`
 
 ### 6.2 Real iPhone (iOS 26.6.2) — **blocked, not run**
 
-Build failed at code signing: Xcode reported "No Accounts" and the team provisioning profile lacks the HealthKit capability/entitlements. Needs the Founder to sign in to Xcode → Settings → Accounts (Apple ID with team BD7CG2C5RV); then re-run `flutter run -d <iPhone> --dart-define=AUTORUN=true`.
+Build failed at code signing on 2026-11-24 and again on 2026-11-25 (`flutter build ios --debug`), with the same Xcode errors both times:
+- "No Accounts: Add a new account in Accounts settings."
+- The provisioning profile "iOS Team Provisioning Profile: *" doesn't include the HealthKit capability or the `com.apple.developer.healthkit` / `.access` entitlements.
+
+The device itself was detected (wireless, iOS 26.6.2). To unblock, the Founder must sign in to Xcode → Settings → Accounts with the Apple ID for team BD7CG2C5RV, then re-run `flutter run -d <iPhone> --dart-define=AUTORUN=true`. Engineering does not sign in on the Founder's behalf.
 
 ### 6.3 Android / Health Connect — **not run**
 
 Founder declined downloading an Android emulator image (2026-11-24). No Health Connect observation exists. `health` 14 requires compileSdk 37 and AGP 9.1 (changelog, not built). Phase 1 deliverable 7 is therefore incomplete for Android.
 
-### 6.4 Implications so far (simulator only)
+### 6.4 Conclusions (status 2026-11-25)
 
-- Server must de-duplicate overlapping step samples itself, or use daily platform totals per declared source (R-MET-4) and not sum raw samples.
-- Don't rely on read-back workout metadata or `recordingMethod` for trust (RK-014).
-- Distance for challenges should come from workout summaries plus distance samples, de-duplicated.
+**Evidence base:** one iOS simulator run with data written by the prototype itself (single source). No real-device data and no Android data. The conclusions below are limited to that.
+
+| # | Question (§5) | Answer from observed results | Confidence |
+|---|---|---|---|
+| 1 | Can a Flutter app read the D-019 types on iOS with the `health` plugin? | **Yes** on the simulator: steps and workouts read, with UUIDs, source IDs and workout summaries | Medium (simulator only) |
+| 2 | Permission flow | One system sheet with per-type toggles; read grants are not visible to the app (`hasPermissions` = `null`); `getRequestStatusForAuthorization` distinguishes first request vs answered | Medium |
+| 3 | Stable IDs for idempotent import | UUID sets identical across two reads → usable as `source_id` | Medium |
+| 4 | Does HealthKit de-duplicate for us? | **Not for same-source overlaps**: daily totals equalled the raw sum (ratio 1.0) despite 7 overlapping samples. Cross-source behaviour **not observed** | Medium for same-source; none for cross-source |
+| 5 | Trust metadata | `recordingMethod` reflects what the writer claims (our writes read back as `automatic`); workout metadata written by us read back empty; `deviceModel` empty | Medium |
+| 6 | Distance | Workout distance does not appear as distance samples; must be read from workout summaries | Medium |
+| 7 | Latency | Reads of 28 / 2 samples took 35 / 9 ms; 14 daily-total calls took 43 ms. Small dataset only, not representative of real history | Low |
+| 8 | Real device, Apple Watch, third-party sources, background sync | **Not observed** (§6.2) | — |
+| 9 | Android / Health Connect | **Not observed** (§6.3) | — |
+
+**Design consequences already justified by these observations:**
+- The server de-duplicates step data itself, or counts only one declared daily-total source per participant (R-MET-4). Raw samples are never summed naively.
+- `recordingMethod` and read-back metadata are not trust signals (RK-014). The C3 trust model should rely on `source_id` + origin app + overlap checks.
+- Challenge distance comes from workout summaries, de-duplicated against distance samples.
+
+**Recommendation:** D-019 looks technically feasible on iOS, but the feasibility study (RK-012) is **not complete**. Before Phase 3 estimates:
+1. A real iPhone run, ideally with Apple Watch data and one third-party fitness app writing to Apple Health. Blocked on Xcode sign-in.
+2. A Health Connect run, at least on an emulator (blocked on image download approval) and on a real Android device before Phase 5 (RK-021).
