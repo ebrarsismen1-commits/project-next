@@ -11,18 +11,18 @@
 
 ## 1. Goal and hypotheses
 
-Can mixed-sport friend groups run a 14-day **Par Challenge on a weekly par** (formerly "Personal Goal Race", renamed by D-037) (C's riskiest hypothesis), perceive it as fair, and want to go again, before any engineering? It also tests open decision **OD-15** (cap 100 % vs bounded 120 %).
+Can mixed-sport friend groups run a 14-day **Par Challenge on a weekly par** (formerly "Personal Goal Race", renamed by D-037) (C's riskiest hypothesis), perceive it as fair, and want to go again, before any engineering? It also tests open decision **OD-15** (cap 100 % vs bounded 110 %; the 120 % arm was dropped by D-041 after C2 simulations showed a bias against session-count sports).
 
 | ID | Hypothesis | Source | Metric (§2) | Pass | Fail |
 |---|---|---|---|---|---|
 | G-H1 | Groups complete the challenge | VALIDATION_PLAN E3 | Group completion rate | ≥ 50% | < 25% |
 | G-H2 / **C-H1** | "% of my own par" feels fair across sports | E3 + COMPETITIVE_ANALYSIS H1 | Fairness score (Q1) overall, by primary sport and by variant | ≥ 3.8 / 5, no sport ≥ 1 point below others | < 3.0, or a sport group clearly disadvantaged |
-| **C-H2** | Co-winners are acceptable | COMPETITIVE_ANALYSIS H2 | Q6 (variant A) | majority 4–5 | majority 1–2 / ask for tiebreak |
+| **C-H2** | Co-winners are acceptable | COMPETITIVE_ANALYSIS H2 | Q6 (all groups) | majority 4–5 | majority 1–2 / ask for tiebreak |
 | **C-H3** | The daily cap is acceptable | COMPETITIVE_ANALYSIS H3 | Q7 + capped drop-off | majority not bothered (Q7 1–2 = "not bothered", see §8) and no extra drop-off | majority bothered, or capped members stop logging |
 | **C-H4** | Visible pars deter sandbagging | COMPETITIVE_ANALYSIS H4 | Comments on others' pars; starter-par share; target choices | qualitative | — |
 | **C-H6** / G-H4 | No-money motivation is enough to go again | COMPETITIVE_ANALYSIS H6 + E3 | Second-cycle requests | ≥ 1 group | 0 |
 | G-H3 | The loop spreads | E3 | Organic invitations | ≥ 1 in ≥ 1 group | 0 everywhere |
-| OD-15 | 100 % vs 120 % cap | E3_SCORING_INPUT §2 | Q1, Q6, Q7, cap share by variant | qualitative comparison | — |
+| OD-15 | 100 % vs 110 % cap (D-041) | E3_SCORING_INPUT §2 | Q1, Q6, Q7, cap share by variant, split by unit_type (sessions vs continuous) | qualitative comparison | — |
 
 **Sample caveat (from C):** with 4–6 groups, A/B gives 2–3 groups per variant. That is enough for **qualitative signals and disputes**, not statistical conclusions, and it is reported that way.
 
@@ -36,9 +36,9 @@ Can mixed-sport friend groups run a 14-day **Par Challenge on a weekly par** (fo
 | Member activation | Members with ≥ 1 counted activity | Members with a locked par | Days 1–3 | All |
 | Week-2 retention | Members with ≥ 1 counted activity in week 2 | Members with ≥ 1 in week 1 | Days 8–14 | Activated members |
 | Fairness score | Sum of Q1 (1–5) | Respondents | Exit, days 15–17 | Members with ≥ 1 counted activity |
-| Co-winner acceptance (C-H2) | Q6 answers 4–5 | Q6 respondents | Exit | Variant A groups |
+| Co-winner acceptance (C-H2) | Q6 answers 4–5 | Q6 respondents | Exit | All groups |
 | Cap acceptance (C-H3) | Q7 answers 1–2 ("not bothered") | Q7 respondents who were capped at least once | Exit | All |
-| Cap share [diagnostic] | Members who reached the progress cap (100 % A / 120 % B) | Members with a locked par | Day 14 | Per group |
+| Cap share [diagnostic] | Members who reached the progress cap (100 % A / 110 % B) | Members with a locked par | Day 14 | Per group |
 | Capped drop-off [diagnostic] | Members capped on a day with 0 counted activity in the next 4 days | Members capped at least once | Rolling | All |
 | Organic invitations | People added by a participant without the organiser being asked | Groups | Days −2…4 | All |
 | Second-cycle request | Groups asking for another round before the Founder offers one | Completed groups | Days 14–21 | Completed groups |
@@ -52,7 +52,7 @@ Can mixed-sport friend groups run a 14-day **Par Challenge on a weekly par** (fo
 
 **Variants (OD-15):** whole groups, not individuals.
 - **A:** progress capped at 100 %, co-winners.
-- **B:** bounded cap at 120 %.
+- **B:** bounded cap at 110 % (D-041). The 120 % arm is dropped: C2 synthetic simulations (docs/challenge/SCORING_SIMULATIONS.md F3) showed it disadvantages session-count sports and roughly doubles sandbagging gain.
 
 Assignment **alternates in recruitment order** (1st group → A, 2nd → B, …), as C recommends. The order and assignment are recorded in the Groups tab before day −2.
 
@@ -92,7 +92,7 @@ For each member and day:
 1. `day_total` = sum of valid activities in the member's unit. Valid = ≥ 10 min, submitted within 24 h, attributed to the day it **started** in the member's time zone (CHALLENGE_RULES §6). Steps are a daily total from one declared source.
 2. `daily_cap = 1.5 × weekly_par / planned_active_days` (R-PGR-1).
 3. `counted_day = min(day_total, daily_cap)`. If capped, send the private notice (§7) to members who agreed to receive one.
-4. `progress = Σ counted_day / (weekly_par × 2)`, capped at **1.0 (A)** or **1.2 (B)**.
+4. `progress = Σ counted_day / (weekly_par × 2)`, capped at **1.0 (A)** or **1.1 (B)**.
 5. Rank by progress, with ties shared ("1, 1, 3"). Members at the cap share the spot. No time-to-finish tiebreak. Members with 0 counted are shown as "henüz aktivite yok" and not ranked.
 6. **Pauses:** a member may write "mola" before logging anything that day. Paused days reduce the target pro-rata (R-PAUSE-3), up to 4 days in 14. Only the count is shown, never a reason.
 7. **Grace:** submissions for days inside the window are accepted for 48 h after day 14.
@@ -112,7 +112,7 @@ Calories (burned or eaten), macros, weight, BMI, body fat, pace, speed, heart-ra
 
 **Groups tab:** `group_id, recruitment_order, variant (A/B), rules_version, kickoff_date, day1_date, ptz`
 
-**Members tab:** `group_id, member_id (pseudonymous), primary_activity, unit, weekly_par, par_source (history / starter / comeback), usual_sessions_per_week (stated number at kickoff), starter_level, planned_active_days, consent_private_notices (Y/N), v_rpe_opt_in (Y/N)`
+**Members tab:** `group_id, member_id (pseudonymous), primary_activity, unit, unit_type (sessions / continuous), weekly_par, par_source (history / starter / comeback), usual_sessions_per_week (stated number at kickoff), starter_level, planned_active_days, consent_private_notices (Y/N), v_rpe_opt_in (Y/N)`
 
 **Daily tab:** `group_id, member_id, date, challenge_day, day_total, daily_cap, counted_day, paused (Y/N), evidence (screenshot / self-report), cap_notice_sent (Y/N), progress, rank, dispute_flag, notes`
 
@@ -136,7 +136,7 @@ Columns dropped from the earlier draft: `intensity` and `activity_points`, which
 **Kickoff (day −2).** Rule text taken from E3_SCORING_INPUT §5 (C's faithful translation of §7.7). Growth owns the final copy.
 > Herkese merhaba! 👋 Önümüzdeki 2 hafta küçük bir deney yapıyoruz: farklı sporlar yapan arkadaşlar aynı challenge'da adil şekilde karşılaşabilir mi?
 > **Nasıl işliyor:** Herkes kendi birimini seçer (adım, km, antrenman sayısı ya da dakika). Son 4 haftana göre bir haftalık **par** belirliyoruz. Bu senin kendi standardın. Par 14 gün boyunca değişmez.
-> **Sıralama:** Kendi parının yüzde kaçını tamamladığına bakıyoruz. %100'e ulaşan herkes zirveyi paylaşır. *[Only in B groups: "Bu grupta en fazla %120 sayılır."]*
+> **Sıralama:** Kendi parının yüzde kaçını tamamladığına bakıyoruz. %100'e ulaşan herkes zirveyi paylaşır. *[Only in B groups: "Bu grupta en fazla %110 sayılır."]*
 > **Günlük sınır:** Bir günde sayılan miktarın bir üst sınırı var, yani aktiviteyi haftaya yaymak tek dev günden daha iyi.
 > **Mola:** Kendini iyi hissetmiyorsan o gün bir şey kaydetmeden "mola" yaz; hedefin buna göre küçülür.
 > Beslenme, kilo vb. hiçbir şey paylaşmıyoruz. İstediğin an çıkabilirsin. Kendi temponda kal.
@@ -174,7 +174,7 @@ Questions 1–5 come from the earlier draft. Q6 and Q7 are C's new items (E3_SCO
 3. "Sıralama seni bu iki haftada normalden daha fazla hareket etmeye itti mi?" Daha az / Aynı / Biraz daha fazla / Çok daha fazla
 4. "Kendi parın sana nasıl geldi?" Çok kolay / Biraz kolay / Tam yerinde / Biraz zor / Çok zor → par calibration (history vs starter)
 5. "Aktivite paylaşmak ne kadar zahmetliydi?" 1 (Çok zahmetli) – 5 (Hiç zahmetli değil)
-6. *(Variant A)* "Sıralamada birden fazla birincinin olması sana nasıl geldi?" 1 (Hiç hoşuma gitmedi) – 5 (Çok iyiydi) → **C-H2**
+6. *(All groups)* "Sıralamada birden fazla birincinin olması sana nasıl geldi?" 1 (Hiç hoşuma gitmedi) – 5 (Çok iyiydi) → **C-H2**
 7. *(Members capped at least once)* "Günlük sınır yüzünden bazı aktivitelerinin sayılmaması seni rahatsız etti mi?" 1 (Hiç rahatsız etmedi) – 5 (Çok rahatsız etti) → **C-H3**. Acceptance = answers 1–2.
 8. "Neyi değiştirirdin?" (open)
 9. *(V-RPE opt-in)* "Bu iki sıralamadan hangisi grubunuz için daha adil?" A (par) / B (V-RPE) / Fark etmez + why
@@ -182,7 +182,8 @@ Questions 1–5 come from the earlier draft. Q6 and Q7 are C's new items (E3_SCO
 **Analysis:**
 - Q1 overall, **by primary sport, by variant and by par source** (history vs starter).
 - Starter-par check (C): for starter-par members, compare `usual_sessions_per_week` with the starter par. Members at the top of a band get an easier par, so test whether "stated > starter par" goes with higher progress or more fairness complaints. This is early evidence for the starter-par sandbagging limit (PAR_BASELINE_PROPOSAL §3.1).
-- Q6/Q7 against the C-H2/C-H3 thresholds, plus cap share per group. If the cap share is very high in variant A, ties dominate, which feeds OD-04/OD-15.
+- Q6/Q7 against the C-H2/C-H3 thresholds, plus cap share per group. Context, not a threshold: C2 synthetic modelling expects co-winners in ~78 % of groups at the 100 % cap, so many ties in variant A are expected. That feeds OD-04/OD-15.
+- **Unit-type split (D-041):** report Q1, progress and cap share separately for `unit_type = sessions` vs `continuous`, in both variants. This checks the session-sport disadvantage C2 found for above-par caps. With so few groups it is a qualitative check only.
 - All results are reported as qualitative signals (sample caveat, §1).
 
 ## 9. Organiser debrief (15 min, days 18–21)

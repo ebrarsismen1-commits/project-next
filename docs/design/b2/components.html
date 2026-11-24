@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVEL Component Sketches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --page:#E7E5DE; --pageInk:#16181C; --muted:#5A5E66; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page:#0E0F11; --pageInk:#EDEDED; --muted:#A0A3AA; } }
+  :root[data-theme="dark"] { --page:#0E0F11; --pageInk:#EDEDED; --muted:#A0A3AA; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--pageInk); font:15px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+  .wrap { max-width:1200px; margin:0 auto; padding:28px 16px 64px; }
+  h1 { font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
+  .intro { color:var(--muted); max-width:780px; margin:0; }
+  h2 { font-size:18px; margin:36px 0 4px; }
+  .spec { color:var(--muted); font-size:13px; margin:0 0 12px; max-width:860px; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:14px; }
+  .t-light { --bg:#F3F1EA; --surface:#FFFFFF; --sunken:#ECEAE2; --ink:#0F1A16; --ink2:#4B5A54; --ink3:#5F6C66; --line:#D6D9D2; --lineStrong:#8A948E;
+    --pri:#0F6B4F; --onPri:#FFFFFF; --priC:#DCEFE6; --onPriC:#0B4A37; --par:#A87400; --parC:#FFF1CC; --onParC:#5C4000;
+    --mP:#0F6B4F; --mC:#3A6EA5; --mF:#9A6A00; --onCrew:#FFFFFF; --c1:#5B3DF5; --c2:#00806C; --c3:#C42A5E; --c4:#1E6FC2; --focus:#2B5FD9; }
+  .t-dark { --bg:#0A1310; --surface:#12201B; --sunken:#0D1814; --ink:#EEF2EE; --ink2:#9DB0A8; --ink3:#82948C; --line:#24352E; --lineStrong:#5A6F66;
+    --pri:#3FCF98; --onPri:#0A1310; --priC:#134A38; --onPriC:#BFF3DD; --par:#FFC233; --parC:#3A2E0A; --onParC:#FFE299;
+    --mP:#3FCF98; --mC:#7FB2E8; --mF:#FFC233; --onCrew:#0A1310; --c1:#A08FFF; --c2:#2FD6B8; --c3:#FF7096; --c4:#6BB5FF; --focus:#8AB4FF; }
+  .frame { background:var(--bg); color:var(--ink); border-radius:18px; padding:14px; border:1px solid var(--line); min-width:0; }
+  .frame .lbl { font-size:11px; letter-spacing:.05em; color:var(--ink2); margin:0 0 8px; }
+  .frame[dir="rtl"] { font-family:'IBM Plex Sans Arabic', sans-serif; line-height:1.65; }
+  .frame[dir="rtl"] .lbl { letter-spacing:0; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:16px; }
+  .num { font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums; }
+  [dir="rtl"] .num { font-family:'IBM Plex Sans Arabic', sans-serif; }
+  .bar { position:relative; height:8px; background:var(--sunken); border-radius:2px; }
+  .bar.lg { height:12px; }
+  .bar > b { position:absolute; inset-block:0; inset-inline-start:0; background:var(--pri); border-radius:2px; }
+  .bar.behind > b { background:var(--ink2); }
+  .bar::after { content:""; position:absolute; inset-block:-5px; inset-inline-end:0; width:2px; background:var(--par); }
+  .bar.lg::after { width:3px; inset-block:-6px; }
+  .hdr .mode { font-size:12px; color:var(--ink2); font-weight:600; }
+  .hdr h3 { font-size:22px; line-height:1.27; margin:2px 0 2px; letter-spacing:-.01em; }
+  [dir="rtl"] .hdr h3 { letter-spacing:0; line-height:1.5; }
+  .hdr .meta { font-size:13px; color:var(--ink2); margin:0 0 14px; }
+  .score { display:flex; align-items:baseline; gap:8px; margin-bottom:10px; }
+  .score .big { font-size:28px; font-weight:600; }
+  .score .of { font-size:13px; color:var(--ink2); }
+  .parlbl { display:flex; justify-content:space-between; font-size:12px; color:var(--ink2); margin-top:8px; }
+  .parlbl b { color:var(--ink); font-weight:600; }
+  .info { margin-top:12px; font-size:13px; color:var(--ink2); border-top:1px solid var(--line); padding-top:10px; }
+  .lb .row { display:grid; grid-template-columns:24px 32px 1fr auto; gap:2px 10px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
+  .lb .row:first-child { border-top:0; padding-top:0; }
+  .rk { font-size:13px; font-weight:600; color:var(--ink2); text-align:center; }
+  .av { width:32px; height:32px; border-radius:999px; display:grid; place-items:center; font-size:12px; font-weight:700; background:var(--sunken); color:var(--ink); border:1px solid var(--line); }
+  .who { font-weight:600; font-size:15px; min-width:0; }
+  .who small { display:block; font-weight:400; font-size:12px; color:var(--ink2); }
+  .pct { font-size:18px; font-weight:600; }
+  .lb .bar { grid-column:3 / 5; }
+  .st { grid-column:3 / 5; font-size:12px; color:var(--ink2); display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .st.on { color:var(--ink); font-weight:600; }
+  .chip { font-size:11px; font-weight:600; padding:1px 7px; border-radius:4px; }
+  .chip.on { background:var(--priC); color:var(--onPriC); }
+  .chip.starter { background:var(--parC); color:var(--onParC); }
+  .chip.hold { background:var(--sunken); color:var(--ink2); border:1px solid var(--line); }
+  .unranked .pct { color:var(--ink2); font-size:13px; font-weight:500; }
+  .fuel .day { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; }
+  .fuel .day b { font-size:15px; }
+  .fuel .day span { font-size:12px; color:var(--ink2); }
+  .lock { font-size:12px; color:var(--ink2); display:inline-flex; gap:4px; align-items:center; }
+  .entry { display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:10px 0; border-top:1px solid var(--line); }
+  .entry .fn { font-weight:600; font-size:15px; }
+  .entry .por { font-size:12px; color:var(--ink2); font-weight:400; display:block; }
+  .entry .kc { font-size:15px; text-align:end; }
+  .macs { grid-column:1 / 3; display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; color:var(--ink2); }
+  .macs i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-inline-end:4px; vertical-align:middle; }
+  .add { margin-top:10px; display:flex; gap:8px; }
+  .btn { min-height:44px; padding:10px 14px; border-radius:6px; font-weight:600; font-size:14px; display:inline-flex; align-items:center; gap:6px; }
+  .btn.pri { background:var(--pri); color:var(--onPri); }
+  .btn.ton { background:var(--priC); color:var(--onPriC); }
+  .note16 { font-size:11px; color:var(--ink2); margin-top:8px; }
+  .crew { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center; }
+  .crest { width:48px; height:48px; border-radius:6px; background:var(--c1); color:var(--onCrew); display:grid; place-items:center; font-weight:700; font-size:16px; }
+  .crew h4 { margin:0; font-size:17px; }
+  .crew .sub { font-size:12px; color:var(--ink2); }
+  .members { display:flex; margin-top:12px; }
+  .members .av { margin-inline-end:-6px; border:2px solid var(--surface); color:var(--onCrew); }
+  .active { margin-top:14px; padding:12px; background:var(--sunken); border-radius:6px; }
+  .active .t { font-size:13px; font-weight:600; display:flex; justify-content:space-between; gap:8px; }
+  .active .bar { margin-top:10px; background:var(--line); }
+  .priv { margin-top:10px; font-size:12px; color:var(--ink2); }
+  .foot { margin-top:40px; font-size:12px; color:var(--muted); }
+  svg.i { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:square; vertical-align:-2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>LEVEL: component sketches</h1>
+  <p class="intro">B2 → B4 input (D-036). Light, dark and RTL (Arabic, light) for four components. The colours are the semantic tokens from tokens/level.tokens.json. There is no logo, wordmark or product name (D-032). The data comes from the Challenge Engine's synthetic worked example (<code>[C2]</code> placeholders). The Arabic is a rendering test, not final copy.</p>
+  <div id="root"></div>
+  <p class="foot">Status: Proposed · Spec: ../DESIGN_TOKENS.md · Rules: ../../challenge/CHALLENGE_RULES.md §7 (100 % cap, daily limits, pause) · Copy: ../brand/PAR_EXPLAINER_COPY.md</p>
+</div>
+<script>
+const lock = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>';
+const T = {
+ en: {
+  hdr:{mode:"Par Challenge", title:"November steps & sessions", meta:"Day 9 of 14 · 4 people", pct:"80 %", of:"of your par", parL:"Par: 150 min / week", done:"Counted: 120 min", info:"Today counts up to 75 min (3 active days a week). Pause days if you're unwell; your goal shrinks to match."},
+  rows:[
+   {rk:"1", av:"AN", n:"Ana", s:"Walking · par 39,300 steps/wk", p:100, chips:[["on","On par"]], st:"Shares the top spot"},
+   {rk:"1", av:"DE", n:"Deniz", s:"Strength · par 3 sessions/wk", p:100, chips:[["on","On par"],["starter","Starter par"]], st:""},
+   {rk:"4", av:"SE", n:"Selin", s:"Pilates + walks · par 150 min/wk", p:80, chips:[["hold","1 activity on hold"]], st:"30 min to par"},
+   {rk:"–", av:"KE", n:"Kerem", s:"Cycling · par 60 km/wk", p:0, unranked:true, st:"No activity yet · not ranked"} ],
+  pctTxt:p=>p+" %", noAct:"—",
+  fuel:{day:"Today", total:"1,850 kcal logged", priv:"Private · never counted in challenges", items:[
+    {fn:"Greek yoghurt with oats", por:"1 bowl · 250 g", kc:"310 kcal", m:["22 g","38 g","8 g"]},
+    {fn:"Chicken wrap", por:"1 wrap", kc:"540 kcal", m:["36 g","52 g","18 g"]}],
+   mac:["Protein","Carbs","Fat"], add:"Add food", scan:"Scan", n16:"16–17: same row, no energy target or day goal anywhere (BRAND §8.2)."},
+  crew:{init:"MR", name:"Morning Runners & Co.", sub:"6 members · walk, run, Pilates, strength", act:"Par Challenge · day 9/14", actR:"3 of 6 on par", priv:"Crew sees challenge progress only. Food logs are never shared."}
+ },
+ ar: {
+  hdr:{mode:"تحدي المعيار", title:"خطوات وجلسات نوفمبر", meta:"اليوم ٩ من ١٤ · ٤ أشخاص", pct:"٪٨٠", of:"من معيارك", parL:"المعيار: ١٥٠ دقيقة / أسبوع", done:"المحتسب: ١٢٠ دقيقة", info:"يُحتسب اليوم حتى ٧٥ دقيقة. يمكنك إيقاف الأيام مؤقتًا إذا كنت متوعكًا، ويتقلص هدفك تبعًا لذلك."},
+  rows:[
+   {rk:"١", av:"آ", n:"آنا", s:"مشي · المعيار ٣٩٬٣٠٠ خطوة/أسبوع", p:100, chips:[["on","على المعيار"]], st:"تتشارك المركز الأول"},
+   {rk:"١", av:"د", n:"دنيز", s:"قوة · المعيار ٣ جلسات/أسبوع", p:100, chips:[["on","على المعيار"],["starter","معيار مبدئي"]], st:""},
+   {rk:"٤", av:"س", n:"سلين", s:"بيلاتس ومشي · المعيار ١٥٠ دقيقة/أسبوع", p:80, chips:[["hold","نشاط واحد قيد المراجعة"]], st:"٣٠ دقيقة للوصول إلى المعيار"},
+   {rk:"–", av:"ك", n:"كرم", s:"دراجة · المعيار ٦٠ كم/أسبوع", p:0, unranked:true, st:"لا نشاط بعد · غير مصنّف"} ],
+  pctTxt:p=>({100:"٪١٠٠",80:"٪٨٠"})[p]||"", noAct:"—",
+  fuel:{day:"اليوم", total:"١٬٨٥٠ سعرة مسجّلة", priv:"خاص · لا يُحتسب في التحديات أبدًا", items:[
+    {fn:"زبادي يوناني مع شوفان", por:"وعاء واحد · ٢٥٠ غ", kc:"٣١٠ سعرة", m:["٢٢ غ","٣٨ غ","٨ غ"]},
+    {fn:"لفافة دجاج", por:"لفافة واحدة", kc:"٥٤٠ سعرة", m:["٣٦ غ","٥٢ غ","١٨ غ"]}],
+   mac:["بروتين","كربوهيدرات","دهون"], add:"أضف طعامًا", scan:"امسح", n16:""},
+  crew:{init:"ص", name:"عدّاؤو الصباح", sub:"٦ أعضاء · مشي، جري، بيلاتس، قوة", act:"تحدي المعيار · اليوم ٩/١٤", actR:"٣ من ٦ على المعيار", priv:"يرى الفريق تقدّم التحدي فقط. سجلات الطعام لا تُشارك أبدًا."}
+ }
+};
+const crewCols = ["--c1","--c2","--c3","--c4","--c1","--c2"];
+function header(t){ const h=t.hdr; return `<div class="card hdr">
+  <div class="mode">${h.mode}</div><h3>${h.title}</h3><p class="meta">${h.meta}</p>
+  <div class="score"><span class="big num">${h.pct}</span><span class="of">${h.of}</span></div>
+  <div class="bar lg behind" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="${h.of}"><b style="width:80%"></b></div>
+  <div class="parlbl"><span>${h.done}</span><b>${h.parL}</b></div>
+  <div class="info">${h.info}</div></div>`; }
+function board(t){ return `<div class="card lb">${t.rows.map(r=>`
+  <div class="row ${r.unranked?'unranked':''}">
+   <span class="rk num">${r.rk}</span><span class="av">${r.av}</span>
+   <span class="who">${r.n}<small>${r.s}</small></span>
+   <span class="pct num">${r.unranked? t.noAct : t.pctTxt(r.p)}</span>
+   ${r.unranked? '' : `<div class="bar ${r.p<100?'behind':''}" aria-hidden="true"><b style="width:${r.p}%"></b></div>`}
+   <div class="st ${r.p>=100?'on':''}">${(r.chips||[]).map(([k,v])=>`<span class="chip ${k}">${v}</span>`).join('')}${r.st?`<span>${r.st}</span>`:''}</div>
+  </div>`).join('')}</div>`; }
+function fuel(t){ const f=t.fuel; return `<div class="card fuel">
+  <div class="day"><b>${f.day}</b><span class="num">${f.total}</span></div>
+  <span class="lock">${lock}${f.priv}</span>
+  ${f.items.map(i=>`<div class="entry"><span class="fn">${i.fn}<span class="por">${i.por}</span></span><span class="kc num">${i.kc}</span>
+   <div class="macs">${i.m.map((v,k)=>`<span><i style="background:var(${['--mP','--mC','--mF'][k]})"></i>${f.mac[k]} <span class="num">${v}</span></span>`).join('')}</div></div>`).join('')}
+  <div class="add"><span class="btn pri">＋ ${f.add}</span><span class="btn ton">${f.scan}</span></div>
+  ${f.n16?`<div class="note16">${f.n16}</div>`:''}</div>`; }
+function crew(t){ const c=t.crew; return `<div class="card">
+  <div class="crew"><div class="crest" aria-hidden="true">${c.init}</div><div><h4>${c.name}</h4><div class="sub">${c.sub}</div></div></div>
+  <div class="members" aria-hidden="true">${crewCols.map((v,i)=>`<span class="av" style="background:var(${v})">${"ABCDEF"[i]}</span>`).join('')}</div>
+  <div class="active"><div class="t"><span>${c.act}</span><span class="num">${c.actR}</span></div>
+   <div class="bar behind"><b style="width:50%"></b></div></div>
+  <div class="priv">${lock} ${c.priv}</div></div>`; }
+const comps = [
+ ["Par line · challenge header", "The amber par line (2 px; 3 px here) sits at the end edge, and the fill grows from the start edge. Below par the fill is neutral ink.secondary, never red. The daily limit and pause rule are stated inline.", header],
+ ["Leaderboard row", "States shown: on par (shared 1st), starter-par marker, behind par with an activity on hold, and no activity yet (not ranked, R-PGR-7). Percentages never exceed 100 % (D-034). Scores use tabular mono numerals.", board],
+ ["Fuel entry", "Private by default, with a lock line. Macro colours are categorical only. There is no 'remaining', 'over' or goal colour (D-017, DD-020). Users aged 16–17 see the same row, with no energy target anywhere.", fuel],
+ ["Crew card", "KIT colours appear only as crew identity (crest and member avatars), always together with a name or initials (D-036). Challenge progress uses LEVEL tokens. The card says plainly that food is never shared.", crew]
+];
+document.getElementById('root').innerHTML = comps.map(([title,spec,fn])=>`
+  <h2>${title}</h2><p class="spec">${spec}</p>
+  <div class="cols">
+   <div class="frame t-light"><p class="lbl">LIGHT</p>${fn(T.en)}</div>
+   <div class="frame t-dark"><p class="lbl">DARK</p>${fn(T.en)}</div>
+   <div class="frame t-light" dir="rtl" lang="ar"><p class="lbl">RTL · عربي (نص تجريبي)</p>${fn(T.ar)}</div>
+  </div>`).join('');
+</script>
+</body>
+</html>

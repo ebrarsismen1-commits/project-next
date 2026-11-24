@@ -7,7 +7,7 @@ Every experiment is logged **before** it starts (hypothesis + pass threshold) an
 | E0 | Desk part in progress (D-015): App Store TR, DE, GB, US, BR, SA, AE read. Google Play, other storefronts and in-app paywall checks pending (accounts: Founder only) | 2026-11-24 | — | Store listings and paywalls confirm desk price anchors per region | n/a (descriptive) | Partial: COMPETITOR_MATRIX §2a/§2c | — | G1 / Founder |
 | E1 | Materials ready ([kit](E1_INTERVIEW_KIT.md)). Blocked: recruitment approval (D-022), consent legal review (RK-017) | — | — | ≥50% of P1 report a cross-sport fairness problem unprompted | ≥4/7 P1 strong · ≤1/7 fail | — | — | Founder |
 | E2 | Copy drafted ([LANDING_PAGE_DRAFT.md](LANDING_PAGE_DRAFT.md)); NOT publishable: trademark clearance (D-032), data terms (RK-017), publication approval (D-022) | — | — | One of three "Fair Race" headlines (D-031) reaches qualified waitlist conversion | ≥8% best variant, ≥150 visitors/variant | — | — | Founder |
-| E3 | Materials ready ([kit](E3_CONCIERGE_TEST.md)), aligned with C's E3_SCORING_INPUT (par-based Par Challenge, A/B cap 100 % vs 120 %; RPE kept only as hidden comparison variant). Blocked: recruitment approval, consent legal review | — | — | Mixed-sport groups complete a 14-day Par Challenge and rate it fair; C-H1–H4, H6, OD-15 | ≥50% completion, fairness ≥3.8/5, C-H2/H3 majority acceptance | — | — | Founder |
+| E3 | Materials ready ([kit](E3_CONCIERGE_TEST.md)), aligned with C's E3_SCORING_INPUT (par-based Par Challenge, A/B cap 100 % vs 110 % (D-041; 120 % arm dropped); RPE kept only as hidden comparison variant). Blocked: recruitment approval, consent legal review | — | — | Mixed-sport groups complete a 14-day Par Challenge and rate it fair; C-H1–H4, H6, OD-15 | ≥50% completion, fairness ≥3.8/5, C-H2/H3 majority acceptance | — | — | Founder |
 | E4 | Blocked with E2 (D-022) | — | — | ≥5% of sign-ups reserve Founding Pro at ₺79.90/mo (D-021 set: 79.90 / 99.90 / 129.90) | ≥5% at ₺79.90 and a drop by ₺129.90 | — | — | Founder |
 | E5 | Desk part ready to run once competitor accounts exist (Founder). Diary blocked by recruitment approval | — | — | Global apps fail on ≥25% of common Turkish meals | ≥25% fail rate + ≥1 failure/user/day | — | — | Founder |
 
@@ -25,3 +25,5 @@ Every experiment is logged **before** it starts (hypothesis + pass threshold) an
 | 2026-11-24 | E3 switched from minutes × RPE to C's par-based Par Challenge; RPE kept as labelled comparison | RK-019, D-018 |
 | 2026-11-24 | Spend/publication limits applied to E1–E5; E2/E4 draft-only | D-022 |
 | 2026-11-24 | Interviews and E3 restricted to 18+; international interview quota added | D-027 / RK-022, D-025 |
+| 2026-11-25 | E3 arm B changed from a 120 % to a 110 % cap; Q6 asked to all groups; unit_type split added. Thresholds unchanged | D-041 (C2 synthetic simulations, SCORING_SIMULATIONS F3) |
+| 2026-11-25 | "Personal Goal Race" renamed "Par Challenge" in G docs | D-037 |
