@@ -85,7 +85,7 @@ Assignment **alternates in recruitment order** (1st group → A, 2nd → B, …)
    Placeholder values from §3.1, e.g. steps 28,000 / 42,000 / 56,000 per week; sessions 1 / 2 / 3; active minutes 60 / 120 / 180; km walk–run 5 / 10 / 20. These are calibration placeholders, not activity recommendations.
 4. **Comeback:** a member may say "aradan sonra geri dönüyorum" and use the last-4-weeks median without a floor. Log it. No reason is asked.
 5. The scorer posts **every member's unit and par** in the group before day 1 (transparency, CD-008). Pars are then **locked** for 14 days (R-LOCK-2). Starter and comeback pars carry a neutral marker.
-6. Each member also gives **planned active days per week** (1–7).
+6. Each member also gives **planned active days per week** (2–7; CD-027: a value of 1 would let a whole week's par count on one day).
 
 ### 4.2 Daily scoring
 For each member and day:
@@ -142,7 +142,7 @@ Columns dropped from the earlier draft: `intensity` and `activity_points`, which
 > Beslenme, kilo vb. hiçbir şey paylaşmıyoruz. İstediğin an çıkabilirsin. Kendi temponda kal.
 > Başlamak için 2 dakikalık form: [link]
 
-**Kickoff form:** nickname · 18+ confirmation · primary activity · unit (pre-suggested from activity) · "Son 4 haftanın haftalık toplamlarını gösteren bir ekran görüntüsü gönderebilir misin? (isteğe bağlı)" · usual sessions per week (exact number, 0–14; mapped to a starter level only if no history) · comeback (Y/N, no reason) · planned active days per week (1–7) · evidence method · private-notice consent · V-RPE intensity opt-in · consent tick (E1 §3 text, after legal review).
+**Kickoff form:** nickname · 18+ confirmation · primary activity · unit (pre-suggested from activity) · "Son 4 haftanın haftalık toplamlarını gösteren bir ekran görüntüsü gönderebilir misin? (isteğe bağlı)" · usual sessions per week (exact number, 0–14; mapped to a starter level only if no history) · comeback (Y/N, no reason) · planned active days per week (2–7, CD-027) · evidence method · private-notice consent · V-RPE intensity opt-in · consent tick (E1 §3 text, after legal review).
 
 **Par post (day 0)**
 > 🎯 Parlar kilitlendi (14 gün değişmez):

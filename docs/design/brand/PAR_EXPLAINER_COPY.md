@@ -74,7 +74,7 @@ Values from PAR_BASELINE_PROPOSAL §5 (synthetic histories, `[C2]`):
 The daily counting cap depends on the planned active days the user picks (R-PGR-1). Always show the resulting cap next to the choice:
 
 > **How many days a week do you plan to be active?**
-> ( 3 )  ( 4 )  (**5**)  ( 6 )  ( 7 )
+> ( 2 )  ( 3 )  ( 4 )  (**5**)  ( 6 )  ( 7 )
 > With 5 active days, up to **11,700 steps a day** count in this race.
 > *Pick what fits your normal week. Rest days are part of the plan.*
 
@@ -87,7 +87,7 @@ Examples from PAR_BASELINE_PROPOSAL §5.1 `[C2]`:
 | Mert | 23.0 km/week | 4 | "up to 8.6 km a day count" |
 | Selin | 150 min/week | 3 | "up to 75 minutes a day count" |
 
-Sessions are always whole numbers (CD-026): never show "0.9 sessions". Copy must not suggest picking fewer days to raise the daily limit.
+The choice range is **2–7** days (floor a ≥ 2, CD-027 `Proposed`). Sessions are always whole numbers (CD-026): never show "0.9 sessions". Copy must not suggest picking fewer days to raise the daily limit.
 
 ### 3.4 Challenge detail: scoring line
 
