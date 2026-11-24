@@ -75,7 +75,7 @@ These are research notes. Anything about "feel" stays [A] until a hands-on audit
 Friends, partners and colleagues, ~22–40, urban, smartphone-native, who **do different things**: one runs, one does Pilates, one lifts, one walks. They want to keep each other accountable, but no app treats them all as equals.
 
 - Job to be done: *"Help me stay consistent with people I like, without being humiliated by someone fitter than me."*
-- Pain: Strava makes non-runners invisible; Hevy makes non-lifters irrelevant; step apps reward whoever walks most, not whoever improved most.
+- Pain: Strava makes non-runners invisible; Hevy makes non-lifters irrelevant; step apps reward whoever walks most, not whoever kept to their own standard.
 
 ### Secondary
 - **Returners:** restarting after a break, injury, pregnancy or a sedentary period. Baseline-relative scoring is uniquely welcoming to them.
@@ -137,7 +137,7 @@ Archetype blend: **The Competitor (60%) + The Good Sport (40%)** [A].
 
 **Emotional**
 - *Belonging:* "My Pilates counts as much as your marathon training."
-- *Winnable hope:* "I can beat my fitter friend if I improve more."
+- *Winnable hope:* "I can finish level with my fitter friend by reaching my own par."
 - *Pride without shame:* progress is measured against your own standard.
 - *Accountability:* friends notice when you show up.
 
@@ -172,7 +172,7 @@ Archetype blend: **The Competitor (60%) + The Good Sport (40%)** [A].
 |---|---|---|
 | Challenge invite | "Ana started a 14-day race. Her par: 3 Pilates sessions a week. Yours is set from your history." | "Ana challenged you! Don't be a loser!" |
 | Behind on goal | "4 days left. One run puts you back on par." | "You're falling behind. Hurry!!!" |
-| Win | "You finished at 118% of par. Top of the crew." | "You crushed everyone! 🔥🔥🔥" |
+| Win | "You reached 100 % of your par. You share the top spot." | "You crushed everyone! 🔥🔥🔥" |
 | Food log | "Logged. 32 g protein so far." | "Good job eating healthy!" |
 | Empty state | "No crew yet. Races are better with rivals." | "Nothing here :(" |
 
@@ -202,6 +202,7 @@ The youngest users are 16. Copy, visuals and mechanics follow these rules:
 - Rivalry stays good-natured: no insults, taunts or "loser" language, including in suggested crew messages and auto-generated nudges.
 - No pressure to spend, no "limited-time" urgency on subscriptions (also an App Review honesty point).
 - Social features show only crew-level visibility by default (DD-006); copy never encourages sharing personal data with strangers.
+- **Fuel for 16–17-year-olds** (C recommendation, CHALLENGE_RULES R-MIN-4, RK-022): no calorie targets and no deficit framing at all. Fuel shows what was logged (foods, protein, carbohydrate, fat, energy as a neutral number if shown at all) without a goal, "remaining" or "over/under" language. No nutrition XP or badges anywhere. The copy never mentions age; the variant is simply the default experience for that age band. Engineering/B3 decide the exact screens; legal review via RK-022.
 - Region-specific consent ages (RK-022) are handled in onboarding (B3), not in the brand tone.
 
 ---
@@ -255,9 +256,9 @@ Full scoring: [NAMING_MATRIX.md](NAMING_MATRIX.md).
 **Audience hooks**
 - Mixed crews: "Finally, a leaderboard your whole group can share."
 - Returners: "Start where you are. That's your par."
-- Competitive amateurs: "Win by improving, not by being born faster."
+- Competitive amateurs: "Win by hitting your own standard, not by being born faster."
 
-**Words we own:** par, crew, race, pace, on par, above par.
+**Words we own:** par, crew, race, pace, on par. ("Above par" only if OD-15 picks a bounded cap; under the current 100 % cap it is not a ranked state. "Race" pending OD-14.)
 **Use with care:** "streak" — activity only, always forgiving (rest days and missed days never reset progress to zero with a loss message); never used for nutrition logging (D-017).
 **Words we avoid:** burn, shred, detox, cheat meal, lose X kg fast, "ate least", bet, guaranteed, #1.
 

@@ -38,3 +38,5 @@ For B4 (Flutter design system):
 5. Charts and leaderboards: time axes and ranking order follow RTL conventions; decide per chart and document it.
 6. Bidirectional text: user names and crew names in mixed scripts must render correctly (Unicode bidi isolation).
 7. QA matrix: every screen in EN (LTR), TR (LTR, long words), AR (RTL), at default and largest accessibility text size.
+| DD-015 | 2026-11-24 | B1 | PAR_EXPLAINER_COPY rev. 2: primary copy follows the 100 % cap and daily caps (CHALLENGE_RULES §7, P2); 120 % wording kept only as a labelled OD-15 variant; C's Proposed par values inserted as `[C2]`/`[C3]` placeholders; win/hope/hook lines in BRAND_STRATEGY changed to match. | **Proposed** | Governance ruling under D-015: rules win over copy. |
+| DD-016 | 2026-11-24 | B1 | 16+ tone extended: Fuel for 16–17-year-olds has no calorie targets or deficit framing, and no nutrition XP/badges. | **Proposed** — legal review via RK-022 | C recommendation R-MIN-4; BRAND_STRATEGY §8.2. |

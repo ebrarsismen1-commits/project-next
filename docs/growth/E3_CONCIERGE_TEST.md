@@ -1,162 +1,212 @@
-# E3 — Concierge Crew Challenge (no app)
+# E3 — Concierge Crew Challenge (no app) · joint G + C validation
 
-**Status:** Proposed. Materials prepared under D-015. **Not running.** Recruiting groups, any prize spend and contacting participants need Founder approval (OQ-007).
-**Parent:** [VALIDATION_PLAN.md §3 E3](VALIDATION_PLAN.md) · **Recruits from:** [E1_INTERVIEW_KIT.md](E1_INTERVIEW_KIT.md) Q22 · **Results to:** [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md)
+**Status:** Proposed (Phase 1 deliverable 4). Materials prepared under D-015, aligned with C's scoring input per D-018. Adopting it closes RK-019 on the Growth side. **Not running.** Recruiting groups, contacting participants and using the consent text need Founder approval (D-022) and legal review (RK-017). No prize or other spend is planned.
+**Parent:** [VALIDATION_PLAN.md §3 E3](VALIDATION_PLAN.md) · **Scoring source (C):** [E3_SCORING_INPUT.md](../challenge/E3_SCORING_INPUT.md) · [PAR_BASELINE_PROPOSAL.md](../challenge/PAR_BASELINE_PROPOSAL.md) · [CHALLENGE_RULES.md](../challenge/CHALLENGE_RULES.md) (`rules-1.1.0-draft`) §6, §7, §9, §10, §13 · **Hypotheses:** [COMPETITIVE_ANALYSIS.md](../challenge/COMPETITIVE_ANALYSIS.md) §4 · **Recruits from:** [E1_INTERVIEW_KIT.md](E1_INTERVIEW_KIT.md) Q22 · **Results to:** [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md)
 
-> ⚠ **The scoring formula below is PROVISIONAL and for this concierge test only.** It is not a product rule. Challenge rules belong to the Challenge Engine workstream (C, `docs/challenge/`) and are a Founder decision under D-015. When C publishes its draft, E3 switches to it, or runs C's draft alongside this one as variant B.
-
-**Constraints inherited from product docs:**
-- **Activity only.** Nutrition data is never scored, ranked or shared in E3. This follows PRD R-005 (no competitive calorie restriction) and the recommendation in OQ-001.
-- Participants must be 18+.
-- The scoring must not reward extreme volume (daily cap below).
+> **Rule ownership.** C owns the scoring rules. This kit applies E3_SCORING_INPUT by hand and defines no new rules. Concierge-only simplifications are listed in §4.4 and are not product rules. If C revises a rule or placeholder, E3 follows C's latest version and records the version per group.
+>
+> **Comparison variant only.** The earlier minutes × RPE formula contradicts C principles P1/P2 (RK-019). It survives only as the background variant **V-RPE** (§6): computed privately, never posted, and used only to ask which board participants find fairer.
 
 ---
 
 ## 1. Goal and hypotheses
 
-Can mixed-sport friend groups run a two-week challenge, perceive the scoring as fair, and want to go again, before any engineering?
+Can mixed-sport friend groups run a 14-day **Personal Goal Race on a weekly par** (C's riskiest hypothesis), perceive it as fair, and want to go again, before any engineering? It also tests open decision **OD-15** (cap 100 % vs bounded 120 %).
 
-| Hypothesis | Metric | Pass | Fail |
-|---|---|---|---|
-| H1 Groups complete the challenge | Group completion rate | ≥ 50% | < 25% |
-| H2 Cross-sport scoring feels fair | Mean fairness score (Q1 of exit survey) | ≥ 3.8 / 5 | < 3.0 |
-| H3 The loop spreads | Organic invitations per group | ≥ 1 in ≥ 1 group | 0 in all groups |
-| H4 Groups want a second cycle | Groups asking for round 2 unprompted | ≥ 1 group | 0 |
+| ID | Hypothesis | Source | Metric (§2) | Pass | Fail |
+|---|---|---|---|---|---|
+| G-H1 | Groups complete the race | VALIDATION_PLAN E3 | Group completion rate | ≥ 50% | < 25% |
+| G-H2 / **C-H1** | "% of my own par" feels fair across sports | E3 + COMPETITIVE_ANALYSIS H1 | Fairness score (Q1) overall, by primary sport and by variant | ≥ 3.8 / 5, no sport ≥ 1 point below others | < 3.0, or a sport group clearly disadvantaged |
+| **C-H2** | Co-winners are acceptable | COMPETITIVE_ANALYSIS H2 | Q6 (variant A) | majority 4–5 | majority 1–2 / ask for tiebreak |
+| **C-H3** | The daily cap is acceptable | COMPETITIVE_ANALYSIS H3 | Q7 + capped drop-off | majority not bothered (Q7 1–2 = "not bothered", see §8) and no extra drop-off | majority bothered, or capped members stop logging |
+| **C-H4** | Visible pars deter sandbagging | COMPETITIVE_ANALYSIS H4 | Comments on others' pars; starter-par share; target choices | qualitative | — |
+| **C-H6** / G-H4 | No-money motivation is enough to go again | COMPETITIVE_ANALYSIS H6 + E3 | Second-cycle requests | ≥ 1 group | 0 |
+| G-H3 | The loop spreads | E3 | Organic invitations | ≥ 1 in ≥ 1 group | 0 everywhere |
+| OD-15 | 100 % vs 120 % cap | E3_SCORING_INPUT §2 | Q1, Q6, Q7, cap share by variant | qualitative comparison | — |
+
+**Sample caveat (from C):** with 4–6 groups, A/B gives 2–3 groups per variant. That is enough for **qualitative signals and disputes**, not statistical conclusions, and it is reported that way.
 
 ## 2. Metric definitions
 
 | Metric | Numerator | Denominator | Window | Cohort |
 |---|---|---|---|---|
-| Group completion rate | Groups where ≥ 60% of starting members logged ≥ 1 valid activity in **both** week 1 and week 2 | Groups that started (Day 1 kickoff sent) | Day 1–14 | All E3 groups |
-| Member activation | Members with ≥ 1 valid activity | Starting members | Day 1–3 | All E3 members |
-| Member weekly retention (W2) | Members with ≥ 1 valid activity in week 2 | Members with ≥ 1 valid activity in week 1 | Day 8–14 | Activated members |
-| Fairness score | Sum of Q1 answers (1–5) | Respondents | Exit survey, Day 15–17 | Members who logged ≥ 1 activity |
-| Fairness by sport | Mean Q1 per primary sport | Respondents in that sport | same | same |
-| Organic invitations | Members added to the group by a participant *without* the organiser asking | Groups | Day 1–14 | All groups |
-| Second-cycle request | Groups that ask for another round before the organiser offers one | Groups completed | Day 14–21 | Completed groups |
-| Leaderboard dispersion [diagnostic] | Points of top member ÷ median member | — | Day 14 | Per group |
+| Group completion rate | Groups where ≥ 60% of members with a locked par have ≥ 1 counted activity in **both** week 1 (days 1–7) and week 2 (days 8–14) | Groups that started (day 1 with ≥ 2 locked pars) | Days 1–14 + 48 h grace | All groups |
+| Setup completion | Members with a locked par (unit, par, planned active days) | Members who accepted the kickoff | Day −2 → day 1 | All invited members |
+| History-based par share | Members with `par_source = history` | Members with a locked par | Kickoff | All |
+| Member activation | Members with ≥ 1 counted activity | Members with a locked par | Days 1–3 | All |
+| Week-2 retention | Members with ≥ 1 counted activity in week 2 | Members with ≥ 1 in week 1 | Days 8–14 | Activated members |
+| Fairness score | Sum of Q1 (1–5) | Respondents | Exit, days 15–17 | Members with ≥ 1 counted activity |
+| Co-winner acceptance (C-H2) | Q6 answers 4–5 | Q6 respondents | Exit | Variant A groups |
+| Cap acceptance (C-H3) | Q7 answers 1–2 ("not bothered") | Q7 respondents who were capped at least once | Exit | All |
+| Cap share [diagnostic] | Members who reached the progress cap (100 % A / 120 % B) | Members with a locked par | Day 14 | Per group |
+| Capped drop-off [diagnostic] | Members capped on a day with 0 counted activity in the next 4 days | Members capped at least once | Rolling | All |
+| Organic invitations | People added by a participant without the organiser being asked | Groups | Days −2…4 | All |
+| Second-cycle request | Groups asking for another round before the Founder offers one | Completed groups | Days 14–21 | Completed groups |
+| V-RPE preference [comparison] | Respondents preferring the official board to V-RPE | Respondents shown both | Debrief | Opt-in respondents |
 
 ## 3. Setup
 
-**Groups:** 4–6 existing friend groups, 3–8 people each. Each group must have **≥ 2 different primary sports** (that is the point). They are recruited from interviewees (E1 Q22) who agree and invite their own group. We never contact the friends directly.
+**Groups:** 4–6 existing friend groups, 3–8 people each, with **≥ 2 different primary activities** per group. Groups are recruited via interviewees (E1 Q22) who invite their own friends. We never contact friends directly.
 
-**Channel:** The group's *own* WhatsApp group, with the Founder added as moderator. Alternatively a new group created by the participant organiser. The Founder doesn't create groups with people who haven't opted in.
+**Mode (cycle 1):** Personal Goal Race on weekly par, 14 days = 2 race weeks (E3_SCORING_INPUT §2). As an optional secondary view, a Crew Goal number (CHALLENGE_RULES §9 rules) may be shown in the daily post without changing the race. Use it only in groups where the organiser agrees, and log which groups saw it.
 
-**Duration:** Day 0 kickoff → Day 1–14 challenge → Day 15–17 exit survey → Day 18–21 debrief call with the organiser (15 min).
+**Variants (OD-15):** whole groups, not individuals.
+- **A:** progress capped at 100 %, co-winners.
+- **B:** bounded cap at 120 %.
 
-**Roles**
-- *Organiser:* the participant who brought the group. Single point of contact.
-- *Scorer (Founder):* logs submissions in the scoring sheet and posts the leaderboard once a day at 21:00.
+Assignment **alternates in recruitment order** (1st group → A, 2nd → B, …), as C recommends. The order and assignment are recorded in the Groups tab before day −2.
 
-**Prize (needs budget approval):** symbolic, e.g. coffee vouchers for the winning group's members, ≤ ₺500 total. Variant: no prize, to test social stakes alone.
+**Cycle 2 (only if a group asks):** offer the same race with re-computed pars, or one of C's other modes (Consistency §8.7, Crew Goal §9.7). Record the choice as data.
 
-## 4. Provisional scoring formula (concierge only)
+**Eligibility:** **18+ only.** The product minimum is 16+ (D-027), but research with minors needs guardian consent and an ethics setup that doesn't exist (RK-017, RK-022). Participants opt in via the kickoff form with consent.
 
-```
-Activity points = counted_minutes × intensity_multiplier
+**Channel:** the group's own WhatsApp group with the Founder as moderator, or a new group the participant organiser creates. Per-member notices (setup confirmation, "counted X of Y") are sent privately, and only to members who agreed to that.
 
-counted_minutes       = min(activity duration in minutes, 90)   # per activity
-intensity_multiplier  = 1.0  Easy      (RPE 1–4: can hold a full conversation)
-                        1.5  Moderate  (RPE 5–6: can talk in short sentences)
-                        2.0  Hard      (RPE 7–10: can say only a few words)
+**Timeline:** day −2…0 kickoff and par setup → par posting and lock before day 1 → days 1–14 race → 48 h grace → days 15–17 exit survey → days 18–21 organiser debrief.
 
-Daily cap             = 150 points per person per day
-Consistency bonus     = +20 points for each day with ≥ 1 valid activity (max 1 per day)
-```
+**Daily post:** 21:00 in the group's time zone. C confirmed this is fine for adults (R-COPY-3).
 
-**Why this shape [H]:**
-- Duration × perceived intensity is sport-neutral and needs no device. Heart-rate zones can replace RPE where available (Z1–2 = 1.0, Z3 = 1.5, Z4–5 = 2.0).
-- The 90-minute and 150-point caps stop long, easy sessions (walks, long rides) from dominating, and avoid rewarding overtraining.
-- The consistency bonus rewards showing up, not extremes, which matters for P3 Social Joiners.
+**No prize** (C P9 "no money"; D-022). Social stakes only.
 
-**Valid activity:** an intentional session of ≥ 10 minutes, submitted within 24 hours, with either a screenshot from any app/watch (duration visible) or a short self-report ("45 dk futbol, orta"). Self-reports are accepted on trust. We record which kind it was so we can compare.
+## 4. Scoring procedure (from E3_SCORING_INPUT §3–§4)
 
-**Excluded:** daily step totals without a session, commuting, anything nutrition-related, and duplicate submissions of the same session.
+### 4.1 Setting each member's par
+1. The member chooses **one weekly unit** per PAR_BASELINE_PROPOSAL §2: steps/week (walking), km/week (running, cycling, swimming), **sessions/week** (strength, Pilates, yoga, classes), or active minutes/week (team sports, mixed).
+2. **History available:** the member sends a screenshot with the last 4 weekly totals (Health / Strava / watch). Par = median of the 4 totals (mean of the middle two), rounded to unit precision (steps 100, km 0.1, minutes 1, sessions 1), then clamped to the CHALLENGE_RULES §7.2 bounds. The 90-day floor applies only if a 3-month screenshot is offered voluntarily.
+   **Privacy:** the scorer records only the 4 weekly numbers, and the screenshot is deleted from the scorer's phone right after.
+3. **No history:** starter par from the kickoff question "usual sessions per week", mapped to the PAR_BASELINE_PROPOSAL §3.1 levels:
 
-**Known fairness risks to watch (log every dispute):**
-- RPE inflation (everyone says "hard"). Compare self-reports with screenshots.
-- Team sports have rest periods (football 90 min ≠ 90 min of running).
-- Strength sessions contain long rests between sets.
-- Very fit members reach the cap daily.
+   | Kickoff answer | Level |
+   |---|---|
+   | 0–1 per week | Getting started |
+   | 2–3 per week | Sometimes active |
+   | 4+ per week | Regularly active |
 
-## 5. Scoring sheet (Google Sheets columns)
+   Placeholder values from §3.1, e.g. steps 28,000 / 42,000 / 56,000 per week; sessions 1 / 2 / 3; active minutes 60 / 120 / 180; km walk–run 5 / 10 / 20. These are calibration placeholders, not activity recommendations.
+4. **Comeback:** a member may say "aradan sonra geri dönüyorum" and use the last-4-weeks median without a floor. Log it. No reason is asked.
+5. The scorer posts **every member's unit and par** in the group before day 1 (transparency, CD-008). Pars are then **locked** for 14 days (R-LOCK-2). Starter and comeback pars carry a neutral marker.
+6. Each member also gives **planned active days per week** (1–7).
 
-| Column | Example | Notes |
-|---|---|---|
-| group_id | G2 | |
-| member_id | G2-M04 | pseudonymous; names stay in WhatsApp only |
-| primary_sport | football | from kickoff form |
-| date | 2026-12-03 | |
-| activity_type | running | |
-| duration_min | 45 | as submitted |
-| counted_min | 45 | min(duration, 90) |
-| intensity | moderate | easy / moderate / hard |
-| evidence | screenshot / self-report | |
-| activity_points | 67.5 | |
-| consistency_bonus | 20 | once per day |
-| day_total_capped | 87.5 | min(sum, 150) |
-| dispute_flag | N | Y if anyone challenged it |
-| notes | | |
+### 4.2 Daily scoring
+For each member and day:
+1. `day_total` = sum of valid activities in the member's unit. Valid = ≥ 10 min, submitted within 24 h, attributed to the day it **started** in the member's time zone (CHALLENGE_RULES §6). Steps are a daily total from one declared source.
+2. `daily_cap = 1.5 × weekly_par / planned_active_days` (R-PGR-1).
+3. `counted_day = min(day_total, daily_cap)`. If capped, send the private notice (§7) to members who agreed to receive one.
+4. `progress = Σ counted_day / (weekly_par × 2)`, capped at **1.0 (A)** or **1.2 (B)**.
+5. Rank by progress, with ties shared ("1, 1, 3"). Members at the cap share the spot. No time-to-finish tiebreak. Members with 0 counted are shown as "henüz aktivite yok" and not ranked.
+6. **Pauses:** a member may write "mola" before logging anything that day. Paused days reduce the target pro-rata (R-PAUSE-3), up to 4 days in 14. Only the count is shown, never a reason.
+7. **Grace:** submissions for days inside the window are accepted for 48 h after day 14.
 
-Leaderboard tab: cumulative points per member, rank, active days, plus a group total (for a collaborative view).
+### 4.3 Never collected or scored
+Calories (burned or eaten), macros, weight, BMI, body fat, pace, speed, heart-rate zones, elevation (CHALLENGE_RULES §4.2; D-017). Volunteered health details, including pause reasons, are not recorded.
 
-## 6. Message templates (TR) — sent only after approval, inside opted-in groups
+### 4.4 Concierge simplifications (not product rules)
+| # | Simplification | Why | Validity risk |
+|---|---|---|---|
+| S1 | Evidence = screenshot **or** short self-report | No integration; trust-based (P8) | Self-report inflation. Evidence type is logged so the two can be compared |
+| S2 | Par from a user-sent screenshot, not a device sync | No app | Many members may be on starter par, which weakens C-H1. Report the history-based par share |
+| S3 | Board posted once a day | Manual scoring | Less immediate feedback than the app |
+| S4 | Daily steps need a screenshot of the declared source | No sync | Friction (Q5) |
 
-**Day 0 kickoff (organiser forwards or Founder posts after being added)**
+## 5. Scoring sheet (Google Sheets)
+
+**Groups tab:** `group_id, recruitment_order, variant (A/B), crew_goal_view (Y/N), rules_version, kickoff_date, day1_date, ptz`
+
+**Members tab:** `group_id, member_id (pseudonymous), primary_activity, unit, weekly_par, par_source (history / starter / comeback), starter_level, planned_active_days, consent_private_notices (Y/N), v_rpe_opt_in (Y/N)`
+
+**Daily tab:** `group_id, member_id, date, challenge_day, day_total, daily_cap, counted_day, paused (Y/N), evidence (screenshot / self-report), cap_notice_sent (Y/N), progress, rank, dispute_flag, notes`
+
+**Disputes tab:** verbatim comment, about whom (member_id), type (par / counting / other).
+
+**V-RPE tab (hidden; never shared in the group):** see §6.
+
+Columns dropped from the earlier draft: `intensity` and `activity_points`, which now live only in the V-RPE tab. Names stay in WhatsApp. The sheet uses pseudonymous IDs and is deleted after 6 months.
+
+## 6. Comparison variant V-RPE (labelled, background only)
+
+> ⚠ **V-RPE is NOT a product rule and contradicts CHALLENGE_RULES P1/P2.** It rewards volume × intensity. It exists only to learn whether participants prefer C's par board to a volume-style board (RK-019).
+
+- Computed only for members who opt in to report intensity (kolay / orta / zor) with each session.
+- Formula: `points = min(duration, 90) × {1.0, 1.5, 2.0}`, daily cap 150, +20 per active day.
+- Never posted during the race. In the debrief, the organiser and opt-in respondents see their group's final par board next to the V-RPE board for the same data, and answer Q9.
+- Reported separately. Never used to calibrate C's parameters without C's agreement.
+
+## 7. Message templates (TR) — sent only after approval, inside opted-in groups
+
+**Kickoff (day −2).** Rule text taken from E3_SCORING_INPUT §5 (C's faithful translation of §7.7). Growth owns the final copy.
 > Herkese merhaba! 👋 Önümüzdeki 2 hafta küçük bir deney yapıyoruz: farklı sporlar yapan arkadaşlar adil şekilde yarışabilir mi?
-> **Nasıl işliyor:** Her antrenmandan sonra buraya süresini ve ne kadar zorlandığını yaz (kolay / orta / zor) ya da uygulamandan ekran görüntüsü at. Her akşam 21:00'de sıralamayı paylaşacağım.
-> **Puan:** dakika × zorluk (kolay 1, orta 1,5, zor 2). Tek antrenmanda en fazla 90 dk sayılır, günde en fazla 150 puan. Her aktif gün +20 bonus.
-> Beslenme, kilo vb. hiçbir şey paylaşmıyoruz, sadece aktivite. İstediğin an çıkabilirsin. Kendini zorlama, kendi temponda kal.
-> Başlamadan önce 1 dakikalık form: [link]
+> **Nasıl işliyor:** Herkes kendi birimini seçer (adım, km, antrenman sayısı ya da dakika). Son 4 haftana göre bir haftalık **par** belirliyoruz. Bu senin kendi standardın. Par 14 gün boyunca değişmez.
+> **Sıralama:** Kendi parının yüzde kaçını tamamladığına bakıyoruz. %100'e ulaşan herkes zirveyi paylaşır. *[Only in B groups: "Bu grupta en fazla %120 sayılır."]*
+> **Günlük sınır:** Bir günde sayılan miktarın bir üst sınırı var, yani aktiviteyi haftaya yaymak tek dev günden daha iyi.
+> **Mola:** Kendini iyi hissetmiyorsan o gün bir şey kaydetmeden "mola" yaz; hedefin buna göre küçülür.
+> Beslenme, kilo vb. hiçbir şey paylaşmıyoruz. İstediğin an çıkabilirsin. Kendi temponda kal.
+> Başlamak için 2 dakikalık form: [link]
 
-**Kickoff form:** member nickname · primary sport · usual sessions per week · how they'll submit (screenshot / text) · consent tick (E1 §3 text, legal-reviewed).
+**Kickoff form:** nickname · 18+ confirmation · primary activity · unit (pre-suggested from activity) · "Son 4 haftanın haftalık toplamlarını gösteren bir ekran görüntüsü gönderebilir misin? (isteğe bağlı)" · usual sessions per week (0–1 / 2–3 / 4+) · comeback (Y/N, no reason) · planned active days per week (1–7) · evidence method · private-notice consent · V-RPE intensity opt-in · consent tick (E1 §3 text, after legal review).
 
-**Daily leaderboard (21:00)**
-> 📊 Gün 5 sıralaması
-> 1. Ayşe (koşu) 412
-> 2. Mert (futbol) 388
-> 3. Can (fitness) 351
-> …
-> Bugün en çok aktif gün: Zeynep 🔥 5/5
-> Puanla ilgili itiraz ya da soru varsa yaz, kayda alıyorum.
+**Par post (day 0)**
+> 🎯 Parlar kilitlendi (14 gün değişmez):
+> Ayşe: 42.000 adım/hafta · Mert: 150 dk/hafta · Can: 3 antrenman/hafta *(başlangıç parı)* · Zeynep: 12 km/hafta
+> Yarın başlıyoruz!
 
-**Day 7 midpoint**
-> Yarıyı geçtik! Şu ana kadar puanlama sana adil geldi mi? Tek kelime yeter: evet / kısmen / hayır. (İstersen nedenini de yaz.)
+**Daily board (21:00)**
+> 📊 Gün 5
+> 1. Ayşe — %48
+> 1. Mert — %48
+> 3. Can — %41
+> – Zeynep — henüz aktivite yok
+> *[Optional Crew view: "Ekip toplamı: parların %44'ü"]*
+> Kurallar ya da puan hakkında soru/itiraz varsa yaz, kayda alıyorum.
 
-**Day 14 close**
-> Bitti! 🎉 Kazanan: … Herkese teşekkürler. Son bir şey: 2 dakikalık değerlendirme formu: [link]
+**Private cap notice (only when it occurs)**
+> Bugün 92 dakika kaydettin, 75'i sayıldı. Günlük sınır parına ve planına göre belirleniyor; aktiviteyi haftaya yaymak daha çok sayılır. Fazlası da sana iyi geldi 👍
 
-**No message offers round 2.** If a group asks, log it as a second-cycle request (H4), then reply that the Founder will get back to them.
+**Day 7:** `Yarıyı geçtik! Kurallar sana adil geldi mi? Tek kelime yeter: evet / kısmen / hayır.`
+**Day 14:** `Bitti! 🎉 [Sonuç]. Herkese teşekkürler. 3 dakikalık değerlendirme: [link]`
 
-## 7. Exit survey (TR, 2 minutes)
+**No message offers round 2.** If a group asks, log it (C-H6 / G-H4) and reply that the Founder will get back to them.
 
-1. "Puanlama, farklı spor yapan kişilere karşı adildi." 1 (Hiç katılmıyorum) – 5 (Tamamen katılıyorum)
-2. Sence en çok kim avantajlıydı? Neden? (açık uçlu)
-3. Sıralama seni bu iki haftada normalden daha fazla spor yapmaya itti mi? Daha az / Aynı / Biraz daha fazla / Çok daha fazla
-4. Aktivite paylaşmak ne kadar zahmetliydi? 1 (Çok zahmetli) – 5 (Hiç zahmetli değil)
-5. Neyi değiştirirdin? (açık uçlu)
+## 8. Exit survey (TR, ~3 minutes)
 
-Analysis: Q1 mean overall and **by primary sport** (a fair formula shows no sport whose mean is ≥ 1 point below the others). Code Q2 and Q5 into themes.
+Questions 1–5 come from the earlier draft. Q6 and Q7 are C's new items (E3_SCORING_INPUT §6).
 
-## 8. Organiser debrief (15 min call, Day 18–21)
+1. "Bu yarışın kuralları, farklı spor yapan kişilere karşı adildi." 1 (Hiç katılmıyorum) – 5 (Tamamen katılıyorum) → **C-H1 / G-H2**
+2. "Sence bu yarışta en çok kim avantajlıydı? Neden?" (open) → C-H1 themes; code "didn't earn it" and par complaints (C-H4)
+3. "Sıralama seni bu iki haftada normalden daha fazla hareket etmeye itti mi?" Daha az / Aynı / Biraz daha fazla / Çok daha fazla
+4. "Kendi parın sana nasıl geldi?" Çok kolay / Biraz kolay / Tam yerinde / Biraz zor / Çok zor → par calibration (history vs starter)
+5. "Aktivite paylaşmak ne kadar zahmetliydi?" 1 (Çok zahmetli) – 5 (Hiç zahmetli değil)
+6. *(Variant A)* "Sıralamada birden fazla birincinin olması sana nasıl geldi?" 1 (Hiç hoşuma gitmedi) – 5 (Çok iyiydi) → **C-H2**
+7. *(Members capped at least once)* "Günlük sınır yüzünden bazı aktivitelerinin sayılmaması seni rahatsız etti mi?" 1 (Hiç rahatsız etmedi) – 5 (Çok rahatsız etti) → **C-H3**. Acceptance = answers 1–2.
+8. "Neyi değiştirirdin?" (open)
+9. *(V-RPE opt-in)* "Bu iki sıralamadan hangisi grubunuz için daha adil?" A (par) / B (V-RPE) / Fark etmez + why
+
+**Analysis:**
+- Q1 overall, **by primary sport, by variant and by par source** (history vs starter).
+- Q6/Q7 against the C-H2/C-H3 thresholds, plus cap share per group. If the cap share is very high in variant A, ties dominate, which feeds OD-04/OD-15.
+- All results are reported as qualitative signals (sample caveat, §1).
+
+## 9. Organiser debrief (15 min, days 18–21)
 1. Grupta bu iki hafta nasıl geçti? Seni şaşırtan ne oldu?
-2. Puanlama hakkında grupta konuşuldu mu? Ne dendi?
-3. Grubu sen mi toparlamak zorunda kaldın? Ne kadar uğraştırdı?
-4. Bitince grupta ne oldu?
-5. *(If they asked for round 2)* Neden tekrar yapmak istediniz?
+2. Parlar hakkında grupta konuşuldu mu? Birinin parı çok kolay ya da çok zor bulundu mu? *(C-H4)*
+3. Günlük sınır ya da ortak birincilik konuşuldu mu? Ne dendi?
+4. Grubu toparlamak için ne kadar uğraştın?
+5. *(V-RPE opt-in)* Show both boards: Hangisi grubunuz için daha anlamlı? Neden?
+6. *(If they asked for round 2)* Neden tekrar yapmak istediniz? Aynı yarış mı, başka bir mod mu?
 
-## 9. Safety, privacy and ethics
-- 18+ only, checked on the kickoff form.
-- Every kickoff includes "kendi temponda kal". No penalties for missing days. Caps prevent overtraining incentives.
-- No nutrition, weight, body or health data is collected or scored. Volunteered health information is deleted from the sheet.
-- The sheet uses pseudonymous IDs. WhatsApp names never enter the sheet, and the sheet is deleted 6 months after the test.
-- The Founder leaves each WhatsApp group on Day 17 unless the group asks otherwise.
-- Every dispute is logged verbatim (dispute_flag + notes). Disputes are data, not noise.
+## 10. Safety, privacy and ethics
+- 18+ only (kickoff form).
+- "Kendi temponda kal" in every kickoff. No penalties, no streak-loss or guilt copy (§13), and "mola" is always available.
+- No nutrition, weight, body or health data. History screenshots are reduced to 4 weekly numbers and then deleted.
+- Pseudonymous sheet, deleted after 6 months. The Founder leaves each WhatsApp group on day 17 unless the group asks otherwise.
+- Disputes are logged verbatim. They are data, not noise.
 
-## 10. Open items
+## 11. Hand-back to C (via governance)
+Results for C-H1..H4 and H6 by variant. History vs starter par share and Q4 calibration answers. Cap share and cap-notice frequency per unit (input for `1.5×` and OD-15). The dispute log. V-RPE preference. **G makes no rule changes.**
+
+## 12. Open items
 | # | Item | Owner |
 |---|---|---|
-| 1 | Replace or A/B the provisional formula with C's draft when available | C → governance |
-| 2 | Budget for prizes (≤ ₺500) and go-ahead to recruit groups | Founder (OQ-007) |
-| 3 | Legal review of the consent text (shared with E1) | Founder / legal |
-| 4 | Decide whether nutrition will ever touch Arena (OQ-001). E3 assumes "no" | Founder |
+| 1 | Approval to recruit groups and contact participants (D-022) | Founder |
+| 2 | Legal review of consent text, shared with E1 (RK-017) | Founder / legal |
+| 3 | C to confirm the kickoff copy and starter-level mapping (§4.1 step 3) | C via governance |
+| 4 | Whether H1–H4 also need non-Turkish groups (D-025). Not planned in cycle 1 | Founder / governance |

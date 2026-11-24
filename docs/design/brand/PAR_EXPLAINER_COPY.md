@@ -2,98 +2,146 @@
 
 - **Maintainer:** Brand & Product Design workstream
 - **Status:** `Proposed` · copy draft, not final
-- **Date:** 2026-11-24
-- **Depends on:** OQ-008 (positioning A), OQ-002 (Cross-Sport Challenges / Crews), RK-011 and the C1 scoring rules (Challenge Engine owns *how* par is calculated)
+- **Date:** 2026-11-24 (rev. 2, aligned with CHALLENGE_RULES §7 and PAR_BASELINE_PROPOSAL)
+- **Depends on:** OQ-008 (positioning A), OD-15 (score cap), OD-16 (system-derived par), RK-011, D-018 (mechanics to be validated), D-027 (16+)
+- **Rules sources:** [../../challenge/CHALLENGE_RULES.md](../../challenge/CHALLENGE_RULES.md) §7 (Personal Goal Race, P2, R-PGR-1/2) · [../../challenge/PAR_BASELINE_PROPOSAL.md](../../challenge/PAR_BASELINE_PROPOSAL.md)
 - **Related:** [BRAND_STRATEGY.md](BRAND_STRATEGY.md) §8, §11
 
-> **Ownership.** This file defines *how we talk about* par, not *how par is calculated*. Every `{placeholder}` must come from the Challenge Engine (C) workstream's approved rules. If C's rules differ from a sentence below, C wins and this copy changes.
-> Brand name is written as `{Brand}` until OQ-009 is resolved. The term "par" works with any shortlisted name.
+> **Ownership.** This file defines *how we talk about* par, not *how par is calculated*. Challenge Engine (C) owns the rules; when they differ, the rules win and this copy changes (governance ruling under D-015, 2026-11-24).
+> Numbers in `[C2]` brackets are C's **Proposed placeholders** until C2 calibration. They are not final and must not be shown as "Approved".
+> The brand name is written `{Brand}` until OQ-009 is resolved. The term "par" works with any shortlisted name.
 
 ## 1. Copy principles
 
 1. **One sentence first, maths second.** Users get the idea in one line; the formula is one tap away.
-2. **Never promise perfect fairness.** We say "designed to be fair", not "100% fair".
-3. **Activity only.** Par never involves food, calories, body weight or body shape (D-011/R-005, D-008).
-4. **The par is earned from history, not typed in.** This copy assumes C adopts a history- or calibration-based par (RK-011). If C allows a self-declared par, §3 must change.
+2. **Never promise perfect fairness.** Say "designed to be fair", not "100 % fair". Never claim that 100 % of a walking goal equals 100 % of a running goal physically (CHALLENGE_RULES §7.1).
+3. **More is not better beyond par (P2).** The primary copy never praises volume above 100 %. Reaching par is the win.
+4. **Activity only.** Par never involves food, calories, body weight or body shape (D-011/R-005, D-017, D-008).
+5. **Par is computed from history, not typed in.** This follows PAR_BASELINE_PROPOSAL (OD-16, Proposed). If OD-16 is rejected, §3.2 and §3.7 must change.
 
 ## 2. Core definitions
 
 | Term | Definition (user-facing) |
 |---|---|
-| **Par** | Your personal standard for a challenge, based on your own recent activity. |
-| **Par score** | How you did compared with your par. 100% = you hit your own standard. |
-| **Above par** | You did more than your own standard. |
-| **On par** | You matched it. |
-| **Calibration** | The first {calibration_days} days, when we learn your usual level. |
+| **Par** | Your weekly standard for a race, worked out from your own recent activity. |
+| **Par score** | How much of your par you've reached in this race, up to 100 %. |
+| **On par** | You've reached 100 %: your own standard. |
+| **Starter par** | A starting standard you pick when we don't know your activity yet. |
+| **Comeback par** | A par based only on your last few weeks, for when you're returning from a break. |
+| **Calibration** | The first 14 days `[C2]` (with at least 4 active days `[C2]`) when we learn your usual level. |
 
-## 3. Surfaces and copy
+"Above par" is **not** a ranked state in the primary copy. It is used only in the OD-15 variant (§4).
+
+## 3. Primary copy (current rule: score capped at 100 %, daily counting caps)
 
 ### 3.1 Onboarding: one card
 
 > **Everyone races their own par.**
-> Your par is set from your recent activity, so a walker and a lifter can race for the same win.
+> Your par comes from your own recent activity, so a walker, a lifter and a runner can share the same race.
 > [How it works] [Continue]
 
-Alternative headline (to test): *"Win by beating your own standard."*
+Alternative headline (to test): *"Reach your own standard. That's the win."*
 
 ### 3.2 "How it works" sheet
 
 > **How par works**
-> 1. **We find your par.** It comes from your activity over the last {history_window}. New here? We learn it during your first {calibration_days} days.
-> 2. **You race against it.** Every workout in the challenge counts towards your par score.
-> 3. **Highest par score wins.** 120% beats 105%, whatever the sport.
+> 1. **We work out your par.** It's based on your last 4 weeks `[C2]` of activity. New here? Pick a starter par, and we'll learn your real level as you go.
+> 2. **Workouts that match the race's rules count**, up to a daily limit. So one huge day can't decide the race.
+> 3. **Reach 100 % of your par to share the top spot.** The board ranks how close everyone is to their own par, whatever the sport.
 >
-> **Why can't I just set a low par?** Your par comes from what you've actually done, and it can't change during a race. That keeps it fair for everyone.
+> **Why can't I just pick a low par?** Your par comes from what you've actually done. It's locked when the race starts and only updates between races.
+>
+> **Coming back from a break?** Choose *comeback* when you join, and your par will use only your recent weeks. No reason needed.
 >
 > [See an example]
 
 ### 3.3 Worked example (sheet, swipeable)
 
-> **Ana** walks. Par: {example_par_walk}. This week: {example_actual_walk} → **{example_score_walk}%**
-> **Deniz** lifts. Par: {example_par_strength}. This week: {example_actual_strength} → **{example_score_strength}%**
-> Ana is ahead. Different sports, same race.
+Values from PAR_BASELINE_PROPOSAL §5 (synthetic histories, `[C2]`):
 
-*(Example values come from C1; avoid examples where the beginner always wins or always loses.)*
+> **Ana** walks. Par: 39,300 steps a week. Race week: 44,000 → **100 %**, on par.
+> **Mert** runs. Par: 23.0 km a week. Race week: 25.3 km → **100 %**, on par.
+> **Deniz** lifts. Par: 3 sessions a week. Race week: 3 → **100 %**, on par.
+> All three reached their own standard, so they share first place. Different sports, same race.
+
+*Request to C (via governance):* add a fourth synthetic participant who finishes below par (e.g. 80 %). This shows that the ranking is meaningful under the 100 % cap. All-tie examples can read as "the score doesn't matter".
 
 ### 3.4 Challenge detail: scoring line
 
-> Scored on **par**: everyone is measured against their own standard. [How?]
+> Scored on **par**: everyone aims for 100 % of their own standard. Daily limits apply. [How?]
 
 ### 3.5 Leaderboard row breakdown (tap a row)
 
-> **Deniz · 112% of par**
-> Par: {par_value} {unit}/week · Done: {actual_value} {unit}
+> **Deniz · 100 % · On par**
+> Par: 3 sessions/week · Counted: 3 sessions
 > Counted: {counted_activities} · Not counted: {excluded_reason}
+> *(Markers when they apply: "Starter par" · "Comeback" · "Joined day {k}")*
+
+Behind par:
+
+> **Can · 67 % of par**
+> Par: 3 sessions/week · Counted: 2 sessions · {days_left} days left
+
+The row never shows a raw percentage above 100 %. Activity over par is listed factually (e.g. "Logged: 44,000 steps") with no extra rank or praise (P2).
 
 ### 3.6 In-race nudges
 
 | State | Copy |
 |---|---|
-| Behind | "{days_left} days left. {one_session} puts you back on par." |
-| On par | "On par. Anything more is a bonus." |
-| Above par | "{score}% of par. You're setting the pace." |
-| Calibrating | "Still learning your par. Keep logging as usual: no need to hold back or overdo it." |
+| Behind | "{days_left} days left. {one_session} gets you to {next_pct} % of par." |
+| On par | "You're on par. That's the top spot. Rest days count too." |
+| Daily limit reached | "Today's count is full. Anything more won't count in this race, so rest up." |
+| Calibrating | "Still learning your par. Train the way you usually do: no need to hold back or push extra." |
+
+No nudge encourages training beyond par or beyond the daily limit.
 
 ### 3.7 Edge cases
 
 | Case | Copy |
 |---|---|
-| Not enough history | "We need a few more workouts to set your par. You'll join on a starter par of {starter_par} until then." *(only if C approves starter pars)* |
-| Par changed after a race | "Your par is now {new_par}, based on your last {history_window}. It applies to your next race." |
-| Activity not counted | "This {activity_type} doesn't count in this race. Its rules count {allowed_types}." |
-| Suspected anomaly | "We couldn't verify this workout, so it's on hold for this race. [Why?]" *(tone: neutral, no accusation; mechanism owned by C1)* |
+| No history yet | "We don't know your level yet. Pick a starter par: *Getting started*, *Sometimes active* or *Regularly active*. You can race on it for up to 2 races or 28 days `[C3]`." |
+| Starter par period ending | "From your next race, your par comes from your real activity." |
+| Comeback declared | "Comeback par set. It uses your last few weeks only. You can choose comeback once every 90 days `[C3]`." |
+| Par uses longer history (floor) | "Your par uses your longer history." *(neutral; never mention a "dip" or suspicion)* |
+| Par changed after a race | "Your par is now {new_par}, based on your last 4 weeks `[C2]`. It applies to your next race." |
+| Activity not counted | "This {activity_type} doesn't count in this race. This race counts {allowed_types}." |
+| Activity on hold | "We couldn't confirm this workout yet, so it's on hold for this race. You can edit or confirm it. [Why?]" |
+| Late join | "You joined on day {k}. Your par is scaled to your days in the race." |
 
-## 4. Words to avoid around par
+## 4. Variant for OD-15: bounded cap (e.g. 120 %) — **NOT current rule**
 
-"Handicap" (can read as ability-shaming), "easy mode", "cheat", "weak", "beginner penalty", any weight or body reference, any food reference.
+> ⚠️ **Variant copy only.** Use only if the Founder picks a bounded cap under OD-15, or inside the E3 A/B test arm that tests it. Never ship it next to the primary copy.
 
-## 5. Localization notes
+| Surface | Variant copy |
+|---|---|
+| §3.2 step 3 | "**Highest par score wins**, up to 120 % `[C2]`. 112 % beats 110 %, whatever the sport." |
+| §3.3 example | Ana 112 % (1st) · Mert 110 % (2nd) · Deniz 100 % (3rd) |
+| §3.5 row | "**Ana · 112 % of par** · above par" |
+| §3.6 above par | "{score} % of par. Above par counts up to 120 % `[C2]`." |
+| Definition | **Above par:** you went past your own standard; it counts up to the cap. |
 
-- Turkish: decide in B3 whether to keep "par" as a loanword (recommended: the golf usage is known) or translate it as "kendi çıtan" (literally "your own bar"). Test both.
-- Percentages: follow locale formatting (TR writes "%112").
-- **Arabic (D-025):** do not transliterate "par" (it becomes "bar"). Use a native term such as "معيارك" (*your standard*), written natively by an Arabic copywriter; mirror the worked example and leaderboard layouts for RTL; use the user's numeral preference (Western Arabic 0–9 vs Eastern Arabic ٠–٩).
-- **16+ (D-027):** examples use neutral names and activities; no body, weight or appearance references.
+Brand note for the OD-15 decision: the variant makes "par" feel more competitive and gives clearer winners. It also rewards up to 20 % extra volume, which conflicts with P2. The copy in the variant deliberately avoids hype words ("crushing it", "setting the pace").
 
-## 6. Open items for C1 (sent via governance)
+## 5. Words to avoid around par
 
-`{calibration_days}`, `{history_window}`, par unit per activity type, mid-race par lock, starter par yes/no, anomaly handling, worked-example values.
+"Handicap" (can read as ability-shaming), "easy mode", "cheat", "sandbagging", "suspicious", "weak", "beginner penalty", "push harder", "go beyond", any weight, body or food reference. Note OD-14: "race" can suggest speed, which is not rewarded; keep "race" in the brand only if OD-14 confirms it.
+
+## 6. Localization notes
+
+- **Turkish:** decide in B3 whether to keep "par" as a loanword or use "kendi çıtan" (*your own bar*). Test both. Percentages: TR writes "%100".
+- **Arabic (D-025):** do not transliterate "par" (it becomes "bar"). Use a native term such as "معيارك" (*your standard*), written natively by an Arabic copywriter. Mirror the example and leaderboard layouts for RTL; use the user's numeral preference (0–9 or ٠–٩). Comeback copy must also suit fasting months (PAR_BASELINE_PROPOSAL §3.2).
+- **16–17-year-olds (D-027, R-MIN-*):** use the same par copy, but no nutrition XP or badge copy anywhere (R-MIN-4). Starter-par values may be clamped by R-MIN-3; the copy shows the value without commenting on age.
+
+## 7. Values now supplied by C (Proposed, `[C2]` / `[C3]`)
+
+| Placeholder | Value | Source |
+|---|---|---|
+| `{history_window}` | 28 days | PAR_BASELINE_PROPOSAL §1 |
+| `{calibration_days}` | 14 days, ≥ 4 active days | §1 |
+| Par lock | At window start; updated only between races | §1, R-LOCK-1/2 |
+| Starter par | Yes; 3 levels; max 2 races / 28 days | §3.1 |
+| Comeback | Once per 90 days; no reason asked | §3.2 |
+| Score cap | 100 % (R-PGR-2) · bounded variant pending OD-15 | CHALLENGE_RULES §7, PAR_BASELINE_PROPOSAL §5, §8 |
+| Daily caps | R-PGR-1 (values `[C2]`) | CHALLENGE_RULES §7 |
+
+Still needed from C: the daily cap values in user-facing units, and a below-par example participant (§3.3).
