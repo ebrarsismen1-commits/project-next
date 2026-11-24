@@ -44,7 +44,7 @@ Components reference **semantic roles only**. Changing a primitive never require
 | `state.hold` / `holdContainer` | ink.secondary / sunken | ink.secondary / `#0D1814` | "On hold" activity | Accusatory styling |
 | `state.error` family | `#B3261E` … | `#FF8A80` … | **System errors only** (sync failed, invalid input) | Activity, food, ranking |
 | `focus` | `#2B5FD9` | `#8AB4FF` | Keyboard/switch focus ring, 2 px, 2 px offset | — |
-| `macro.protein / carbs / fat` | `#0F6B4F` / `#3A6EA5` / `#9A6A00` | `#3FCF98` / `#7FB2E8` / `#FFC233` | Categorical macro legend | Good/bad meaning, "over" states |
+| `macro.protein / carbs / fat` | `#3A6EA5` / `#1F7F86` / `#7A4E9E` | `#7FB2E8` / `#5CC9CF` / `#C9A3EA` | Categorical macro legend, always with a text label | Good/bad meaning, "over" states; **never brand green or par amber** |
 | `crew.violet…graphite` | 6 KIT colours | 6 tints | Crew avatar ring / badge / chip only (D-036) | Leaderboard fills, brand surfaces |
 | `onCrew` | `#FFFFFF` | `#0A1310` | Initials on crew colour | — |
 
@@ -53,7 +53,7 @@ Components reference **semantic roles only**. Changing a primitive never require
 2. **Being behind par is neutral.** It uses `state.behind`, and the copy says how far, not that it's bad.
 3. **Crew colours are identity, not status.** They always appear with the crew name or initials (WCAG 1.4.1). KIT colours never appear in the Fuel, Track or leaderboard progress fills.
 4. **The par line is the brand's one accent.** Don't use amber elsewhere for decoration.
-5. **Fat in dark mode reuses the par amber** (`#FFC233`). This is accepted, because macros and par never appear on the same component. Revisit if B3 puts them together.
+5. **Macro colours never borrow competition colours.** Protein is blue, carbs teal, fat plum. None of them is brand green (`state.onPar`) or par amber, so nothing in Fuel visually echoes the leaderboard (D-017). The par amber is exclusive to the par line. Governance rejected the earlier shared-amber proposal (DD-023 → DD-024).
 
 ### 2.2 Measured contrast (WCAG 2.x)
 
@@ -69,6 +69,7 @@ Components reference **semantic roles only**. Changing a primitive never require
 | onParContainer / parContainer | 8.55 | 10.53 | 4.5 |
 | error / surface · onError / error | 6.54 · 6.54 | 7.37 · 7.49 | 4.5 |
 | focus / surface · bg | 5.61 · 4.97 | 8.05 · 9.03 | 3.0 |
+| macro colours / surface (min) | 4.73 (carbs) | 7.56 (protein) | 3.0 (graphic) |
 | crew colours / surface (min) | 4.88 (teal) | 6.30 (violet) | 3.0 |
 | onCrew / crew colour (min) | 4.88 (teal) | 7.07 (violet) | 4.5 |
 

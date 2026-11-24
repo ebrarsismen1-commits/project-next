@@ -18,7 +18,7 @@
 |---|---|
 | Mode | **Par Challenge** on a weekly **par** (the riskiest hypothesis, H1). Optionally show the Crew a parallel Crew Goal number (§9 rules) as a secondary view, without changing anything else. |
 | Duration | 14 days (unchanged) = 2 race weeks. |
-| Variants (OD-15) | **A: cap 100 %** (current rules), co-winners. **B: bounded cap 120 %**. Assign whole groups, not people, to a variant (half the groups each). |
+| Variants (OD-15) | **A: cap 100 %** (current rules), co-winners. **B: bounded cap 110 %** (D-041; 120 % dropped). Assign whole groups, not people, to a variant (half the groups each). |
 | Participants | **Keep E3 at 18+**, even though the product is 16+ (D-027). A research test with minors would need guardian consent and an ethics review that isn't in place (RK-017, RK-022). |
 | Nutrition | Nothing nutrition-related is collected or scored (D-017). Unchanged. |
 
@@ -38,8 +38,8 @@ At kickoff, each member chooses **one unit** from `PAR_BASELINE_PROPOSAL.md` §2
 For each member and day:
 
 1. Sum valid activities in the member's unit. A valid activity follows the E3 rules: ≥ 10 min, submitted within 24 h. Steps are a daily total.
-2. **Daily cap** (R-PGR-1): `counted_day = min(day_total, 1.5 × weekly_par / planned_active_days)`. Ask "planned active days per week" (2–7, CD-027) at kickoff.
-3. `progress = Σ counted_day / (weekly_par × 2)`, capped at **1.0 (variant A)** or **1.2 (variant B)**.
+2. **Daily cap** (R-PGR-1): `counted_day = min(day_total, 2.0 × weekly_par / planned_active_days, 0.5 × weekly_par)` (D-038; sessions: whole numbers, at most ceil(par / 2)). Ask "planned active days per week" (2–7, CD-027) at kickoff.
+3. `progress = Σ counted_day / (weekly_par × 2)`, capped at **1.0 (variant A)** or **1.1 (variant B)**.
 4. Rank by progress, with ties shared (1, 1, 3). Members at the cap share the spot.
 5. Pauses: a member may say "pause today" before logging anything that day. Paused days reduce the target pro-rata (R-PAUSE-3), up to 4 days in 14.
 
@@ -50,7 +50,7 @@ Scoring sheet columns to add or replace in Growth's §5: `unit`, `weekly_par`, `
 Growth owns the final copy. This is a faithful Turkish translation of the user-facing rules:
 
 > **Nasıl işliyor:** Herkes kendi birimini seçer (adım, km, antrenman sayısı ya da dakika). Son 4 haftana göre bir haftalık **par** belirliyoruz. Bu senin kendi standardın. Par 14 gün boyunca değişmez.
-> **Sıralama:** Kendi parının yüzde kaçını tamamladığına bakıyoruz. %100'e ulaşan herkes zirveyi paylaşır *(B grubu: en fazla %120 sayılır)*.
+> **Sıralama:** Kendi parının yüzde kaçını tamamladığına bakıyoruz. %100'e ulaşan herkes zirveyi paylaşır *(B grubu: en fazla %110 sayılır)*.
 > **Günlük sınır:** Bir günde sayılan miktarın bir üst sınırı var, yani aktiviteyi haftaya yaymak tek dev günden daha iyi.
 > **Mola:** Kendini iyi hissetmiyorsan o gün bir şey kaydetmeden "mola" yaz; hedefin buna göre küçülür.
 > Beslenme, kilo vb. hiçbir şey paylaşmıyoruz. İstediğin an çıkabilirsin. Kendi temponda kal.

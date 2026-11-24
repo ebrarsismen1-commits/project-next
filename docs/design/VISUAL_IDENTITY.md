@@ -71,7 +71,7 @@ All HEX values below were contrast-checked with the WCAG 2.x formula (§5). Ligh
 | On primary | `#FFFFFF` | `#0A1310` |
 | Accent: the par line | `#A87400` Level Amber (line weight ≥ 2 px) | `#FFC233` |
 | Line / divider | `#D6D9D2` | `#24352E` |
-| Macro protein / carbs / fat | `#0F6B4F` / `#3A6EA5` / `#9A6A00` | `#3FCF98` / `#7FB2E8` / `#FFC233` |
+| Macro protein / carbs / fat | `#3A6EA5` / `#1F7F86` / `#7A4E9E` (rev. D-036 follow-up; see DESIGN_TOKENS §2.1 rule 5) | `#7FB2E8` / `#5CC9CF` / `#C9A3EA` |
 
 **Typography.** **IBM Plex Sans** + **IBM Plex Sans Arabic** (designed as one family, so Latin and Arabic sit together naturally) for UI and display. **IBM Plex Mono** for numbers in data tables, Latin only; Arabic screens use Plex Sans Arabic with tabular figures.
 

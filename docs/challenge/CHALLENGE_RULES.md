@@ -287,7 +287,7 @@ Each participant gets a system-derived weekly **par** in their own unit (D-035).
 
 - **R-PGR-1 (daily counting cap).** On each challenge day the counted contribution is at most
   `cap_day_i = min( m × T_i × 7 / (D_i × a_i), ceiling_metric )`
-  with `m = 1.5` `[C2]` (**C2 proposes 2.0, CD-028**) and absolute ceilings `[C2]` (placeholders: 180 active min, 4 sessions, 35,000 steps, 30 km walk/run, 120 km cycle, 6 km swim).
+  with **`m = 2.0` (D-038)**, never more than **50 % of the weekly par per day** (D-038; count units: `ceil(par / 2)` sessions; see `SCORING_SPEC.md` §13 for a simulated cost of this condition), and absolute ceilings `[C2]` (placeholders: 180 active min, 4 sessions, 35,000 steps, 30 km walk/run, 120 km cycle, 6 km swim).
   - *Why `a_i`:* counterexample found while drafting. With a cap based on `T_i / D` alone, a "weekend warrior" doing 2 × 75 min per week toward a 150 min/week goal would be capped at ~32 min/day (`1.5 × 150/7`) and could **never** reach 100 %. Scaling by planned active days fixes this (CD-014). Residual risk: a participant may declare `a_i = 1` to raise their own cap. That only increases how much one day can count, never beyond the ceiling, and C2 will quantify it.
   - **Count units** (`SESSIONS`): `cap_day = max(1, ceil(m × T_i × 7 / (D_i × a_i)))` whole sessions, because a fractional session cap cannot be explained and can drop below one session (counterexample in `PAR_BASELINE_PROPOSAL.md` §5.1, CD-026).
   - User-facing cap values are rounded down to display precision, and the join screen shows the resulting daily cap next to the `a_i` choice.
@@ -368,18 +368,18 @@ Each participant defines what an **active day** means for them (a qualifying-day
 
 ### 8.2 Inputs
 
-> **C2 proposal CD-029/030 (pending approval):** `qualifying_rule.threshold` and `weekly_target_days` become system-derived ("days-par", `SCORING_SPEC.md` §5). Simulation showed user-chosen values are structurally biased toward daily step totals.
+> **D-039 (approved, supersedes the user-chosen threshold and days below):** the qualifying threshold and weekly days are **system-derived** ("days-par", `SCORING_SPEC.md` §5): threshold = 1 session or `0.8 × par / a`; `w_i` = floor of the median weekly qualifying days of the last 4 weeks, floor 0.8 × 13-week median (CD-030, provisional), clamped 1–6, at most 1 day down vs the previous challenge unless comeback. The participant chooses only the unit. Rows marked ~~struck~~ are superseded.
 
 | Input | Validation (placeholders `[C2]`) |
 |---|---|
 | `qualifying_rule.metric` | `ACTIVE_MINUTES`, `SESSIONS`, `STEPS`, or any `DISTANCE_*` |
-| `qualifying_rule.threshold` | Active min 10–90; sessions = 1 (fixed); steps 2,000–15,000; walk/run 1–10 km; cycle 3–40 km; swim 0.2–2 km |
-| `weekly_target_days` (`w_i`) | Integer **1–6** (CD-015: at least one non-required day per week) |
+| ~~`qualifying_rule.threshold`~~ | ~~Active min 10–90; sessions = 1 (fixed); steps 2,000–15,000; walk/run 1–10 km; cycle 3–40 km; swim 0.2–2 km~~ → system-derived (D-039) |
+| ~~`weekly_target_days` (`w_i`)~~ | ~~user-chosen~~ → system-derived days-par, still 1–6 (D-039, CD-015) |
 | `ptz` | Valid IANA tz |
 
 ### 8.3 Validations
 
-- **V-CON-1** Threshold within bounds; one rule per participant; immutable after lock.
+- **V-CON-1** Threshold and `w_i` are computed at join and immutable after lock (D-039).
 - **V-CON-2** `w_i ∈ [1,6]`.
 - **V-CON-3** Template durations are multiples of 7 (14, 21, 28, 42). Partial weeks arise only from late joining and pauses (R-CON-3).
 
@@ -409,8 +409,8 @@ Each participant defines what an **active day** means for them (a qualifying-day
 
 ### 8.7 User-facing rules (draft)
 
-1. Decide what counts as an active day for you, like "20 minutes of anything" or "5,000 steps".
-2. Choose how many active days a week you're aiming for, up to 6. Rest is part of the plan.
+1. Pick what you'll count. We set what an active day means for you, and how many you aim for each week, from your own recent weeks.
+2. Your weekly number is never more than 6. Rest is part of the plan.
 3. Each week you hit your number, you're on target. Extra days are good for you but don't add points.
 4. Pausing removes days from your week, and your weekly number shrinks to match.
 5. Your score is the share of your required active days that you hit.
@@ -703,7 +703,7 @@ Rest days are built in: PGR has no daily requirement (only caps); Consistency ca
 | ~~OD-12~~ | **D-033:** final outcome only | — | — |
 | ~~OD-13~~ | **D-033:** 25 % | — | — |
 | ~~OD-14~~ | **D-033:** rename; Brand proposes wording. Internal ID `PERSONAL_GOAL_RACE` unchanged | — | — |
-| ~~OD-15~~ | **D-034:** 100 % cap; 120 % tested as E3 A/B arm | — | — |
+| ~~OD-15~~ | **D-034 / D-041:** 100 % cap; E3 arms 100 % vs 110 % (120 % dropped) | — | — |
 | ~~OD-16~~ | **D-035:** par is system-derived (R-JOIN-1/2) | — | — |
 
 ---

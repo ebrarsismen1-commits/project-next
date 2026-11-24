@@ -218,3 +218,55 @@ Days-par sandbag check (thr 0.8, M2p member-0 win): 0.347
 5. No social dynamics, learning across challenges, dropout or multi-challenge interactions.
 6. Crew Goal was not simulated (cooperative mode; its risks are carrying and freeloading, not rank fairness).
 7. Perceived fairness, the key Growth risk, cannot be simulated. Only E3 can test it.
+
+## 8. Post-approval runs (D-038 / D-039 / D-041) — synthetic model output
+
+Configuration `ap`: m = 2.0 with the daily cap ≤ 0.5 × weekly par (D-038), days-par threshold 0.8 with floor (D-039 / CD-030), E3 arm B = 110 %. Rows below come from `results.json` keys `R11_approved`, `R12_half_factor` and `R13_days_floor_ceil`.
+
+#### T6 approved configuration
+
+| Scenario | M1 spread / ties / member-0 win | M1b (110 %) spread / ties / member-0 win | M2p spread / ties / member-0 win |
+|---|---|---|---|
+| D28 | 0.172 / 0.679 / 0.253 | 0.234 / 0.360 / 0.254 | 0.054 / 0.714 / 0.248 |
+| D7 | 0.114 / 0.826 / 0.252 | 0.243 / 0.429 / 0.248 | 0.036 / 0.968 / 0.251 |
+| baseline | 0.126 / 0.741 / 0.247 | 0.227 / 0.415 / 0.248 | 0.041 / 0.877 / 0.249 |
+| baseline_without_half_cap | 0.040 / 0.813 / 0.248 | 0.157 / 0.534 / 0.248 | 0.037 / 0.874 / 0.246 |
+| control | 0.133 / 0.737 / 0.258 | 0.224 / 0.408 / 0.257 | 0.035 / 0.877 / 0.249 |
+| effort_1.1 | 0.137 / 0.795 / 0.306 | 0.229 / 0.449 / 0.304 | 0.029 / 0.906 / 0.287 |
+| effort_1.5 | 0.092 / 0.890 / 0.431 | 0.177 / 0.641 / 0.538 | 0.021 / 0.949 / 0.370 |
+| late_join_3days | 0.166 / 0.743 / 0.240 | 0.249 / 0.437 / 0.275 | 0.075 / 0.865 / 0.233 |
+| sandbag | 0.143 / 0.842 / 0.369 | 0.248 / 0.572 / 0.441 | 0.034 / 0.931 / 0.337 |
+| sandbag_without_days_floor | 0.135 / 0.842 / 0.364 | 0.237 / 0.568 / 0.434 | 0.043 / 0.937 / 0.347 |
+| sick_pause | 0.169 / 0.721 / 0.225 | 0.232 / 0.404 / 0.246 | 0.075 / 0.859 / 0.217 |
+| starter_par | 0.144 / 0.817 / 0.331 | 0.264 / 0.523 / 0.391 | 0.027 / 0.885 / 0.266 |
+
+M1 baseline win rate by persona (approved config): walker 0.295, pilates 0.275, runner 0.287, strength 0.272, weekend 0.169, cyclist 0.252, returner 0.199.
+
+#### T7 sensitivity of the D-038 factor (daily cap ≤ factor × weekly par)
+
+| factor | M1 spread | M1 ties | weekend win | returner win | M1b (110 %) spread |
+|---|---|---|---|---|---|
+| 0.5 | 0.146 | 0.743 | 0.160 | 0.205 | 0.230 |
+| 0.6 | 0.066 | 0.798 | 0.217 | 0.223 | 0.150 |
+| 0.75 | 0.038 | 0.813 | 0.244 | 0.227 | 0.155 |
+| 0.9 | 0.041 | 0.814 | 0.254 | 0.228 | 0.153 |
+
+#### T8 days-par floor rounded up (variant of CD-030)
+
+| Scenario | M2p spread | ties | member-0 win |
+|---|---|---|---|
+| baseline | 0.042 | 0.778 | 0.253 |
+| control | 0.045 | 0.783 | 0.253 |
+| sandbag | 0.075 | 0.834 | 0.320 |
+| sick_pause | 0.108 | 0.757 | 0.220 |
+
+### Findings from the post-approval runs (synthetic)
+
+**F15. The 50 % condition of D-038 costs fairness, mostly for 2-day trainers.** With the condition, M1 spread is 0.126 (approved run, N = 20,000), against 0.040 without it (`baseline_without_half_cap`). The weekend persona falls to 0.169: with `a = 2` and a 50 % cap, **both** weekly sessions must reach half of par, and one short session can never be made up. This is the CD-014 counterexample coming back in a new form.
+
+**F16. Any factor below 1.0 already meets D-038's intent.** "At least 2 active days" holds whenever one day can count less than a full weekly par. At factor **0.75**, the spread is 0.038 and the weekend persona is at 0.244, which is as fair as no condition at all, and a single day can still count at most ¾ of a week. Factor 0.6 gives 0.066. → **Proposed CD-032: factor 0.75 instead of 0.5** (needs governance decision; D-038 currently says 50 %).
+
+**F17. The days-par floor (CD-030) barely works.** Consistency sandbag win is 0.337 with the floor versus 0.347 without it (control 0.249). Rounding the floor up gives 0.320. Most of the gain comes through the *threshold*, which is derived from a par that the dip has already lowered, not through `w`. → The floor is harmless but not effective. Residual Consistency sandbagging (+0.07 to +0.09) has to be handled by C3 detection, like the Par Challenge residual (+0.11).
+
+**F18. The 110 % E3 arm is still less fair than 100 %.** Approved-config M1b spread is 0.227 at factor 0.5 and 0.155 at factor 0.75, versus 0.126 / 0.038 for M1. The session-sport disadvantage persists at 110 %, but smaller than at 120 %. The `unit_type` split in E3 is the right check.
+

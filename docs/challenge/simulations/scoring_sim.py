@@ -69,8 +69,10 @@ class Params:
     effort_sigma: float = 0.12   # lognormal sigma of challenge effort
     week_sd: float = 0.08        # week-to-week variation
     cons_thr_share: float = 0.5  # qualifying threshold = share of par per planned active day
-    half_cap: bool = False       # D-038: daily cap never above 50 % of weekly par
+    half_cap: bool = False       # D-038: daily cap never above half_factor x weekly par
+    half_factor: float = 0.5
     days_floor: bool = False     # CD-030: days-par floor 0.8 x 13-week median
+    days_floor_ceil: bool = False  # variant: round the floor up instead of down
     m_w: float = 2.0             # M1w: looser per-day multiplier ...
     week_cap: float = 1.25       # ... combined with a per-week counted cap (x par_week)
 
@@ -139,10 +141,10 @@ def daily_cap(p: Person, P: Params) -> float:
     if PERSONAS[p.persona]["kind"] == "count":
         c = math.ceil(c)  # CD-026: whole sessions
         if P.half_cap:
-            c = min(c, math.ceil(p.par / 2))  # D-038 for count units (par 1 -> 1: unavoidable)
+            c = min(c, math.ceil(p.par * P.half_factor))  # D-038 for count units (par 1 -> 1: unavoidable)
         c = max(1, c)
     elif P.half_cap:
-        c = min(c, 0.5 * p.par)  # D-038
+        c = min(c, P.half_factor * p.par)  # D-038
     return min(c, CEILING[unit_key(p.persona)])
 
 
@@ -168,7 +170,8 @@ def days_par(p: Person, P: Params) -> int:
     if P.days_floor:  # CD-030
         h13 = p.hist[-91:]
         w13 = [sum(1 for x in h13[7 * k: 7 * k + 7] if x >= thr) for k in range(13)]
-        w = max(w, math.floor(0.8 * statistics.median(w13)))
+        f = 0.8 * statistics.median(w13)
+        w = max(w, math.ceil(f) if P.days_floor_ceil else math.floor(f))
     return max(1, min(6, w))
 
 
@@ -368,6 +371,18 @@ def main(quick=False):
         "sick_pause": run_crews(rng, ap, NS, special=dict(sick=(4, 9), pause=True)),
         "starter_par": run_crews(rng, ap, NS, special=dict(starter=True)),
         "late_join_3days": run_crews(rng, ap, NS, special=dict(late_days=3)),
+    }
+    # Sensitivity of the D-038 condition: any factor < 1.0 already forces >= 2 active days per weekly par.
+    res["R12_half_factor"] = {
+        f"factor={f}": run_crews(rng, Params(**{**ap.__dict__, "half_factor": f}), NS)
+        for f in (0.5, 0.6, 0.75, 0.9)
+    }
+    apc = Params(**{**ap.__dict__, "days_floor_ceil": True})
+    res["R13_days_floor_ceil"] = {
+        "baseline": run_crews(rng, apc, NS),
+        "control": run_crews(rng, apc, NS, special={}),
+        "sandbag": run_crews(rng, apc, NS, special=dict(hist_scale_last28=0.5)),
+        "sick_pause": run_crews(rng, apc, NS, special=dict(sick=(4, 9), pause=True)),
     }
     return res
 

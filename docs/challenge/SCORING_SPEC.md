@@ -5,7 +5,7 @@
 | Document | `docs/challenge/SCORING_SPEC.md` |
 | Scoring version | `scoring-1.0.0-draft` (pinned per challenge, R-VER-1) |
 | Rules version | `rules-1.1.0` (approved, D-033) |
-| Status | **Proposed — awaiting approval.** Changes to approved rules are proposed as CD-028…CD-031. |
+| Status | **Partly approved:** CD-028 approved with condition (D-038), CD-029 approved (D-039), CD-030 provisional (D-039), CD-031 approved (D-040), E3 arms 100 / 110 % (D-041). New proposal: CD-032 (§13). |
 | Date | 2026-11-25 |
 | Evidence | `SCORING_SIMULATIONS.md`. **All evidence is synthetic model output**; no user data exists yet. |
 
@@ -41,14 +41,15 @@
 | `x_{i,d}` | Amount attributed to day `d` in the participant's unit, after de-duplication (C3) |
 | `par_i` | Weekly par (PAR_BASELINE_PROPOSAL §3, D-035), locked at window start |
 | `a_i` | Planned active days per week, 2–7 (CD-027) |
-| `m` | Daily cap multiplier: **2.0 proposed** (CD-028; currently 1.5) |
+| `m` | Daily cap multiplier: **2.0** (D-038) |
+| `h` | Max share of weekly par per day: **0.5** (D-038); 0.75 proposed (CD-032) |
 | `ceil_u` | Absolute per-day ceiling for unit `u` (§7) |
 
 ## 4. Par Challenge (internal `PERSONAL_GOAL_RACE`)
 
 ```
-cap_day_i = min( m · par_i / a_i , ceil_u )                     continuous units
-cap_day_i = min( max(1, ⌈m · par_i / a_i⌉) , ceil_u )           SESSIONS (CD-026)
+cap_day_i = min( m · par_i / a_i , h · par_i , ceil_u )                          continuous units (D-038)
+cap_day_i = min( max(1, min(⌈m · par_i / a_i⌉, ⌈h · par_i⌉)) , ceil_u )        SESSIONS (CD-026, D-038; par 1 ⇒ 1)
 T_i       = par_i · (D_i − |P_i|) / 7
 counted_i = Σ_{d ∉ P_i} min(x_{i,d}, cap_day_i)
 score_i   = min(1, counted_i / T_i)                              (D-034)
@@ -94,11 +95,12 @@ Unchanged from CHALLENGE_RULES §9:
 | Constant | Value | Status |
 |---|---|---|
 | Completion cap | 1.00 | Approved (D-034) |
-| `m` daily multiplier | **2.0** | Proposed CD-028. Simulated as fairer, with no adversarial regression; the cost is more concentration. |
+| `m` daily multiplier | **2.0** | Approved (D-038) |
+| `h` max share of weekly par per day | **0.5** | Approved (D-038). Synthetic cost: spread 0.126 vs 0.038 at 0.75 (§13). **CD-032 proposes 0.75.** |
 | Absolute ceilings per day | steps 35,000 · sessions 4 · walk/run 30 km · cycle 120 km · swim 6 km · minutes 180 | Placeholders. Did not bind in simulation; not health limits. |
 | Par window / floor / band | 28 days · 0.8 × 90-day median · −15 %/+25 % | Placeholder. Floor 0.9 reduced sandbag win only slightly (0.344 vs 0.364). |
-| Days-par threshold share | 0.8 | Proposed CD-029 |
-| Days-par floor | 0.8 × 13-week median | Proposed CD-030 (**not simulated**) |
+| Days-par threshold share | 0.8 | Approved (D-039) |
+| Days-par floor | 0.8 × 13-week median | Provisional (D-039). Simulated: barely effective (sandbag win 0.337 vs 0.347 without) |
 | Pause limit | ⌊0.3 · D⌋ | Placeholder |
 | Ranking precision | 4 decimals of the fraction | Approved |
 
@@ -106,20 +108,20 @@ Unchanged from CHALLENGE_RULES §9:
 
 **Par Challenge, one week** (from PAR_BASELINE_PROPOSAL §5): Ana 112 % → 100 %, Mert 110 % → 100 %, Deniz 100 %, Selin 80 %. Ana, Mert and Deniz share 1st; Selin is 4th.
 
-Daily caps at the proposed **m = 2.0** versus the current 1.5:
+Daily caps: earlier m = 1.5, m = 2.0 alone, and the approved rule (m = 2.0, at most 0.5 × par per day):
 
-| Person | Par / week | `a` | Cap at m = 1.5 | Cap at m = 2.0 |
-|---|---|---|---|---|
-| Ana | 39,300 steps | 5 | 11,700 | 15,700 steps |
-| Deniz | 3 sessions | 3 | 2 | 2 sessions |
-| Mert | 23.0 km | 4 | 8.6 | 11.5 km |
-| Selin | 150 min | 3 | 75 | 100 min |
+| Person | Par / week | `a` | m = 1.5 | m = 2.0 | **Approved (D-038)** |
+|---|---|---|---|---|---|
+| Ana | 39,300 steps | 5 | 11,700 | 15,700 | **15,700 steps** |
+| Deniz | 3 sessions | 3 | 2 | 2 | **2 sessions** |
+| Mert | 23.0 km | 4 | 8.6 | 11.5 | **11.5 km** |
+| Selin | 150 min | 3 | 75 | 100 | **75 min** (the 50 % limit binds) |
 
 **Consistency with days-par (CD-029).** Selin uses minutes, par 150, a = 3, so the threshold is 0.8 × 150 / 3 = 40 min. Her history has 2, 3, 2, 3 qualifying days per week; the median is 2.5, floored to `w = 2`. In the challenge, week 1 has 3 qualifying days (2 credited) and week 2 has 2 (2 credited) → **100 %**.
 
 **Crew Goal.** 4 members, p = 3 days, D = 14 → G = 24 (AC-CREW-01).
 
-## 9. E3 120 % arm — recommendation
+## 9. E3 arms — decided (D-041: 100 % vs 110 %; 120 % dropped)
 
 The simulation (F3) shows that the 120 % cap disadvantages session-count sports (strength 0.156, Pilates 0.180 vs weekend 0.332) and roughly doubles sandbagging gain. With only 2–3 groups per arm, running it with real people would partly measure a scoring bias we already know about.
 
@@ -185,3 +187,18 @@ Levels are cosmetic thresholds on cumulative XP and unlock nothing competitive.
 5. m = 2.0 lets a full week's par count on one day for `a = 2` users.
 6. The days-par floor (CD-030) and Crew Goal were not simulated.
 7. The starter-par table understates active newcomers (F12) and needs calibrating with real distributions.
+
+## 13. Post-approval simulation (D-038 / D-039) and new proposal CD-032
+
+Synthetic model output (SCORING_SIMULATIONS §8):
+
+| Configuration | Par Challenge spread | Weekend (a = 2) win | Ties |
+|---|---|---|---|
+| m = 2.0, no per-day share limit | 0.040 | — | 0.813 |
+| **m = 2.0, h = 0.5 (approved D-038)** | **0.126** | **0.169** | 0.741 |
+| m = 2.0, h = 0.75 | 0.038 | 0.244 | 0.813 |
+
+- The 50 % limit reintroduces the weekend-warrior problem that CD-014 fixed: with 2 planned days, both sessions must reach half of par every week, and one short session can't be made up.
+- D-038's intent ("at least 2 active days are always needed") is met by **any** `h < 1`. At `h = 0.75`, a single day still counts at most ¾ of a week's par, and the fairness loss disappears in simulation.
+- **CD-032 (proposed):** `h = 0.75`. Needs a governance decision because it amends D-038.
+- The days-par floor (CD-030) is close to ineffective (F17). Most Consistency sandbagging works through the par-derived threshold, so C3 detection is the remedy for both modes.

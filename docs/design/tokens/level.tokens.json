@@ -171,16 +171,6 @@
         "$value": "#FFDAD5"
       }
     },
-    "macroFat": {
-      "light": {
-        "$type": "color",
-        "$value": "#9A6A00"
-      },
-      "dark": {
-        "$type": "color",
-        "$value": "#FFC233"
-      }
-    },
     "crew": {
       "light": {
         "violet": {
@@ -233,6 +223,32 @@
           "$type": "color",
           "$value": "#C9C9D1"
         }
+      }
+    },
+    "macro": {
+      "proteinLight": {
+        "$type": "color",
+        "$value": "#3A6EA5"
+      },
+      "proteinDark": {
+        "$type": "color",
+        "$value": "#7FB2E8"
+      },
+      "carbsLight": {
+        "$type": "color",
+        "$value": "#1F7F86"
+      },
+      "carbsDark": {
+        "$type": "color",
+        "$value": "#5CC9CF"
+      },
+      "fatLight": {
+        "$type": "color",
+        "$value": "#7A4E9E"
+      },
+      "fatDark": {
+        "$type": "color",
+        "$value": "#C9A3EA"
       }
     }
   },
@@ -351,15 +367,15 @@
       "macro": {
         "protein": {
           "$type": "color",
-          "$value": "{primitive.green.500}"
+          "$value": "{primitive.macro.proteinLight}"
         },
         "carbs": {
           "$type": "color",
-          "$value": "{primitive.blue.600}"
+          "$value": "{primitive.macro.carbsLight}"
         },
         "fat": {
           "$type": "color",
-          "$value": "{primitive.macroFat.light}"
+          "$value": "{primitive.macro.fatLight}"
         }
       },
       "crew": {
@@ -507,15 +523,15 @@
       "macro": {
         "protein": {
           "$type": "color",
-          "$value": "{primitive.green.300}"
+          "$value": "{primitive.macro.proteinDark}"
         },
         "carbs": {
           "$type": "color",
-          "$value": "{primitive.blue.300}"
+          "$value": "{primitive.macro.carbsDark}"
         },
         "fat": {
           "$type": "color",
-          "$value": "{primitive.macroFat.dark}"
+          "$value": "{primitive.macro.fatDark}"
         }
       },
       "crew": {
@@ -548,7 +564,8 @@
         "$type": "color",
         "$value": "{primitive.green.900}"
       }
-    }
+    },
+    "$description": "Macro colours are deliberately independent of brand green and par amber (D-017; governance rejected DD-023)."
   },
   "typography": {
     "latin": {
