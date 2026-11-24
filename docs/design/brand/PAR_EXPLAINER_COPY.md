@@ -75,19 +75,19 @@ The daily counting cap depends on the planned active days the user picks (R-PGR-
 
 > **How many days a week do you plan to be active?**
 > ( 2 )  ( 3 )  ( 4 )  (**5**)  ( 6 )  ( 7 )
-> With 5 active days, up to **11,700 steps a day** count in this challenge.
+> With 5 active days, up to **15,700 steps a day** count in this challenge.
 > *Pick what fits your normal week. Rest days are part of the plan.*
 
 Examples from PAR_BASELINE_PROPOSAL §5.1 `[C2]`:
 
 | Person | Par | Planned days | Daily limit shown |
 |---|---|---|---|
-| Ana | 39,300 steps/week | 5 | "up to 11,700 steps a day count" |
+| Ana | 39,300 steps/week | 5 | "up to 15,700 steps a day count" (a=7 → 11,200; a=2 → 29,400, where the 75 % limit applies) |
 | Deniz | 3 sessions/week | 3 | "up to 2 sessions a day count" |
-| Mert | 23.0 km/week | 4 | "up to 8.6 km a day count" |
-| Selin | 150 min/week | 3 | "up to 75 minutes a day count" |
+| Mert | 23.0 km/week | 4 | "up to 11.5 km a day count" |
+| Selin | 150 min/week | 3 | "up to 100 minutes a day count" |
 
-⚠️ **The limits in this table use the old multiplier 1.5.** D-038 changes it to 2.0, with a hard cap of 50 % of weekly par per day. Updated per-person values come from C's re-run; until then, treat the numbers above as layout examples only. The choice range is **2–7** days (floor a ≥ 2, CD-027 `Proposed`). Sessions are always whole numbers (CD-026): never show "0.9 sessions". Copy must not suggest picking fewer days to raise the daily limit.
+Values: C's script output for D-038 (m = 2.0) + D-042 (at most 75 % of weekly par per day); source SCORING_SPEC §8, PAR_BASELINE_PROPOSAL §5.1 `[C2]`. Copy rule: one day can never count the whole week's par, so "at least 2 active days always count" is a true statement and may be used. With a 2-session par, at most 1 session a day counts. The choice range is **2–7** days (floor a ≥ 2, CD-027 `Proposed`). Sessions are always whole numbers (CD-026): never show "0.9 sessions". Copy must not suggest picking fewer days to raise the daily limit.
 
 ### 3.4 Challenge detail: scoring line
 

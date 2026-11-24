@@ -180,7 +180,7 @@ Invitation (S-210) → *Join* → S-240 time zone (pre-filled) → S-241 metric/
 Arena → Create → S-230 choose mode (Par Challenge · Consistency Challenge · Crew Goal; each with a one-line explainer) → S-231 choose Crew → S-232 duration (14/21/28/42), start date, late join on/off → S-233 allowed activity families → S-234 review & publish. Limits (3 per user / 3 per Crew, D-033) explained at the entry point, not as an error at the end.
 
 ### 5.3 Log an activity (manual)
-Quick log → Activity → S-310: family → duration / distance / steps / sessions (fields depend on the family) → date/time (backdating limit R-ACT-3 shown as a hint) → *Save*. Feedback shows only factual effects ("Counts in 2 challenges · today's limit: 45 of 75 min").
+Quick log → Activity → S-310: family → duration / distance / steps / sessions (fields depend on the family) → date/time (backdating limit R-ACT-3 shown as a hint) → *Save*. Feedback shows only factual effects ("Counts in 2 challenges · today's limit: 45 of 100 min").
 
 ### 5.4 Pause days
 Challenge detail → *Pause days* → choose days (future or today) → confirm "Your goal for this challenge shrinks to match. No reason needed." (P4).

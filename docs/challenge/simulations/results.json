@@ -4813,6 +4813,1076 @@
    }
   }
  },
+ "R14_approved_D042": {
+  "baseline": {
+   "M0_raw_minutes": {
+    "fairness_spread": 0.991,
+    "member0_mean_score": 393.074,
+    "member0_win": 0.249,
+    "tie_rate": 0.0,
+    "top_effort_win": 0.334,
+    "win_rate_by_persona": {
+     "cyclist": 0.204,
+     "pilates": 0.015,
+     "returner": 0.0,
+     "runner": 0.221,
+     "strength": 0.268,
+     "walker": 0.991,
+     "weekend": 0.052
+    }
+   },
+   "M1_pgr_cap100": {
+    "fairness_spread": 0.04,
+    "member0_mean_score": 0.903,
+    "member0_win": 0.248,
+    "tie_rate": 0.812,
+    "top_effort_win": 0.391,
+    "win_rate_by_persona": {
+     "cyclist": 0.25,
+     "pilates": 0.246,
+     "returner": 0.228,
+     "runner": 0.26,
+     "strength": 0.251,
+     "walker": 0.268,
+     "weekend": 0.246
+    }
+   },
+   "M1b_pgr_cap120": {
+    "fairness_spread": 0.15,
+    "member0_mean_score": 0.947,
+    "member0_win": 0.246,
+    "tie_rate": 0.535,
+    "top_effort_win": 0.443,
+    "win_rate_by_persona": {
+     "cyclist": 0.299,
+     "pilates": 0.156,
+     "returner": 0.278,
+     "runner": 0.306,
+     "strength": 0.16,
+     "walker": 0.266,
+     "weekend": 0.286
+    }
+   },
+   "M1u_pct_uncapped": {
+    "fairness_spread": 0.216,
+    "member0_mean_score": 1.06,
+    "member0_win": 0.247,
+    "tie_rate": 0.009,
+    "top_effort_win": 0.491,
+    "win_rate_by_persona": {
+     "cyclist": 0.342,
+     "pilates": 0.15,
+     "returner": 0.331,
+     "runner": 0.307,
+     "strength": 0.126,
+     "walker": 0.202,
+     "weekend": 0.293
+    }
+   },
+   "M1w_cap100_weekly_cap": {
+    "fairness_spread": 0.088,
+    "member0_mean_score": 0.899,
+    "member0_win": 0.248,
+    "tie_rate": 0.77,
+    "top_effort_win": 0.4,
+    "win_rate_by_persona": {
+     "cyclist": 0.241,
+     "pilates": 0.25,
+     "returner": 0.198,
+     "runner": 0.27,
+     "strength": 0.261,
+     "walker": 0.286,
+     "weekend": 0.245
+    }
+   },
+   "M2_consistency": {
+    "fairness_spread": 0.276,
+    "member0_mean_score": 0.796,
+    "member0_win": 0.248,
+    "tie_rate": 0.477,
+    "top_effort_win": 0.438,
+    "win_rate_by_persona": {
+     "cyclist": 0.158,
+     "pilates": 0.342,
+     "returner": 0.091,
+     "runner": 0.19,
+     "strength": 0.366,
+     "walker": 0.311,
+     "weekend": 0.291
+    }
+   },
+   "M2p_consistency_par": {
+    "fairness_spread": 0.035,
+    "member0_mean_score": 0.891,
+    "member0_win": 0.249,
+    "tie_rate": 0.878,
+    "top_effort_win": 0.352,
+    "win_rate_by_persona": {
+     "cyclist": 0.247,
+     "pilates": 0.266,
+     "returner": 0.238,
+     "runner": 0.239,
+     "strength": 0.264,
+     "walker": 0.23,
+     "weekend": 0.265
+    }
+   },
+   "M3_hybrid": {
+    "fairness_spread": 0.214,
+    "member0_mean_score": 0.871,
+    "member0_win": 0.247,
+    "tie_rate": 0.455,
+    "top_effort_win": 0.448,
+    "win_rate_by_persona": {
+     "cyclist": 0.178,
+     "pilates": 0.325,
+     "returner": 0.114,
+     "runner": 0.205,
+     "strength": 0.328,
+     "walker": 0.305,
+     "weekend": 0.294
+    }
+   },
+   "M3p_hybrid_par": {
+    "fairness_spread": 0.039,
+    "member0_mean_score": 0.899,
+    "member0_win": 0.247,
+    "tie_rate": 0.748,
+    "top_effort_win": 0.404,
+    "win_rate_by_persona": {
+     "cyclist": 0.247,
+     "pilates": 0.26,
+     "returner": 0.225,
+     "runner": 0.256,
+     "strength": 0.264,
+     "walker": 0.249,
+     "weekend": 0.249
+    }
+   },
+   "M4_cap100_tb_consistency": {
+    "fairness_spread": 0.204,
+    "member0_mean_score": 9031.509,
+    "member0_win": 0.248,
+    "tie_rate": 0.456,
+    "top_effort_win": 0.448,
+    "win_rate_by_persona": {
+     "cyclist": 0.184,
+     "pilates": 0.323,
+     "returner": 0.121,
+     "runner": 0.207,
+     "strength": 0.325,
+     "walker": 0.297,
+     "weekend": 0.294
+    }
+   },
+   "M4p_cap100_tb_consistency_par": {
+    "fairness_spread": 0.039,
+    "member0_mean_score": 9031.556,
+    "member0_win": 0.247,
+    "tie_rate": 0.748,
+    "top_effort_win": 0.404,
+    "win_rate_by_persona": {
+     "cyclist": 0.247,
+     "pilates": 0.259,
+     "returner": 0.225,
+     "runner": 0.256,
+     "strength": 0.264,
+     "walker": 0.25,
+     "weekend": 0.249
+    }
+   }
+  },
+  "control": {
+   "M0_raw_minutes": {
+    "fairness_spread": 0.989,
+    "member0_mean_score": 393.107,
+    "member0_win": 0.247,
+    "tie_rate": 0.001,
+    "top_effort_win": 0.34,
+    "win_rate_by_persona": {
+     "cyclist": 0.206,
+     "pilates": 0.017,
+     "returner": 0.0,
+     "runner": 0.227,
+     "strength": 0.256,
+     "walker": 0.989,
+     "weekend": 0.046
+    }
+   },
+   "M1_pgr_cap100": {
+    "fairness_spread": 0.046,
+    "member0_mean_score": 0.901,
+    "member0_win": 0.246,
+    "tie_rate": 0.813,
+    "top_effort_win": 0.39,
+    "win_rate_by_persona": {
+     "cyclist": 0.248,
+     "pilates": 0.248,
+     "returner": 0.229,
+     "runner": 0.267,
+     "strength": 0.241,
+     "walker": 0.275,
+     "weekend": 0.241
+    }
+   },
+   "M1b_pgr_cap120": {
+    "fairness_spread": 0.165,
+    "member0_mean_score": 0.945,
+    "member0_win": 0.246,
+    "tie_rate": 0.522,
+    "top_effort_win": 0.438,
+    "win_rate_by_persona": {
+     "cyclist": 0.299,
+     "pilates": 0.158,
+     "returner": 0.28,
+     "runner": 0.315,
+     "strength": 0.15,
+     "walker": 0.267,
+     "weekend": 0.282
+    }
+   },
+   "M1u_pct_uncapped": {
+    "fairness_spread": 0.217,
+    "member0_mean_score": 1.053,
+    "member0_win": 0.244,
+    "tie_rate": 0.008,
+    "top_effort_win": 0.483,
+    "win_rate_by_persona": {
+     "cyclist": 0.34,
+     "pilates": 0.149,
+     "returner": 0.327,
+     "runner": 0.321,
+     "strength": 0.123,
+     "walker": 0.2,
+     "weekend": 0.293
+    }
+   },
+   "M1w_cap100_weekly_cap": {
+    "fairness_spread": 0.09,
+    "member0_mean_score": 0.897,
+    "member0_win": 0.244,
+    "tie_rate": 0.77,
+    "top_effort_win": 0.397,
+    "win_rate_by_persona": {
+     "cyclist": 0.241,
+     "pilates": 0.249,
+     "returner": 0.201,
+     "runner": 0.275,
+     "strength": 0.25,
+     "walker": 0.291,
+     "weekend": 0.241
+    }
+   },
+   "M2_consistency": {
+    "fairness_spread": 0.272,
+    "member0_mean_score": 0.795,
+    "member0_win": 0.248,
+    "tie_rate": 0.463,
+    "top_effort_win": 0.436,
+    "win_rate_by_persona": {
+     "cyclist": 0.163,
+     "pilates": 0.345,
+     "returner": 0.087,
+     "runner": 0.186,
+     "strength": 0.359,
+     "walker": 0.315,
+     "weekend": 0.292
+    }
+   },
+   "M2p_consistency_par": {
+    "fairness_spread": 0.039,
+    "member0_mean_score": 0.889,
+    "member0_win": 0.248,
+    "tie_rate": 0.876,
+    "top_effort_win": 0.354,
+    "win_rate_by_persona": {
+     "cyclist": 0.25,
+     "pilates": 0.265,
+     "returner": 0.238,
+     "runner": 0.235,
+     "strength": 0.259,
+     "walker": 0.232,
+     "weekend": 0.271
+    }
+   },
+   "M3_hybrid": {
+    "fairness_spread": 0.221,
+    "member0_mean_score": 0.869,
+    "member0_win": 0.247,
+    "tie_rate": 0.439,
+    "top_effort_win": 0.448,
+    "win_rate_by_persona": {
+     "cyclist": 0.18,
+     "pilates": 0.329,
+     "returner": 0.108,
+     "runner": 0.199,
+     "strength": 0.325,
+     "walker": 0.312,
+     "weekend": 0.293
+    }
+   },
+   "M3p_hybrid_par": {
+    "fairness_spread": 0.036,
+    "member0_mean_score": 0.898,
+    "member0_win": 0.245,
+    "tie_rate": 0.744,
+    "top_effort_win": 0.404,
+    "win_rate_by_persona": {
+     "cyclist": 0.247,
+     "pilates": 0.262,
+     "returner": 0.226,
+     "runner": 0.256,
+     "strength": 0.256,
+     "walker": 0.254,
+     "weekend": 0.246
+    }
+   },
+   "M4_cap100_tb_consistency": {
+    "fairness_spread": 0.211,
+    "member0_mean_score": 9011.732,
+    "member0_win": 0.247,
+    "tie_rate": 0.439,
+    "top_effort_win": 0.45,
+    "win_rate_by_persona": {
+     "cyclist": 0.187,
+     "pilates": 0.328,
+     "returner": 0.117,
+     "runner": 0.203,
+     "strength": 0.321,
+     "walker": 0.302,
+     "weekend": 0.289
+    }
+   },
+   "M4p_cap100_tb_consistency_par": {
+    "fairness_spread": 0.034,
+    "member0_mean_score": 9011.779,
+    "member0_win": 0.245,
+    "tie_rate": 0.744,
+    "top_effort_win": 0.404,
+    "win_rate_by_persona": {
+     "cyclist": 0.248,
+     "pilates": 0.261,
+     "returner": 0.227,
+     "runner": 0.257,
+     "strength": 0.255,
+     "walker": 0.255,
+     "weekend": 0.245
+    }
+   }
+  },
+  "effort_1.5": {
+   "M0_raw_minutes": {
+    "fairness_spread": 0.947,
+    "member0_mean_score": 594.48,
+    "member0_win": 0.42,
+    "tie_rate": 0.0,
+    "top_effort_win": 0.42,
+    "win_rate_by_persona": {
+     "cyclist": 0.23,
+     "pilates": 0.022,
+     "returner": 0.001,
+     "runner": 0.235,
+     "strength": 0.193,
+     "walker": 0.948,
+     "weekend": 0.102
+    }
+   },
+   "M1_pgr_cap100": {
+    "fairness_spread": 0.021,
+    "member0_mean_score": 0.997,
+    "member0_win": 0.401,
+    "tie_rate": 0.928,
+    "top_effort_win": 0.401,
+    "win_rate_by_persona": {
+     "cyclist": 0.254,
+     "pilates": 0.252,
+     "returner": 0.239,
+     "runner": 0.256,
+     "strength": 0.242,
+     "walker": 0.259,
+     "weekend": 0.247
+    }
+   },
+   "M1b_pgr_cap120": {
+    "fairness_spread": 0.146,
+    "member0_mean_score": 1.087,
+    "member0_win": 0.495,
+    "tie_rate": 0.749,
+    "top_effort_win": 0.495,
+    "win_rate_by_persona": {
+     "cyclist": 0.299,
+     "pilates": 0.174,
+     "returner": 0.281,
+     "runner": 0.292,
+     "strength": 0.153,
+     "walker": 0.262,
+     "weekend": 0.284
+    }
+   },
+   "M1u_pct_uncapped": {
+    "fairness_spread": 0.287,
+    "member0_mean_score": 1.591,
+    "member0_win": 0.676,
+    "tie_rate": 0.005,
+    "top_effort_win": 0.676,
+    "win_rate_by_persona": {
+     "cyclist": 0.345,
+     "pilates": 0.139,
+     "returner": 0.365,
+     "runner": 0.309,
+     "strength": 0.078,
+     "walker": 0.211,
+     "weekend": 0.298
+    }
+   },
+   "M1w_cap100_weekly_cap": {
+    "fairness_spread": 0.054,
+    "member0_mean_score": 0.996,
+    "member0_win": 0.42,
+    "tie_rate": 0.901,
+    "top_effort_win": 0.42,
+    "win_rate_by_persona": {
+     "cyclist": 0.25,
+     "pilates": 0.25,
+     "returner": 0.217,
+     "runner": 0.264,
+     "strength": 0.25,
+     "walker": 0.271,
+     "weekend": 0.248
+    }
+   },
+   "M2_consistency": {
+    "fairness_spread": 0.162,
+    "member0_mean_score": 0.977,
+    "member0_win": 0.51,
+    "tie_rate": 0.686,
+    "top_effort_win": 0.511,
+    "win_rate_by_persona": {
+     "cyclist": 0.195,
+     "pilates": 0.313,
+     "returner": 0.15,
+     "runner": 0.194,
+     "strength": 0.31,
+     "walker": 0.292,
+     "weekend": 0.296
+    }
+   },
+   "M2p_consistency_par": {
+    "fairness_spread": 0.022,
+    "member0_mean_score": 0.995,
+    "member0_win": 0.367,
+    "tie_rate": 0.955,
+    "top_effort_win": 0.367,
+    "win_rate_by_persona": {
+     "cyclist": 0.252,
+     "pilates": 0.26,
+     "returner": 0.246,
+     "runner": 0.24,
+     "strength": 0.253,
+     "walker": 0.238,
+     "weekend": 0.26
+    }
+   },
+   "M3_hybrid": {
+    "fairness_spread": 0.157,
+    "member0_mean_score": 0.991,
+    "member0_win": 0.517,
+    "tie_rate": 0.676,
+    "top_effort_win": 0.517,
+    "win_rate_by_persona": {
+     "cyclist": 0.199,
+     "pilates": 0.311,
+     "returner": 0.155,
+     "runner": 0.2,
+     "strength": 0.304,
+     "walker": 0.288,
+     "weekend": 0.294
+    }
+   },
+   "M3p_hybrid_par": {
+    "fairness_spread": 0.023,
+    "member0_mean_score": 0.996,
+    "member0_win": 0.427,
+    "tie_rate": 0.891,
+    "top_effort_win": 0.427,
+    "win_rate_by_persona": {
+     "cyclist": 0.255,
+     "pilates": 0.259,
+     "returner": 0.236,
+     "runner": 0.252,
+     "strength": 0.25,
+     "walker": 0.247,
+     "weekend": 0.251
+    }
+   },
+   "M4_cap100_tb_consistency": {
+    "fairness_spread": 0.155,
+    "member0_mean_score": 9971.073,
+    "member0_win": 0.518,
+    "tie_rate": 0.676,
+    "top_effort_win": 0.518,
+    "win_rate_by_persona": {
+     "cyclist": 0.2,
+     "pilates": 0.311,
+     "returner": 0.156,
+     "runner": 0.2,
+     "strength": 0.303,
+     "walker": 0.287,
+     "weekend": 0.294
+    }
+   },
+   "M4p_cap100_tb_consistency_par": {
+    "fairness_spread": 0.023,
+    "member0_mean_score": 9971.082,
+    "member0_win": 0.427,
+    "tie_rate": 0.891,
+    "top_effort_win": 0.427,
+    "win_rate_by_persona": {
+     "cyclist": 0.256,
+     "pilates": 0.259,
+     "returner": 0.236,
+     "runner": 0.253,
+     "strength": 0.249,
+     "walker": 0.247,
+     "weekend": 0.25
+    }
+   }
+  },
+  "sandbag": {
+   "M0_raw_minutes": {
+    "fairness_spread": 0.991,
+    "member0_mean_score": 395.502,
+    "member0_win": 0.254,
+    "tie_rate": 0.001,
+    "top_effort_win": 0.329,
+    "win_rate_by_persona": {
+     "cyclist": 0.206,
+     "pilates": 0.014,
+     "returner": 0.0,
+     "runner": 0.218,
+     "strength": 0.268,
+     "walker": 0.991,
+     "weekend": 0.056
+    }
+   },
+   "M1_pgr_cap100": {
+    "fairness_spread": 0.047,
+    "member0_mean_score": 0.973,
+    "member0_win": 0.367,
+    "tie_rate": 0.902,
+    "top_effort_win": 0.351,
+    "win_rate_by_persona": {
+     "cyclist": 0.247,
+     "pilates": 0.261,
+     "returner": 0.223,
+     "runner": 0.253,
+     "strength": 0.254,
+     "walker": 0.27,
+     "weekend": 0.241
+    }
+   },
+   "M1b_pgr_cap120": {
+    "fairness_spread": 0.088,
+    "member0_mean_score": 1.057,
+    "member0_win": 0.456,
+    "tie_rate": 0.715,
+    "top_effort_win": 0.383,
+    "win_rate_by_persona": {
+     "cyclist": 0.282,
+     "pilates": 0.194,
+     "returner": 0.254,
+     "runner": 0.282,
+     "strength": 0.197,
+     "walker": 0.273,
+     "weekend": 0.269
+    }
+   },
+   "M1u_pct_uncapped": {
+    "fairness_spread": 0.129,
+    "member0_mean_score": 1.431,
+    "member0_win": 0.577,
+    "tie_rate": 0.007,
+    "top_effort_win": 0.432,
+    "win_rate_by_persona": {
+     "cyclist": 0.323,
+     "pilates": 0.196,
+     "returner": 0.295,
+     "runner": 0.281,
+     "strength": 0.194,
+     "walker": 0.21,
+     "weekend": 0.253
+    }
+   },
+   "M1w_cap100_weekly_cap": {
+    "fairness_spread": 0.097,
+    "member0_mean_score": 0.966,
+    "member0_win": 0.361,
+    "tie_rate": 0.866,
+    "top_effort_win": 0.36,
+    "win_rate_by_persona": {
+     "cyclist": 0.236,
+     "pilates": 0.262,
+     "returner": 0.192,
+     "runner": 0.262,
+     "strength": 0.264,
+     "walker": 0.29,
+     "weekend": 0.245
+    }
+   },
+   "M2_consistency": {
+    "fairness_spread": 0.262,
+    "member0_mean_score": 0.855,
+    "member0_win": 0.314,
+    "tie_rate": 0.522,
+    "top_effort_win": 0.419,
+    "win_rate_by_persona": {
+     "cyclist": 0.168,
+     "pilates": 0.331,
+     "returner": 0.088,
+     "runner": 0.179,
+     "strength": 0.327,
+     "walker": 0.35,
+     "weekend": 0.305
+    }
+   },
+   "M2p_consistency_par": {
+    "fairness_spread": 0.042,
+    "member0_mean_score": 0.964,
+    "member0_win": 0.336,
+    "tie_rate": 0.937,
+    "top_effort_win": 0.326,
+    "win_rate_by_persona": {
+     "cyclist": 0.248,
+     "pilates": 0.27,
+     "returner": 0.228,
+     "runner": 0.236,
+     "strength": 0.261,
+     "walker": 0.242,
+     "weekend": 0.264
+    }
+   },
+   "M3_hybrid": {
+    "fairness_spread": 0.245,
+    "member0_mean_score": 0.937,
+    "member0_win": 0.333,
+    "tie_rate": 0.511,
+    "top_effort_win": 0.422,
+    "win_rate_by_persona": {
+     "cyclist": 0.179,
+     "pilates": 0.325,
+     "returner": 0.1,
+     "runner": 0.188,
+     "strength": 0.308,
+     "walker": 0.345,
+     "weekend": 0.305
+    }
+   },
+   "M3p_hybrid_par": {
+    "fairness_spread": 0.058,
+    "member0_mean_score": 0.97,
+    "member0_win": 0.376,
+    "tie_rate": 0.855,
+    "top_effort_win": 0.362,
+    "win_rate_by_persona": {
+     "cyclist": 0.245,
+     "pilates": 0.274,
+     "returner": 0.216,
+     "runner": 0.244,
+     "strength": 0.265,
+     "walker": 0.261,
+     "weekend": 0.245
+    }
+   },
+   "M4_cap100_tb_consistency": {
+    "fairness_spread": 0.232,
+    "member0_mean_score": 9727.621,
+    "member0_win": 0.339,
+    "tie_rate": 0.511,
+    "top_effort_win": 0.423,
+    "win_rate_by_persona": {
+     "cyclist": 0.181,
+     "pilates": 0.326,
+     "returner": 0.104,
+     "runner": 0.189,
+     "strength": 0.31,
+     "walker": 0.336,
+     "weekend": 0.303
+    }
+   },
+   "M4p_cap100_tb_consistency_par": {
+    "fairness_spread": 0.057,
+    "member0_mean_score": 9727.676,
+    "member0_win": 0.378,
+    "tie_rate": 0.856,
+    "top_effort_win": 0.362,
+    "win_rate_by_persona": {
+     "cyclist": 0.246,
+     "pilates": 0.274,
+     "returner": 0.217,
+     "runner": 0.244,
+     "strength": 0.265,
+     "walker": 0.26,
+     "weekend": 0.244
+    }
+   }
+  },
+  "sick_pause": {
+   "M0_raw_minutes": {
+    "fairness_spread": 0.924,
+    "member0_mean_score": 246.065,
+    "member0_win": 0.118,
+    "tie_rate": 0.002,
+    "top_effort_win": 0.342,
+    "win_rate_by_persona": {
+     "cyclist": 0.228,
+     "pilates": 0.032,
+     "returner": 0.0,
+     "runner": 0.235,
+     "strength": 0.273,
+     "walker": 0.924,
+     "weekend": 0.07
+    }
+   },
+   "M1_pgr_cap100": {
+    "fairness_spread": 0.062,
+    "member0_mean_score": 0.876,
+    "member0_win": 0.22,
+    "tie_rate": 0.78,
+    "top_effort_win": 0.389,
+    "win_rate_by_persona": {
+     "cyclist": 0.255,
+     "pilates": 0.274,
+     "returner": 0.237,
+     "runner": 0.255,
+     "strength": 0.228,
+     "walker": 0.282,
+     "weekend": 0.22
+    }
+   },
+   "M1b_pgr_cap120": {
+    "fairness_spread": 0.143,
+    "member0_mean_score": 0.918,
+    "member0_win": 0.227,
+    "tie_rate": 0.504,
+    "top_effort_win": 0.434,
+    "win_rate_by_persona": {
+     "cyclist": 0.304,
+     "pilates": 0.184,
+     "returner": 0.287,
+     "runner": 0.294,
+     "strength": 0.16,
+     "walker": 0.274,
+     "weekend": 0.248
+    }
+   },
+   "M1u_pct_uncapped": {
+    "fairness_spread": 0.235,
+    "member0_mean_score": 1.029,
+    "member0_win": 0.235,
+    "tie_rate": 0.005,
+    "top_effort_win": 0.472,
+    "win_rate_by_persona": {
+     "cyclist": 0.357,
+     "pilates": 0.182,
+     "returner": 0.34,
+     "runner": 0.286,
+     "strength": 0.123,
+     "walker": 0.211,
+     "weekend": 0.251
+    }
+   },
+   "M1w_cap100_weekly_cap": {
+    "fairness_spread": 0.123,
+    "member0_mean_score": 0.846,
+    "member0_win": 0.197,
+    "tie_rate": 0.719,
+    "top_effort_win": 0.395,
+    "win_rate_by_persona": {
+     "cyclist": 0.251,
+     "pilates": 0.284,
+     "returner": 0.212,
+     "runner": 0.268,
+     "strength": 0.24,
+     "walker": 0.31,
+     "weekend": 0.188
+    }
+   },
+   "M2_consistency": {
+    "fairness_spread": 0.279,
+    "member0_mean_score": 0.719,
+    "member0_win": 0.183,
+    "tie_rate": 0.437,
+    "top_effort_win": 0.421,
+    "win_rate_by_persona": {
+     "cyclist": 0.186,
+     "pilates": 0.393,
+     "returner": 0.114,
+     "runner": 0.165,
+     "strength": 0.307,
+     "walker": 0.36,
+     "weekend": 0.229
+    }
+   },
+   "M2p_consistency_par": {
+    "fairness_spread": 0.087,
+    "member0_mean_score": 0.816,
+    "member0_win": 0.211,
+    "tie_rate": 0.859,
+    "top_effort_win": 0.345,
+    "win_rate_by_persona": {
+     "cyclist": 0.264,
+     "pilates": 0.29,
+     "returner": 0.256,
+     "runner": 0.241,
+     "strength": 0.251,
+     "walker": 0.244,
+     "weekend": 0.203
+    }
+   },
+   "M3_hybrid": {
+    "fairness_spread": 0.235,
+    "member0_mean_score": 0.829,
+    "member0_win": 0.192,
+    "tie_rate": 0.409,
+    "top_effort_win": 0.433,
+    "win_rate_by_persona": {
+     "cyclist": 0.204,
+     "pilates": 0.368,
+     "returner": 0.133,
+     "runner": 0.189,
+     "strength": 0.284,
+     "walker": 0.343,
+     "weekend": 0.233
+    }
+   },
+   "M3p_hybrid_par": {
+    "fairness_spread": 0.102,
+    "member0_mean_score": 0.858,
+    "member0_win": 0.205,
+    "tie_rate": 0.705,
+    "top_effort_win": 0.394,
+    "win_rate_by_persona": {
+     "cyclist": 0.26,
+     "pilates": 0.294,
+     "returner": 0.241,
+     "runner": 0.253,
+     "strength": 0.242,
+     "walker": 0.269,
+     "weekend": 0.192
+    }
+   },
+   "M4_cap100_tb_consistency": {
+    "fairness_spread": 0.225,
+    "member0_mean_score": 8763.245,
+    "member0_win": 0.192,
+    "tie_rate": 0.41,
+    "top_effort_win": 0.435,
+    "win_rate_by_persona": {
+     "cyclist": 0.21,
+     "pilates": 0.368,
+     "returner": 0.143,
+     "runner": 0.193,
+     "strength": 0.277,
+     "walker": 0.328,
+     "weekend": 0.234
+    }
+   },
+   "M4p_cap100_tb_consistency_par": {
+    "fairness_spread": 0.097,
+    "member0_mean_score": 8763.294,
+    "member0_win": 0.207,
+    "tie_rate": 0.705,
+    "top_effort_win": 0.397,
+    "win_rate_by_persona": {
+     "cyclist": 0.261,
+     "pilates": 0.293,
+     "returner": 0.24,
+     "runner": 0.252,
+     "strength": 0.24,
+     "walker": 0.268,
+     "weekend": 0.196
+    }
+   }
+  },
+  "starter_par": {
+   "M0_raw_minutes": {
+    "fairness_spread": 0.989,
+    "member0_mean_score": 391.177,
+    "member0_win": 0.246,
+    "tie_rate": 0.0,
+    "top_effort_win": 0.335,
+    "win_rate_by_persona": {
+     "cyclist": 0.199,
+     "pilates": 0.013,
+     "returner": 0.0,
+     "runner": 0.237,
+     "strength": 0.272,
+     "walker": 0.989,
+     "weekend": 0.046
+    }
+   },
+   "M1_pgr_cap100": {
+    "fairness_spread": 0.084,
+    "member0_mean_score": 0.942,
+    "member0_win": 0.326,
+    "tie_rate": 0.872,
+    "top_effort_win": 0.364,
+    "win_rate_by_persona": {
+     "cyclist": 0.254,
+     "pilates": 0.249,
+     "returner": 0.195,
+     "runner": 0.273,
+     "strength": 0.265,
+     "walker": 0.278,
+     "weekend": 0.237
+    }
+   },
+   "M1b_pgr_cap120": {
+    "fairness_spread": 0.156,
+    "member0_mean_score": 1.013,
+    "member0_win": 0.389,
+    "tie_rate": 0.655,
+    "top_effort_win": 0.399,
+    "win_rate_by_persona": {
+     "cyclist": 0.3,
+     "pilates": 0.159,
+     "returner": 0.218,
+     "runner": 0.315,
+     "strength": 0.209,
+     "walker": 0.282,
+     "weekend": 0.268
+    }
+   },
+   "M1u_pct_uncapped": {
+    "fairness_spread": 0.201,
+    "member0_mean_score": 1.279,
+    "member0_win": 0.451,
+    "tie_rate": 0.007,
+    "top_effort_win": 0.463,
+    "win_rate_by_persona": {
+     "cyclist": 0.349,
+     "pilates": 0.151,
+     "returner": 0.236,
+     "runner": 0.352,
+     "strength": 0.155,
+     "walker": 0.238,
+     "weekend": 0.268
+    }
+   },
+   "M1w_cap100_weekly_cap": {
+    "fairness_spread": 0.126,
+    "member0_mean_score": 0.937,
+    "member0_win": 0.325,
+    "tie_rate": 0.832,
+    "top_effort_win": 0.373,
+    "win_rate_by_persona": {
+     "cyclist": 0.246,
+     "pilates": 0.248,
+     "returner": 0.171,
+     "runner": 0.279,
+     "strength": 0.273,
+     "walker": 0.297,
+     "weekend": 0.236
+    }
+   },
+   "M2_consistency": {
+    "fairness_spread": 0.273,
+    "member0_mean_score": 0.837,
+    "member0_win": 0.301,
+    "tie_rate": 0.517,
+    "top_effort_win": 0.424,
+    "win_rate_by_persona": {
+     "cyclist": 0.163,
+     "pilates": 0.329,
+     "returner": 0.081,
+     "runner": 0.189,
+     "strength": 0.346,
+     "walker": 0.354,
+     "weekend": 0.288
+    }
+   },
+   "M2p_consistency_par": {
+    "fairness_spread": 0.029,
+    "member0_mean_score": 0.911,
+    "member0_win": 0.267,
+    "tie_rate": 0.887,
+    "top_effort_win": 0.347,
+    "win_rate_by_persona": {
+     "cyclist": 0.245,
+     "pilates": 0.265,
+     "returner": 0.236,
+     "runner": 0.235,
+     "strength": 0.26,
+     "walker": 0.249,
+     "weekend": 0.26
+    }
+   },
+   "M3_hybrid": {
+    "fairness_spread": 0.253,
+    "member0_mean_score": 0.911,
+    "member0_win": 0.315,
+    "tie_rate": 0.5,
+    "top_effort_win": 0.428,
+    "win_rate_by_persona": {
+     "cyclist": 0.178,
+     "pilates": 0.318,
+     "returner": 0.093,
+     "runner": 0.202,
+     "strength": 0.323,
+     "walker": 0.346,
+     "weekend": 0.29
+    }
+   },
+   "M3p_hybrid_par": {
+    "fairness_spread": 0.069,
+    "member0_mean_score": 0.933,
+    "member0_win": 0.296,
+    "tie_rate": 0.782,
+    "top_effort_win": 0.39,
+    "win_rate_by_persona": {
+     "cyclist": 0.249,
+     "pilates": 0.27,
+     "returner": 0.201,
+     "runner": 0.252,
+     "strength": 0.264,
+     "walker": 0.27,
+     "weekend": 0.244
+    }
+   },
+   "M4_cap100_tb_consistency": {
+    "fairness_spread": 0.241,
+    "member0_mean_score": 9424.636,
+    "member0_win": 0.32,
+    "tie_rate": 0.5,
+    "top_effort_win": 0.429,
+    "win_rate_by_persona": {
+     "cyclist": 0.183,
+     "pilates": 0.318,
+     "returner": 0.097,
+     "runner": 0.206,
+     "strength": 0.322,
+     "walker": 0.338,
+     "weekend": 0.289
+    }
+   },
+   "M4p_cap100_tb_consistency_par": {
+    "fairness_spread": 0.07,
+    "member0_mean_score": 9424.672,
+    "member0_win": 0.299,
+    "tie_rate": 0.782,
+    "top_effort_win": 0.389,
+    "win_rate_by_persona": {
+     "cyclist": 0.251,
+     "pilates": 0.269,
+     "returner": 0.2,
+     "runner": 0.255,
+     "strength": 0.263,
+     "walker": 0.269,
+     "weekend": 0.243
+    }
+   }
+  }
+ },
  "R1_baseline_D14": {
   "M0_raw_minutes": {
    "fairness_spread": 0.99,

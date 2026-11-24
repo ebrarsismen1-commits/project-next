@@ -90,7 +90,8 @@ Assignment **alternates in recruitment order** (1st group → A, 2nd → B, …)
 ### 4.2 Daily scoring
 For each member and day:
 1. `day_total` = sum of valid activities in the member's unit. Valid = ≥ 10 min, submitted within 24 h, attributed to the day it **started** in the member's time zone (CHALLENGE_RULES §6). Steps are a daily total from one declared source.
-2. `daily_cap = min(2.0 × weekly_par / planned_active_days, 0.75 × weekly_par)` (R-PGR-1 as amended by D-038 and D-042: m = 2.0, and the daily cap never exceeds 75 % of weekly par). For `sessions`, use whole numbers. **The rounding rule is pending C's final values; don't run E3 until it is filled in here.**
+2. **Continuous units** (steps, km, minutes): `daily_cap = min(2.0 × weekly_par / planned_active_days, 0.75 × weekly_par)` (R-PGR-1 as amended by D-038 and D-042: m = 2.0, and the daily cap never exceeds 75 % of weekly par).
+   **Sessions** (whole sessions, CD-026 / CD-033): if par ≥ 2, `daily_cap = max(1, min(ceil(2.0 × par / a), ceil(0.75 × par), par − 1))`; if par = 1, `daily_cap = 1`. The `par − 1` term makes sure one day can never complete the whole week. Example: par 3, a = 4 → min(ceil(1.5) = 2, ceil(2.25) = 3, 2) = **2**. Source: docs/challenge/E3_SCORING_INPUT.md §4.
 3. `counted_day = min(day_total, daily_cap)`. If capped, send the private notice (§7) to members who agreed to receive one.
 4. `progress = Σ counted_day / (weekly_par × 2)`, capped at **1.0 (A)** or **1.1 (B)**.
 5. Rank by progress, with ties shared ("1, 1, 3"). Members at the cap share the spot. No time-to-finish tiebreak. Members with 0 counted are shown as "henüz aktivite yok" and not ranked.

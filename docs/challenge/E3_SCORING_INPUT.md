@@ -38,7 +38,7 @@ At kickoff, each member chooses **one unit** from `PAR_BASELINE_PROPOSAL.md` §2
 For each member and day:
 
 1. Sum valid activities in the member's unit. A valid activity follows the E3 rules: ≥ 10 min, submitted within 24 h. Steps are a daily total.
-2. **Daily cap** (R-PGR-1): `counted_day = min(day_total, 2.0 × weekly_par / planned_active_days, 0.75 × weekly_par)` (D-038 / D-042; sessions: whole numbers, at most ceil(0.75 × par)). Ask "planned active days per week" (2–7, CD-027) at kickoff.
+2. **Daily cap** (R-PGR-1): `counted_day = min(day_total, 2.0 × weekly_par / planned_active_days, 0.75 × weekly_par)` (D-038 / D-042; sessions: max(1, min(ceil(2.0 × par / a), ceil(0.75 × par), par − 1)) for par ≥ 2; par 1 → 1 — CD-033). Ask "planned active days per week" (2–7, CD-027) at kickoff.
 3. `progress = Σ counted_day / (weekly_par × 2)`, capped at **1.0 (variant A)** or **1.1 (variant B)**.
 4. Rank by progress, with ties shared (1, 1, 3). Members at the cap share the spot.
 5. Pauses: a member may say "pause today" before logging anything that day. Paused days reduce the target pro-rata (R-PAUSE-3), up to 4 days in 14.

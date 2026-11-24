@@ -29,3 +29,4 @@ Every experiment is logged **before** it starts (hypothesis + pass threshold) an
 | 2026-11-25 | "Personal Goal Race" renamed "Par Challenge" in G docs | D-037 |
 | 2026-11-25 | E3 daily cap formula updated to D-038 (m = 2.0, daily cap ≤ 50 % of weekly par; sessions ≤ ceil(par/2)) | D-038 |
 | 2026-11-25 | E3 daily cap upper limit changed from 50 % to 75 % of weekly par; session-unit rounding pending C | D-042 |
+| 2026-11-25 | E3 session-unit daily cap rule filled in from C (ceil, par − 1 term, par 1 → 1) | CD-026 / CD-033 (C), D-042 |

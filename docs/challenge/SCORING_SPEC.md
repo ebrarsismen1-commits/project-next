@@ -49,7 +49,7 @@
 
 ```
 cap_day_i = min( m · par_i / a_i , h · par_i , ceil_u )                          continuous units (D-038)
-cap_day_i = min( max(1, min(⌈m · par_i / a_i⌉, ⌈h · par_i⌉)) , ceil_u )        SESSIONS (CD-026, D-038; par 1 ⇒ 1)
+cap_day_i = min( max(1, min(⌈m · par_i / a_i⌉, ⌈h · par_i⌉, par_i − 1)) , ceil_u )   SESSIONS, par ≥ 2 (CD-026, D-038, CD-033); par 1 ⇒ 1
 T_i       = par_i · (D_i − |P_i|) / 7
 counted_i = Σ_{d ∉ P_i} min(x_{i,d}, cap_day_i)
 score_i   = min(1, counted_i / T_i)                              (D-034)

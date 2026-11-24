@@ -270,3 +270,19 @@ M1 baseline win rate by persona (approved config): walker 0.295, pilates 0.275, 
 
 **F18. The 110 % E3 arm is still less fair than 100 %.** Approved-config M1b spread is 0.227 at factor 0.5 and 0.155 at factor 0.75, versus 0.126 / 0.038 for M1. The session-sport disadvantage persists at 110 %, but smaller than at 120 %. The `unit_type` split in E3 is the right check.
 
+
+#### T9 approved configuration after D-042 (m = 2.0, h = 0.75, corrected session limit CD-033) — synthetic
+
+| Scenario | M1 spread / ties / member-0 win | M1b (110 %) spread / member-0 win | M2p spread / member-0 win |
+|---|---|---|---|
+| baseline | 0.040 / 0.812 / 0.248 | 0.150 / 0.246 | 0.035 / 0.249 |
+| control | 0.046 / 0.813 / 0.246 | 0.165 / 0.246 | 0.039 / 0.248 |
+| effort_1.5 | 0.021 / 0.928 / 0.401 | 0.146 / 0.495 | 0.022 / 0.367 |
+| sandbag | 0.047 / 0.902 / 0.367 | 0.088 / 0.456 | 0.042 / 0.336 |
+| sick_pause | 0.062 / 0.780 / 0.220 | 0.143 / 0.227 | 0.087 / 0.211 |
+| starter_par | 0.084 / 0.872 / 0.326 | 0.156 / 0.389 | 0.029 / 0.267 |
+
+M1 baseline win rate by persona: walker 0.268, pilates 0.246, runner 0.260, strength 0.251, weekend 0.246, cyclist 0.250, returner 0.228.
+
+**F19.** With D-042 the Par Challenge spread is 0.040 (N = 20,000), weekend 0.246, returner 0.228. Residual sandbag win is 0.367 vs control 0.246 (Par) and 0.336 vs 0.248 (Consistency); these are C3's first target. **Counterexample CE-8 (CD-033):** for sessions, `ceil(0.75 × 2) = 2` would let a 2-session par count on one day, so the session limit is also capped at `par − 1`.
+
