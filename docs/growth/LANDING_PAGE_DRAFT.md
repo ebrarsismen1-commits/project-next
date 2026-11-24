@@ -21,7 +21,7 @@
 - [ ] No urgency or scarcity ("only 100 spots", countdowns) (BRAND §8.2).
 - [ ] Fuel is described as private and never ranked (D-017).
 - [ ] Nothing says the product exists today. It says "we're building" / "join the waitlist".
-- [ ] "Race" is kept only if OD-14 keeps it (D-033 renames the mode "Personal Goal Challenge"; final wording by B).
+- [ ] No "race" in public copy. Speed isn't rewarded, and the mode name is "Par Challenge" (B proposal in docs/design/brand/MODE_NAMING.md, pending governance; OD-14 / D-033).
 - [ ] `{Brand}` is replaced only after trademark clearance (D-032).
 
 ## 1. E2 test design under D-031
@@ -30,8 +30,8 @@ Positioning is now decided (D-031). E2 therefore no longer compares positioning 
 
 | Variant | Headline | Source |
 |---|---|---|
-| H-A | **Level the field. Then race.** | BRAND §11 tagline 4 (recommended with Evenfield) |
-| H-B | **Your sport. Your par. Same race.** | BRAND §11 tagline 1 |
+| H-A | **Level the field. Then play.** | BRAND §11 tagline 4, de-"raced" by B (alt: "Level the field.") |
+| H-B | **Your sport. Your par. Same line.** | BRAND §11 tagline 1, de-"raced" by B |
 | H-C | **Reach your own standard. That's the win.** | PAR_EXPLAINER_COPY §3.1 alt headline |
 
 All three share the same subheadline, body and form, so that only the headline varies.
@@ -40,7 +40,7 @@ All three share the same subheadline, body and form, so that only the headline v
 
 **Hero**
 > # {H-A | H-B | H-C}
-> A walker, a lifter and a runner can share one challenge. Everyone is scored against their own par, worked out from their own recent activity, so anyone in your crew can win.
+> A walker, a lifter and a runner can share one challenge. Everyone is scored against their own par, worked out from their own recent activity, so anyone in your crew can reach the top spot.
 > **[Join the waitlist]**
 > *We're building {Brand} now. Join to hear when the private beta opens.* **[G]**
 
@@ -51,28 +51,31 @@ All three share the same subheadline, body and form, so that only the headline v
 
 **Why it's designed to be fair** **[G]**
 > - **Your par comes from what you've actually done.** It's locked when the challenge starts.
-> - **The math is visible.** Every row on the board shows how the score was worked out.
-> - **Rest is part of the plan.** Pause for illness or life, and your target shrinks to match.
+> - **The math will be visible.** Tap any row on the board to see how the score was worked out.
+> - **Rest is part of the plan.** Pause for illness or life, and your goal for that challenge shrinks to match.
+> - **Coming back from a break?** Choose a comeback par when you join. No reason needed.
 
 **Pillars** (BRAND §11)
 > **Every sport counts.** Walk, run, Pilates, lift: one board.
 > **Better with your crew.** Private challenges with people you actually know.
-> **Fuel the race.** Log food in seconds. Your food log is private and never counts in any challenge.
+> **Fuel your training.** Log food in seconds. Your food log is private and never counts in any challenge.
 
 **FAQ** **[G]**
 > **Is it free?** The core app will be free: tracking, food logging, crews and challenges. We may offer an optional Pro plan later. Nothing is decided yet.
-> **Who is it for?** Friends who train differently and want to compete without the fittest person always winning.
+> **Who is it for?** Friends who train differently and want a challenge the fittest person doesn't automatically win.
 > **What do you do with my email?** We use it only to tell you about the beta. You can unsubscribe at any time. See our privacy notice. *[link — notice requires legal approval]*
 > **Do I need a smartwatch?** No. You'll be able to log activity by hand, or connect Apple Health / Health Connect. *(D-019; confirm with Engineering before publication.)*
 
 **Footer**
 > {Brand} is in development. Features may change before launch. · Privacy notice · Contact *[address TBD]*
 
-## 3. Page copy — TR (draft translation; B decides "par" vs "kendi çıtan", PAR_EXPLAINER_COPY §6)
+## 3. Page copy — TR (draft translation)
+
+**Term (B recommendation):** keep **"par"** as the product term in Turkish, glossed once on first use as "parın (kendi çıtan)". No apostrophe ("parın", "parına"). E1 checks whether "parını" is misheard as "paranı" (your money). If it is, switch to "çıta".
 
 **Hero**
-> # {H-A: Sahayı eşitle. Sonra yarış. | H-B: Senin sporun. Senin parın. Aynı yarış. | H-C: Kendi standardına ulaş. Kazanmak bu.}
-> Yürüyen, ağırlık çalışan ve koşan üç arkadaş aynı challenge'da yarışabilir. Herkes kendi son aktivitesinden hesaplanan kendi parına göre puanlanır, yani ekibindeki herkes kazanabilir.
+> # {H-A: Sahayı eşitle. Sonra oyna. | H-B: Senin sporun. Senin parın. Aynı çizgi. | H-C: Kendi standardına ulaş. Kazanmak bu.}
+> Yürüyen, ağırlık çalışan ve koşan üç arkadaş aynı challenge'da yarışabilir. Herkes kendi son aktivitesinden hesaplanan kendi parına (kendi çıtana) göre puanlanır, yani ekibindeki herkes zirveye çıkabilir.
 > **[Bekleme listesine katıl]**
 > *{Brand}'i şu an geliştiriyoruz. Kapalı beta açıldığında haber almak için katıl.*
 
@@ -83,17 +86,18 @@ All three share the same subheadline, body and form, so that only the headline v
 
 **Neden adil olacak şekilde tasarlandı**
 > - **Parın gerçekten yaptıklarından gelir.** Challenge başladığında kilitlenir.
-> - **Hesap görünür.** Sıralamadaki her satır puanın nasıl hesaplandığını gösterir.
-> - **Dinlenmek de planın parçası.** Hastalık ya da hayat araya girerse mola ver; hedefin buna göre küçülür.
+> - **Hesap görünür olacak.** Sıralamada herhangi bir satıra dokun, puanın nasıl hesaplandığını gör.
+> - **Dinlenmek de planın parçası.** Hastalık ya da hayat araya girerse mola ver; o challenge'daki hedefin buna göre küçülür.
+> - **Aradan sonra mı dönüyorsun?** Katılırken dönüş parını seç. Neden olduğunu sormayız.
 
 **Sütunlar**
 > **Her spor sayılır.** Yürüyüş, koşu, pilates, ağırlık: tek sıralama.
 > **Ekibinle daha iyi.** Gerçekten tanıdığın insanlarla özel challenge'lar.
-> **Yarışa yakıt.** Yediklerini saniyeler içinde kaydet. Beslenme kaydın gizlidir ve hiçbir challenge'da sayılmaz.
+> **Antrenmanına yakıt.** Yediklerini saniyeler içinde kaydet. Beslenme kaydın gizlidir ve hiçbir challenge'da sayılmaz.
 
 **SSS**
 > **Ücretsiz mi?** Temel uygulama ücretsiz olacak: takip, yemek kaydı, ekipler ve challenge'lar. İleride isteğe bağlı bir Pro plan sunabiliriz; henüz hiçbir şey kesinleşmedi.
-> **Kimin için?** Farklı sporlar yapan ve en fit kişinin hep kazanmadığı bir yarış isteyen arkadaşlar için.
+> **Kimin için?** Farklı sporlar yapan ve en fit kişinin hep kazanmadığı bir challenge isteyen arkadaşlar için.
 > **E-postamla ne yapacaksınız?** Yalnızca beta hakkında haber vermek için kullanırız. İstediğin an listeden çıkabilirsin. Aydınlatma metni: *[link — hukuki onay gerekli]*
 > **Akıllı saat gerekli mi?** Hayır. Aktiviteyi elle girebilecek ya da Apple Health / Health Connect bağlayabileceksin.
 
@@ -145,7 +149,7 @@ All three share the same subheadline, body and form, so that only the headline v
 | 1 | Trademark search clears the working name (or the backup is chosen) | Founder (spend) | Any public use of `{Brand}` |
 | 2 | Privacy notice / data-collection terms for KVKK, GDPR and other D-025 regions | Founder / legal (RK-017) | Waitlist form |
 | 3 | Publication approval: hosting on a free subdomain or an approved domain | Founder (D-022) | Page live |
-| 4 | B review of [G] lines, final tagline (B2) and TR "par" term | Brand via governance | Copy final |
-| 5 | OD-14 "race" wording | B / governance | Headline H-B, body |
+| 4 | B review of [G] lines: done 2026-11-24, edits applied. Final tagline (B2) still open | Brand via governance | Copy final |
+| 5 | "Par Challenge" mode name (MODE_NAMING.md, pending governance) | B / governance | Any mention of the mode name |
 | 6 | Engineering confirms the manual-logging and Health integration claims in the FAQ | E via governance | FAQ |
 | 7 | Arabic native copy | Founder (external/spend) | AR page |

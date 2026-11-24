@@ -3,7 +3,7 @@
 - **Maintainer:** Brand & Product Design workstream
 - **Status:** `Proposed` · copy draft, not final
 - **Date:** 2026-11-24 (rev. 2, aligned with CHALLENGE_RULES §7 and PAR_BASELINE_PROPOSAL)
-- **Depends on:** OQ-008 (positioning A), OD-15 (score cap), OD-16 (system-derived par), RK-011, D-018 (mechanics to be validated), D-027 (16+)
+- **Depends on:** D-031 (positioning A), D-033 (rename; "race" removed from UI copy), D-034 (100 % cap), D-035 (system-derived par), RK-011, D-018, D-027 (16+)
 - **Rules sources:** [../../challenge/CHALLENGE_RULES.md](../../challenge/CHALLENGE_RULES.md) §7 (Personal Goal Race, P2, R-PGR-1/2) · [../../challenge/PAR_BASELINE_PROPOSAL.md](../../challenge/PAR_BASELINE_PROPOSAL.md)
 - **Related:** [BRAND_STRATEGY.md](BRAND_STRATEGY.md) §8, §11
 
@@ -23,8 +23,8 @@
 
 | Term | Definition (user-facing) |
 |---|---|
-| **Par** | Your weekly standard for a race, worked out from your own recent activity. |
-| **Par score** | How much of your par you've reached in this race, up to 100 %. |
+| **Par** | Your weekly standard for a challenge, worked out from your own recent activity. |
+| **Par score** | How much of your par you've reached in this challenge, up to 100 %. |
 | **On par** | You've reached 100 %: your own standard. |
 | **Starter par** | A starting standard you pick when we don't know your activity yet. |
 | **Comeback par** | A par based only on your last few weeks, for when you're returning from a break. |
@@ -36,8 +36,8 @@
 
 ### 3.1 Onboarding: one card
 
-> **Everyone races their own par.**
-> Your par comes from your own recent activity, so a walker, a lifter and a runner can share the same race.
+> **Everyone aims for their own par.**
+> Your par comes from your own recent activity, so a walker, a lifter and a runner can share the same challenge.
 > [How it works] [Continue]
 
 Alternative headline (to test): *"Reach your own standard. That's the win."*
@@ -46,10 +46,10 @@ Alternative headline (to test): *"Reach your own standard. That's the win."*
 
 > **How par works**
 > 1. **We work out your par.** It's based on your last 4 weeks `[C2]` of activity. New here? Pick a starter par, and we'll learn your real level as you go.
-> 2. **Workouts that match the race's rules count**, up to a daily limit. So one huge day can't decide the race.
+> 2. **Workouts that match the challenge's rules count**, up to a daily limit. So one huge day can't decide the challenge.
 > 3. **Reach 100 % of your par to share the top spot.** The board ranks how close everyone is to their own par, whatever the sport.
 >
-> **Why can't I just pick a low par?** Your par comes from what you've actually done. It's locked when the race starts and only updates between races.
+> **Why can't I just pick a low par?** Your par comes from what you've actually done. It's locked when the challenge starts and only updates between challenges.
 >
 > **Coming back from a break?** Choose *comeback* when you join, and your par will use only your recent weeks. No reason needed.
 >
@@ -59,11 +59,11 @@ Alternative headline (to test): *"Reach your own standard. That's the win."*
 
 Values from PAR_BASELINE_PROPOSAL §5 (synthetic histories, `[C2]`):
 
-> **Ana** walks. Par: 39,300 steps a week. Race week: 44,000 → **100 %**, on par.
-> **Mert** runs. Par: 23.0 km a week. Race week: 25.3 km → **100 %**, on par.
-> **Deniz** lifts. Par: 3 sessions a week. Race week: 3 → **100 %**, on par.
-> **Selin** does Pilates and walks. Par: 150 active minutes a week. Race week: 120 → **80 %**.
-> Ana, Mert and Deniz reached their own standard, so they share first place. Selin is 4th, 30 minutes short of her par. Different sports, same race.
+> **Ana** walks. Par: 39,300 steps a week. Challenge week: 44,000 → **100 %**, on par.
+> **Mert** runs. Par: 23.0 km a week. Challenge week: 25.3 km → **100 %**, on par.
+> **Deniz** lifts. Par: 3 sessions a week. Challenge week: 3 → **100 %**, on par.
+> **Selin** does Pilates and walks. Par: 150 active minutes a week. Challenge week: 120 → **80 %**.
+> Ana, Mert and Deniz reached their own standard, so they share first place. Selin is 4th, 30 minutes short of her par. Different sports, same challenge.
 
 *(Values: PAR_BASELINE_PROPOSAL §5, synthetic script output `[C2]`. This is a constructed illustration, not data on how often ties happen.)*
 
@@ -75,7 +75,7 @@ The daily counting cap depends on the planned active days the user picks (R-PGR-
 
 > **How many days a week do you plan to be active?**
 > ( 2 )  ( 3 )  ( 4 )  (**5**)  ( 6 )  ( 7 )
-> With 5 active days, up to **11,700 steps a day** count in this race.
+> With 5 active days, up to **11,700 steps a day** count in this challenge.
 > *Pick what fits your normal week. Rest days are part of the plan.*
 
 Examples from PAR_BASELINE_PROPOSAL §5.1 `[C2]`:
@@ -107,13 +107,13 @@ Behind par:
 
 The row never shows a raw percentage above 100 %. Activity over par is listed factually (e.g. "Logged: 44,000 steps") with no extra rank or praise (P2).
 
-### 3.6 In-race nudges
+### 3.6 In-challenge nudges
 
 | State | Copy |
 |---|---|
 | Behind | "{days_left} days left. {one_session} gets you to {next_pct} % of par." |
 | On par | "You're on par. That's the top spot. Rest days count too." |
-| Daily limit reached | "Today's count is full. Anything more won't count in this race, so rest up." |
+| Daily limit reached | "Today's count is full. Anything more won't count in this challenge, so rest up." |
 | Calibrating | "Still learning your par. Train the way you usually do: no need to hold back or push extra." |
 
 No nudge encourages training beyond par or beyond the daily limit.
@@ -122,14 +122,15 @@ No nudge encourages training beyond par or beyond the daily limit.
 
 | Case | Copy |
 |---|---|
-| No history yet | "We don't know your level yet. Pick a starter par: *Getting started*, *Sometimes active* or *Regularly active*. You can race on it for up to 2 races or 28 days `[C3]`." |
-| Starter par period ending | "From your next race, your par comes from your real activity." |
+| No history yet | "We don't know your level yet. Pick a starter par: *Getting started*, *Sometimes active* or *Regularly active*. You can join challenges on it for up to 2 challenges or 28 days `[C3]`." |
+| Starter par period ending | "From your next challenge, your par comes from your real activity." |
 | Comeback declared | "Comeback par set. It uses your last few weeks only. You can choose comeback once every 90 days `[C3]`." |
 | Par uses longer history (floor) | "Your par uses your longer history." *(neutral; never mention a "dip" or suspicion)* |
-| Par changed after a race | "Your par is now {new_par}, based on your last 4 weeks `[C2]`. It applies to your next race." |
-| Activity not counted | "This {activity_type} doesn't count in this race. This race counts {allowed_types}." |
-| Activity on hold | "We couldn't confirm this workout yet, so it's on hold for this race. You can edit or confirm it. [Why?]" |
-| Late join | "You joined on day {k}. Your par is scaled to your days in the race." |
+| Par changed after a challenge | "Your par is now {new_par}, based on your last 4 weeks `[C2]`. It applies to your next challenge." |
+| Activity not counted | "This {activity_type} doesn't count in this challenge. This challenge counts {allowed_types}." |
+| Activity on hold | "We couldn't confirm this workout yet, so it's on hold for this challenge. You can edit or confirm it. [Why?]" |
+| Pause days | "Feeling unwell or injured, or life got in the way? Pause days. Your goal for this challenge shrinks to match. No reason needed." *(C user-facing rule, CHALLENGE_RULES §7; R-PAUSE-3)* |
+| Late join | "You joined on day {k}. Your par is scaled to your days in the challenge." |
 
 ## 4. Variant for OD-15: bounded cap (e.g. 120 %) — **NOT current rule**
 
@@ -147,7 +148,7 @@ Brand note for the OD-15 decision: the variant makes "par" feel more competitive
 
 ## 5. Words to avoid around par
 
-"Handicap" (can read as ability-shaming), "easy mode", "cheat", "sandbagging", "suspicious", "weak", "beginner penalty", "push harder", "go beyond", any weight, body or food reference. Note OD-14: "race" can suggest speed, which is not rewarded; keep "race" in the brand only if OD-14 confirms it.
+"Handicap" (can read as ability-shaming), "easy mode", "cheat", "sandbagging", "suspicious", "weak", "beginner penalty", "push harder", "go beyond", any weight, body or food reference. Per D-033 (OD-14), "race" is not used in product UI because it suggests speed, which is not rewarded. Use "challenge". The brand-level metaphor ("The Fair Race", taglines) is a separate question; see MODE_NAMING.md §3.
 
 ## 6. Localization notes
 
@@ -161,8 +162,8 @@ Brand note for the OD-15 decision: the variant makes "par" feel more competitive
 |---|---|---|
 | `{history_window}` | 28 days | PAR_BASELINE_PROPOSAL §1 |
 | `{calibration_days}` | 14 days, ≥ 4 active days | §1 |
-| Par lock | At window start; updated only between races | §1, R-LOCK-1/2 |
-| Starter par | Yes; 3 levels; max 2 races / 28 days | §3.1 |
+| Par lock | At window start; updated only between challenges | §1, R-LOCK-1/2 |
+| Starter par | Yes; 3 levels; max 2 challenges / 28 days | §3.1 |
 | Comeback | Once per 90 days; no reason asked | §3.2 |
 | Score cap | 100 % (R-PGR-2) · bounded variant pending OD-15 | CHALLENGE_RULES §7, PAR_BASELINE_PROPOSAL §5, §8 |
 | Daily caps | R-PGR-1; per-person examples in §3.3a; sessions whole numbers, `max(1, ceil(1.5 × par / a))` (CD-026) | PAR_BASELINE_PROPOSAL §5.1 |

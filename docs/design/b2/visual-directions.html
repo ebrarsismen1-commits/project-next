@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2 Visual Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Alexandria:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --page:#ECEBE6; --pageInk:#16181C; --muted:#5A5E66; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page:#101114; --pageInk:#EDEDED; --muted:#A0A3AA; } }
+  :root[data-theme="dark"] { --page:#101114; --pageInk:#EDEDED; --muted:#A0A3AA; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--pageInk); font:15px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:32px 16px 64px; }
+  header.top h1 { font-size:28px; margin:0 0 4px; letter-spacing:-.01em; }
+  header.top p { margin:0; color:var(--muted); max-width:760px; }
+  .note { margin-top:12px; font-size:13px; color:var(--muted); }
+  section.dir { margin-top:40px; border-top:1px solid color-mix(in srgb, var(--pageInk) 18%, transparent); padding-top:24px; }
+  .dirhead { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px; }
+  .dirhead h2 { margin:0; font-size:22px; }
+  .tag { font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid currentColor; color:var(--muted); }
+  .tag.rec { color:#0F6B4F; border-color:#0F6B4F; }
+  .dirhead p { flex-basis:100%; margin:4px 0 0; color:var(--muted); max-width:780px; }
+  .swatches { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; margin:16px 0; }
+  .sw { border-radius:8px; overflow:hidden; border:1px solid color-mix(in srgb, var(--pageInk) 12%, transparent); font-size:11px; }
+  .sw i { display:block; height:44px; }
+  .sw span { display:block; padding:6px 8px; background:color-mix(in srgb, var(--page) 70%, white 30%); color:var(--pageInk); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sw span { background:#1A1B1F; } }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+  .panel { background:var(--bg); color:var(--ink); border-radius:20px; padding:18px; border:1px solid var(--line); font-family:var(--ui); min-width:0; }
+  .panel .lbl { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink2); margin-bottom:10px; }
+  .panel[dir="rtl"] .lbl { letter-spacing:0; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
+  .ctitle { font-family:var(--display); font-weight:var(--dw); font-size:24px; line-height:1.1; margin:0 0 2px; letter-spacing:var(--dls); }
+  .csub { color:var(--ink2); font-size:13px; margin:0 0 14px; }
+  .row { display:grid; grid-template-columns:22px 1fr auto; gap:4px 10px; align-items:center; padding:9px 0; border-top:1px solid var(--line); }
+  .row:first-of-type { border-top:0; }
+  .rk { font-family:var(--num); font-weight:600; color:var(--ink2); font-size:13px; }
+  .nm { font-weight:600; font-size:14px; }
+  .nm small { display:block; font-weight:400; color:var(--ink2); font-size:12px; }
+  .pct { font-family:var(--num); font-weight:700; font-size:18px; font-variant-numeric:tabular-nums; }
+  .bar { grid-column:2 / 4; position:relative; height:10px; background:color-mix(in srgb, var(--ink) 8%, transparent); border-radius:var(--barR); }
+  .bar b { position:absolute; inset-block:0; inset-inline-start:0; border-radius:var(--barR); background:var(--pri); }
+  .bar.behind b { background:var(--ink2); }
+  .bar::after { content:""; position:absolute; inset-block:-4px; inset-inline-end:0; width:3px; background:var(--acc); border-radius:2px; }
+  .state { font-size:12px; color:var(--ink2); }
+  .state.on { color:var(--ink); font-weight:600; }
+  .btn { display:inline-block; margin-top:14px; background:var(--pri); color:var(--onpri); padding:11px 16px; border-radius:var(--btnR); font-weight:600; font-size:14px; min-height:44px; }
+  .macros { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+  .mac { border:1px solid var(--line); border-radius:var(--radius); padding:10px; background:var(--surface); }
+  .mac i { display:block; width:18px; height:4px; border-radius:2px; margin-bottom:6px; }
+  .mac b { font-family:var(--num); font-size:18px; display:block; }
+  .mac span { font-size:12px; color:var(--ink2); }
+  .type { margin-top:16px; }
+  .type .big { font-weight:var(--dw); font-size:44px; line-height:1; letter-spacing:var(--dls); }
+  .type .tr, .type .ar { margin-top:8px; }
+  .type .ar { font-family:var(--ar); font-size:20px; line-height:1.7; }
+  .meta { font-size:12px; color:var(--muted); margin-top:6px; }
+  .panel[dir="rtl"] { font-family:var(--ar); line-height:1.7; }
+  .panel[dir="rtl"] .ctitle { font-family:var(--arDisplay); letter-spacing:0; }
+  .panel[dir="rtl"] .pct, .panel[dir="rtl"] .rk, .panel[dir="rtl"] .mac b { font-family:var(--ar); }
+  .icons { display:flex; gap:14px; margin-top:12px; color:var(--ink); }
+  .icons svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:var(--stroke); stroke-linecap:var(--cap); stroke-linejoin:round; }
+  footer { margin-top:48px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>B2 visual directions: name-independent exploration</h1>
+    <p>Three directions for the approved positioning (D-031, "The Fair Race"). There is no logo, wordmark, app icon or product name in this board (D-032). The example values come from the Challenge Engine's synthetic worked example under the 100 % cap (D-034).</p>
+    <p class="note">Status: Proposed. Fonts are free SIL OFL families loaded from Google Fonts; nothing has been purchased. The Arabic strings are a rendering test only, not final copy. Native copywriting is needed. "Par Challenge" is the proposed new name for the Personal Goal Race (D-033 rename, pending).</p>
+  </header>
+  <div id="dirs"></div>
+  <footer>Spec and measured contrast ratios: ../VISUAL_IDENTITY.md · Rules: ../../challenge/CHALLENGE_RULES.md §7 · Values are [C2] placeholders.</footer>
+</div>
+<script>
+const D = [
+ { id:"lanes", name:"Direction 1 — LANES", line:"Own lane. Same line.",
+   desc:"Athletics lanes: everyone runs in their own lane toward one shared finish line at 100 % of par.",
+   fonts:{ ui:"'Readex Pro', sans-serif", display:"'Barlow Condensed', sans-serif", num:"'Barlow Condensed', sans-serif", ar:"'Readex Pro', sans-serif", arDisplay:"'Readex Pro', sans-serif", dw:700, dls:"0" },
+   shape:{ radius:"10px", barR:"2px", btnR:"8px", stroke:"2", cap:"round" },
+   light:{ bg:"#F6F4EF", surface:"#FFFFFF", ink:"#0E1320", ink2:"#4A5163", pri:"#2B4CFF", onpri:"#FFFFFF", acc:"#E8432F", line:"#D9D5CC", m:["#2B4CFF","#008C8C","#B26B00"] },
+   dark:{ bg:"#0B0F19", surface:"#151B29", ink:"#F2F0EA", ink2:"#A6ADBF", pri:"#7088FF", onpri:"#0B0F19", acc:"#FF7A66", line:"#2A3245", m:["#7088FF","#2CCFCF","#F0A53A"] } },
+ { id:"level", name:"Direction 2 — LEVEL", line:"The line everyone can reach.", rec:true,
+   desc:"A spirit level or horizon: every card fills to the same amber par line, whatever the sport or unit.",
+   fonts:{ ui:"'IBM Plex Sans', sans-serif", display:"'IBM Plex Sans', sans-serif", num:"'IBM Plex Mono', monospace", ar:"'IBM Plex Sans Arabic', sans-serif", arDisplay:"'IBM Plex Sans Arabic', sans-serif", dw:700, dls:"-0.02em" },
+   shape:{ radius:"6px", barR:"0px", btnR:"4px", stroke:"1.75", cap:"square" },
+   light:{ bg:"#F3F1EA", surface:"#FFFFFF", ink:"#0F1A16", ink2:"#4B5A54", pri:"#0F6B4F", onpri:"#FFFFFF", acc:"#A87400", line:"#D6D9D2", m:["#0F6B4F","#3A6EA5","#9A6A00"] },
+   dark:{ bg:"#0A1310", surface:"#12201B", ink:"#EEF2EE", ink2:"#9DB0A8", pri:"#3FCF98", onpri:"#0A1310", acc:"#FFC233", line:"#24352E", m:["#3FCF98","#7FB2E8","#FFC233"] } },
+ { id:"kit", name:"Direction 3 — KIT", line:"Your crew wears its colours.",
+   desc:"Team kit: crew colours, jersey-number numerals, bold blocks. The most social and loud.",
+   fonts:{ ui:"'Alexandria', sans-serif", display:"'Alexandria', sans-serif", num:"'Alexandria', sans-serif", ar:"'Alexandria', sans-serif", arDisplay:"'Alexandria', sans-serif", dw:900, dls:"-0.01em" },
+   shape:{ radius:"16px", barR:"99px", btnR:"99px", stroke:"2.25", cap:"round" },
+   light:{ bg:"#FAFAF7", surface:"#FFFFFF", ink:"#111111", ink2:"#55555C", pri:"#5B3DF5", onpri:"#FFFFFF", acc:"#FFD23F", line:"#E2E2DC", m:["#5B3DF5","#00957E","#E8436F"] },
+   dark:{ bg:"#0C0C0E", surface:"#18181C", ink:"#F5F5F5", ink2:"#A3A3A8", pri:"#8C77FF", onpri:"#0C0C0E", acc:"#FFD23F", line:"#2C2C33", m:["#8C77FF","#2FD6B8","#FF7096"] } }
+];
+const people = [
+ { rk:"1", n:"Ana", s:"Walking · par 39,300 steps/wk", p:100 },
+ { rk:"1", n:"Mert", s:"Running · par 23.0 km/wk", p:100 },
+ { rk:"1", n:"Deniz", s:"Strength · par 3 sessions/wk", p:100 },
+ { rk:"4", n:"Selin", s:"Pilates + walks · par 150 min/wk", p:80 } ];
+const peopleAr = [
+ { rk:"١", n:"آنا", s:"مشي · المعيار ٣٩٬٣٠٠ خطوة/أسبوع", p:100, pt:"١٠٠٪" },
+ { rk:"١", n:"ميرت", s:"جري · المعيار ٢٣٫٠ كم/أسبوع", p:100, pt:"١٠٠٪" },
+ { rk:"١", n:"دنيز", s:"قوة · المعيار ٣ جلسات/أسبوع", p:100, pt:"١٠٠٪" },
+ { rk:"٤", n:"سلين", s:"بيلاتس ومشي · المعيار ١٥٠ دقيقة/أسبوع", p:80, pt:"٨٠٪" } ];
+const icons = `
+ <svg viewBox="0 0 24 24" role="img" aria-label="activity"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+ <svg viewBox="0 0 24 24" role="img" aria-label="crew"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 5-4s4 1 5 4M11 19c1-3 3-4 5-4s4 1 5 4"/></svg>
+ <svg viewBox="0 0 24 24" role="img" aria-label="par line"><path d="M3 15h18"/><path d="M6 15V9M10 15V6M14 15V10M18 15V8"/></svg>
+ <svg viewBox="0 0 24 24" role="img" aria-label="fuel"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-2 2-2 6 0 8v10"/></svg>
+ <svg viewBox="0 0 24 24" role="img" aria-label="back, mirrors in RTL"><path d="M15 5l-7 7 7 7"/></svg>`;
+function vars(d, m){ const t=d[m], f=d.fonts, s=d.shape;
+  return `--bg:${t.bg};--surface:${t.surface};--ink:${t.ink};--ink2:${t.ink2};--pri:${t.pri};--onpri:${t.onpri};--acc:${t.acc};--line:${t.line};--ui:${f.ui};--display:${f.display};--num:${f.num};--ar:${f.ar};--arDisplay:${f.arDisplay};--dw:${f.dw};--dls:${f.dls};--radius:${s.radius};--barR:${s.barR};--btnR:${s.btnR};--stroke:${s.stroke};--cap:${s.cap};`; }
+function rows(list, ar){ return list.map(x=>`
+  <div class="row"><span class="rk">${x.rk}</span>
+   <span class="nm">${x.n}<small>${x.s}</small></span>
+   <span class="pct">${ar ? x.pt : x.p+" %"}</span>
+   <span class="bar ${x.p<100?'behind':''}" aria-hidden="true"><b style="width:${x.p}%"></b></span>
+   <span class="state ${x.p>=100?'on':''}" style="grid-column:2/4">${ar ? (x.p>=100?'على المعيار':'٣٠ دقيقة قبل المعيار') : (x.p>=100?'On par · shares the top spot':'30 min short of par')}</span>
+  </div>`).join(""); }
+function panel(d, m){ const t=d[m];
+  return `<div class="panel" style="${vars(d,m)}">
+   <div class="lbl">${m==="light"?"Light":"Dark"} · Par Challenge leaderboard</div>
+   <div class="card">
+     <p class="ctitle">Par Challenge</p><p class="csub">14 days · everyone aims for 100 % of their own par</p>
+     ${rows(people,false)}
+     <span class="btn">Log activity</span>
+   </div>
+   <div class="lbl" style="margin-top:16px">Fuel · today (private, no targets shown)</div>
+   <div class="macros">
+     <div class="mac"><i style="background:${t.m[0]}"></i><b>96 g</b><span>Protein</span></div>
+     <div class="mac"><i style="background:${t.m[1]}"></i><b>210 g</b><span>Carbs</span></div>
+     <div class="mac"><i style="background:${t.m[2]}"></i><b>64 g</b><span>Fat</span></div>
+   </div>
+   <div class="icons">${icons}</div>
+  </div>`; }
+function panelAr(d){ return `<div class="panel" dir="rtl" lang="ar" style="${vars(d,'light')}">
+   <div class="lbl">RTL · عربي (نص تجريبي للعرض فقط)</div>
+   <div class="card">
+     <p class="ctitle">تحدي المعيار</p><p class="csub">١٤ يومًا · الجميع يهدف إلى ١٠٠٪ من معياره الخاص</p>
+     ${rows(peopleAr,true)}
+     <span class="btn">سجّل نشاطًا</span>
+   </div>
+   <div class="icons">${icons.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7')}</div>
+  </div>`; }
+function swatches(d){ const l=d.light, k=d.dark;
+  const items=[["Background",l.bg],["Surface",l.surface],["Ink",l.ink],["Ink 2",l.ink2],["Primary",l.pri],["Accent",l.acc],["Line",l.line],["Dark bg",k.bg],["Dark surface",k.surface],["Dark primary",k.pri],["Dark accent",k.acc]];
+  return `<div class="swatches">${items.map(([n,h])=>`<div class="sw"><i style="background:${h}"></i><span>${n}<br>${h}</span></div>`).join("")}</div>`; }
+document.getElementById("dirs").innerHTML = D.map(d=>`
+ <section class="dir" id="${d.id}">
+  <div class="dirhead"><h2>${d.name}</h2><span class="tag ${d.rec?'rec':''}">${d.rec?'Recommended':'Option'}</span><strong>“${d.line}”</strong><p>${d.desc}</p></div>
+  ${swatches(d)}
+  <div class="grid">${panel(d,"light")}${panel(d,"dark")}${panelAr(d)}</div>
+  <div class="type">
+    <div class="big" style="font-family:${d.fonts.display}">100 % of par · 39,300</div>
+    <div class="tr" style="font-family:${d.fonts.ui}">TR: Herkes kendi parına ulaşmaya çalışır. İstanbul, Işık, Iğdır, ş ğ ü ç ö: büyük İ ve küçük ı korunur.</div>
+    <div class="ar" dir="rtl" lang="ar" style="font-family:${d.fonts.ar}">الجميع يسعى إلى ١٠٠٪ من معياره الخاص — رياضات مختلفة، خط واحد.</div>
+    <div class="meta">Display: ${d.fonts.display.split(',')[0]} · UI: ${d.fonts.ui.split(',')[0]} · Arabic: ${d.fonts.ar.split(',')[0]} · Icon stroke ${d.shape.stroke}px</div>
+  </div>
+ </section>`).join("");
+</script>
+</body>
+</html>
