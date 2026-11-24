@@ -56,6 +56,7 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | CD-031 | XP ledger: append-only with reversal entries; per-day XP, not per volume; 0 XP for placement; daily cap 50; nutrition XP 5/day personal only | R-XP-1..6, D-017 | Volume-based XP; rank XP | **Approved (D-040)** | SCORING_SPEC §10 |
 | CD-032 | Daily cap share limit h = 0.75 of weekly par instead of 0.5 (amends D-038) | Synthetic: h = 0.5 → spread 0.126 (weekend win 0.169); h = 0.75 → 0.038 (0.244); any h < 1 already forces ≥ 2 active days | h = 0.5 (D-038); no limit | **Approved (D-042)** | SCORING_SPEC §13 |
 | CD-033 | Session daily cap also ≤ par − 1 for par ≥ 2 | Counterexample: h = 0.75, par 2 → ceil(1.5) = 2 = whole week on one day (breaks D-038 intent) | ceil(h × par) only | Proposed (implements D-038/D-042 intent) | R-PGR-1, SCORING_SPEC §4 |
+| CD-034 | Sandbagging policy S-1..S-6: D1 dip detector (ratio < 0.7) restores par to the 13-week median unless comeback; comeback once/90 days with visible marker; no placement rewards; Consistency recompute on flag (to simulate) | Synthetic: Par sandbag win 0.365 → 0.328; false comeback 0.384 not fixable by par levels | Comeback floor 0.6 (no effect); unranked comeback | Proposed | ANTI_CHEAT.md §5 |
 
 ## Open decisions (Founder, via governance)
 
