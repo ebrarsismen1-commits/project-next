@@ -141,7 +141,12 @@ def daily_cap(p: Person, P: Params) -> float:
     if PERSONAS[p.persona]["kind"] == "count":
         c = math.ceil(c)  # CD-026: whole sessions
         if P.half_cap:
-            c = min(c, math.ceil(p.par * P.half_factor))  # D-038 for count units (par 1 -> 1: unavoidable)
+            # D-038/D-042 for count units: ceil(h x par), but never the whole par when par >= 2
+            # (counterexample: h = 0.75, par 2 -> ceil(1.5) = 2 = whole week on one day). par 1 -> 1 is unavoidable.
+            lim = math.ceil(p.par * P.half_factor)
+            if p.par >= 2:
+                lim = min(lim, int(p.par) - 1)
+            c = min(c, lim)
         c = max(1, c)
     elif P.half_cap:
         c = min(c, P.half_factor * p.par)  # D-038
@@ -383,6 +388,16 @@ def main(quick=False):
         "control": run_crews(rng, apc, NS, special={}),
         "sandbag": run_crews(rng, apc, NS, special=dict(hist_scale_last28=0.5)),
         "sick_pause": run_crews(rng, apc, NS, special=dict(sick=(4, 9), pause=True)),
+    }
+    # R14: approved configuration after D-042 (h = 0.75) with the corrected count-unit limit.
+    ap42 = Params(**{**ap.__dict__, "half_factor": 0.75})
+    res["R14_approved_D042"] = {
+        "baseline": run_crews(rng, ap42, N),
+        "control": run_crews(rng, ap42, NS, special={}),
+        "sandbag": run_crews(rng, ap42, NS, special=dict(hist_scale_last28=0.5)),
+        "effort_1.5": run_crews(rng, ap42, NS, special=dict(effort=1.5)),
+        "sick_pause": run_crews(rng, ap42, NS, special=dict(sick=(4, 9), pause=True)),
+        "starter_par": run_crews(rng, ap42, NS, special=dict(starter=True)),
     }
     return res
 
