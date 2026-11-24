@@ -287,7 +287,7 @@ Each participant gets a system-derived weekly **par** in their own unit (D-035).
 
 - **R-PGR-1 (daily counting cap).** On each challenge day the counted contribution is at most
   `cap_day_i = min( m × T_i × 7 / (D_i × a_i), ceiling_metric )`
-  with `m = 1.5` `[C2]` and absolute ceilings `[C2]` (placeholders: 180 active min, 4 sessions, 35,000 steps, 30 km walk/run, 120 km cycle, 6 km swim).
+  with `m = 1.5` `[C2]` (**C2 proposes 2.0, CD-028**) and absolute ceilings `[C2]` (placeholders: 180 active min, 4 sessions, 35,000 steps, 30 km walk/run, 120 km cycle, 6 km swim).
   - *Why `a_i`:* counterexample found while drafting. With a cap based on `T_i / D` alone, a "weekend warrior" doing 2 × 75 min per week toward a 150 min/week goal would be capped at ~32 min/day (`1.5 × 150/7`) and could **never** reach 100 %. Scaling by planned active days fixes this (CD-014). Residual risk: a participant may declare `a_i = 1` to raise their own cap. That only increases how much one day can count, never beyond the ceiling, and C2 will quantify it.
   - **Count units** (`SESSIONS`): `cap_day = max(1, ceil(m × T_i × 7 / (D_i × a_i)))` whole sessions, because a fractional session cap cannot be explained and can drop below one session (counterexample in `PAR_BASELINE_PROPOSAL.md` §5.1, CD-026).
   - User-facing cap values are rounded down to display precision, and the join screen shows the resulting daily cap next to the `a_i` choice.
@@ -367,6 +367,8 @@ Each participant gets a system-derived weekly **par** in their own unit (D-035).
 Each participant defines what an **active day** means for them (a qualifying-day rule) and how many active days per week they aim for (1–6). The score is how reliably they hit that weekly number. Extra days don't count, so rest days are never a disadvantage.
 
 ### 8.2 Inputs
+
+> **C2 proposal CD-029/030 (pending approval):** `qualifying_rule.threshold` and `weekly_target_days` become system-derived ("days-par", `SCORING_SPEC.md` §5). Simulation showed user-chosen values are structurally biased toward daily step totals.
 
 | Input | Validation (placeholders `[C2]`) |
 |---|---|

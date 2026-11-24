@@ -17,6 +17,7 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | `rules-1.0.1-draft` | 2026-11-24 | Aligned with D-017, D-018 and D-019: R-XP-6 added, OD-05 closed, §0.1 updated |
 | `rules-1.1.0-draft` | 2026-11-24 | D-027 16+ with §5.5 defaults for 16–17; D-025 region notes; OD-06 and OD-07 closed |
 | `rules-1.1.0` | 2026-11-24 | **Approved** (D-033). OD-15 → D-034 (100 % cap), OD-16 → D-035 (system-derived par; R-JOIN-1/2 rewritten) |
+| `scoring-1.0.0-draft` | 2026-11-25 | C2: SCORING_SPEC + SCORING_SIMULATIONS (synthetic); CD-028…CD-031 proposed |
 
 ## Decisions
 
@@ -49,6 +50,10 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | CD-025 | E3 scores par-based PGR with A/B cap variants (100 % vs 120 %), adults only | RK-019; tests H1–H3 and OD-15 | Keep minutes × RPE | Proposed (Growth adoption pending) | E3_SCORING_INPUT.md |
 | CD-026 | Count-unit daily cap = max(1, ceil(1.5 × par / a)) whole sessions; user-facing caps rounded down and shown at join | Counterexample: continuous cap gave 0.9 sessions/day | Fractional session counting | Proposed `[C2]` | R-PGR-1 |
 | CD-027 | Planned active days `a_i` limited to 2–7 (no a=1) | a=1 lets a whole week's par count on one day (P2). The score ceiling is identical for all a; a only sets concentration. a=2 keeps the weekend-warrior case (CD-014) working | Floor a ≥ 3+ (breaks CD-014); no floor | Proposed `[C2]` (absolute ceilings to be calibrated in C2) | V-PGR-4 |
+| CD-028 | Daily cap multiplier m = 2.0 (was 1.5) | Synthetic: Par Challenge spread 0.083 → 0.045, returner win 0.189 → 0.228, no adversarial regression (SCORING_SIMULATIONS F7) | m = 1.25 / 1.5; weekly cap M1w (no gain, F8) | Proposed | SCORING_SPEC §4, §7 |
+| CD-029 | Consistency Challenge: weekly days `w_i` and threshold are system-derived ("days-par", threshold 0.8 × par / a) instead of user-chosen; supersedes §8.2 inputs | Synthetic: spread 0.419 (user-chosen) → 0.047 (F6); consistent with D-035 | Keep user choice; hybrid models (no gain) | Proposed (changes approved C1 rules; needs approval) | SCORING_SPEC §5 |
+| CD-030 | Days-par floor: w ≥ ⌊0.8 × 13-week median⌋; at most 1 day down per challenge unless comeback | Synthetic: days-par from a dipped history gives win 0.347 vs 0.253 (F14) | No floor | Proposed (**floor itself not simulated**) | SCORING_SPEC §5 |
+| CD-031 | XP ledger: append-only with reversal entries; per-day XP, not per volume; 0 XP for placement; daily cap 50; nutrition XP 5/day personal only | R-XP-1..6, D-017 | Volume-based XP; rank XP | Proposed `[C2]` | SCORING_SPEC §10 |
 
 ## Open decisions (Founder, via governance)
 
