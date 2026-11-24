@@ -48,7 +48,7 @@ Can mixed-sport friend groups run a 14-day **Personal Goal Race on a weekly par*
 
 **Groups:** 4–6 existing friend groups, 3–8 people each, with **≥ 2 different primary activities** per group. Groups are recruited via interviewees (E1 Q22) who invite their own friends. We never contact friends directly.
 
-**Mode (cycle 1):** Personal Goal Race on weekly par, 14 days = 2 race weeks (E3_SCORING_INPUT §2). As an optional secondary view, a Crew Goal number (CHALLENGE_RULES §9 rules) may be shown in the daily post without changing the race. Use it only in groups where the organiser agrees, and log which groups saw it.
+**Mode (cycle 1):** Personal Goal Race on weekly par, 14 days = 2 race weeks (E3_SCORING_INPUT §2). No Crew Goal view in cycle 1: shown in only some groups it would be confounded with the A/B variant and with the fairness answers (C, 2026-11-24).
 
 **Variants (OD-15):** whole groups, not individuals.
 - **A:** progress capped at 100 %, co-winners.
@@ -110,9 +110,9 @@ Calories (burned or eaten), macros, weight, BMI, body fat, pace, speed, heart-ra
 
 ## 5. Scoring sheet (Google Sheets)
 
-**Groups tab:** `group_id, recruitment_order, variant (A/B), crew_goal_view (Y/N), rules_version, kickoff_date, day1_date, ptz`
+**Groups tab:** `group_id, recruitment_order, variant (A/B), rules_version, kickoff_date, day1_date, ptz`
 
-**Members tab:** `group_id, member_id (pseudonymous), primary_activity, unit, weekly_par, par_source (history / starter / comeback), starter_level, planned_active_days, consent_private_notices (Y/N), v_rpe_opt_in (Y/N)`
+**Members tab:** `group_id, member_id (pseudonymous), primary_activity, unit, weekly_par, par_source (history / starter / comeback), usual_sessions_per_week (stated number at kickoff), starter_level, planned_active_days, consent_private_notices (Y/N), v_rpe_opt_in (Y/N)`
 
 **Daily tab:** `group_id, member_id, date, challenge_day, day_total, daily_cap, counted_day, paused (Y/N), evidence (screenshot / self-report), cap_notice_sent (Y/N), progress, rank, dispute_flag, notes`
 
@@ -142,7 +142,7 @@ Columns dropped from the earlier draft: `intensity` and `activity_points`, which
 > Beslenme, kilo vb. hiçbir şey paylaşmıyoruz. İstediğin an çıkabilirsin. Kendi temponda kal.
 > Başlamak için 2 dakikalık form: [link]
 
-**Kickoff form:** nickname · 18+ confirmation · primary activity · unit (pre-suggested from activity) · "Son 4 haftanın haftalık toplamlarını gösteren bir ekran görüntüsü gönderebilir misin? (isteğe bağlı)" · usual sessions per week (0–1 / 2–3 / 4+) · comeback (Y/N, no reason) · planned active days per week (1–7) · evidence method · private-notice consent · V-RPE intensity opt-in · consent tick (E1 §3 text, after legal review).
+**Kickoff form:** nickname · 18+ confirmation · primary activity · unit (pre-suggested from activity) · "Son 4 haftanın haftalık toplamlarını gösteren bir ekran görüntüsü gönderebilir misin? (isteğe bağlı)" · usual sessions per week (exact number, 0–14; mapped to a starter level only if no history) · comeback (Y/N, no reason) · planned active days per week (1–7) · evidence method · private-notice consent · V-RPE intensity opt-in · consent tick (E1 §3 text, after legal review).
 
 **Par post (day 0)**
 > 🎯 Parlar kilitlendi (14 gün değişmez):
@@ -155,7 +155,6 @@ Columns dropped from the earlier draft: `intensity` and `activity_points`, which
 > 1. Mert — %48
 > 3. Can — %41
 > – Zeynep — henüz aktivite yok
-> *[Optional Crew view: "Ekip toplamı: parların %44'ü"]*
 > Kurallar ya da puan hakkında soru/itiraz varsa yaz, kayda alıyorum.
 
 **Private cap notice (only when it occurs)**
@@ -182,6 +181,7 @@ Questions 1–5 come from the earlier draft. Q6 and Q7 are C's new items (E3_SCO
 
 **Analysis:**
 - Q1 overall, **by primary sport, by variant and by par source** (history vs starter).
+- Starter-par check (C): for starter-par members, compare `usual_sessions_per_week` with the starter par. Members at the top of a band get an easier par, so test whether "stated > starter par" goes with higher progress or more fairness complaints. This is early evidence for the starter-par sandbagging limit (PAR_BASELINE_PROPOSAL §3.1).
 - Q6/Q7 against the C-H2/C-H3 thresholds, plus cap share per group. If the cap share is very high in variant A, ties dominate, which feeds OD-04/OD-15.
 - All results are reported as qualitative signals (sample caveat, §1).
 
