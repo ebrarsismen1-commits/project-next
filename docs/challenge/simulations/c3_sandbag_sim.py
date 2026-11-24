@@ -44,11 +44,15 @@ def apply_policy(p, policy, claim):
         par = base
     elif policy == "current_floor_0.8":
         par = max(base, 0.8 * m90)
-    elif policy in ("D1_restore_on_flag", "D1_restore_comeback_floor_0.6"):
+    elif policy in ("D1_restore_on_flag", "D1_restore_comeback_floor_0.6", "D1_restore_plus_consistency_13w"):
         par = max(base, (1.0 if flagged else 0.8) * m90)
     else:
         raise ValueError(policy)
     p.par = max(S.rnd(par, S.UNIT_PREC[unit]), S.UNIT_PREC[unit])
+    if policy == "D1_restore_plus_consistency_13w" and flagged and not claim:
+        thr = S.cons_threshold(p, AP)
+        q13 = [sum(1 for x in p.hist[-91:][7 * k: 7 * k + 7] if x >= thr) for k in range(13)]
+        p.w_override = max(1, min(6, math.floor(statistics.median(q13))))
     return flagged
 
 
@@ -81,11 +85,11 @@ def main():
     rng = random.Random(20261125)
     n = 8000
     out = {"meta": dict(seed=20261125, n=n, dip_ratio=DIP_RATIO, note="synthetic; behaviours assumed")}
-    for policy in ("current_floor_0.8", "D1_restore_on_flag", "D1_restore_comeback_floor_0.6"):
+    for policy in ("current_floor_0.8", "D1_restore_on_flag", "D1_restore_comeback_floor_0.6", "D1_restore_plus_consistency_13w"):
         out[policy] = {beh: run(policy, beh, n, rng) for beh in BEHAVIOURS}
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "c3_results.json")
     json.dump(out, open(path, "w"), indent=1)
-    for policy in ("current_floor_0.8", "D1_restore_on_flag", "D1_restore_comeback_floor_0.6"):
+    for policy in ("current_floor_0.8", "D1_restore_on_flag", "D1_restore_comeback_floor_0.6", "D1_restore_plus_consistency_13w"):
         print(f"\n{policy}")
         print("| member-0 behaviour | flagged (D1) | Par win | Consistency win |")
         print("|---|---|---|---|")

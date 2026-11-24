@@ -168,6 +168,8 @@ def cons_threshold(p: Person, P: Params) -> float:
 
 def days_par(p: Person, P: Params) -> int:
     """Weekly qualifying-day target derived from the participant's own history (median of 4 weeks, floored)."""
+    if getattr(p, "w_override", None) is not None:  # C3 S-4: recompute from 13-week history on a D1 flag
+        return p.w_override
     thr = cons_threshold(p, P)
     h = p.hist[-28:]
     weeks = [sum(1 for x in h[7 * k: 7 * k + 7] if x >= thr) for k in range(4)]
