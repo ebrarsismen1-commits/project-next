@@ -1,7 +1,7 @@
 # Visual Identity — B2 Directions (name-independent)
 
 - **Maintainer:** Brand & Product Design workstream
-- **Status:** `Proposed` · three directions for selection; nothing is final
+- **Status:** **LEVEL selected (D-036)**, with KIT colours as a secondary system for Crews only. Tokens: [DESIGN_TOKENS.md](DESIGN_TOKENS.md). LANES and KIT are kept for the record.
 - **Date:** 2026-11-24
 - **Scope rule (D-032):** name-independent work only. **No logo, wordmark, app icon, domain, store listing or public use of the name** until trademark clearance. Every sample uses neutral placeholder text.
 - **Fonts:** exploration uses free, open-licence (SIL OFL) Google Fonts only. Nothing is bought (font licences are spend). Before production, Engineering confirms the licence terms for app embedding.

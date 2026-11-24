@@ -11,7 +11,7 @@
 2. Explains itself next to the other two modes: **Consistency Challenge** and **Crew Goal**.
 3. Uses the approved in-app vocabulary ("par") where that makes it clearer.
 4. Short enough for a card title in EN, TR and AR at large Dynamic Type sizes.
-5. Works under both name candidates (Evenfield / OnPar) and under both OD-15 arms (100 % or 120 % cap).
+5. Works under both name candidates (Evenfield / OnPar) and under both E3 arms (100 % or 110 % cap, D-041).
 
 ## 2. Options
 

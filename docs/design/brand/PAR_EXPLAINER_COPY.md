@@ -87,7 +87,7 @@ Examples from PAR_BASELINE_PROPOSAL §5.1 `[C2]`:
 | Mert | 23.0 km/week | 4 | "up to 8.6 km a day count" |
 | Selin | 150 min/week | 3 | "up to 75 minutes a day count" |
 
-The choice range is **2–7** days (floor a ≥ 2, CD-027 `Proposed`). Sessions are always whole numbers (CD-026): never show "0.9 sessions". Copy must not suggest picking fewer days to raise the daily limit.
+⚠️ **The limits in this table use the old multiplier 1.5.** D-038 changes it to 2.0, with a hard cap of 50 % of weekly par per day. Updated per-person values come from C's re-run; until then, treat the numbers above as layout examples only. The choice range is **2–7** days (floor a ≥ 2, CD-027 `Proposed`). Sessions are always whole numbers (CD-026): never show "0.9 sessions". Copy must not suggest picking fewer days to raise the daily limit.
 
 ### 3.4 Challenge detail: scoring line
 
@@ -132,16 +132,16 @@ No nudge encourages training beyond par or beyond the daily limit.
 | Pause days | "Feeling unwell or injured, or life got in the way? Pause days. Your goal for this challenge shrinks to match. No reason needed." *(C user-facing rule, CHALLENGE_RULES §7; R-PAUSE-3)* |
 | Late join | "You joined on day {k}. Your par is scaled to your days in the challenge." |
 
-## 4. Variant for OD-15: bounded cap (e.g. 120 %) — **NOT current rule**
+## 4. Variant for the E3 B arm: 110 % cap (D-041) — **NOT current rule**
 
 > ⚠️ **Variant copy only.** Use only if the Founder picks a bounded cap under OD-15, or inside the E3 A/B test arm that tests it. Never ship it next to the primary copy.
 
 | Surface | Variant copy |
 |---|---|
-| §3.2 step 3 | "**Highest par score wins**, up to 120 % `[C2]`. 112 % beats 110 %, whatever the sport." |
-| §3.3 example | Ana 112 % (1st) · Mert 110 % (2nd) · Deniz 100 % (3rd) · Selin 80 % (4th) |
+| §3.2 step 3 | "**Highest par score wins**, up to 110 %. 108 % beats 104 %, whatever the sport." |
+| §3.3 example | Ana 110 % (capped from 112 %) and Mert 110 % share 1st · Deniz 100 % (3rd) · Selin 80 % (4th) |
 | §3.5 row | "**Ana · 112 % of par** · above par" |
-| §3.6 above par | "{score} % of par. Above par counts up to 120 % `[C2]`." |
+| §3.6 above par | "{score} % of par. Above par counts up to 110 %." |
 | Definition | **Above par:** you went past your own standard; it counts up to the cap. |
 
 Brand note for the OD-15 decision: the variant makes "par" feel more competitive and gives clearer winners. It also rewards up to 20 % extra volume, which conflicts with P2. The copy in the variant deliberately avoids hype words ("crushing it", "setting the pace").

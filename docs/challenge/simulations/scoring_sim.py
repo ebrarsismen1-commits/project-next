@@ -69,6 +69,8 @@ class Params:
     effort_sigma: float = 0.12   # lognormal sigma of challenge effort
     week_sd: float = 0.08        # week-to-week variation
     cons_thr_share: float = 0.5  # qualifying threshold = share of par per planned active day
+    half_cap: bool = False       # D-038: daily cap never above 50 % of weekly par
+    days_floor: bool = False     # CD-030: days-par floor 0.8 x 13-week median
     m_w: float = 2.0             # M1w: looser per-day multiplier ...
     week_cap: float = 1.25       # ... combined with a per-week counted cap (x par_week)
 
@@ -135,7 +137,12 @@ def starter_par(p: Person) -> float:
 def daily_cap(p: Person, P: Params) -> float:
     c = P.m * p.par / p.a
     if PERSONAS[p.persona]["kind"] == "count":
-        c = max(1, math.ceil(c))  # CD-026
+        c = math.ceil(c)  # CD-026: whole sessions
+        if P.half_cap:
+            c = min(c, math.ceil(p.par / 2))  # D-038 for count units (par 1 -> 1: unavoidable)
+        c = max(1, c)
+    elif P.half_cap:
+        c = min(c, 0.5 * p.par)  # D-038
     return min(c, CEILING[unit_key(p.persona)])
 
 
@@ -157,7 +164,12 @@ def days_par(p: Person, P: Params) -> int:
     thr = cons_threshold(p, P)
     h = p.hist[-28:]
     weeks = [sum(1 for x in h[7 * k: 7 * k + 7] if x >= thr) for k in range(4)]
-    return max(1, min(6, math.floor(statistics.median(weeks))))
+    w = math.floor(statistics.median(weeks))
+    if P.days_floor:  # CD-030
+        h13 = p.hist[-91:]
+        w13 = [sum(1 for x in h13[7 * k: 7 * k + 7] if x >= thr) for k in range(13)]
+        w = max(w, math.floor(0.8 * statistics.median(w13)))
+    return max(1, min(6, w))
 
 
 def completion_weekly(p: Person, P: Params) -> float:
@@ -338,6 +350,25 @@ def main(quick=False):
         sens[f"floor_factor={f}"] = run_crews(rng, Params(floor_factor=f), NS // 2,
                                               special=dict(hist_scale_last28=0.5))
     res["R7_sensitivity"] = sens
+
+    # R11: approved configuration (D-038 m=2.0 + half-par cap; D-039 days-par thr 0.8 + floor; D-041 110 % arm).
+    ap = Params(m=2.0, half_cap=True, cons_thr_share=0.8, days_floor=True, cap120=1.1)
+    ap_nofloor = Params(m=2.0, half_cap=True, cons_thr_share=0.8, days_floor=False, cap120=1.1)
+    ap_nohalf = Params(m=2.0, half_cap=False, cons_thr_share=0.8, days_floor=True, cap120=1.1)
+    res["R11_approved"] = {
+        "baseline": run_crews(rng, ap, N),
+        "baseline_without_half_cap": run_crews(rng, ap_nohalf, NS),
+        "D7": run_crews(rng, Params(**{**ap.__dict__, "D": 7}), NS),
+        "D28": run_crews(rng, Params(**{**ap.__dict__, "D": 28}), NS),
+        "control": run_crews(rng, ap, NS, special={}),
+        "sandbag": run_crews(rng, ap, NS, special=dict(hist_scale_last28=0.5)),
+        "sandbag_without_days_floor": run_crews(rng, ap_nofloor, NS, special=dict(hist_scale_last28=0.5)),
+        "effort_1.1": run_crews(rng, ap, NS, special=dict(effort=1.1)),
+        "effort_1.5": run_crews(rng, ap, NS, special=dict(effort=1.5)),
+        "sick_pause": run_crews(rng, ap, NS, special=dict(sick=(4, 9), pause=True)),
+        "starter_par": run_crews(rng, ap, NS, special=dict(starter=True)),
+        "late_join_3days": run_crews(rng, ap, NS, special=dict(late_days=3)),
+    }
     return res
 
 
