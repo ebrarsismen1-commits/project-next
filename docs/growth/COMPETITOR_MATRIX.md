@@ -114,5 +114,6 @@ Standard plan = the monthly/annual pair listed twice under the plain product nam
 - Stridekick <https://apps.apple.com/us/app/stridekick-2-0/id1484402218>
 - StepBet <https://www.moneycrashers.com/stepbet-review/> · <https://waybetter.app/how-betting-works>
 - Ladder <https://apps.apple.com/us/app/-/id1502936453>
+- Regional App Store listings read 2026-11-24: `https://apps.apple.com/{de,gb,us,br,sa,ae}/app/id<ID>` for Strava 426826309, MFP 341232718, YAZIO 946099227, Hevy 1458862350
 - Turkish App Store listings read 2026-11-24: `https://apps.apple.com/tr/app/id<ID>` for MFP 341232718, YAZIO 946099227, Strava 426826309, Hevy 1458862350, Lifie 1526363832, Diyetkolik 558076089, Stridekick 1484402218, Ladder 1502936453
 - Spotify TR <https://www.dunya.com/sektorler/bilim-ve-teknoloji/spotify-aboneliklerine-zam-geldi-haberi-842318> · <https://www.cnbce.com/sirket-haberleri/spotify-turkiyeye-zam-geldi-ogrencilere-de-kotu-haber-iste-yeni-abonelik-fiyatlari-h38526>

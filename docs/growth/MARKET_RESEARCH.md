@@ -1,6 +1,7 @@
 # PROJECT NEXT — G1 Market Validation Report
 
-**Status:** Draft for Founder approval · **Date:** 2026-11-24 · **Phase:** G1 only (no prelaunch work started)
+**Status:** Proposed (Phase 1 deliverable 6) · **Date:** 2026-11-24, re-based on D-021 / D-025 / D-027 the same day · **Phase:** G1 validation (no prelaunch work started)
+**Decisions applied:** D-021 pricing hypotheses (TR ₺79.90 / 99.90 / 129.90 monthly; ₺149–199 superseded) · D-022 conditional validation limits · D-025 target regions (TR, Europe, Americas, Arab countries) · D-027 minimum user age 16+. **No price in this document is Approved.**
 **Companion docs:** [COMPETITOR_MATRIX.md](COMPETITOR_MATRIX.md) · [VALIDATION_PLAN.md](VALIDATION_PLAN.md) · [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md)
 
 **Evidence labels:** **[V]** verified primary source · **[S]** secondary source · **[E]** estimate · **[H]** hypothesis. **No customer interviews have been run yet.** Every statement about what users want is either a cited secondary finding or a hypothesis.
@@ -9,12 +10,12 @@
 
 ## 0. Executive summary
 
-1. **The market is real, crowded and price-anchored low in Turkey.** Strava's standard plan on the Turkish App Store is ₺129.99/month or ₺799.99/year (≈₺67/month). Hevy is ₺29.99/month or ₺159.99/year, and MyFitnessPal is around ₺134.99/month [V, App Store TR, 2026-11-24]. **₺199/month would be above every mass-market competitor we checked, and ₺149 above Strava's monthly price.** We cannot recommend ₺199 on current evidence.
+1. **The market is real, crowded and price-anchored low in Turkey.** Strava's standard plan on the Turkish App Store is ₺129.99/month or ₺799.99/year (≈₺67/month). Hevy is ₺29.99/month or ₺159.99/year, and MyFitnessPal is around ₺134.99/month [V, App Store TR, 2026-11-24]. ₺199/month would have been above every mass-market competitor we checked. That band is now superseded by D-021: the Turkey test set is **₺79.90 / ₺99.90 / ₺129.90 per month**, all hypotheses. The same discounting pattern shows up in the other target regions (COMPETITOR_MATRIX §2c), so prices must be set per region, not as one global USD price.
 2. **Social competition has real behavioural evidence behind it, but not for our exact product.** In a randomised trial (STEP UP, JAMA Intern Med 2019, n=602), gamification with *competition* raised physical activity the most of three social designs, and the effect held during follow-up [V]. The participants were overweight adults on step goals, not young multi-sport users, so the evidence supports the mechanism but not the market.
 3. **Freemium converts poorly, so the free base must be large.** RevenueCat's 2026 benchmark reports median Day-35 trial-to-paid of 10.7% for hard paywalls versus 2.1% for freemium [S, vendor report]. Health & Fitness D30 retention is commonly reported at 3–8% [S, vendor benchmarks]. **With our very generous free tier, a 2–4% payer rate is a realistic planning assumption, not a pessimistic one.**
 4. **The nutrition table stakes rose in 2025.** MyFitnessPal acquired Cal AI, a photo-logging app reported at $30–40M annual revenue [S]. Young users will compare our manual logging with AI photo logging. That is a scope and cost risk, not a reason to change scope now.
 5. **Our biggest untested risk is cross-sport scoring fairness.** It is the differentiator, and no competitor has solved it. If users don't perceive the scoring as fair, the ARENA module, and with it the growth loop, fails.
-6. **Recommendation:** run the five low-cost experiments and 15–20 interviews in VALIDATION_PLAN.md before any prelaunch spend. Estimated cash cost is ≤ ₺5,000 (incentives + a domain). Nothing will be published or sent without your approval.
+6. **Recommendation:** run the low-cost experiments and 15–20 interviews in VALIDATION_PLAN.md before any prelaunch spend. ₺5,000 is a planning cap, not spending authority: each paid item needs its own Founder approval (D-022). No domain, ads, publication or external contact without approval.
 
 ---
 
@@ -93,8 +94,11 @@
 - **Why they matter:** they're the invitation conversion target and determine whether the loop compounds.
 - **Risk:** highest churn; sensitive to unfair or elitist leaderboards.
 
-### P4 — International English-speaking user (later phase)
-- Out of scope for G1 interviews; revisit only after Turkish validation (see §7).
+### P4 — International user (Europe, Americas, Arab countries; in scope from launch per D-025)
+- 18–30, same behavioural profile as P1–P3 but outside Turkey. Likely already on Strava/MFP/Hevy at local prices (COMPETITOR_MATRIX §2c).
+- **Hypothesised difference:** stronger incumbent habits; English-first in Europe and the Americas; Arabic (RTL) in Arab countries.
+- **G1 coverage:** a small remote interview quota (VALIDATION_PLAN §1.2), mainly to check whether P1–P3 pains travel. These interviews are not enough to size any region.
+- **Age:** the product minimum is 16+ (D-027), but interviews and E3 recruit **18+ only** until consent rules for 16–17-year-olds are cleared per region (RK-022).
 
 ---
 
@@ -134,18 +138,21 @@
 | A5 | Personal tracking creates daily utility | **Partially supported, weak for retention** | Logging is a daily habit for nutrition-app users, yet category D30 retention is 3–8% [S]. |
 | A6 | Social challenges create invitations (viral loop) | **Untested** | Stridekick's model (organiser invites friends) exists, but its scale is small (6 TR ratings). No k-factor data public. |
 | A7 | Free core + Pro analytics will monetise | **Weakly contradicted at our price points** | Freemium median trial→paid 2.1% vs 10.7% hard paywall [S]. Health & Fitness first-renewal retention 30.3%, lowest of categories (Adapty) [S]. |
-| A8 | ₺99–199/month is an acceptable Pro price in Turkey | **Contradicted for ₺149–199; ₺99 untested** | Strava ₺129.99/mo, MFP ~₺134.99/mo, Hevy ₺29.99/mo, Spotify Student ₺60 [V/S]. |
+| A8 | ~~₺99–199/month~~ → D-021: ₺79.90 / 99.90 / 129.90/month is an acceptable Pro price in Turkey | **₺149–199 contradicted and superseded; D-021 set untested** | Strava ₺129.99/mo, MFP ~₺134.99/mo, Hevy ₺29.99/mo, Spotify Student ₺60 [V/S]. ₺129.90 equals Strava's monthly price, so it is the stress point of the set. |
 | A9 | Monthly plans are the main revenue unit | **Contradicted** | In Health & Fitness, annual plans dominate (60.6% of subscriptions, Adapty 2026) [S]. Cheap annual plans retain far better than monthly ones (RevenueCat 2025) [S]. |
 | A10 | Istanbul is the right beachhead | **Untested, plausible** | Density, universities, visible run-club scene [S anecdotal]. |
 | A11 | Turkish food data is a real gap in global apps | **Weak signal only** | One YAZIO review [S, n=1]; local apps exist and compete on this. |
-| A12 | International English-speaking expansion is viable later | **Untested; hard** | Competing head-on with Strava/MFP in their home markets. |
+| A12 | ~~International expansion later~~ → D-025: a global launch (TR, Europe, Americas, Arab countries) is viable | **Untested; hard** | Competing head-on with Strava/MFP in their home markets at local prices (§2c). Adds GDPR, US state health-privacy, Gulf data-protection and Arabic RTL requirements. |
+| A13 | Price sensitivity is similar across regions (one price ladder, converted) | **Contradicted by competitor behaviour** | Strava, MFP and Hevy all discount strongly by storefront (COMPETITOR_MATRIX §2c) [V]. |
 
 ---
 
 ## 8. Pricing implications (input to the WTP research plan — no final price recommended)
 
 - **Benchmarks per month (TR):** Hevy ≈ ₺13 (annual) to ₺30 · YAZIO ≈ ₺30–35 (annual) · Diyetkolik ≈ ₺42 (annual) to ₺90 · Strava ≈ ₺67 (annual) to ₺130 · MFP ≈ ₺135 monthly.
-- **Working hypothesis for research, not a decision:** test an annual-first offer in the ₺499–899/year range (≈ ₺42–75/month equivalent) with a monthly anchor of ₺79–129. Keep **₺99/month** as the upper monthly test point and **drop ₺199** from tests unless E4 shows surprising willingness to pay.
+- **Monthly test set (D-021, hypotheses):** ₺79.90 / ₺99.90 / ₺129.90. ₺149–199 is superseded.
+- **Annual and regional options** are to be evaluated (D-021). The proposed test bands are in VALIDATION_PLAN §2.1. They are research inputs only, and the final price stays a Founder decision (OQ-006).
+- Annual plans dominate the category (A9), so every monthly test point is paired with an annual equivalent.
 - **Crew-level pricing** is worth testing (Stridekick's "organiser pays" model). One Pro user unlocking advanced Crew management for 8 friends may convert better than individual analytics.
 - Fees, VAT and digital service tax are modelled in G4. Store commissions are 15% under the small business / first-year subscription programmes and 30% standard (verify in G4).
 
@@ -153,15 +160,15 @@
 
 ## 9. Phase G1 recommendation & decision request
 
-**Proceed to validation fieldwork (VALIDATION_PLAN.md) before any G2 prelaunch work.** Specifically:
-1. Approve the interview plan (15–20 interviews; recruitment copy below needs your approval before it is sent anywhere).
-2. Approve experiments E0–E5 and the ≤ ₺5,000 budget cap.
-3. Confirm or adjust the four proto-personas.
-4. Decide whether ₺199/month stays in the price test set (we recommend removing it).
+**Proceed to validation fieldwork (VALIDATION_PLAN.md) before any G2 prelaunch work.** Status after D-021/D-022:
+1. Interview programme approved conditionally (D-022). Recruitment messages, incentives and consent use still need separate Founder approval and legal review (RK-017).
+2. Experiments approved as a plan. ₺5,000 is a planning cap only, and each paid item needs its own approval.
+3. Proto-personas, including the international P4 (D-025), remain to be confirmed by interviews.
+4. ~~₺199 in the test set~~: resolved by D-021.
 
 **Kill / pivot signals we commit to in advance:**
 - Fewer than 30% of interviewed P1s report a "different sports, can't compete fairly" problem unprompted → reposition away from A (cross-sport).
-- Fewer than 25% of E3 (Crew paper prototype) groups complete a two-week challenge → the challenge loop is not strong enough as designed.
+- Fewer than 25% of E3 (concierge Crew test using CHALLENGE_RULES modes) groups complete a two-week challenge → revise the mechanism first; core scope changes only with Founder approval (D-018).
 - Fewer than 3% of landing-page visitors from target channels join the waitlist under any positioning variant → the message isn't landing.
 
 ## Sources

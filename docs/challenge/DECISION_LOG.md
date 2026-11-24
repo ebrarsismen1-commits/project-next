@@ -15,6 +15,7 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 |---|---|---|
 | `rules-1.0.0-draft` | 2026-11-24 | Initial C1 specification: `CHALLENGE_RULES.md`, `STATE_MACHINE.md`, `COMPETITIVE_ANALYSIS.md` |
 | `rules-1.0.1-draft` | 2026-11-24 | Aligned with D-017, D-018 and D-019: R-XP-6 added, OD-05 closed, §0.1 updated |
+| `rules-1.1.0-draft` | 2026-11-24 | D-027 16+ with §5.5 defaults for 16–17; D-025 region notes; OD-06 and OD-07 closed |
 
 ## Decisions
 
@@ -30,7 +31,7 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | CD-008 | Metric and target are visible to all participants | Transparency is the main social anti-sandbagging tool in v1 | Hidden targets | Proposed | R-MET-3 |
 | CD-009 | Ties are shared (standard competition ranking 1,1,3); no time-to-finish tiebreak | Time tiebreaks reward cramming | First-to-100 % wins | Proposed (OD-04 open) | R-PGR-5/6 |
 | CD-010 | Template-only challenge creation in v1 | Every live configuration is validated in advance | Free-form custom challenges | Proposed | R-TPL-2 |
-| CD-011 | Minimum challenge age 18+ in v1 | Minors + competition + nutrition app = elevated risk | 13+/16+ | Proposed (OD-06 open) | §5.2 |
+| CD-011 | Minimum challenge age 18+ in v1 | Minors + competition + nutrition app = elevated risk | 13+/16+ | **Superseded by CD-023** (D-027) | §5.2 |
 | CD-012 | `ACTIVE_MINUTES` = workout session durations only, not device exercise minutes | Avoids double counting | Device exercise-minute aggregates | Proposed | §4.1 |
 | CD-013 | Activities crossing midnight count entirely on their start day | Simple, deterministic | Pro-rata split | Proposed | R-TIME-5 |
 | CD-014 | PGR daily counting cap scales with declared planned active days per week | Counterexample: a fixed `T/D` cap made 2×75 min/week toward 150 min impossible to complete | Cap on `T/D` only; no cap | Proposed (constants in C2) | R-PGR-1 |
@@ -42,6 +43,9 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | CD-020 | One activity counts in every eligible concurrent challenge | Simplicity; no penalty for joining several | Activity "spent" in one challenge | Proposed | R-ACT-2 |
 | CD-021 | Nutrition XP never shown in challenge views or leaderboards and never affects challenge results (R-XP-6) | Implements D-017 | Show nutrition badges on Crew boards | Proposed | R-XP-6 |
 | CD-022 | `DEVICE:*` source rules active in v1; device data not fraud-proof | Implements D-019 | Manual-only v1 | Proposed | §0.1, R-ACT-1 |
+| CD-023 | Minimum age 16+ (D-027); 16–17 get stricter defaults R-MIN-1..8: invite-only, sharing locked off, lower counted bounds, no nutrition XP, protected disputes, quieter notifications, age band only | RK-022 mitigation | Same rules for all 16+ users | Proposed | §5.5 |
+| CD-024 | Par proposal: weekly unit per activity family; median of 4 weeks; 90-day floor 0.8; change band −15 %/+25 % (count units: max 1 down); starter par table; comeback par; neutral anomaly handling | RK-011; Brand placeholders | User-typed targets only; daily par | Proposed (C2 placeholders; OD-15, OD-16) | PAR_BASELINE_PROPOSAL.md |
+| CD-025 | E3 scores par-based PGR with A/B cap variants (100 % vs 120 %), adults only | RK-019; tests H1–H3 and OD-15 | Keep minutes × RPE | Proposed (Growth adoption pending) | E3_SCORING_INPUT.md |
 
 ## Open decisions (Founder, via governance)
 

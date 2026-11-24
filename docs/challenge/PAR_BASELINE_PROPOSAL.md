@@ -1,0 +1,150 @@
+# Par / Baseline Parameter Proposal
+
+| Field | Value |
+|---|---|
+| Document | `docs/challenge/PAR_BASELINE_PROPOSAL.md` |
+| Phase | 1. Input to Brand copy and to E3. **Not** the C2 calibration. |
+| Status | **Proposed.** Every number is a **C2 placeholder** until C2 calibration, which starts after OQ-010 approval. |
+| Date | 2026-11-24 |
+| Consumers | Brand `docs/design/brand/PAR_EXPLAINER_COPY.md` §6 placeholders; Growth E3; RK-011 |
+| Related | `CHALLENGE_RULES.md` §7 (PGR), R-LOCK-2, R-PGR-1, §15.1 |
+
+> **What "par" is in rules terms.** Par is a participant's weekly baseline in one unit, computed by the system from their own history. In a Personal Goal Race, `T_i = par_week × D_i / 7`. Par is **not** typed in by the user. This differs from C1 R-JOIN-2; see §8, OD-16.
+
+---
+
+## 1. Parameters (answers to Brand §6)
+
+| Placeholder | Proposed value `[C2]` | Reason |
+|---|---|---|
+| `{history_window}` | **28 days** (4 full weeks) | Covers weekly routines (weekday/weekend) and stays close to current fitness. |
+| `{calibration_days}` | **14 days**, with at least **4 days of recorded activity** in them | Two full weeks. With fewer than 4 active days, the median is mostly zeros. |
+| Long-history window for the floor | **90 days** (when available) | Detects a deliberate pre-race dip (§4). |
+| Par lock | At the participant's window start; **immutable during the race** | R-LOCK-1/2. |
+| Par update | Recomputed only **between** races, at the next join | Matches Brand copy "applies to your next race". |
+| Starter par | **Yes**, for users without a calibrated par (§3.1) | New users can join immediately (inclusion). |
+| Anomaly handling | Neutral, rule-based floors and holds; never accusatory (§4) | RK-011; Brand §4 "words to avoid". |
+
+## 2. Unit per activity family
+
+Each participant uses one unit per race (R-MET-1). The default comes from their dominant activity in the history window, and they may switch to another allowed unit **before** lock.
+
+| Activity family | Default par unit | Allowed alternatives | Note |
+|---|---|---|---|
+| Walking | steps / week | km / week, active minutes / week | Steps come from a device (D-019) or manual daily totals. |
+| Running | km / week | active minutes / week | |
+| Cycling | km / week | active minutes / week | Indoor rides without distance → minutes. |
+| Swimming | km / week | active minutes / week | |
+| Strength, Pilates, yoga, classes | **sessions / week** (≥ 10 min) | active minutes / week | Minutes undervalue short, heavy sessions with long rests. |
+| Team sports, mixed, other | active minutes / week | sessions / week | |
+
+Every family uses a **weekly** unit, not a daily one: training runs in weekly cycles, and a daily par would penalise rest days.
+
+## 3. How par is computed (deterministic)
+
+```
+weekly_totals_28 = totals for the 4 complete PTZ weeks before join, in the chosen unit
+                   (paused / comeback-declared days excluded; affected weeks pro-rated)
+base             = median(weekly_totals_28)                 # mean of the middle two of 4 values
+floor            = 0.80 × median(weekly_totals_90)          # only if ≥ 8 weeks of history exist
+par_raw          = max(base, floor)                         # anti-dip (RK-011)
+if a previous par exists and no comeback is declared:
+    continuous units: par_raw = clamp(par_raw, prev × 0.85, prev × 1.25)
+    count units (sessions): lower bound = prev − max(1, floor(0.15 × prev)), upper = prev × 1.25
+par              = round_half_up(par_raw, unit precision)   # steps 100, km 0.1, minutes 1, sessions 1
+par              = clamp(par, hard bounds of CHALLENGE_RULES §7.2 expressed per week)
+```
+
+- **Median, not mean.** One extreme week (a marathon, a sick week) barely moves par.
+- **Rise limit +25 %.** One great month doesn't make the next race feel impossible.
+- **Drop limit −15 %.** Two lazy weeks don't produce an easy par.
+- **Counterexample found while drafting.** For integer units, `round(4 × 0.85) = round(3.4) = 3` falls *below* the −15 % band, and rounding up would forbid any drop at all. Hence the explicit count-unit rule "at most max(1, 15 %) units down".
+
+### 3.1 Starter par (no calibrated history)
+
+At join, the user picks a self-described level. These values are **placeholders for product calibration, not activity recommendations**.
+
+| Unit | "Getting started" | "Sometimes active" | "Regularly active" |
+|---|---|---|---|
+| steps / week | 28,000 | 42,000 | 56,000 |
+| sessions / week | 1 | 2 | 3 |
+| active minutes / week | 60 | 120 | 180 |
+| km / week walk–run | 5 | 10 | 20 |
+| km / week cycle | 15 | 30 | 60 |
+| km / week swim | 0.5 | 1.5 | 3 |
+
+- A starter par shows a neutral "starter par" marker on the board (transparency, CD-008).
+- A user can race on a starter par for at most **2** races or **28** days, whichever comes first `[C3]`. After that, par comes from history. If there is still not enough history, the user keeps a starter par but must choose at least "Sometimes active" `[C3]`. This sandbagging limit is to be revisited with H4 data.
+- Activity logged during starter-par races counts as calibration data.
+- For 16–17-year-olds, starter-par values are also clamped by R-MIN-3.
+
+### 3.2 Comeback par (injury, illness, pregnancy, fasting month, life)
+
+At join, a user may declare a **comeback**. The floor and the drop limit are then skipped: par = `base` from the last 28 days, or a starter-par level if there is too little data.
+- Limit: once per 90 days `[C3]`.
+- A neutral "comeback" marker is shown; Brand owns the wording.
+- No reason is asked for or stored (P6).
+
+The floor and the drop limit must never punish a genuine break. This covers Brand's "Returners" persona and fasting months in D-025 regions.
+
+## 4. Anomaly handling (C1 placeholders; trust model in C3)
+
+| Signal | Detection `[C3]` | Action (neutral) | User-facing |
+|---|---|---|---|
+| A1 Pre-race dip | `base < 0.6 × median(90-day weeks)` | Floor applies automatically (§3) | "Your par uses your longer history." |
+| A2 Par far below own record | `par < 0.5 ×` best 4-week median in the last 180 days | Floor and band apply; logged for C3 review | Same as A1 |
+| A3 Starter-par overperformance | Actual > 1.8 × starter par in ≥ 2 weeks | Running race unchanged (lock); next par from data; repeated pattern → C3 review | "Your next race uses your real activity." |
+| A4 In-race implausible activity | C3 plausibility rules (duration, speed, overlaps, duplicates, RK-013/014) | Activity **on hold** for this race until confirmed or edited | Brand copy §3.7 "on hold" |
+| A5 New-account starter-par cycling | Device/identity signals (C3, privacy-preserving) | C3 | — |
+
+Anomaly handling only ever changes **par inputs** or puts an **activity on hold**. It never changes a locked par mid-race, never labels a person publicly, and never blocks participation.
+
+## 5. Worked example
+
+The values below are the actual output of a deterministic script run on synthetic histories.
+
+| Person | Unit | Last 4 weeks | Par | Race week | Raw % of par |
+|---|---|---|---|---|---|
+| Ana (walks) | steps/week | 38,500 · 41,200 · 35,900 · 40,100 | **39,300** | 44,000 | 112.0 % |
+| Deniz (lifts) | sessions/week | 3 · 2 · 3 · 3 | **3** | 3 | 100.0 % |
+| Mert (runs) | km/week | 22.0 · 25.5 · 18.0 · 24.0 | **23.0** | 25.3 | 110.0 % |
+
+The result depends on the open score-cap decision (OD-15):
+
+| Person | Cap 100 % (current C1 rule R-PGR-2) | Bounded cap 120 % (alternative) |
+|---|---|---|
+| Ana | 100 % (shared 1st) | **112 %** (1st) |
+| Mert | 100 % (shared 1st) | 110 % (2nd) |
+| Deniz | 100 % (shared 1st) | 100 % (3rd) |
+
+**Anti-sandbagging (Ece, runs):** about 30 km/week for 11 weeks, then 12 km/week for the last 4.
+- Naive par = 12 km, so running her usual 30 km would give **250 %**.
+- With the floor, par = max(12, 0.8 × 30) = **24 km**, so 30 km gives **125 %**. The final score is capped at 100 % or 120 % depending on OD-15.
+- If the dip was real (injury), Ece declares a comeback (§3.2) and gets a par of 12 km.
+
+**Change limit (Can, sessions):** previous par 4; last 4 weeks 2 · 2 · 2 · 3 (median 2); no comeback declared. The count-unit rule allows at most 1 session down, so par = **3**.
+
+Daily counting caps (R-PGR-1) still apply inside the race; the example leaves them out for clarity.
+
+## 6. Conflicts with Brand copy draft (`PAR_EXPLAINER_COPY.md`) — to resolve via governance
+
+| Brand line | Conflict | Proposed fix |
+|---|---|---|
+| §3.2 "Highest par score wins. 120 % beats 105 %" | C1 caps completion at 100 % (P2, R-PGR-2); above-par scores are not ranked | Depends on **OD-15**. If the 100 % cap stays: "Hit 100 % of your par to share the top spot." |
+| §3.6 "Above par… You're setting the pace" | With a 100 % cap, this praises volume beyond the goal (P2) | Keep only if OD-15 picks a bounded cap; otherwise "On par. Anything more is a bonus." |
+| §3.2 "Every workout in the challenge counts" | Daily caps and allowed types mean not every workout counts | "Workouts that match the race's rules count, up to a daily limit." |
+| §1.4 "Par is earned from history, not typed in" | C1 R-JOIN-2 lets users set their own target | Resolved by adopting this proposal (OD-16). |
+| §3.7 "Par changed after a race" | Consistent | — |
+
+## 7. Why the cap matters (honest trade-off; no simulation yet)
+
+- **Cap at 100 %.** Sandbagging wins at most a share of first place, and there is no incentive to over-train. But ties are common and "above par" has no competitive meaning, which weakens the par brand.
+- **Bounded cap (e.g. 120 %).** There is a clear winner more often, and "above par" means something. But it rewards up to 20 % extra volume. That is easier for people whose par is understated (sandbaggers, recent returners) and harder for people already near their limit. Whether that feels unfair to experienced athletes is exactly what E3's H1/H2 test.
+- C2 will simulate both on synthetic Crews. **Until then this is a design argument, not a result.**
+
+## 8. New open decisions (to governance → Founder)
+
+| ID | Question | Proposed default |
+|---|---|---|
+| OD-15 | Score cap above par: 100 % (C1) or bounded (e.g. 120 %)? | Run both as A/B variants in E3 before deciding |
+| OD-16 | Is par system-derived (this proposal) rather than a user-typed target (C1 R-JOIN-2)? | Yes, if OQ-008 option A is chosen; comeback par covers legitimately low targets |

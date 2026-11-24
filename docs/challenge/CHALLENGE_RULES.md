@@ -698,6 +698,8 @@ Rest days are built in: PGR has no daily requirement (only caps); Consistency ca
 | **OD-12** | Can Crew members outside a challenge see its final results? | Final outcome only | Social reach vs privacy. |
 | **OD-13** | Is the 25 % late-join cutoff right? Disable late join for 7-day challenges? | 25 % | Inclusion vs perceived fairness. |
 | **OD-14** | Rename "Personal Goal Race"? "Race" implies speed, which is not rewarded. | Rename (e.g. "Personal Goal Challenge") | Avoids misleading users (P5). |
+| **OD-15** | Score cap above par: 100 % (R-PGR-2) or bounded (e.g. 120 %)? | Test both in E3, then decide | Brand "par" positioning vs P2 (no reward for volume beyond goal). See `PAR_BASELINE_PROPOSAL.md` §7. |
+| **OD-16** | System-derived par instead of user-typed target (replaces R-JOIN-2)? | Yes if OQ-008 A; comeback par for legitimate low targets | Main RK-011 mitigation. See `PAR_BASELINE_PROPOSAL.md` §3. |
 
 ---
 
@@ -715,4 +717,4 @@ Rest days are built in: PGR has no daily requirement (only caps); Consistency ca
 
 ### 15.1 Handover to C2/C3 — baseline sandbagging (RK-011)
 
-C1 already fixes: (a) targets and baselines lock at window start and cannot be changed mid-challenge (R-LOCK-2); (b) hard bounds; (c) visibility of every target to the Crew; (d) late joiners cannot count their join day (R-LATE-2). C2/C3 must still design: a **calibration period** (how many days of history before a suggestion counts as a baseline, and what "starting point" mode uses meanwhile), **baseline-change limits between challenges** (e.g. a baseline cannot drop faster than X % per period without a pause/health reason), and **anomaly checks** (targets far below one's own recent history; a pattern of low activity before a challenge followed by a spike). None of these are specified here.
+C1 already fixes: (a) targets and baselines lock at window start and cannot be changed mid-challenge (R-LOCK-2); (b) hard bounds; (c) visibility of every target to the Crew; (d) late joiners cannot count their join day (R-LATE-2). C2/C3 must still design: a **calibration period** (how many days of history before a suggestion counts as a baseline, and what "starting point" mode uses meanwhile), **baseline-change limits between challenges** (e.g. a baseline cannot drop faster than X % per period without a pause/health reason), and **anomaly checks** (targets far below one's own recent history; a pattern of low activity before a challenge followed by a spike). None of these are specified here. A first parameter proposal (Proposed, C2 placeholders) is in `PAR_BASELINE_PROPOSAL.md`.
