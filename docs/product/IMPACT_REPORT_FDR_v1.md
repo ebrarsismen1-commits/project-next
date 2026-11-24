@@ -2,7 +2,7 @@
 
 - **Prepared by:** Governance session
 - **Date:** 2026-11-24
-- **Status:** Awaiting Founder review. No phase advances until approved.
+- **Status:** Approved by Founder 2026-11-24 (D-029).
 
 ## 1. Decisions recorded
 

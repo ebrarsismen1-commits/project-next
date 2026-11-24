@@ -75,7 +75,7 @@ Rating: 🟢 no issue found · 🟡 manageable association · 🔴 serious issue
 
 No name gets a 🔴 rating. The desk screen does **not** change the NAMING_MATRIX ranking. Two items to raise with the Founder alongside OQ-009:
 
-1. **OnPar / Arabic "Bar" reading.** Relevant only if MENA is a launch market. Mitigation: always present it with a Latin wordmark and a stressed "Par" in audio/ads; test with Gulf Arabic speakers.
+1. **OnPar / Arabic "Bar" reading.** ~~Relevant only if MENA is a launch market.~~ **Now relevant: D-025 makes Arab countries a target region. Applied in NAMING_MATRIX §7 (R1).** Mitigation: always present it with a Latin wordmark and a stressed "Par" in audio/ads; test with Gulf Arabic speakers.
 2. **China.** Any shortlisted name needs a separately created Chinese name if China becomes a target market. Treat this as a localization task, not a naming blocker.
 
 ---

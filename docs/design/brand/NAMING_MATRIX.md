@@ -1,6 +1,7 @@
 # PROJECT NEXT — Naming Matrix (Phase B1)
 
 Status: **DRAFT — no name is final until Founder approval and professional trademark clearance**
+Revision: **R1 (2026-11-24)** — re-scored for D-025 (Arab countries are a target region). See §7. Sections 3–5 are kept as the R0 record.
 Date: 2026-11-24
 Related: [BRAND_STRATEGY.md](BRAND_STRATEGY.md) · [Design Decision Log](../DESIGN_DECISION_LOG.md) · [Linguistic screen](LINGUISTIC_SCREEN.md)
 
@@ -126,7 +127,7 @@ OnPar and Evenfield tie at 78. Tie-break: C1 equal (5/5) → C3 + C4: OnPar 10 v
 | Name | Key reason |
 |---|---|
 | Pario (65) | Coined wildcard. *Pario: Chat, Meet & Dating App* on Google Play (~46.5K reviews) **[S]**; construction/engineering firms named Pario. pario.fit no NS. Worth keeping as a backup. |
-| Mixt (64) | US salad restaurant chain MIXT [A — verify]; food overlap with FUEL. "-xt" cluster hard for some speakers. |
+| Mixt (64) | US salad restaurant chain MIXT owns mixt.com (15+ locations in CA/AZ/TX) **[V – mixt.com]**; food overlap with FUEL. "-xt" cluster hard for some speakers. |
 | Relay (63) | Perfect metaphor but generic; heavy use across software and finance; all domains taken. |
 | Junto (63) | *Junto*, a Health & Fitness community-training app, already on the App Store **[V]**. J pronounced /h/ in ES vs /dʒ/ in EN. |
 | Parity (62) | Very generic; strong existing tech brands (e.g. Parity Technologies) [A]; all domains taken. |
@@ -169,4 +170,64 @@ OnPar and Evenfield tie at 78. Tie-break: C1 equal (5/5) → C3 + C4: OnPar 10 v
 - Splits: [Splits: Running Decoded](https://apps.apple.com/app/id6782628472)
 - Vyra: [VYRA – Google Play developer](https://play.google.com/store/apps/developer?id=VYRA), [VYRE Fitness](https://apps.apple.com/app/id6761435689)
 - Pario: [Crunchbase – Pario](https://crunchbase.com/organization/pario), [Pario dating app](https://apppricinglab.com/app/google_play/com.thvine.nayo)
-- Mixt, Crossline, Overlap, Parity, Parlo: web/App Store searches on 2026-11-24 found no same-name fitness app; MIXT restaurant and Parity Technologies noted from general knowledge [A] and must be verified.
+- Mixt: [MIXT locations](https://mixt.com/locations), [Mixt Greens – Wikipedia](https://www.Wikipedia.com/wiki/Mixt_Greens)
+- Crossline, Overlap, Parity, Parlo: web/App Store searches on 2026-11-24 found no same-name fitness app; Parity Technologies noted from general knowledge [A].
+
+---
+
+## 7. Revision R1 — Arab countries as a target region (D-025)
+
+### 7.1 What changed
+D-025 makes Arab countries a launch target. Two Arabic factors from [LINGUISTIC_SCREEN.md](LINGUISTIC_SCREEN.md) now count in the score, applied to **all 20 names with one rule**:
+
+| Rule | Applies to | Effect |
+|---|---|---|
+| **R1-a — Arabic phoneme gap.** The name contains /p/ or /v/, which standard Arabic lacks, so its spoken form changes (p→b, v→f). | OnPar, Evenfield, Overlap, Pario, Parity, Pacemate, Parlo, Splits, Vyra, Rivlo, Kova | C3 −1 (−2 points) |
+| **R1-b — Sensitive Arabic reading.** The changed or literal reading gives an unwanted meaning in Gulf/Arab markets. | **OnPar** ("On Bar" → drinking bar) · **Crossline** ("cross" religious connotation) | C5 −1 (−2 points) |
+
+No other scores changed. These are still desk assumptions [A] until native-speaker validation (escalated to the Founder).
+
+### 7.2 Re-scored ranking (R1)
+
+| Rank | Name | R0 | R1-a | R1-b | **R1 score** |
+|---|---|---|---|---|---|
+| 1 | **Evenfield** | 78 | −2 | — | **76** |
+| 2 | **OnPar** | 78 | −2 | −2 | **74** |
+| 3 | **Heats** | 69 | — | — | **69** |
+| 4 | **Crossline** | 69 | — | −2 | **67** |
+| 5 | **Mixt** | 64 | — | — | **64** |
+| 6 | Overlap | 66 | −2 | — | 64 |
+| 7 | Relay | 63 | — | — | 63 |
+| 7 | Junto | 63 | — | — | 63 |
+| 9 | Pario | 65 | −2 | — | 63 |
+| 10 | Parity | 62 | −2 | — | 60 |
+| 10 | Pacemate | 62 | −2 | — | 60 |
+| 12 | Baseline | 59 | — | — | 59 |
+| 13 | Onside | 57 | — | — | 57 |
+| 14 | Parlo | 58 | −2 | — | 56 |
+| 15 | Alloy | 53 | — | — | 53 |
+| 16 | Splits | 54 | −2 | — | 52 |
+| 17 | Vyra | 53 | −2 | — | 51 |
+| 18 | Tandem | 50 | — | — | 50 |
+| 19 | Rivlo | 49 | −2 | — | 47 |
+| 20 | Kova | 45 | −2 | — | 43 |
+
+Ties: Mixt vs Overlap at 64 → C1 equal (4) → C3+C4: Mixt 7, Overlap 6 → **Mixt 5th**. Relay/Junto/Pario at 63 → C1: Relay 5 > Junto 4 > Pario 3.
+
+**Shortlist change:** Overlap drops out and Mixt enters. Mixt carries a verified food-brand conflict (MIXT restaurants, mixt.com). It is a weak fifth, kept only because the rule puts it there.
+
+### 7.3 Revised recommendation
+
+**Primary: Evenfield. Scoring term inside the product: "par".**
+
+- Evenfield now leads on score without a tie-break. Its Arabic form (إيفن فيلد, "Ifen-field") changes only in sound, not in meaning.
+- Keeping "par" as the in-app scoring unit preserves the clearest part of the OnPar idea (your own standard) without making it the brand. In **Arabic UI** the term is localized, not transliterated: e.g. "معيارك" (*your standard*). This avoids the "bar" reading. To validate with native speakers.
+- Taglines: **"Level the field. Then race."** (EN). Arabic and Turkish taglines to be written natively, not translated.
+
+**Risks of Evenfield (unchanged from R0, now primary):**
+1. **"Even Field®"** is a registered mark of a US sports-character-education nonprofit. Class overlap (41) is plausible. A professional trademark search is required (OQ-009, needs spend approval).
+2. **Domain:** evenfield.com is on an aftermarket (Afternic), price unknown; evenfield.fit and evenfieldapp.com showed no nameservers on 2026-11-24.
+3. **Length in JA/ZH** (8 morae; long transliteration). A short form or local name is needed only if those markets are added later; they are not in D-025.
+4. Two syllable compounds feel less "coined" than Strava/Hevy-style names; distinctiveness must come from the identity system (B2).
+
+**OnPar stays as the alternative.** It is still the best concept fit, but in Arab markets the brand name itself would be heard as "On Bar". This can be managed in the app, but not in word-of-mouth, audio or ads.

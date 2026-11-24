@@ -43,6 +43,7 @@ Source for D-001 to D-013: Founder governance brief, 2026-11-24. Source for D-01
 | D-026 | Available real test device: iPhone. No physical Android device stated | Engineering | Approved (fact) | 2026-11-24 | Founder answer to E Q-4; Health Connect testing limited to emulator until an Android device is available |
 | D-027 | Minimum user age: 16+ | Product / Compliance | Approved | 2026-11-24 | Founder answer to OD-06 (Challenge proposed 18+). Age gate required; consent ages differ by region (see RK-022) |
 | D-028 | Founder instructed all workstreams to resume in-phase tasks (2026-11-24). Phase 0 gate (IMPACT_REPORT_FDR_v1.md) not yet explicitly approved; no phase advance implied | Governance | Approved | 2026-11-24 | |
+| D-029 | Founder approved IMPACT_REPORT_FDR_v1.md, including governance handling of OQ-005 (D-016). Phase 0 closed; Phase 1 (Product definition and validation) opened | Governance | Approved | 2026-11-24 | |
 
 ## Open questions
 

@@ -14,8 +14,8 @@ Each phase ends with: summary → files created/modified → actual test results
 
 | Phase | Name | Objective | Lead | Status |
 |---|---|---|---|---|
-| 0 | Governance setup | Shared docs, decision lifecycle, repo baseline, first Founder decisions | Governance | Impact report awaiting Founder review |
-| 1 | Product definition and validation | Brand positioning and name (OQ-008/009); challenge OD decisions (OQ-010); G+C joint validation experiments (D-018, D-022); HealthKit/Health Connect feasibility study (D-019) | Founder, B1, C1, G1, E1 | Proposed |
+| 0 | Governance setup | Shared docs, decision lifecycle, repo baseline, first Founder decisions | Governance | Closed 2026-11-24 (D-029) |
+| 1 | Product definition and validation | Brand positioning and name (OQ-008/009); challenge OD decisions (OQ-010); G+C joint validation experiments (D-018, D-022); HealthKit/Health Connect feasibility study (D-019) | Founder, B1, C1, G1, E1 | In progress (opened 2026-11-24) |
 | 2 | Architecture and design foundations | Approved architecture, data model incl. health-source metadata and dedup, privacy design, brand identity and design system (B2) | E1, B1–B2 | Proposed |
 | 3 | Core build | Accounts, Track (manual + HealthKit/Health Connect), Fuel (calories/macros), Home, Profile, personal XP ledger | E1–E4, B2–B4 | Proposed |
 | 4 | Challenge Engine and Crews | Arena, Cross-Sport Challenges, Crews, scoring per validated C2 model, trust/anti-cheat (C3) | C1–C4, E | Proposed |
