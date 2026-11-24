@@ -24,8 +24,8 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 | 4 | Joint G+C validation design (E3) aligned with C rules | G1 / C1 | E3 uses CHALLENGE_RULES user-facing rules; RK-019 closed | Implemented (E3_CONCIERGE_TEST.md) |
 | 5 | Interview programme ready (script, screener, consent) | G1 | Consent text legally reviewed before any use (RK-017) | In progress (legal review pending) |
 | 6 | Pricing research re-based on D-021 incl. regional pricing | G1 | Docs updated; no price marked Approved | Implemented (incl. regional bands, hypotheses only) |
-| 7 | HealthKit / Health Connect feasibility findings | E1 | Prototype (D-023) results recorded from actual runs only; iPhone + Android emulator | In progress |
-| 8 | Google Play compliance matrix | E1 | File exists with Health Connect, Health apps declaration, Data safety rows | In progress |
+| 7 | HealthKit / Health Connect feasibility findings | E1 | Prototype (D-023) results recorded from actual runs only; iPhone + Android emulator | Partial: iOS simulator done; real iPhone blocked (no Apple account in Xcode); Android not run (emulator image download declined) |
+| 8 | Google Play compliance matrix | E1 | File exists with Health Connect, Health apps declaration, Data safety rows | Implemented (GP-001..015) |
 | 9 | Phase 1 end report | Governance | Per D-010 end-of-phase protocol | Pending |
 
 ### Risks and assumptions for this phase
