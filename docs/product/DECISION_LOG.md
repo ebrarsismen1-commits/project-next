@@ -41,6 +41,8 @@ Source for D-001 to D-013: Founder governance brief, 2026-11-24. Source for D-01
 | D-024 | TAGEM/TürKomp licensing contact deferred; no external contact for now | Engineering / External | Approved (deferred) | 2026-11-24 | Founder answer to E Q-2; RK on reuse rights stays open |
 | D-025 | Target regions: Turkey, Europe, Americas and Arab countries (global from the start) | Product / Growth | Approved | 2026-11-24 | Founder answer to E Q-3 / OD-07. Implies KVKK, GDPR, US state health-privacy laws, Gulf data-protection laws, Arabic RTL localisation; makes the "OnPar → On Bar" Arabic issue (OQ-009) relevant. Minimum age (OD-06) still open |
 | D-026 | Available real test device: iPhone. No physical Android device stated | Engineering | Approved (fact) | 2026-11-24 | Founder answer to E Q-4; Health Connect testing limited to emulator until an Android device is available |
+| D-027 | Minimum user age: 16+ | Product / Compliance | Approved | 2026-11-24 | Founder answer to OD-06 (Challenge proposed 18+). Age gate required; consent ages differ by region (see RK-022) |
+| D-028 | Founder instructed all workstreams to resume in-phase tasks (2026-11-24). Phase 0 gate (IMPACT_REPORT_FDR_v1.md) not yet explicitly approved; no phase advance implied | Governance | Approved | 2026-11-24 | |
 
 ## Open questions
 
@@ -55,7 +57,7 @@ Source for D-001 to D-013: Founder governance brief, 2026-11-24. Source for D-01
 | OQ-007 | G1 validation spend and external activity | G1 | — | — | **Resolved → D-022** (conditional) |
 | OQ-008 | Brand positioning: A "The Fair Race" vs B "Crew Engine" vs C "Whole-Athlete System" | B1 | B1 recommends A (docs/design/brand/BRAND_STRATEGY.md). Audience assumptions unvalidated | B2, G landing page copy, PRD §1 | Open |
 | OQ-009 | Brand name, and approval to pay for a professional trademark search (USPTO/EUIPO/TÜRKPATENT, classes 9/41/42/44) | B1 | Shortlist: OnPar 78, Evenfield 78, Crossline 69, Heats 69, Overlap 66. B1 recommends OnPar. Known conflicts: Mayo Clinic "OnPar" + onparapp.com; "Even Field®" registered. Linguistic desk screen (docs/design/brand/LINGUISTIC_SCREEN.md): no red flags; Arabic lacks /p/, so "OnPar" may be heard as "On Bar" (relevant only if MENA is targeted); native-speaker validation needs Founder approval (external activity/spend) | B2, G landing page publication (D-022), final bundle ID | Open |
-| OQ-010 | Challenge Engine open decisions OD-01 to OD-14 (creator rights, participant cap 10, concurrency 3/3, ties, minimum age 18+, launch regions TR+EU, Crew visibility, deleted-user data, late-join cutoff, renaming "Personal Goal Race") | C1 | Proposed defaults in docs/challenge/CHALLENGE_RULES.md §14. OD-05 is answered by D-017 (nutrition challenges: none; nutrition XP personal only). OD-06 (age) and OD-07 (regions) also affect compliance and growth | C2 calibration, E data model, compliance | Open |
+| OQ-010 | Challenge Engine open decisions OD-01 to OD-14 (creator rights, participant cap 10, concurrency 3/3, ties, minimum age 18+, launch regions TR+EU, Crew visibility, deleted-user data, late-join cutoff, renaming "Personal Goal Race") | C1 | Proposed defaults in docs/challenge/CHALLENGE_RULES.md §14. Answered: OD-05 by D-017, OD-06 by D-027 (16+), OD-07 by D-025 (global). Remaining: OD-01..04, OD-08..14 | C2 calibration, E data model, compliance | Open |
 
 ## Change Requests
 

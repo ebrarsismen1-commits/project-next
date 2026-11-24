@@ -18,7 +18,7 @@ Status values: `Not assessed` → `Applies` / `N/A` → `Implemented` → `Verif
 | AC-006 | Health data | 5.1.3 — health data not for advertising/data mining; no HealthKit data in iCloud; HealthKit rules | Track (HealthKit, D-019), Fuel | E1 | Applies | |
 | AC-007 | App Tracking Transparency | ATT prompt required before tracking across apps | Analytics, ads | G/E | Not assessed | |
 | AC-008 | Privacy Nutrition Labels | App Store Connect privacy disclosures must match actual collection | All | E/G | Not assessed | |
-| AC-009 | Privacy manifest | `PrivacyInfo.xcprivacy` incl. required-reason APIs and third-party SDK manifests | Flutter iOS build, plugins | E | Not assessed | |
+| AC-009 | Privacy manifest | `PrivacyInfo.xcprivacy` incl. required-reason APIs and third-party SDK manifests | Flutter iOS build, plugins, health plugin | E | Applies | |
 | AC-010 | Sign in with Apple | 4.8 — required equivalent option if third-party/social login offered | Auth | E | Not assessed | |
 | AC-011 | In-app purchase | 3.1.1 — digital content/subscriptions via IAP; 3.1.2 auto-renewable subscription disclosures | Freemium premium tier (D-021); not needed for free Private Beta | G/E | Applies (post-beta) | |
 | AC-012 | Contests / prizes | 5.3 — sweepstakes and contest rules | Arena (RK-009); see CHALLENGE_RULES §12 (no prizes, P9/CD-004) | C1/G1 | Applies | |
@@ -27,6 +27,6 @@ Status values: `Not assessed` → `Applies` / `N/A` → `Implemented` → `Verif
 | AC-015 | HealthKit entitlement and capability | HealthKit capability enabled; request only the D-019 data types (steps, workouts, duration, distance); app must handle denied/partial authorization (read status is not disclosed by iOS) | Track | E1 | Applies (new, D-019) | |
 | AC-016 | HealthKit as a primary feature | 2.5.1 / HealthKit guidance — HealthKit used only for health/fitness purposes, clearly disclosed in the app's marketing text and UI | Track, store listing | E1/G | Applies (new) | |
 | AC-017 | Sharing health-derived data with other users | Explicit, specific, revocable consent before Crew members see health-derived progress (5.1.1, 5.1.3) | Crews, challenges (CHALLENGE_RULES §5.4 step 5) | C/E | Applies (new) | |
-| AC-018 | Age rating and minors | Age rating questionnaire; health + social + competition; minimum age decision OQ-010/OD-06 | All | G/C | Not assessed (new) | |
+| AC-018 | Age rating and minors | Age rating questionnaire; health + social + competition; minimum age 16+ (D-027); age gate | All | G/C | Applies | |
 
 **Google Play is now required** because D-019 brings Health Connect into v1: Play Console Health Connect permission declaration, Health apps declaration and Data safety form. A separate `GOOGLE_PLAY_COMPLIANCE_MATRIX.md` is needed (owner: E1); not created yet.

@@ -49,6 +49,8 @@ Source: D-006.
 | R-014 | Device-sourced data is not treated as automatically fraud-proof | Approved | D-019 | C/E |
 | R-015 | Free tier includes core calorie, macro, activity and challenge participation features | Approved | D-021 | G/E/B |
 | R-016 | Private Beta is free | Approved | D-021 | G |
+| R-018 | Minimum user age 16+, enforced by age gate | Approved | D-027 | E/C |
+| R-019 | Target regions: TR, Europe, Americas, Arab countries; Arabic RTL support | Approved | D-025 | All |
 | R-017 | Premium tier contents and price | `TBD` — price hypotheses TRY 79.90 / 99.90 / 129.90 per month under test | D-021, OQ-006 | G |
 
 Further requirements (onboarding, accounts, notifications, food database): `TBD`.
@@ -63,7 +65,9 @@ Further requirements (onboarding, accounts, notifications, food database): `TBD`
 | New repository, new architecture, new database; no legacy Firebase backend | Approved | D-020 |
 | Reuse of any standalone legacy code component needs technical review + Founder approval | Approved | D-020 |
 
-Proposed architecture: [../engineering/ARCHITECTURE.md](../engineering/ARCHITECTURE.md). Hosting, auth provider, food data source, analytics: `TBD` (owner: E1).
+Proposed architecture: [../engineering/ARCHITECTURE.md](../engineering/ARCHITECTURE.md). - Auth provider: `Proposed` first-party auth, [ADR-0006](../engineering/ADR/0006-authentication-approach.md) — Founder decision at Phase 2 gate.
+- Food data source: `Proposed` layered model, [FOOD_DATA_SOURCES.md](../engineering/FOOD_DATA_SOURCES.md).
+- Hosting, analytics: `TBD` (owner: E1).
 
 ## 5. Out of scope for v1 / prohibited
 
