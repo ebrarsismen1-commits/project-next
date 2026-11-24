@@ -106,7 +106,7 @@ Legend for states: **E** = empty, **L** = loading (skeleton), **O** = offline, *
 | S-421 | Create custom food | Name, serving, energy, macros | — | — | ✓ | ✓ | |
 | S-422 | Saved meals | Create/edit saved meals | ✓ | ✓ | ✓ | ✓ | |
 | S-430 | Fuel history | Calendar, weekly averages (neutral) | ✓ | ✓ | ✓ | ✓ | No "good/bad day" marks |
-| S-431 | Personal targets (adults, optional) | Energy/macros, neutral display | — | — | ✓ | ✓ | **Not available to minors**; pending UX-2 |
+| S-431 | Personal targets (adults, optional) | Energy/macros, neutral display | — | — | ✓ | ✓ | **Not available to minors**; D-043: off by default, no remaining/over wording, minimum bound from E/C health-safety review (RK-026) |
 
 ### 1.6 Profile and settings
 

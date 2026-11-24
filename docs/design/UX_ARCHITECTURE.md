@@ -35,7 +35,7 @@
 | **Fuel** | Nutrition logging (private) | Today by meal, add food, day totals, history | Add food |
 | **Profile** | Me, progress, settings | Personal stats, XP and badges (personal), settings, privacy, safety, account | — |
 
-**Why Crews live in Arena, not Profile.** The PRD draft listed Crews under Profile. Crews exist to run challenges, and the Crew card links straight to its active challenge. Putting them in Arena keeps the social and competitive layer in one place, and leaves Profile private. *Proposal; changes the PRD §2 draft wording; governance to confirm.*
+**Why Crews live in Arena, not Profile.** The PRD draft listed Crews under Profile. Crews exist to run challenges, and the Crew card links straight to its active challenge. Putting them in Arena keeps the social and competitive layer in one place, and leaves Profile private. **Decided: D-043 (UX-1); PRD §2 updated by governance.**
 
 ### 2.2 Global elements
 - **Quick log (＋)**: available on Home, Track and Fuel headers. A sheet offers "Activity" / "Food". It is not a sixth tab: a tab bar with an action in the middle hides meaning for VoiceOver users and breaks the 5-tab decision.
@@ -102,7 +102,7 @@ flowchart TD
 1. Header: greeting (no name pressure), date, bell, quick log.
 2. Active challenges: up to 3 compact par cards (header component), sorted by days left. Each shows % of par, the par line and one factual line ("2 sessions to par · 4 days left").
 3. Today's activity: counted today vs. daily limit in the active challenges (no new metric).
-4. Fuel today: private card, "1,850 kcal · 96 g protein logged". **Adults:** shows a personal target only if the user set one, written neutrally ("of 2,200"). **16–17:** no target, ever. The Fuel card never sits inside or next to a challenge card (D-017); the separator and the lock line make the boundary clear.
+4. Fuel today: private card, "1,850 kcal · 96 g protein logged". **Adults:** shows a personal target only if the user turned one on (off by default, D-043), written neutrally ("of 2,200"), never "remaining" or "over"; the minimum allowed target comes from E/C's health-safety review (RK-026). **16–17:** no target, ever. The Fuel card never sits inside or next to a challenge card (D-017); the separator and the lock line make the boundary clear.
 5. Crew updates: neutral events ("Ana reached par", "New challenge starts Monday"). No "X is beating you".
 
 **Arena (S-200)**: segmented control *Challenges | Crews*.
@@ -266,12 +266,12 @@ Success = completion without help + time on task + "could you explain the score?
 
 ---
 
-## 9. Open questions for governance
+## 9. Open questions for governance — resolved by D-043 (2026-11-25)
 
 | # | Question | Proposal |
 |---|---|---|
-| UX-1 | Move Crews from Profile (PRD §2 draft) to Arena | Yes (§2.1) |
-| UX-2 | May adults set an optional personal energy/macro target in Fuel? (D-007 requires calorie tracking; D-017 allows personal goals) | Yes, optional, neutral display, never for 16–17 |
-| UX-3 | Free-text in Crews (chat, comments) in v1? | No (keeps AC-002 scope small); reactions only, from a fixed set |
-| UX-4 | Account deletion grace period 30 days (E proposal) | Accept; confirm with counsel per region |
-| UX-5 | Guardian-consent screen S-013 | Placeholder until counsel answers RK-022 |
+| UX-1 | Move Crews from Profile (PRD §2 draft) to Arena | Yes (§2.1) → **Approved** |
+| UX-2 | May adults set an optional personal energy/macro target in Fuel? (D-007 requires calorie tracking; D-017 allows personal goals) | Yes, optional, neutral display, never for 16–17 → **Approved with conditions:** adults only, off by default, no "remaining/over", safe minimum bound set by E/C after a health-safety review (RK-026) |
+| UX-3 | Free-text in Crews (chat, comments) in v1? | No (keeps AC-002 scope small); reactions only, from a fixed set → **Approved: no free-text chat in v1** |
+| UX-4 | Account deletion grace period 30 days (E proposal) | Accept; confirm with counsel per region → **Approved: 30 days, clearly disclosed; legal check pending** |
+| UX-5 | Guardian-consent screen S-013 | Placeholder until counsel answers RK-022 → **Approved: stays a placeholder** |
