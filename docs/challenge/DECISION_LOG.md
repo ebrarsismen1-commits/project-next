@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/DECISION_LOG.md` |
 | Maintainer | Challenge Engine session (C) |
-| Status | All entries **Proposed** until Founder approval of C1 |
+| Status | CD-001…CD-027 **Approved** with C1 (D-033). Numeric values stay `[C2]`/`[C3]` placeholders until calibrated. New entries start as Proposed. |
 | Prefix | `CD-` (challenge decisions), so IDs don't collide with product `D-` entries |
 
 Rules: append-only. A change to an approved entry creates a new entry that supersedes it. Product-level decisions are proposed to the governance session, which maintains `docs/product/DECISION_LOG.md` (D-016).
@@ -16,6 +16,7 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | `rules-1.0.0-draft` | 2026-11-24 | Initial C1 specification: `CHALLENGE_RULES.md`, `STATE_MACHINE.md`, `COMPETITIVE_ANALYSIS.md` |
 | `rules-1.0.1-draft` | 2026-11-24 | Aligned with D-017, D-018 and D-019: R-XP-6 added, OD-05 closed, §0.1 updated |
 | `rules-1.1.0-draft` | 2026-11-24 | D-027 16+ with §5.5 defaults for 16–17; D-025 region notes; OD-06 and OD-07 closed |
+| `rules-1.1.0` | 2026-11-24 | **Approved** (D-033). OD-15 → D-034 (100 % cap), OD-16 → D-035 (system-derived par; R-JOIN-1/2 rewritten) |
 
 ## Decisions
 

@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/PAR_BASELINE_PROPOSAL.md` |
 | Phase | 1. Input to Brand copy and to E3. **Not** the C2 calibration. |
-| Status | **Proposed.** Every number is a **C2 placeholder** until C2 calibration, which starts after OQ-010 approval. |
+| Status | **Proposed.** Every number is a **C2 placeholder** until C2 calibration. Adopted in principle by D-035 (system-derived par). |
 | Date | 2026-11-24 |
 | Consumers | Brand `docs/design/brand/PAR_EXPLAINER_COPY.md` §6 placeholders; Growth E3; RK-011 |
 | Related | `CHALLENGE_RULES.md` §7 (PGR), R-LOCK-2, R-PGR-1, §15.1 |

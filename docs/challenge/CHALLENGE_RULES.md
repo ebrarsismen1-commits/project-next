@@ -4,8 +4,8 @@
 |---|---|
 | Document | `docs/challenge/CHALLENGE_RULES.md` |
 | Phase | C1 — Challenge Rules Specification |
-| Rules version | `rules-1.1.0-draft` |
-| Status | **DRAFT — awaiting Founder approval** |
+| Rules version | `rules-1.1.0` |
+| Status | **Approved** — D-033 (2026-11-24, delegated by the Founder under D-030). Numeric `[C2]`/`[C3]` placeholders remain placeholders until calibrated. |
 | Date | 2026-11-24 |
 | Companion docs | `STATE_MACHINE.md`, `COMPETITIVE_ANALYSIS.md`, `DECISION_LOG.md` |
 
@@ -189,14 +189,14 @@ Accepting creates the participant in `JOINED`. Setup:
 |---|---|---|
 | 1 | All | Confirm time zone (PTZ, pre-filled from device). |
 | 2 | PGR, Consistency | Choose metric (cross-sport templates). |
-| 3 | PGR | Set Personal Target. Consistency: set Qualifying-Day Rule + Weekly Target Days. Crew Goal (`QUALIFYING_DAYS`): set Qualifying-Day Rule. |
+| 3 | PGR | Review the **system-derived par** (D-035): choose the unit, optionally declare a comeback. No typed target. Consistency: set Qualifying-Day Rule + Weekly Target Days. Crew Goal (`QUALIFYING_DAYS`): set Qualifying-Day Rule. |
 | 4 | PGR | Declare planned active days per week (2–7, CD-027), used for the daily counting cap (§7.4). |
 | 5 | All | Acknowledge the rule summary and **what the Crew will see** (this is the explicit data-sharing consent, §12). |
 
 Setup complete ⇒ `READY`.
 
-- **R-JOIN-1** The system SHOULD show a suggested target range derived from the participant's history (method `[C2]`). With insufficient history (< 14 days with data in the last 28 `[C2]`), the suggestion is labelled "starting point" and is based on a self-reported activity level.
-- **R-JOIN-2** Participants MAY choose a target below the suggestion (returning from injury, beginners, accessibility). Targets outside the hard bounds (§7.2, §8.2, §9.2) are rejected. Suspiciously low targets are a C3 concern; in C1 the only countermeasures are bounds and transparency (R-MET-3).
+- **R-JOIN-1 (D-035)** PGR targets are system-derived: `T_i = par_week_i × D_i / 7`, where par is computed from the participant's own history, a starter par, or a comeback par per `PAR_BASELINE_PROPOSAL.md` (values `[C2]`). Participants choose the unit and may declare a comeback; they cannot type a target.
+- **R-JOIN-2 (D-035)** Hard bounds (§7.2) still clamp par. Sandbagging countermeasures are the par floor, change band, starter-par limits and anomaly handling (`PAR_BASELINE_PROPOSAL.md` §3–4), plus transparency (R-MET-3). This replaces the earlier "participant may choose a target below the suggestion" rule; its accessibility purpose is now served by the comeback par.
 - **R-JOIN-3** A participant still `JOINED` (setup incomplete) when their window would start does not start. They may complete setup as a late joiner until the late-join cutoff, then become `EXPIRED` (one reminder at most, no penalty).
 
 ---
@@ -686,22 +686,22 @@ Rest days are built in: PGR has no daily requirement (only caps); Consistency ca
 
 | ID | Question | Proposed default | Why it matters |
 |---|---|---|---|
-| **OD-01** | Who can create challenges: any member or Crew admins only? | Any member | Social dynamics vs spam. |
-| **OD-02** | Hard cap on participants per challenge? | 10 | Small-group assumptions in C2 simulations. |
-| **OD-03** | Max concurrent challenges per user / per Crew? | 3 / 3 | Overload, notification load. |
-| **OD-04** | Bounded secondary tiebreaker in PGR/Consistency, or co-winners? | Co-winners in v1; evaluate in C2 | Frequent ties in small groups may feel anticlimactic. Illustration: in the 4-person par example (`PAR_BASELINE_PROPOSAL.md` §5), a 100 % cap leaves 3 of 4 tied first (constructed example, not frequency data). |
+| ~~OD-01~~ | **D-033:** any member creates | — | — |
+| ~~OD-02~~ | **D-033:** cap 10 | — | — |
+| ~~OD-03~~ | **D-033:** 3 per user / 3 per Crew | — | — |
+| ~~OD-04~~ | **D-033:** co-winners in v1; evaluated in C2 (`SCORING_SIMULATIONS.md`) | — | — |
 | ~~OD-05~~ | Resolved by **D-017** (2026-11-24) | — | — |
 | ~~OD-06~~ | Resolved by **D-027**: 16+ (2026-11-24); 16–17 defaults in §5.5 | — | — |
 | ~~OD-07~~ | Resolved by **D-025**: TR, Europe, Americas, Arab countries | — | — |
-| **OD-08** | Consistency: Crew sees daily ✓/✗ or weekly only? | Weekly only | Privacy vs social motivation. |
-| **OD-09** | Crew Goal individual contributions private by default? | Private, opt-in | Beginner inclusion vs anti-freeloading. |
-| **OD-10** | Deleted user's Crew Goal contributions: anonymous aggregate or removal? | Anonymous aggregate (legal check) | GDPR/KVKK vs result stability. |
-| **OD-11** | Flagger identity visible to the flagged participant? | Visible | Accountability vs fear of retaliation. |
-| **OD-12** | Can Crew members outside a challenge see its final results? | Final outcome only | Social reach vs privacy. |
-| **OD-13** | Is the 25 % late-join cutoff right? Disable late join for 7-day challenges? | 25 % | Inclusion vs perceived fairness. |
-| **OD-14** | Rename "Personal Goal Race"? "Race" implies speed, which is not rewarded. | Rename (e.g. "Personal Goal Challenge") | Avoids misleading users (P5). |
-| **OD-15** | Score cap above par: 100 % (R-PGR-2) or bounded (e.g. 120 %)? | Test both in E3, then decide | Brand "par" positioning vs P2 (no reward for volume beyond goal). See `PAR_BASELINE_PROPOSAL.md` §7. |
-| **OD-16** | System-derived par instead of user-typed target (replaces R-JOIN-2)? | Yes if OQ-008 A; comeback par for legitimate low targets | Main RK-011 mitigation. See `PAR_BASELINE_PROPOSAL.md` §3. |
+| ~~OD-08~~ | **D-033:** weekly only | — | — |
+| ~~OD-09~~ | **D-033:** private, opt-in | — | — |
+| ~~OD-10~~ | **D-033:** anonymous aggregate, subject to legal check | — | — |
+| ~~OD-11~~ | **D-033:** flagger visible | — | — |
+| ~~OD-12~~ | **D-033:** final outcome only | — | — |
+| ~~OD-13~~ | **D-033:** 25 % | — | — |
+| ~~OD-14~~ | **D-033:** rename; Brand proposes wording. Internal ID `PERSONAL_GOAL_RACE` unchanged | — | — |
+| ~~OD-15~~ | **D-034:** 100 % cap; 120 % tested as E3 A/B arm | — | — |
+| ~~OD-16~~ | **D-035:** par is system-derived (R-JOIN-1/2) | — | — |
 
 ---
 

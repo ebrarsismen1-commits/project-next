@@ -4,8 +4,8 @@
 |---|---|
 | Document | `docs/challenge/STATE_MACHINE.md` |
 | Phase | C1 |
-| Rules version | `rules-1.1.0-draft` |
-| Status | **Proposed — awaiting Founder approval** (scope approved by D-018; mechanics need validation) |
+| Rules version | `rules-1.1.0` |
+| Status | **Approved** — D-033 (part of C1) |
 | Date | 2026-11-24 |
 
 Rule references (`R-…`) point to `CHALLENGE_RULES.md`.

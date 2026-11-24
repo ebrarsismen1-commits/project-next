@@ -114,7 +114,7 @@
 
 ---
 
-## 6. Positioning alternatives (to be tested in E2, not chosen yet)
+## 6. Positioning alternatives (historical; resolved by D-031)
 
 | # | Positioning | Lead module | For | Against [H] |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@
 | C | **"Track it all, win together."** Training + nutrition + challenges in one app. | All | Matches the full scope | Feature-list positioning; weakest differentiation |
 | D | **"Built for Turkish tables and Turkish campuses."** Local-first. | FUEL + ARENA | Defensible locally | Doesn't travel to international markets |
 
-**Initial lean [H]:** A as headline, B as emotional sub-message. To be decided only after E2 data.
+**Decided (D-031):** positioning "The Fair Race" (Brand option A; closest to G option A above, with par-based scoring). E2 now tests headlines within it (LANDING_PAGE_DRAFT.md). The alternatives above are kept for the record.
 
 ---
 

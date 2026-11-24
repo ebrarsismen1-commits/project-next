@@ -161,10 +161,10 @@ Each experiment has a pre-registered hypothesis, metric and pass threshold. Resu
 - **Cost:** ₺0 without incentives. Optional incentives ≤ ₺1,750 (7 × ₺250) need separate approval. **Time:** 2–3 weeks.
 - **Kit:** [E1_INTERVIEW_KIT.md](E1_INTERVIEW_KIT.md).
 
-### E2: Positioning smoke test (landing page A/B/C) → A2, A3, positioning choice
-- **Hypothesis:** Positioning A ("Every sport counts") produces a higher qualified-waitlist conversion than B or C.
+### E2: "The Fair Race" headline smoke test (landing page H-A/H-B/H-C) → A2, A3, message choice
+- **Hypothesis:** Positioning is decided (D-031 "The Fair Race"), so E2 compares three headlines within it. At least one headline reaches ≥8% qualified-waitlist conversion, and the variants differ enough to pick a lead message. Copy draft: [LANDING_PAGE_DRAFT.md](LANDING_PAGE_DRAFT.md).
 - **Status (D-022): DRAFT ONLY.** The page copy and waitlist form may be prepared. **Publishing is blocked** until the brand name (OQ-009) and the data-collection terms (privacy notice for KVKK/GDPR) are approved. No domain purchase, no ads, no posting without Founder approval.
-- **Method (once unblocked):** One static landing page with three headline variants (A/B/C from MARKET_RESEARCH §6), randomised. The waitlist form asks age band (18+ only, RK-022), country, sports done and "Do you train with friends?" Traffic comes only from organic posts the Founder approves and from sharing in groups where the Founder is already a member.
+- **Method (once unblocked):** One static landing page with three headline variants (H-A/H-B/H-C, LANDING_PAGE_DRAFT §1), randomised. The waitlist form asks age band (18+ only, RK-022), country, sports done and "Do you train with friends?" Traffic comes only from organic posts the Founder approves and from sharing in groups where the Founder is already a member.
 - **Metric:** Qualified sign-up rate = sign-ups that are 18–30, in a D-025 target region and do ≥1 sport ÷ unique visitors, per variant. Turkey and international are reported separately.
 - **Pass:** any variant ≥8% qualified conversion with ≥150 visitors per variant · **Fail:** all <3%.
 - **Cost:** ₺0 on a free subdomain/free form tier. A custom domain (≈ ₺500) is a separate approval item. **Time:** 2 weeks of traffic after publication approval.
@@ -201,7 +201,7 @@ Each experiment has a pre-registered hypothesis, metric and pass threshold. Resu
 |---|---|---|---|---|---|
 | E0 | A8, A11, A13 | ₺0 | — | 1–2 days | Accounts (Founder) for paywall part |
 | E1 | A3, A6 | ₺0 | Incentives ≤ ₺1,750 (TR); international incentives TBD | 2–3 wks | Recruitment approval; consent legal review (RK-017) |
-| E2 | A2, A3, positioning | ₺0 | Domain ≈ ₺500 | 2 wks after publication | OQ-009 name + data terms; publication approval |
+| E2 | A2, A3, headline | ₺0 | Domain ≈ ₺500 | 2 wks after publication | trademark clearance of working name (D-032) + data terms; publication approval |
 | E3 | A1, A3, A6, C-H1–H4, H6, OD-15 | ₺0 | Symbolic prize (not recommended, P9) | 3 wks | E1 recruits; consent legal review |
 | E4 | A7, A8 | ₺0 | — | with E2 | E2 |
 | E5 | A4, A11 | ₺0 | Diary incentives ≤ ₺1,000 | 2 wks | Accounts (Founder); recruitment approval |
