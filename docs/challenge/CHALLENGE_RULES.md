@@ -190,7 +190,7 @@ Accepting creates the participant in `JOINED`. Setup:
 | 1 | All | Confirm time zone (PTZ, pre-filled from device). |
 | 2 | PGR, Consistency | Choose metric (cross-sport templates). |
 | 3 | PGR | Set Personal Target. Consistency: set Qualifying-Day Rule + Weekly Target Days. Crew Goal (`QUALIFYING_DAYS`): set Qualifying-Day Rule. |
-| 4 | PGR | Declare planned active days per week (1–7), used for the daily counting cap (§7.4). |
+| 4 | PGR | Declare planned active days per week (2–7, CD-027), used for the daily counting cap (§7.4). |
 | 5 | All | Acknowledge the rule summary and **what the Crew will see** (this is the explicit data-sharing consent, §12). |
 
 Setup complete ⇒ `READY`.
@@ -259,7 +259,7 @@ Each participant sets a personal total in their own metric. Everyone works towar
 |---|---|---|
 | `metric` | enum §4.1 except `QUALIFYING_DAYS` | Allowed by template. |
 | `target_total` (`T_i`) | positive number in metric unit | Bounds below × window length. |
-| `planned_active_days_per_week` (`a_i`) | int 1–7 | Used only for the daily counting cap. |
+| `planned_active_days_per_week` (`a_i`) | int **2–7** `[C2]` (CD-027) | Used only for the daily counting cap. |
 | `ptz` | IANA tz | Valid zone. |
 
 **Hard target bounds (placeholders `[C2]`):**
@@ -280,7 +280,7 @@ Each participant sets a personal total in their own metric. Everyone works towar
 - **V-PGR-1** `T_i` within bounds; rounded to unit precision (minutes 1, steps 100, km 0.1, sessions 1).
 - **V-PGR-2** Metric allowed by template.
 - **V-PGR-3** Edits after lock are rejected with `TARGET_LOCKED`.
-- **V-PGR-4** `a_i ∈ [1,7]`.
+- **V-PGR-4** `a_i ∈ [2,7]` (CD-027). The score ceiling is the same for every `a_i`, because completion is capped and there is no time tiebreak. `a_i` changes only how concentrated activity may be: the minimum number of active days needed to reach 100 % in D days is `D × a_i / (7 × 1.5)` (a=2 → 2.67 of 14 days; a=7 → 9.33). `a_i = 1` would let a whole week's par count in one day, so it is excluded.
 
 ### 7.4 Counting rules
 

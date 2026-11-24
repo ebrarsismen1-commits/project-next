@@ -47,6 +47,7 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | CD-024 | Par proposal: weekly unit per activity family; median of 4 weeks; 90-day floor 0.8; change band −15 %/+25 % (count units: max 1 down); starter par table; comeback par; neutral anomaly handling | RK-011; Brand placeholders | User-typed targets only; daily par | Proposed (C2 placeholders; OD-15, OD-16) | PAR_BASELINE_PROPOSAL.md |
 | CD-025 | E3 scores par-based PGR with A/B cap variants (100 % vs 120 %), adults only | RK-019; tests H1–H3 and OD-15 | Keep minutes × RPE | Proposed (Growth adoption pending) | E3_SCORING_INPUT.md |
 | CD-026 | Count-unit daily cap = max(1, ceil(1.5 × par / a)) whole sessions; user-facing caps rounded down and shown at join | Counterexample: continuous cap gave 0.9 sessions/day | Fractional session counting | Proposed `[C2]` | R-PGR-1 |
+| CD-027 | Planned active days `a_i` limited to 2–7 (no a=1) | a=1 lets a whole week's par count on one day (P2). The score ceiling is identical for all a; a only sets concentration. a=2 keeps the weekend-warrior case (CD-014) working | Floor a ≥ 3+ (breaks CD-014); no floor | Proposed `[C2]` (absolute ceilings to be calibrated in C2) | V-PGR-4 |
 
 ## Open decisions (Founder, via governance)
 
