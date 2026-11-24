@@ -26,7 +26,7 @@
 
 A layered approach where every food item stores `source`, `source_id`, `licence` and `last_verified_at`:
 
-1. **Curated core (own data):** the 300–500 most common Turkish foods and dishes. Built from permissively licensed ingredient data (USDA, and TürKomp if permission is granted) and standard recipes, then reviewed. A dietitian review is recommended; any cost → Founder.
+1. **Curated core (own data):** the 300–500 most common Turkish foods and dishes. Built from permissively licensed ingredient data (USDA, and TürKomp if permission is granted) and standard recipes. Each entry cites its source and recipe assumptions. A dietitian panel is out of v1 scope (D-020), so accuracy depends on documented sources and a second-person review.
 2. **Packaged products:** Open Food Facts, queried live by barcode or text and cached with attribution, kept in a separate table to keep ODbL obligations contained. A legal check of the ODbL implications is recommended before launch.
 3. **User custom foods:** private to the user by default. Never merged into the shared database without review.
 4. **Search:** PostgreSQL full-text search with a Turkish dictionary plus `pg_trgm` for typos and diacritics (ç/c, ğ/g, ı/i, ö/o, ş/s, ü/u). No external search service.
@@ -45,4 +45,4 @@ A layered approach where every food item stores `source`, `source_id`, `licence`
 | 1 | Contact TAGEM / TürKomp to ask about reuse and licensing for a commercial app | External communication |
 | 2 | Decide whether to request FatSecret Turkish-data pricing | External communication; possible spending |
 | 3 | Legal review of ODbL obligations | Possible spending |
-| 4 | Dietitian review of the curated core | Possible spending |
+| 4 | Confirm that a non-dietitian review of the curated core is acceptable for v1 (D-020 excludes a dietitian panel; accuracy risk stays with RK-006) | Founder decision |

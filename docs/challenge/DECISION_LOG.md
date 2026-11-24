@@ -14,14 +14,15 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | Version | Date | Change |
 |---|---|---|
 | `rules-1.0.0-draft` | 2026-11-24 | Initial C1 specification: `CHALLENGE_RULES.md`, `STATE_MACHINE.md`, `COMPETITIVE_ANALYSIS.md` |
+| `rules-1.0.1-draft` | 2026-11-24 | Aligned with D-017, D-018 and D-019: R-XP-6 added, OD-05 closed, §0.1 updated |
 
 ## Decisions
 
 | ID | Decision | Rationale | Alternatives rejected | Status | Ref |
 |---|---|---|---|---|---|
-| CD-001 | Three v1 modes only: Personal Goal Race, Consistency, Crew Goal | Founder-approved modes in the C brief | More modes now | Proposed (depends on OQ-002) | §7–9 |
+| CD-001 | Three v1 modes only: Personal Goal Race, Consistency, Crew Goal | Founder-approved modes in the C brief | More modes now | Proposed (scope approved by D-018; validation pending) | §7–9 |
 | CD-002 | Rank goal completion / consistency, never cross-sport performance | Core product principle (P1) | Effort-normalised scores (METs, calories) | Proposed | P1 |
-| CD-003 | No nutrition metric in any v1 challenge | D-011; eating-disorder risk; stricter than the OQ-001 recommendation | Private logging streaks in v1 | Proposed (pending OQ-001) | §3.1 |
+| CD-003 | No nutrition metric in any v1 challenge | D-011; eating-disorder risk; stricter than the OQ-001 recommendation | Private logging streaks in v1 | Proposed (consistent with D-017) | §3.1 |
 | CD-004 | No money, stakes or prizes | RK-009, Apple 5.3, likely gambling restrictions in TR | StepBet-style pots | Proposed | P9 |
 | CD-005 | Evaluate each participant in their own locked time zone; every on-time participant gets exactly D local days | Equal-length windows; deterministic attribution | Single challenge time zone (unequal local days) | Proposed | R-TIME-2/3 |
 | CD-006 | No same-day start; start ≥ tomorrow | Prevents starting after a known big session | Immediate start | Proposed | §5.1 |
@@ -39,6 +40,8 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | CD-018 | No target edits after lock; only pauses and health withdrawal | Mid-challenge edits are the easiest manipulation vector (RK-011) | Allow lowering for injury | Proposed | R-LOCK-2 |
 | CD-019 | No retroactive pauses; today only if nothing counted yet | Prevents erasing weak days | Pause any past day | Proposed | R-PAUSE-1 |
 | CD-020 | One activity counts in every eligible concurrent challenge | Simplicity; no penalty for joining several | Activity "spent" in one challenge | Proposed | R-ACT-2 |
+| CD-021 | Nutrition XP never shown in challenge views or leaderboards and never affects challenge results (R-XP-6) | Implements D-017 | Show nutrition badges on Crew boards | Proposed | R-XP-6 |
+| CD-022 | `DEVICE:*` source rules active in v1; device data not fraud-proof | Implements D-019 | Manual-only v1 | Proposed | §0.1, R-ACT-1 |
 
 ## Open decisions (Founder, via governance)
 

@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/CHALLENGE_RULES.md` |
 | Phase | C1 — Challenge Rules Specification |
-| Rules version | `rules-1.0.0-draft` |
+| Rules version | `rules-1.0.1-draft` |
 | Status | **DRAFT — awaiting Founder approval** |
 | Date | 2026-11-24 |
 | Companion docs | `STATE_MACHINE.md`, `COMPETITIVE_ANALYSIS.md`, `DECISION_LOG.md` |
@@ -27,9 +27,9 @@
 | Product item | Status there | How this spec complies |
 |---|---|---|
 | D-011 — no competitive calorie restriction or rapid weight-loss mechanics | Approved | R-SAFE-1..3; nutrition excluded from v1 challenges (CD-003). |
-| OQ-001 — may nutrition data feed challenges/leaderboards? | **Open (Founder)** | This spec follows the governance recommendation and is stricter: nutrition data **never** ranks users against each other; v1 has no nutrition challenge at all; at most a future *private* logging-consistency feature (OD-05). |
-| OQ-002 — Cross-Sport Challenges and Crews approved or to validate? | **Open (Founder)** | Everything in this spec that depends on them is **Proposed**. Nothing here assumes they are approved differentiators. |
-| OQ-003 — HealthKit / Health Connect in v1? | **Open** | Rules are source-agnostic. Without integrations, all v1 data is `MANUAL` and every challenge is trust-based (P8). `DEVICE:*` rules activate only if OQ-003 is approved. |
+| OQ-001 → **D-017** — nutrition and competition | Approved | Nutrition data never counts toward any competitive score; no nutrition challenges (CD-003). Nutrition logging consistency may earn only personal, non-competitive XP, which never appears in challenge views or leaderboards (R-XP-6). |
+| OQ-002 → **D-018** — Cross-Sport Challenges and Crews in core scope | Approved scope, validation required | Mechanics (scoring, calibration, Crew size, durations) stay **Proposed** until validated jointly with Growth (`COMPETITIVE_ANALYSIS.md` §4). |
+| OQ-003 → **D-019** — HealthKit and Health Connect in v1 | Approved, feasibility pending (E) | `DEVICE:*` rules apply in v1 alongside `MANUAL`. Device data is **not** treated as fraud-proof (C3). |
 | D-008 / R-003 — health & nutrition private by default | Approved | §10.10 visibility table; opt-in sharing only. |
 | RK-001 (owner C1) — mechanics reward under-eating / rapid loss | Open | Mitigated by R-SAFE-1..3 and CD-003. Ready for governance re-assessment. |
 | RK-005 — Crews UGC / harassment | Open | Dispute rate limits, moderation path (R-DISP-2, R-DISP-6); full design in C3. |
@@ -87,7 +87,7 @@
 |---|---|---|
 | **Movement** | ✅ | Active minutes, sessions, steps, distance. |
 | **Habit / Consistency** | ✅ | Qualifying active days per week. |
-| **Nutrition** | ❌ **Not in v1** | Nutrition tracking stays a personal feature. No nutrition metric can be a challenge objective in v1 (CD-003). A future *positive-habit* category (e.g. hydration, "logged a meal") needs a separate safety review — OD-05. |
+| **Nutrition** | ❌ **Not in v1** | Nutrition tracking stays a personal feature. No nutrition metric can be a challenge objective in v1 (CD-003). Resolved by D-017: no nutrition challenges; logging consistency may earn personal XP only (R-XP-6). |
 | **Body / Weight** | ❌ **Never** | Weight, BMI, body fat, calorie deficit and "rapid loss" are permanently prohibited as objectives (R-SAFE-1). |
 
 ### 3.2 Template catalogue (v1)
@@ -620,6 +620,7 @@ Rest days are built in: PGR has no daily requirement (only caps); Consistency ca
 - **R-XP-3** **Leaderboards** are per-challenge only and derived solely from that challenge's progress/consistency values.
 - **R-XP-4** **Achievements** have explicit criteria and MUST NOT be awarded for volume beyond goal, weight change, calorie deficits, or unbroken daily streaks without rest.
 - **R-XP-5** XP per day is capped `[C2]`, so unlimited exercise cannot produce unlimited XP.
+- **R-XP-6** Nutrition-logging XP and badges (D-017) are personal only. They MUST NOT appear in any challenge view, leaderboard, Crew board or result screen, and MUST NOT affect any challenge computation. No mechanic may reward excessive or obsessive logging.
 
 ---
 
@@ -665,7 +666,7 @@ Rest days are built in: PGR has no daily requirement (only caps); Consistency ca
 | **OD-02** | Hard cap on participants per challenge? | 10 | Small-group assumptions in C2 simulations. |
 | **OD-03** | Max concurrent challenges per user / per Crew? | 3 / 3 | Overload, notification load. |
 | **OD-04** | Bounded secondary tiebreaker in PGR/Consistency, or co-winners? | Co-winners in v1; evaluate in C2 | Frequent ties in small groups may feel anticlimactic. |
-| **OD-05** | Any nutrition challenge in future (positive habits only)? | Not in v1; separate safety review | Eating-disorder risk vs core product theme. |
+| ~~OD-05~~ | Resolved by **D-017** (2026-11-24) | — | — |
 | **OD-06** | Minimum age for challenges? | 18+ | Minors + competition + nutrition = elevated risk and compliance load. |
 | **OD-07** | Launch regions? | TR + EU | KVKK / GDPR consent copy. |
 | **OD-08** | Consistency: Crew sees daily ✓/✗ or weekly only? | Weekly only | Privacy vs social motivation. |

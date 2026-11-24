@@ -2,7 +2,7 @@
 
 - **Maintainer:** Engineering workstream
 - **Status:** `Proposed`. Implements the intent of D-008 / R-003 (Approved). Concrete defaults need Founder approval in Phase 2.
-- **Related:** RK-002, AC-003 to AC-009, DD-006 (social visibility defaults), OQ-001, OQ-003
+- **Related:** RK-002, AC-003 to AC-009, DD-006 (social visibility defaults), D-017 (nutrition never competitive), D-019 (health platforms in v1)
 - **Last updated:** 2026-11-24
 
 > This is an engineering design, not legal advice. Under Turkish KVKK (Law No. 6698), health-related data is generally treated as a special category of personal data, and GDPR applies if EU users are targeted. Whether calorie and macro logs count as health data, and which consent basis applies, must be confirmed by qualified counsel before launch.
@@ -20,7 +20,7 @@
 
 1. **Deny by default.** Every read endpoint checks ownership or an explicit, recorded share grant. Visibility is never inferred from friendship alone.
 2. **Derived, not raw.** Shared challenge views use personal-goal-relative progress. This matches the product's own-baseline scoring and avoids exposing absolute values.
-3. **Nutrition never ranks users** (D-011, RK-001). `fuel` has no interface to `arena`. If OQ-001 allows private streaks, they are computed and shown only to the owner.
+3. **Nutrition never ranks users** (D-017, RK-001). `fuel` has no interface to `arena`. Personal nutrition-logging XP (allowed by D-017) receives only "logged on day X" events, never nutrient values, and is visible only to the owner.
 4. **Data minimisation.** Collect only fields that a shipped feature uses. Optional body metrics are opt-in and are not needed to sign up.
 5. **No sensitive data in logs, analytics, crash reports or push notification payloads.** Enforced by a logging filter and code review, and tested.
 6. **No advertising or data mining with health data** (Apple 5.1.3 / AC-006). No ad SDKs in v1 (relevant to AC-007 ATT).
@@ -60,6 +60,6 @@
 
 ## 7. Open points for Founder / governance
 
-- Target markets (TR only, or TR + EU) — determines KVKK/GDPR scope and hosting region.
+- Target markets: C1 proposes TR + EU and a minimum age of 18 (OQ-010, OD-06/OD-07). If approved, GDPR applies alongside KVKK, affecting the hosting region and consent design.
 - Legal review budget for the privacy notice and health-data classification (spending → Founder).
 - Hosting region and cross-border data transfer under KVKK (decided in E4).

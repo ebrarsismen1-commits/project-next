@@ -1,50 +1,66 @@
-# Health Platform Integration — Both OQ-003 Outcomes
+# Health Platform Integration — HealthKit and Health Connect (D-019)
 
 - **Maintainer:** Engineering workstream
-- **Status:** `Proposed`. OQ-003 (HealthKit / Health Connect in v1?) is **Open** with the Founder. This document designs for both answers.
-- **Related:** ADR-0007, AC-006, AC-009, AC-014, PRIVACY_BY_DEFAULT.md
+- **Status:** `Proposed` technical design. Scope is set by **D-019 (Approved for v1, feasibility required)**: steps, workouts, activity duration, distance and source metadata; manual logging also supported; no live GPS routes and no standalone watch apps in v1. Device data is not automatically treated as fraud-proof.
+- **Related:** ADR-0007, RK-012 (feasibility), RK-013 (duplicates), RK-014 (device trust), AC-006, AC-009, AC-014, CHALLENGE_RULES R-ACT-1..7, R-MET-4, E-PGR-8, PRIVACY_BY_DEFAULT.md
 - **Last updated:** 2026-11-24
 
-## 1. Shared foundation (built in both cases)
+## 1. Data model (shared by manual and device data)
 
-Every `track.activities` row carries:
+Vocabulary follows CHALLENGE_RULES R-ACT-1 (`MANUAL` / `DEVICE:<provider>`).
+
+**`track.activities`** (workout sessions)
 
 | Field | Values | Purpose |
 |---|---|---|
-| `source` | `manual`, `healthkit`, `health_connect` (later: other providers) | Provenance |
-| `source_record_id` | Platform UUID / record ID, nullable | De-duplication on re-import |
-| `verification` | `self_reported`, `device_recorded` | Challenge rules can weigh or require verified data (C workstream) |
-| `recorded_device` | Optional, coarse (e.g. "watch") | Display only |
-| `started_at`, `ended_at`, `timezone` | | Overlap detection |
+| `source` | `MANUAL`, `DEVICE:healthkit`, `DEVICE:health_connect` | Provenance |
+| `source_id` | Platform record UUID / ID; null for manual | De-duplication on re-import |
+| `origin_app` | Bundle/package of the app that wrote the record to the platform (when the platform exposes it) | RK-014: lets C3 apply per-origin trust rules |
+| `type`, `started_at`, `ended_at`, `timezone`, `duration_s`, `distance_m` | | Metrics required by D-019 |
+| `trust` | Set by C3 trust model (self-reported / device-sourced / flagged) | Not computed in E; stored for the Challenge Engine |
+| `merged_into_id` | Nullable self-reference | Overlap merging (R-ACT-7) without deleting raw rows |
 
-Duplicate prevention:
-- Unique index on `(user_id, source, source_record_id)`.
-- An overlap check flags manual entries that overlap device-recorded ones in time and activity type. They are flagged, not dropped.
+Constraints:
+- Unique `(user_id, source, source_id)`.
+- Index on `(user_id, started_at)` for overlap queries.
 
-The mobile app gets a `HealthDataSource` interface in `lib/core/health/`. The v1 implementation is a no-op.
+**`track.daily_steps`**: `(user_id, source, local_date)` primary key, `steps`, `updated_at`. Upserted idempotently, so a revised device total replaces the old one (E-PGR-8). A challenge counts only the participant's declared step source (R-MET-4).
 
-## 2. Option A — Not in v1
+## 2. Duplicate and overlap handling (RK-013)
 
-- Manual logging only. All activity is `self_reported`.
-- No HealthKit entitlement or health permission strings. Fewer App Privacy and Data safety disclosures. AC-006 is mostly N/A for platform data, but nutrition data is still sensitive (D-008).
-- **Risk for challenges:** self-reported data is easier to game (relevant to RK-011 baseline sandbagging). The C workstream should design anti-abuse rules that don't rely on device data.
-- **Later:** add the adapter without schema changes.
-
-## 3. Option B — In v1 (read-only import)
-
-| Area | Design |
+| Case | Rule |
 |---|---|
-| Scope | Read-only import of workouts (type, duration, distance, energy). No write-back to the platform in v1. No continuous heart-rate or sleep data unless a feature needs it (minimisation) |
-| iOS | HealthKit capability + entitlement; `NSHealthShareUsageDescription` purpose string (AC-014); per-type read permission. HealthKit does not tell the app whether read access was denied, so the UI must handle "no data" gracefully |
-| Android | Health Connect permissions declared per data type; Google Play requires a health permissions declaration and a policy-compliant privacy policy (verify current Play policy) |
-| Sync | Client-side incremental sync (platform anchors / change tokens), batched upload to `POST /api/v1/track/activities:batch` with `Idempotency-Key`; server de-duplicates on `source_record_id` |
-| Background | Foreground sync on app open in v1. Background delivery is a later enhancement (more permission and battery complexity) |
-| Privacy | Imported data is class S/A (PRIVACY_BY_DEFAULT.md §1). Separate consent per data type; not used for advertising or data mining; not stored in iCloud (Apple 5.1.3, re-check current text) |
-| Flutter | Choose a plugin at the Phase 3 gate after checking maintenance status, supported data types and its privacy manifest (AC-009). No plugin is selected now |
-| Effort | Roughly one extra engineering iteration plus compliance work, mainly in Phase 3 testing on real devices |
+| Same record imported twice | Unique key rejects it; batch import is idempotent |
+| Same workout from watch and phone, or written by several apps | Time-overlap + same activity type → keep one canonical row and mark the others `merged_into_id`. The exact precedence rule is decided **jointly with C3** |
+| Manual entry overlapping a device record | Flag for user confirmation; never silently dropped |
+| Platform "exercise minutes" rings | Not imported in v1 (CD-012) |
+| Steps from phone and watch | Platform aggregates are used, not raw samples. Only the declared source counts (R-MET-4) |
 
-## 4. Recommendation
+## 3. Client architecture
 
-**Option A for v1, with the Section 1 foundation built from the start.** This keeps the v1 compliance surface smaller and makes Option B an additive change.
+- `lib/core/health/HealthDataSource` interface with `HealthKitSource` (iOS) and `HealthConnectSource` (Android) implementations and a fake for tests.
+- **Permissions:** request only the D-019 types, read-only, and only when the user turns on sync (not at first launch).
+  - iOS: HealthKit capability + `NSHealthShareUsageDescription`. HealthKit does not tell the app that read access was denied, so the UI treats "no data" as a normal state.
+  - Android: per-type Health Connect permissions, plus a permissions-rationale screen and privacy policy link as required by Health Connect. On Android versions before 14, Health Connect is a separate app that may need installing. Check the current Google documentation.
+- **Sync:** incremental using platform change tokens / anchors. Foreground sync on app open and pull-to-refresh in v1; background delivery is evaluated in the feasibility study. Upload via `POST /api/v1/track/activities:batch` and `PUT /api/v1/track/daily-steps` with `Idempotency-Key`.
+- **No write-back** to HealthKit / Health Connect in v1 (smaller permission and compliance surface).
+- **Plugin:** not selected yet. Choose it in the feasibility study after checking maintenance status, support for the D-019 data types on both platforms, its privacy manifest (AC-009), and whether `origin_app` metadata is exposed. A thin native platform channel is the fallback if no plugin meets the bar.
 
-The Founder may prefer Option B if challenge fairness (verified data) is central to the differentiator (OQ-002, DD-002 "The Fair Race"). That trade-off is product-level and is escalated through governance.
+## 4. Compliance and privacy
+
+| Item | Design |
+|---|---|
+| Apple 5.1.3 / AC-006 | Health data not used for advertising or data mining, not sold, not stored in iCloud; re-check current guideline text |
+| AC-014 purpose strings | Wording owned by B, reviewed by E for accuracy |
+| AC-009 | Privacy manifest for the app and every health plugin |
+| Google Play | Health Connect permission declaration and Data safety form (separate Android matrix recommended) |
+| Consent | Separate, revocable consent per data type (PRIVACY_BY_DEFAULT.md §3); revoking it stops sync and offers deletion of imported data |
+| Visibility | Imported data is class A (activity). Crews see goal-relative progress only (P6) |
+
+## 5. Feasibility study (RK-012) — proposed scope before Phase 3 estimates
+
+1. Prototype read of steps and workouts on a real iPhone and on Android devices with and without built-in Health Connect. Devices to test with need confirming with the Founder.
+2. Measure: permission flow steps, data latency, how often devices revise step totals, and what source/origin metadata each platform exposes.
+3. Test duplicate scenarios: phone + watch, two apps writing the same run.
+4. Background sync options and their limits on both platforms.
+5. Output: a feasibility report with go / adjust recommendations and build estimates. A throwaway prototype outside `apps/mobile`, only after the governance session confirms prototypes are allowed before the Phase 2 gate.

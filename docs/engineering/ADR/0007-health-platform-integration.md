@@ -1,14 +1,21 @@
 # ADR-0007: Health platform integration seam
 
-- **Status:** Proposed · **Date:** 2026-11-24 · **Depends on:** OQ-003 (Founder)
+- **Status:** Proposed · **Date:** 2026-11-24 · **Scope set by:** D-019 (Approved for v1, feasibility required)
 
 ## Decision
-The architecture works with **or** without HealthKit / Health Connect in v1. This works because:
-- every activity record carries `source` and `verification` metadata from day one, and
-- platform health data enters through a dedicated client-side ingestion adapter that writes through the same `track` API as manual logs.
+- Manual and device activity share one model (`track.activities`, `track.daily_steps`) with `source`, `source_id` and `origin_app` metadata, using the C workstream's vocabulary (`MANUAL` / `DEVICE:<provider>`).
+- Platform data enters through a client-side `HealthDataSource` adapter (HealthKit / Health Connect) and is uploaded through the same idempotent `track` API as manual logs. Read-only; no write-back in v1.
+- Overlap merging keeps raw rows (`merged_into_id`), so C3's trust and precedence rules can change without losing data.
 
-Full design for both outcomes: [../HEALTH_PLATFORM_INTEGRATION.md](../HEALTH_PLATFORM_INTEGRATION.md).
+Full design: [../HEALTH_PLATFORM_INTEGRATION.md](../HEALTH_PLATFORM_INTEGRATION.md).
+
+## Alternatives
+| Option | Why not chosen |
+|---|---|
+| Server-side aggregation services (e.g. a third-party wearable API) | Cost, extra data processor, unnecessary for on-device platforms |
+| Separate tables for manual vs device data | Duplicate logic for challenge scoring and dedup |
+| Write-back to the platforms in v1 | Extra permissions and compliance work without a v1 need |
 
 ## Consequences
-- If OQ-003 is answered "not in v1", nothing has to be rebuilt later. Only the adapter is added.
-- If "yes in v1", the compliance load (AC-006, AC-014, Google Play Health Connect declaration) moves into Phase 3.
+- The compliance work (AC-006, AC-009, AC-014, Google Play declaration) is part of v1.
+- The plugin choice is deferred to the feasibility study (RK-012).

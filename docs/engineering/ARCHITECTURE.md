@@ -1,7 +1,7 @@
 # Architecture — Project Next
 
 - **Maintainer:** Engineering workstream
-- **Status:** `Proposed` (Phase 0 draft for the Phase 2 gate). Binding constraints restated from approved decisions: Flutter (D-003), FastAPI (D-004), PostgreSQL (D-005), iOS + Android (D-002), five tabs (D-006), privacy by default (D-008), no competitive calorie restriction (D-011).
+- **Status:** `Proposed` (Phase 0 draft for the Phase 2 gate). Binding constraints restated from approved decisions: Flutter (D-003), FastAPI (D-004), PostgreSQL (D-005), iOS + Android (D-002), five tabs (D-006), privacy by default (D-008), no competitive calorie restriction (D-011, D-017), Crews and Cross-Sport Challenges in scope (D-018), HealthKit + Health Connect in v1 (D-019), no legacy BI code, data or Firebase architecture (D-020), freemium (D-021).
 - **Last updated:** 2026-11-24
 
 ## 1. System overview
@@ -32,7 +32,7 @@ Only one deployable backend. No message broker, cache or search engine in v1 unl
 2. A module never imports another module's `models` or `repository`. Cross-module calls go through the other module's public `service` interface.
 3. Each module owns its Postgres schema. Cross-schema foreign keys are allowed only to `identity.users(id)`, and only with explicit `ON DELETE` behaviour defined by the data lifecycle (PRIVACY_BY_DEFAULT.md §5).
 4. Rules 2–3 are enforced in CI with `import-linter` contracts.
-5. `arena` reads activity data from `track` only through a narrow, read-only scoring interface. `fuel` exposes **no** interface to `arena` until OQ-001 is resolved (D-011, RK-001).
+5. `arena` reads activity data from `track` only through a narrow, read-only scoring interface. `fuel` exposes **no** interface to `arena` (D-017: nutrition never counts toward competitive scores). `fuel` may emit logging-consistency events (no nutrient values) to `progression` for personal, non-competitive XP, within the caps set by CHALLENGE_RULES R-XP-*.
 
 Rationale and alternatives: [ADR/0001-modular-monolith.md](ADR/0001-modular-monolith.md).
 
