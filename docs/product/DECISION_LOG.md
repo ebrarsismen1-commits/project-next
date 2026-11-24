@@ -37,6 +37,11 @@ Source for D-001 to D-013: Founder governance brief, 2026-11-24. Source for D-01
 | D-021 | **Pricing model.** Freemium retained. Core calorie, macro, activity and challenge participation features are free. Turkey monthly price hypotheses: TRY 79.90 / 99.90 / 129.90 — hypotheses, not final prices. Annual and regional pricing to be evaluated. Private Beta is free | Monetization | Approved model / price experiment required | 2026-11-24 | OQ-006 → experiment; final price still open |
 | D-022 | **Growth validation (conditional).** Real user interviews and low-cost validation experiments approved. Planning cap TRY 5,000 — not spending authority; each paid experiment needs its own budget and Founder approval. Free/organic methods first. Plan 15–20 real interviews; prepare interview script and consent process; draft landing page and waitlist. Do not publish the page before brand name and data-collection terms are approved. No ads, domain purchases or external communication without Founder approval. Never fabricate interviews, results or sign-up counts | Growth / Spending | Conditional approval | 2026-11-24 | Resolves OQ-007 |
 
+| D-023 | Engineering may build a throwaway HealthKit / Health Connect feasibility prototype before the Phase 2 gate (RK-012). Not production code; not merged into the app codebase | Engineering | Approved | 2026-11-24 | Founder answer to E Q-1 |
+| D-024 | TAGEM/TürKomp licensing contact deferred; no external contact for now | Engineering / External | Approved (deferred) | 2026-11-24 | Founder answer to E Q-2; RK on reuse rights stays open |
+| D-025 | Target regions: Turkey, Europe, Americas and Arab countries (global from the start) | Product / Growth | Approved | 2026-11-24 | Founder answer to E Q-3 / OD-07. Implies KVKK, GDPR, US state health-privacy laws, Gulf data-protection laws, Arabic RTL localisation; makes the "OnPar → On Bar" Arabic issue (OQ-009) relevant. Minimum age (OD-06) still open |
+| D-026 | Available real test device: iPhone. No physical Android device stated | Engineering | Approved (fact) | 2026-11-24 | Founder answer to E Q-4; Health Connect testing limited to emulator until an Android device is available |
+
 ## Open questions
 
 | ID | Question | Raised by | Options / recommendation | Blocks | Status |
