@@ -90,7 +90,7 @@ Assignment **alternates in recruitment order** (1st group → A, 2nd → B, …)
 ### 4.2 Daily scoring
 For each member and day:
 1. `day_total` = sum of valid activities in the member's unit. Valid = ≥ 10 min, submitted within 24 h, attributed to the day it **started** in the member's time zone (CHALLENGE_RULES §6). Steps are a daily total from one declared source.
-2. `daily_cap = 1.5 × weekly_par / planned_active_days` (R-PGR-1).
+2. `daily_cap = min(2.0 × weekly_par / planned_active_days, 0.5 × weekly_par)` (R-PGR-1 as amended by D-038: m = 2.0, and the daily cap never exceeds 50 % of weekly par, so at least 2 active days are always needed). For `sessions`, use whole numbers: `daily_cap = min(ceil(2.0 × par / planned_active_days), ceil(par / 2))`, i.e. at most ceil(par/2) sessions per day. *If governance changes the 50 % condition (C proposal CD-032: 75 %), update this line.*
 3. `counted_day = min(day_total, daily_cap)`. If capped, send the private notice (§7) to members who agreed to receive one.
 4. `progress = Σ counted_day / (weekly_par × 2)`, capped at **1.0 (A)** or **1.1 (B)**.
 5. Rank by progress, with ties shared ("1, 1, 3"). Members at the cap share the spot. No time-to-finish tiebreak. Members with 0 counted are shown as "henüz aktivite yok" and not ranked.
@@ -114,7 +114,7 @@ Calories (burned or eaten), macros, weight, BMI, body fat, pace, speed, heart-ra
 
 **Members tab:** `group_id, member_id (pseudonymous), primary_activity, unit, unit_type (sessions / continuous), weekly_par, par_source (history / starter / comeback), usual_sessions_per_week (stated number at kickoff), starter_level, planned_active_days, consent_private_notices (Y/N), v_rpe_opt_in (Y/N)`
 
-**Daily tab:** `group_id, member_id, date, challenge_day, day_total, daily_cap, counted_day, paused (Y/N), evidence (screenshot / self-report), cap_notice_sent (Y/N), progress, rank, dispute_flag, notes`
+**Daily tab:** `group_id, member_id, date, challenge_day, day_total, daily_cap (D-038 formula, §4.2), counted_day, paused (Y/N), evidence (screenshot / self-report), cap_notice_sent (Y/N), progress, rank, dispute_flag, notes`
 
 **Disputes tab:** verbatim comment, about whom (member_id), type (par / counting / other).
 
@@ -202,7 +202,7 @@ Questions 1–5 come from the earlier draft. Q6 and Q7 are C's new items (E3_SCO
 - Disputes are logged verbatim. They are data, not noise.
 
 ## 11. Hand-back to C (via governance)
-Results for C-H1..H4 and H6 by variant. History vs starter par share and Q4 calibration answers. Cap share and cap-notice frequency per unit (input for `1.5×` and OD-15). The dispute log. V-RPE preference. **G makes no rule changes.**
+Results for C-H1..H4 and H6 by variant. History vs starter par share and Q4 calibration answers. Cap share and cap-notice frequency per unit (input for the `2.0×` multiplier, the 50 % condition and OD-15). The dispute log. V-RPE preference. **G makes no rule changes.**
 
 ## 12. Open items
 | # | Item | Owner |

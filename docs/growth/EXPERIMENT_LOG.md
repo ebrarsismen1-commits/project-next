@@ -27,3 +27,4 @@ Every experiment is logged **before** it starts (hypothesis + pass threshold) an
 | 2026-11-24 | Interviews and E3 restricted to 18+; international interview quota added | D-027 / RK-022, D-025 |
 | 2026-11-25 | E3 arm B changed from a 120 % to a 110 % cap; Q6 asked to all groups; unit_type split added. Thresholds unchanged | D-041 (C2 synthetic simulations, SCORING_SIMULATIONS F3) |
 | 2026-11-25 | "Personal Goal Race" renamed "Par Challenge" in G docs | D-037 |
+| 2026-11-25 | E3 daily cap formula updated to D-038 (m = 2.0, daily cap ≤ 50 % of weekly par; sessions ≤ ceil(par/2)) | D-038 |
