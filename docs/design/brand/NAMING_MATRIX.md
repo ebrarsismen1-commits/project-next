@@ -198,10 +198,10 @@ No other scores changed. These are still desk assumptions [A] until native-speak
 | 5 | **Mixt** | 64 | — | — | **64** |
 | 6 | Overlap | 66 | −2 | — | 64 |
 | 7 | Relay | 63 | — | — | 63 |
-| 7 | Junto | 63 | — | — | 63 |
+| 8 | Junto | 63 | — | — | 63 |
 | 9 | Pario | 65 | −2 | — | 63 |
 | 10 | Parity | 62 | −2 | — | 60 |
-| 10 | Pacemate | 62 | −2 | — | 60 |
+| 11 | Pacemate | 62 | −2 | — | 60 |
 | 12 | Baseline | 59 | — | — | 59 |
 | 13 | Onside | 57 | — | — | 57 |
 | 14 | Parlo | 58 | −2 | — | 56 |
@@ -212,7 +212,7 @@ No other scores changed. These are still desk assumptions [A] until native-speak
 | 19 | Rivlo | 49 | −2 | — | 47 |
 | 20 | Kova | 45 | −2 | — | 43 |
 
-Ties: Mixt vs Overlap at 64 → C1 equal (4) → C3+C4: Mixt 7, Overlap 6 → **Mixt 5th**. Relay/Junto/Pario at 63 → C1: Relay 5 > Junto 4 > Pario 3.
+Ties: Mixt vs Overlap at 64 → C1 equal (4) → C3+C4: Mixt 7, Overlap 6 → **Mixt 5th**. Relay/Junto/Pario at 63 → C1: Relay 5 > Junto 4 > Pario 3. Parity/Pacemate at 60 → C1: Parity 5 > Pacemate 3.
 
 **Shortlist change:** Overlap drops out and Mixt enters. Mixt carries a verified food-brand conflict (MIXT restaurants, mixt.com). It is a weak fifth, kept only because the rule puts it there.
 

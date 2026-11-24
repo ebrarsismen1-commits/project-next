@@ -91,6 +91,8 @@ Alternative headline (to test): *"Win by beating your own standard."*
 
 - Turkish: decide in B3 whether to keep "par" as a loanword (recommended: the golf usage is known) or translate it as "kendi çıtan" (literally "your own bar"). Test both.
 - Percentages: follow locale formatting (TR writes "%112").
+- **Arabic (D-025):** do not transliterate "par" (it becomes "bar"). Use a native term such as "معيارك" (*your standard*), written natively by an Arabic copywriter; mirror the worked example and leaderboard layouts for RTL; use the user's numeral preference (Western Arabic 0–9 vs Eastern Arabic ٠–٩).
+- **16+ (D-027):** examples use neutral names and activities; no body, weight or appearance references.
 
 ## 6. Open items for C1 (sent via governance)
 

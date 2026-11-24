@@ -6,7 +6,7 @@ Owner: Creative Direction / Product Design
 Scope: Phase B1 only. No visual identity work has started.
 Related: [NAMING_MATRIX.md](NAMING_MATRIX.md) · [Design Decision Log](../DESIGN_DECISION_LOG.md) · Shared: [PRD](../../product/PRD.md), [DECISION_LOG](../../product/DECISION_LOG.md)
 
-> **Dependencies on shared decisions.** This document is `Proposed`. It depends on OQ-002 (Cross-Sport Challenges and Crews as differentiators — Open), OQ-001 (nutrition ↔ challenges — Open) and OQ-004 (legacy BI definition — Open; no names, colors or flows from the legacy product are used here). It complies with D-008 (nutrition private by default) and D-011/R-005 (no competitive calorie restriction or rapid weight-loss language).
+> **Dependencies on shared decisions.** This document is `Proposed`. Brand direction and name are pending OQ-008 and OQ-009. It follows D-017 (nutrition personal, never competitive; no obsessive-logging mechanics), D-018 (Cross-Sport Challenges and Crews in core scope, mechanics still to validate), D-020 (legacy BI fully excluded, incl. island/coin/decoration mechanics), D-025 (target regions TR, Europe, Americas, Arab countries), D-027 (16+), D-008 and D-011/R-005.
 
 Evidence labels used throughout:
 - **[V]** Verified observation from a cited primary public source (date-stamped, may change).
@@ -21,7 +21,7 @@ The cross-sport challenge idea is **not unique on its own**. At least four live 
 
 The defensible idea inside the Founder's proposition is the second sentence: **"Different starting points."** None of the competitors reviewed makes *fairness relative to your own baseline* the core of the brand. Recommended positioning: **competition that is fair because everyone races against their own standard**, a personal "par", while sharing a challenge with friends who do completely different sports.
 
-Recommended name (pending approval and legal check): **OnPar**. Close alternative: **Evenfield**. Both carry material conflict risk (§9 and NAMING_MATRIX.md). Neither is cleared.
+Recommended name (pending approval and legal check): **Evenfield**, with **"par"** kept as the in-product scoring term. Alternative: **OnPar**. This changed in NAMING_MATRIX revision R1 after D-025 made Arab countries a target region ("OnPar" is heard as "On Bar"). Both names carry material conflict risk; neither is cleared.
 
 ---
 
@@ -107,7 +107,7 @@ For friends who train differently, **[Brand]** is the challenge-first fitness ap
 
 ### 4.2 Critique of the Founder brief
 1. **"Cross-Sport" is no longer a differentiator.** Keep it as a capability, not the headline.
-2. **All five modules in v1 is a scope risk.** FUEL competes with MyFitnessPal's database and YAZIO's polish. I am *not* changing this requirement. I recommend the brand never claims "the best nutrition tracker": FUEL's brand role is *fuel for the race*: fast, private logging that supports training. Whether nutrition may touch Arena at all is OQ-001 (Open); this brand work assumes the strictest reading: no nutrition comparison between users, at most private logging streaks.
+2. **All five modules in v1 is a scope risk.** FUEL competes with MyFitnessPal's database and YAZIO's polish. I am *not* changing this requirement. I recommend the brand never claims "the best nutrition tracker": FUEL's brand role is *fuel for the race*: fast, private logging that supports training. Per **D-017**, nutrition never counts toward any competitive score. Logging consistency may earn personal, non-competitive XP or badges only, with no mechanics that push excessive or obsessive logging (see §8.1).
 3. **"Competitive" and "inclusive" pull in opposite directions.** The par mechanic resolves this. Without it, leaderboards push beginners out. Every B3 scoring decision should pass one test: *"Can the least fit person in the crew win?"*
 4. **Baseline gaming is the #1 brand risk.** If users can lowball their baseline, "fair" becomes a joke. B3 needs a calibration period and anti-sandbagging rules (e.g. par derived from imported history, capped par changes mid-race).
 
@@ -176,7 +176,33 @@ Archetype blend: **The Competitor (60%) + The Good Sport (40%)** [A].
 | Food log | "Logged. 32 g protein so far." | "Good job eating healthy!" |
 | Empty state | "No crew yet. Races are better with rivals." | "Nothing here :(" |
 
-Language: English master copy; Turkish as first localization [A — confirm launch markets].
+Language: English master copy. Target regions per **D-025**: Turkey, Europe, Americas, Arab countries → Turkish and Arabic are first-wave localizations; Arabic is written natively (RTL), not translated word for word. Further European and Latin American languages to be prioritised with Growth.
+
+### 8.1 Fuel and XP copy rules (D-017, D-011/R-005, D-008)
+
+Fuel is personal and private. Nutrition XP and badges are personal and never competitive. The copy must never push people to log more, eat less or feel guilty.
+
+| Rule | Do | Don't |
+|---|---|---|
+| Nutrition XP is personal | "Logging badge unlocked: 7 days of meals logged. This one's just for you." | "You're #2 in your crew for logging!" |
+| No competitive meaning | "Fuel stays private. It never counts in races." | "Log more meals to boost your par score." |
+| No obsessive cues | One gentle reminder at a user-chosen time, easy to turn off. | "Don't break your streak!", countdown timers, repeated nags, "You haven't logged in 3 hours". |
+| Missing days are fine | "Welcome back. Pick up where you like." | "You lost your 12-day streak." |
+| XP rewards consistency, not volume | XP for logging a meal, capped per day. | Extra XP for logging every snack, for low totals, or for hitting a calorie "under" target. |
+| Neutral numbers | "1,850 kcal · 96 g protein today." | "Great job, only 1,200 kcal!", "Over budget", red warning colours for eating. |
+| No body or weight-loss outcomes | "Your weekly protein average." | "On track to lose 2 kg this month." |
+
+Notifications for Fuel are **off by default** except one optional daily reminder the user opts into. This is a proposal for B3 and Engineering.
+
+### 8.2 Age-appropriate tone (16+, D-027)
+
+The youngest users are 16. Copy, visuals and mechanics follow these rules:
+- No alcohol, gambling, sexual innuendo or drug references (also why "Heats" and the Arabic "On Bar" reading score lower).
+- No body-shaming, appearance comparison or before/after framing; no weight or BMI talk in social surfaces.
+- Rivalry stays good-natured: no insults, taunts or "loser" language, including in suggested crew messages and auto-generated nudges.
+- No pressure to spend, no "limited-time" urgency on subscriptions (also an App Review honesty point).
+- Social features show only crew-level visibility by default (DD-006); copy never encourages sharing personal data with strangers.
+- Region-specific consent ages (RK-022) are handled in onboarding (B3), not in the brand tone.
 
 ---
 
@@ -210,10 +236,10 @@ Full scoring: [NAMING_MATRIX.md](NAMING_MATRIX.md).
 **Brand promise:** *Everyone gets a fair shot.*
 
 **Tagline candidates** (final choice in B2):
-1. **Your sport. Your par. Same race.** (recommended, if OnPar)
+1. **Your sport. Your par. Same race.** (works with either name, since "par" is the in-product term)
 2. Different sports. Different starts. One race.
 3. Fair game for every body.
-4. Level the field. Then race. (recommended, if Evenfield)
+4. **Level the field. Then race.** (recommended with Evenfield, R1)
 
 > The Founder's line *"Different sports. Different starting points. Shared challenges."* is accurate but reads like a feature list. Recommended use: **App Store description lead and onboarding line**, not the tagline.
 
@@ -231,7 +257,8 @@ Full scoring: [NAMING_MATRIX.md](NAMING_MATRIX.md).
 - Returners: "Start where you are. That's your par."
 - Competitive amateurs: "Win by improving, not by being born faster."
 
-**Words we own:** par, crew, race, pace, on par, above par, streak.
+**Words we own:** par, crew, race, pace, on par, above par.
+**Use with care:** "streak" — activity only, always forgiving (rest days and missed days never reset progress to zero with a loss message); never used for nutrition logging (D-017).
 **Words we avoid:** burn, shred, detox, cheat meal, lose X kg fast, "ate least", bet, guaranteed, #1.
 
 ---
