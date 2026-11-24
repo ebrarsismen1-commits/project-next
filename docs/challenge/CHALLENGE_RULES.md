@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/CHALLENGE_RULES.md` |
 | Phase | C1 — Challenge Rules Specification |
-| Rules version | `rules-1.0.1-draft` |
+| Rules version | `rules-1.1.0-draft` |
 | Status | **DRAFT — awaiting Founder approval** |
 | Date | 2026-11-24 |
 | Companion docs | `STATE_MACHINE.md`, `COMPETITIVE_ANALYSIS.md`, `DECISION_LOG.md` |
@@ -35,6 +35,8 @@
 | RK-005 — Crews UGC / harassment | Open | Dispute rate limits, moderation path (R-DISP-2, R-DISP-6); full design in C3. |
 | RK-009 / Apple 5.3 — prize-based challenges | Open | No real money or prizes (P9, CD-004). |
 | RK-011 (owner C) — baseline sandbagging | Open | C1 locks targets/baselines at window start, with no mid-challenge changes (R-LOCK-2), plus bounds and transparency. Calibration period and anomaly checks are designed in C2/C3 (§15.1). |
+| D-027 — minimum age 16+; RK-022 | Approved / Open | §5.5 stricter defaults for 16–17 (R-MIN-1..8) as RK-022 mitigation; consent gate §5.2 item 8. |
+| D-025 — global regions | Approved | §12 adds region regimes, RTL and fasting-period notes; legal review via RK-020. |
 | Growth finding — perceived fairness of cross-sport scoring is the top untested risk | Reported by G | User-facing rules are written so they can be read aloud in interviews (§7.7, §8.7, §9.7); testable hypotheses are in `COMPETITIVE_ANALYSIS.md` §4. |
 
 ---
@@ -142,7 +144,7 @@ Templates are data, not code. Each has `template_id`, `template_version`, mode, 
 | Field | Required | Validation |
 |---|---|---|
 | `crew_id` | ✅ | Creator is an active Crew member. |
-| `template_id` | ✅ | Template active and allowed in the creator's region (OD-07). |
+| `template_id` | ✅ | Template active and allowed in the creator's region (regions: D-025). |
 | `name` | ✅ | 3–40 characters; passes content moderation; no URLs. |
 | `start_date` | ✅ | Calendar date, **≥ tomorrow** and ≤ 30 days ahead in RTZ (CD-006: no same-day start). |
 | `duration_days` | ✅ | In the template's allowed set. |
@@ -162,12 +164,12 @@ Templates are data, not code. Each has `template_id`, `template_version`, mode, 
 A user may join if **all** of the following hold:
 
 1. Active member of the challenge's Crew.
-2. Meets the minimum challenge age (**18+ in v1**, CD-011 / OD-06).
+2. Is **16 or older** (D-027). Users aged 16–17 get the stricter defaults in §5.5 (CD-023).
 3. Has accepted the pinned rule-version summary (one tap at join).
 4. Has granted the data permissions needed for the chosen metric, *or* chooses manual entry.
 5. Is below the concurrent-challenge limit (R-CRE-4).
 6. Is not `REMOVED` from, and has never `LEFT`, this challenge (R-LEAVE-3).
-7. Challenge is `SCHEDULED`, or `ACTIVE` before the late-join cutoff (R-LATE-1), and below `max_participants`.
+. Has every consent their region requires for sharing health-derived progress with other users. For 16–17-year-olds this may include guardian consent where local law requires it (`consent_status = SATISFIED`, determined by E/legal per region — RK-022).
 
 ### 5.3 Invitations
 
@@ -198,6 +200,23 @@ Setup complete ⇒ `READY`.
 - **R-JOIN-3** A participant still `JOINED` (setup incomplete) when their window would start does not start. They may complete setup as a late joiner until the late-join cutoff, then become `EXPIRED` (one reminder at most, no penalty).
 
 ---
+
+### 5.5 Participants aged 16–17 (Proposed, RK-022 mitigation)
+
+These defaults apply while the user is under 18 **on the participant's join date**. They stay in force for that challenge even if the user turns 18 during it (same lock principle as R-LOCK-1) and stop applying from the next challenge.
+
+| ID | Rule | Rationale |
+|---|---|---|
+| R-MIN-1 | Join only by **direct invitation** to a Crew. No public or searchable discovery of Crews, challenges or profiles that contain a 16–17-year-old, now or in any future discovery feature. | Contact by strangers is the main social risk for minors. |
+| R-MIN-2 | **Opt-in sharing is locked off.** The activity list (§10.10) and Crew Goal individual contribution are never shown to others, and the user cannot turn them on. Only progress %, rank and outcome are shown. | Data minimisation for minors' special-category data. |
+| R-MIN-3 | **Lower competitive upper bounds:** PGR upper target bounds × 0.75 `[C2]`; Consistency `w_i` and Crew Goal `p` max **5 days per week**; Crew Goal per-member cap `c` = 1.25 `[C2]`. These are product limits on what counts, **not medical guidance**. | Counted competitive volume stays conservative for adolescents. |
+| R-MIN-4 | **No nutrition XP or badges visible anywhere**, including to the user in challenge contexts. Recommend to E/B: Fuel for 16–17 without calorie targets or deficit framing (RK-022 note). | D-017; eating-disorder risk peaks in adolescence. |
+| R-MIN-5 | **Disputes involving a minor:** flags on a 16–17-year-old's activity are shown only to the flagged user, not to the creator, and the flagger's identity is not revealed to them. A minor may receive at most 3 flags per challenge `[C3]`; further flags go to platform moderation. | Protects against pile-on and harassment. |
+| R-MIN-6 | **Notifications:** no challenge notifications 21:00–09:00 PTZ, and at most 1 challenge notification per day. | Sleep and school; avoids pressure. |
+| R-MIN-7 | A 16–17-year-old **cannot create** a challenge whose other participants are all adults they are not already in a Crew with. In v1 Crews are invite-only, so in practice this only restricts future features. | Prevents use as a contact vector. |
+| R-MIN-8 | The age band is derived from the date of birth at the signup age gate (E). The challenge engine stores only `age_band ∈ {MINOR_16_17, ADULT}` per participant, never the date of birth. | Data minimisation. |
+
+Open for legal review (RK-022, RK-020): whether any target region requires guardian consent for 16–17-year-olds to share health-derived progress (KVKK, Gulf PDPLs, some US state laws). If so, the eligibility gate in §5.2 item 8 blocks joining until consent is recorded.
 
 ## 6. Time model
 
@@ -642,9 +661,12 @@ Rest days are built in: PGR has no daily requirement (only caps); Consistency ca
 - **Medical claims (1.4.1):** suggestions and copy must not promise health outcomes.
 - **Physical harm (1.4):** must not encourage risky activity → caps, ≤ 6 days/week, pauses.
 - **Contests (5.3):** if prizes are ever introduced: official rules, sponsor disclosure, Apple-not-a-sponsor statement; real-money gaming has separate requirements. Out of scope (CD-004).
-- **Minors:** 18+ for challenges in v1 (CD-011, OD-06).
+- **Minors:** minimum age 16 (D-027). 16–17 defaults in §5.5. Apple age rating and Google Play target-audience declarations must reflect 16+ users and the social features (E1 compliance matrix).
 - **Account deletion (5.1.1(v)):** must work mid-challenge (E-CREW-5).
 - **Turkey — KVKK / EU — GDPR:** health data is special-category data needing explicit consent; the same consent screen must satisfy both. Legal review required (OD-10).
+- **Regions (D-025): Turkey, Europe, Americas, Arab countries.** Additional regimes to review: US state health-data laws (e.g. Washington My Health My Data Act), Gulf data-protection laws (e.g. Saudi PDPL, UAE PDPL), Brazil LGPD. Named from prior knowledge, **not verified** in this phase; legal review required (RK-020).
+- **Localisation:** user-facing rules (§7.7, §8.7, §9.7) must work in Arabic (RTL), including numerals and percent formatting. Because challenge weeks are participant-relative (R-CON-1), regions with Friday–Saturday weekends need no special week logic.
+- **Ramadan and other fasting periods:** no rule change. Pauses (§10.2) cover reduced activity, templates must not schedule food-related prompts, and suggestions must not penalise a fasting-month dip in history (handled by the par floor in `PAR_BASELINE_PROPOSAL.md`).
 
 ---
 
@@ -667,8 +689,8 @@ Rest days are built in: PGR has no daily requirement (only caps); Consistency ca
 | **OD-03** | Max concurrent challenges per user / per Crew? | 3 / 3 | Overload, notification load. |
 | **OD-04** | Bounded secondary tiebreaker in PGR/Consistency, or co-winners? | Co-winners in v1; evaluate in C2 | Frequent ties in small groups may feel anticlimactic. |
 | ~~OD-05~~ | Resolved by **D-017** (2026-11-24) | — | — |
-| **OD-06** | Minimum age for challenges? | 18+ | Minors + competition + nutrition = elevated risk and compliance load. |
-| **OD-07** | Launch regions? | TR + EU | KVKK / GDPR consent copy. |
+| ~~OD-06~~ | Resolved by **D-027**: 16+ (2026-11-24); 16–17 defaults in §5.5 | — | — |
+| ~~OD-07~~ | Resolved by **D-025**: TR, Europe, Americas, Arab countries | — | — |
 | **OD-08** | Consistency: Crew sees daily ✓/✗ or weekly only? | Weekly only | Privacy vs social motivation. |
 | **OD-09** | Crew Goal individual contributions private by default? | Private, opt-in | Beginner inclusion vs anti-freeloading. |
 | **OD-10** | Deleted user's Crew Goal contributions: anonymous aggregate or removal? | Anonymous aggregate (legal check) | GDPR/KVKK vs result stability. |

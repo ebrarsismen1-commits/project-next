@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/STATE_MACHINE.md` |
 | Phase | C1 |
-| Rules version | `rules-1.0.1-draft` |
+| Rules version | `rules-1.1.0-draft` |
 | Status | **Proposed — awaiting Founder approval** (scope approved by D-018; mechanics need validation) |
 | Date | 2026-11-24 |
 

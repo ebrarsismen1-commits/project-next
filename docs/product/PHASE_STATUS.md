@@ -31,6 +31,7 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 ### Risks and assumptions for this phase
 - Interviews cannot start until consent text is legally reviewed and outreach is approved (D-022, RK-017).
 - Brand name may change after trademark search (RK-018); B2 must not start before OQ-009.
+- Pending Founder spend approvals: trademark search (OQ-009), Arabic+Turkish font licence for B2 (DD-014), native-speaker reviewers, interview incentives.
 - Feasibility results from emulator do not prove Android device behaviour (RK-021).
 
 ### Workstream sessions

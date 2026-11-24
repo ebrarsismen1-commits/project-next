@@ -50,6 +50,26 @@
 | Cal AI | ≈ $29.99/yr, hard paywall after 3-day trial | blogs [S] |
 | Ladder | PRO Annual $199.99 | App Store [V] |
 
+### 2c. Target regions (D-025): Apple App Store, read 2026-11-24 ([V] SKU prices, [H] standard plan)
+
+Standard plan = the monthly/annual pair listed twice under the plain product name. Lower one-off SKUs (e.g. Strava "1 Month" / "1 Year") are probably intro or legacy offers; confirm in E0.
+
+| Store | Strava (mo / yr) | MyFitnessPal (mo / yr) | YAZIO (yr SKU range) | Hevy (mo / yr / lifetime) |
+|---|---|---|---|---|
+| Turkey | ₺129.99 / ₺799.99 | ₺134.99 / ₺529.99–829 | ₺299.99–959.99 | ₺29.99 / ₺159.99 / ₺3,999.99 |
+| Germany (Europe proxy) | €10.99 / €74.99 | €21.99 / €87.99 (also €9.99 / €49.99) | €23.90–83.90 | €4.49 / €26.49 / €89.99 |
+| United Kingdom | £8.99 / £54.99 | £7.99 / £39.99 | £14.99–47.90 | £3.99 / £23.49 / £74.99 |
+| United States | $11.99 / $79.99 | $19.99 / $79.99 (also $9.99 / $49.99) | $23.90–47.90 | $3.99 / $23.99 / $74.99 |
+| Brazil (Latin America proxy) | R$22.90 / R$149.90 | R$31.90 / R$162.90 | R$89.90–214.90 | R$20.90 / R$99.90 / R$429.90 |
+| Saudi Arabia | SAR 32.99 / SAR 199.99 | SAR 77.99 / SAR 314.99 (also 36.99 / 184.99) | SAR 69.99–239.99 | SAR 16.99 / SAR 94.99 / SAR 329.99 |
+| UAE | AED 29.99 / AED 229.99 | AED 77.99 / AED 184.99 | AED 69.99–239.99 | AED 14.99 / AED 92.99 / AED 279.99 |
+
+**Observations [H]:**
+- Competitors use strong regional price discounting. In TRY, Strava Turkey is far cheaper than Strava US at current exchange rates [E: convert on the day of analysis]. A single global USD price would be uncompetitive in Turkey and Brazil.
+- Strava and Hevy hold a similar relative position in every store, so they make usable anchors for regional test bands (VALIDATION_PLAN §2.1).
+- MyFitnessPal shows two price ladders per store (old and new tiers), so treat it as a range.
+- Coverage gap: only the DE, GB, US, BR, SA and AE storefronts were read. Other EU, Americas and Arab storefronts, and Google Play prices, are still unchecked.
+
 ## 3. Retention & growth mechanisms
 
 | App | Retention mechanism | Social / viral loop | Evidence |
