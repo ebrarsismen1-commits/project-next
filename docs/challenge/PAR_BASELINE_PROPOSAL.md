@@ -138,7 +138,7 @@ Absolute ceilings (`[C2]`: 35,000 steps, 4 sessions, 30 km walk/run, 180 min) di
 
 **Sensitivity to `a`.** The daily cap depends strongly on the declared planned days: Ana's cap ranges from 8,400 (a = 7) to 29,400 steps (a = 2). At join, the UI must show the resulting cap next to the `a` choice ("With 5 active days, up to 11,700 steps a day count"). That lets users pick a value that matches their real week and makes the trade-off visible.
 
-**Update after D-038 (m = 2.0, at most 50 % of weekly par per day):** Ana 15,700 steps/day, Deniz 2 sessions, Mert 11.5 km, Selin **75 min** (the 50 % limit binds). See `SCORING_SPEC.md` §8 and §13 for why CD-032 proposes 75 % instead of 50 %.
+**Update after D-038 / D-042 (m = 2.0, at most 75 % of weekly par per day):** Ana 15,700 steps/day (a = 5; a = 7 → 11,200; a = 2 → 29,400, where the 75 % limit binds), Deniz 2 sessions, Mert 11.5 km, Selin 100 min. See `SCORING_SPEC.md` §8 and §13.
 
 **Anti-sandbagging (Ece, runs):** about 30 km/week for 11 weeks, then 12 km/week for the last 4.
 - Naive par = 12 km, so running her usual 30 km would give **250 %**.

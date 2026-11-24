@@ -54,7 +54,7 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | CD-029 | Consistency Challenge: weekly days `w_i` and threshold are system-derived ("days-par", threshold 0.8 × par / a) instead of user-chosen; supersedes §8.2 inputs | Synthetic: spread 0.419 (user-chosen) → 0.047 (F6); consistent with D-035 | Keep user choice; hybrid models (no gain) | **Approved (D-039)** | SCORING_SPEC §5 |
 | CD-030 | Days-par floor: w ≥ ⌊0.8 × 13-week median⌋; at most 1 day down per challenge unless comeback | Synthetic: days-par from a dipped history gives win 0.347 vs 0.253 (F14) | No floor | **Provisional (D-039).** Simulated: barely effective (0.337 vs 0.347) | SCORING_SPEC §5 |
 | CD-031 | XP ledger: append-only with reversal entries; per-day XP, not per volume; 0 XP for placement; daily cap 50; nutrition XP 5/day personal only | R-XP-1..6, D-017 | Volume-based XP; rank XP | **Approved (D-040)** | SCORING_SPEC §10 |
-| CD-032 | Daily cap share limit h = 0.75 of weekly par instead of 0.5 (amends D-038) | Synthetic: h = 0.5 → spread 0.126 (weekend win 0.169); h = 0.75 → 0.038 (0.244); any h < 1 already forces ≥ 2 active days | h = 0.5 (D-038); no limit | Proposed (needs governance) | SCORING_SPEC §13 |
+| CD-032 | Daily cap share limit h = 0.75 of weekly par instead of 0.5 (amends D-038) | Synthetic: h = 0.5 → spread 0.126 (weekend win 0.169); h = 0.75 → 0.038 (0.244); any h < 1 already forces ≥ 2 active days | h = 0.5 (D-038); no limit | **Approved (D-042)** | SCORING_SPEC §13 |
 
 ## Open decisions (Founder, via governance)
 

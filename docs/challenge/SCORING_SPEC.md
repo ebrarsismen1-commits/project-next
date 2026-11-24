@@ -5,7 +5,7 @@
 | Document | `docs/challenge/SCORING_SPEC.md` |
 | Scoring version | `scoring-1.0.0-draft` (pinned per challenge, R-VER-1) |
 | Rules version | `rules-1.1.0` (approved, D-033) |
-| Status | **Partly approved:** CD-028 approved with condition (D-038), CD-029 approved (D-039), CD-030 provisional (D-039), CD-031 approved (D-040), E3 arms 100 / 110 % (D-041). New proposal: CD-032 (§13). |
+| Status | **Approved parts:** CD-028 with condition (D-038), CD-032 h = 0.75 (D-042), CD-029 (D-039), CD-031 (D-040); CD-030 kept, provisional; E3 arms 100 / 110 % (D-041). Awaiting C2 sign-off. |
 | Date | 2026-11-25 |
 | Evidence | `SCORING_SIMULATIONS.md`. **All evidence is synthetic model output**; no user data exists yet. |
 
@@ -42,7 +42,7 @@
 | `par_i` | Weekly par (PAR_BASELINE_PROPOSAL §3, D-035), locked at window start |
 | `a_i` | Planned active days per week, 2–7 (CD-027) |
 | `m` | Daily cap multiplier: **2.0** (D-038) |
-| `h` | Max share of weekly par per day: **0.5** (D-038); 0.75 proposed (CD-032) |
+| `h` | Max share of weekly par per day: **0.75** (D-042, amending D-038's 0.5) |
 | `ceil_u` | Absolute per-day ceiling for unit `u` (§7) |
 
 ## 4. Par Challenge (internal `PERSONAL_GOAL_RACE`)
@@ -96,7 +96,7 @@ Unchanged from CHALLENGE_RULES §9:
 |---|---|---|
 | Completion cap | 1.00 | Approved (D-034) |
 | `m` daily multiplier | **2.0** | Approved (D-038) |
-| `h` max share of weekly par per day | **0.5** | Approved (D-038). Synthetic cost: spread 0.126 vs 0.038 at 0.75 (§13). **CD-032 proposes 0.75.** |
+| `h` max share of weekly par per day | **0.75** | Approved (D-042 / CD-032). Synthetic: spread 0.038 vs 0.126 at h = 0.5 (§13) |
 | Absolute ceilings per day | steps 35,000 · sessions 4 · walk/run 30 km · cycle 120 km · swim 6 km · minutes 180 | Placeholders. Did not bind in simulation; not health limits. |
 | Par window / floor / band | 28 days · 0.8 × 90-day median · −15 %/+25 % | Placeholder. Floor 0.9 reduced sandbag win only slightly (0.344 vs 0.364). |
 | Days-par threshold share | 0.8 | Approved (D-039) |
@@ -108,14 +108,14 @@ Unchanged from CHALLENGE_RULES §9:
 
 **Par Challenge, one week** (from PAR_BASELINE_PROPOSAL §5): Ana 112 % → 100 %, Mert 110 % → 100 %, Deniz 100 %, Selin 80 %. Ana, Mert and Deniz share 1st; Selin is 4th.
 
-Daily caps: earlier m = 1.5, m = 2.0 alone, and the approved rule (m = 2.0, at most 0.5 × par per day):
+Daily caps: earlier m = 1.5, m = 2.0 alone, and the approved rule (m = 2.0, at most 0.75 × par per day, D-042):
 
-| Person | Par / week | `a` | m = 1.5 | m = 2.0 | **Approved (D-038)** |
+| Person | Par / week | `a` | m = 1.5 | m = 2.0 | **Approved (D-038 / D-042)** |
 |---|---|---|---|---|---|
 | Ana | 39,300 steps | 5 | 11,700 | 15,700 | **15,700 steps** |
 | Deniz | 3 sessions | 3 | 2 | 2 | **2 sessions** |
 | Mert | 23.0 km | 4 | 8.6 | 11.5 | **11.5 km** |
-| Selin | 150 min | 3 | 75 | 100 | **75 min** (the 50 % limit binds) |
+| Selin | 150 min | 3 | 75 | 100 | **100 min** |
 
 **Consistency with days-par (CD-029).** Selin uses minutes, par 150, a = 3, so the threshold is 0.8 × 150 / 3 = 40 min. Her history has 2, 3, 2, 3 qualifying days per week; the median is 2.5, floored to `w = 2`. In the challenge, week 1 has 3 qualifying days (2 credited) and week 2 has 2 (2 credited) → **100 %**.
 
@@ -195,10 +195,10 @@ Synthetic model output (SCORING_SIMULATIONS §8):
 | Configuration | Par Challenge spread | Weekend (a = 2) win | Ties |
 |---|---|---|---|
 | m = 2.0, no per-day share limit | 0.040 | — | 0.813 |
-| **m = 2.0, h = 0.5 (approved D-038)** | **0.126** | **0.169** | 0.741 |
-| m = 2.0, h = 0.75 | 0.038 | 0.244 | 0.813 |
+| m = 2.0, h = 0.5 (D-038 as first approved) | 0.126 | 0.169 | 0.741 |
+| **m = 2.0, h = 0.75 (approved, D-042)** | **0.038** | **0.244** | 0.813 |
 
 - The 50 % limit reintroduces the weekend-warrior problem that CD-014 fixed: with 2 planned days, both sessions must reach half of par every week, and one short session can't be made up.
 - D-038's intent ("at least 2 active days are always needed") is met by **any** `h < 1`. At `h = 0.75`, a single day still counts at most ¾ of a week's par, and the fairness loss disappears in simulation.
-- **CD-032 (proposed):** `h = 0.75`. Needs a governance decision because it amends D-038.
+- **CD-032:** `h = 0.75`, **approved (D-042)**. In the examples above the 0.75 limit never binds at the chosen `a`; it binds only for `a = 2` (e.g. Ana at a = 2: 29,400 steps/day).
 - The days-par floor (CD-030) is close to ineffective (F17). Most Consistency sandbagging works through the par-derived threshold, so C3 detection is the remedy for both modes.
