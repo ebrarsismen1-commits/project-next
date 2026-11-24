@@ -288,6 +288,8 @@ Each participant sets a personal total in their own metric. Everyone works towar
   `cap_day_i = min( m × T_i × 7 / (D_i × a_i), ceiling_metric )`
   with `m = 1.5` `[C2]` and absolute ceilings `[C2]` (placeholders: 180 active min, 4 sessions, 35,000 steps, 30 km walk/run, 120 km cycle, 6 km swim).
   - *Why `a_i`:* counterexample found while drafting. With a cap based on `T_i / D` alone, a "weekend warrior" doing 2 × 75 min per week toward a 150 min/week goal would be capped at ~32 min/day (`1.5 × 150/7`) and could **never** reach 100 %. Scaling by planned active days fixes this (CD-014). Residual risk: a participant may declare `a_i = 1` to raise their own cap. That only increases how much one day can count, never beyond the ceiling, and C2 will quantify it.
+  - **Count units** (`SESSIONS`): `cap_day = max(1, ceil(m × T_i × 7 / (D_i × a_i)))` whole sessions, because a fractional session cap cannot be explained and can drop below one session (counterexample in `PAR_BASELINE_PROPOSAL.md` §5.1, CD-026).
+  - User-facing cap values are rounded down to display precision, and the join screen shows the resulting daily cap next to the `a_i` choice.
   - Excess above the cap is shown to the participant only ("counted 75 of 92 min today").
 - **R-PGR-2 (completion).** `progress_i = min(1, Σ counted_i / T_i_eff)` where `T_i_eff` accounts for pauses (R-PAUSE-3). Placeholder formula; final form `[C2]`.
 - **R-PGR-3** The goal is **met** when `progress_i = 1`. Tracking continues but rank cannot change.
@@ -687,7 +689,7 @@ Rest days are built in: PGR has no daily requirement (only caps); Consistency ca
 | **OD-01** | Who can create challenges: any member or Crew admins only? | Any member | Social dynamics vs spam. |
 | **OD-02** | Hard cap on participants per challenge? | 10 | Small-group assumptions in C2 simulations. |
 | **OD-03** | Max concurrent challenges per user / per Crew? | 3 / 3 | Overload, notification load. |
-| **OD-04** | Bounded secondary tiebreaker in PGR/Consistency, or co-winners? | Co-winners in v1; evaluate in C2 | Frequent ties in small groups may feel anticlimactic. |
+| **OD-04** | Bounded secondary tiebreaker in PGR/Consistency, or co-winners? | Co-winners in v1; evaluate in C2 | Frequent ties in small groups may feel anticlimactic. Illustration: in the 4-person par example (`PAR_BASELINE_PROPOSAL.md` §5), a 100 % cap leaves 3 of 4 tied first (constructed example, not frequency data). |
 | ~~OD-05~~ | Resolved by **D-017** (2026-11-24) | — | — |
 | ~~OD-06~~ | Resolved by **D-027**: 16+ (2026-11-24); 16–17 defaults in §5.5 | — | — |
 | ~~OD-07~~ | Resolved by **D-025**: TR, Europe, Americas, Arab countries | — | — |

@@ -46,6 +46,7 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 | CD-023 | Minimum age 16+ (D-027); 16–17 get stricter defaults R-MIN-1..8: invite-only, sharing locked off, lower counted bounds, no nutrition XP, protected disputes, quieter notifications, age band only | RK-022 mitigation | Same rules for all 16+ users | Proposed | §5.5 |
 | CD-024 | Par proposal: weekly unit per activity family; median of 4 weeks; 90-day floor 0.8; change band −15 %/+25 % (count units: max 1 down); starter par table; comeback par; neutral anomaly handling | RK-011; Brand placeholders | User-typed targets only; daily par | Proposed (C2 placeholders; OD-15, OD-16) | PAR_BASELINE_PROPOSAL.md |
 | CD-025 | E3 scores par-based PGR with A/B cap variants (100 % vs 120 %), adults only | RK-019; tests H1–H3 and OD-15 | Keep minutes × RPE | Proposed (Growth adoption pending) | E3_SCORING_INPUT.md |
+| CD-026 | Count-unit daily cap = max(1, ceil(1.5 × par / a)) whole sessions; user-facing caps rounded down and shown at join | Counterexample: continuous cap gave 0.9 sessions/day | Fractional session counting | Proposed `[C2]` | R-PGR-1 |
 
 ## Open decisions (Founder, via governance)
 

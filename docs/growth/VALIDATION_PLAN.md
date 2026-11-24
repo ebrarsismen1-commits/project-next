@@ -149,7 +149,7 @@ Each experiment has a pre-registered hypothesis, metric and pass threshold. Resu
 - Never fabricate interviews, results or sign-up counts. Missing data is reported as missing.
 
 ### E0 (prerequisite, ₺0): Paywall & review audit
-- **What:** (a) *Desk part (approved under D-015, done partly):* public App Store listings for TR, DE, GB, US, BR, SA and AE were read on 2026-11-24 (COMPETITOR_MATRIX §2a/§2c). Still to do: Google Play listings and the remaining storefronts. (b) *Account part (Founder only, OQ-007):* install each competitor on Turkish accounts (iOS + Android), screenshot the real paywall, the free/paid feature split and trial terms. (c) Read the latest 50 one- and two-star reviews for MFP, YAZIO, Strava, Diyetkolik and Hevy in the TR store and code the complaint themes.
+- **What:** (a) *Desk part (approved under D-015, done partly):* public App Store listings for TR, DE, GB, US, BR, SA and AE were read on 2026-11-24 (COMPETITOR_MATRIX §2a/§2c). Still to do: Google Play listings and the remaining storefronts. (b) *Account part (Founder only; account creation needs Founder action):* install each competitor on Turkish accounts (iOS + Android), screenshot the real paywall, the free/paid feature split and trial terms. (c) Read the latest 50 one- and two-star reviews for MFP, YAZIO, Strava, Diyetkolik and Hevy in the TR store and code the complaint themes.
 - **Output:** Confirmed regional price table; complaint frequency table.
 - **Time:** 1 day.
 
@@ -171,10 +171,10 @@ Each experiment has a pre-registered hypothesis, metric and pass threshold. Resu
 - **Caution:** waitlist sign-ups are *interest*, not product-market fit.
 
 ### E3: Concierge Crew challenge (no app) → A1, A3, A6, C hypotheses H1–H3 (joint G+C, D-018)
-- **Hypothesis:** Mixed-sport friend groups will complete a 14-day challenge run on the **CHALLENGE_RULES modes** (Personal Goal Race §7.7, Consistency §8.7, Crew Goal §9.7), rate it as fair, and want another round. This also tests COMPETITIVE_ANALYSIS H1 (% of own goal feels fair), H2 (shared first place is acceptable) and H3 (the counting cap is accepted).
-- **Method:** Recruit 3–6 existing friend groups (3–8 people each, 18+, from interviewees who opt in). Each group is assigned one mode for cycle 1. Participants submit sessions (a screenshot from any app, or a self-report) in their own WhatsApp group. The Founder applies the C rules by hand in a spreadsheet and posts the board daily. At the end there is an exit survey with H1–H3 items. A provisional minutes × RPE score is computed in the background only as a **labelled comparison variant** (RK-019); it is never posted as the official board. Full kit: [E3_CONCIERGE_TEST.md](E3_CONCIERGE_TEST.md).
-- **Metrics:** defined in E3_CONCIERGE_TEST §2 (group completion, fairness, H1–H3 acceptance, organic invitations, second-cycle requests).
-- **Pass:** ≥50% group completion, fairness ≥3.8/5, H1–H3 each accepted by a majority, ≥1 group asks for a second round · **Fail:** <25% completion or fairness <3.0 → revise the mechanism with C first (D-018).
+- **Hypothesis:** Mixed-sport friend groups will complete a 14-day **Personal Goal Race on a weekly par** (C's design in docs/challenge/E3_SCORING_INPUT.md; CHALLENGE_RULES §7.7), rate it as fair, and want another round. This also tests COMPETITIVE_ANALYSIS H1 (% of own par feels fair), H2 (co-winners are acceptable), H3 (the daily cap is accepted), H4 (visible pars deter sandbagging), H6 (no-money motivation), and OD-15 (cap 100 % vs 120 %, A/B by group).
+- **Method:** Recruit 4–6 existing friend groups (3–8 people each, 18+, from interviewees who opt in). Groups alternate between variant A (cap 100 %) and B (cap 120 %) in recruitment order. At kickoff each member picks a weekly unit, and par is set from 4 weeks of history or a starter level. Participants submit sessions (a screenshot or self-report) in their own WhatsApp group. The Founder applies C's scoring by hand and posts the board daily. At the end there is an exit survey with C's items. The old minutes × RPE score is kept only as a hidden, **labelled comparison variant** (RK-019) and is never posted. Full kit: [E3_CONCIERGE_TEST.md](E3_CONCIERGE_TEST.md).
+- **Metrics:** defined in E3_CONCIERGE_TEST §2.
+- **Pass:** ≥50% group completion, fairness ≥3.8/5 with no sport group disadvantaged, C-H2/C-H3 accepted by a majority, ≥1 group asks for a second round · **Fail:** <25% completion or fairness <3.0 → revise the mechanism with C first (D-018). With 2–3 groups per variant, results are qualitative only.
 - **Cost:** ₺0. There is no prize by default (P9 "no money" and D-022). A symbolic prize would be a separate approval item. **Time:** 3 weeks.
 - **Why it matters most:** it tests the core loop and the actual product rules before any engineering.
 
@@ -189,7 +189,7 @@ Each experiment has a pre-registered hypothesis, metric and pass threshold. Resu
 
 ### E5: Turkish food logging test → A4, A11, nutrition DB requirement
 - **Hypothesis:** Global apps fail to find or mis-estimate a meaningful share of typical Turkish meals, and users notice.
-- **Method:** (a) Desk test: compile 40 common Turkish meals (ev yemekleri, street food, campus cafeteria items) and search for each in MFP, YAZIO, Diyetkolik and FatSecret. Record found/not found and kcal variance against **publicly accessible** reference values only. No licensing contact with TAGEM/TürKomp (deferred, D-024). Coordinate the reference choice with engineering's FOOD_DATA_SOURCES.md. Searching competitor apps may need accounts, which the Founder creates (OQ-007). (b) Diary: 8 P2 interviewees log all meals for 5 days in their current app, then report failures in a short form. This needs recruitment approval. Nutrition data stays with the participant: we collect only failure reports, never what or how much they ate (D-017 spirit).
+- **Method:** (a) Desk test: compile 40 common Turkish meals (ev yemekleri, street food, campus cafeteria items) and search for each in MFP, YAZIO, Diyetkolik and FatSecret. Record found/not found and kcal variance against **publicly accessible** reference values only. No licensing contact with TAGEM/TürKomp (deferred, D-024). Coordinate the reference choice with engineering's FOOD_DATA_SOURCES.md. Searching competitor apps may need accounts, which the Founder creates (no account creation by agents). (b) Diary: 8 P2 interviewees log all meals for 5 days in their current app, then report failures in a short form. This needs recruitment approval. Nutrition data stays with the participant: we collect only failure reports, never what or how much they ate (D-017 spirit).
 - **Metrics:** % of meals not found or >20% kcal deviation per app; logging failures per user per day.
 - **Pass (gap is real):** ≥25% failure rate in global apps *and* ≥1 failure per user per day in the diary · **Fail:** <10%. In that case, Turkish food data is not a wedge and we buy a standard DB.
 - **Cost:** desk part ₺0. Optional diary incentives ≤ ₺1,000 need separate approval. **Time:** 2 weeks.
@@ -202,7 +202,7 @@ Each experiment has a pre-registered hypothesis, metric and pass threshold. Resu
 | E0 | A8, A11, A13 | ₺0 | — | 1–2 days | Accounts (Founder) for paywall part |
 | E1 | A3, A6 | ₺0 | Incentives ≤ ₺1,750 (TR); international incentives TBD | 2–3 wks | Recruitment approval; consent legal review (RK-017) |
 | E2 | A2, A3, positioning | ₺0 | Domain ≈ ₺500 | 2 wks after publication | OQ-009 name + data terms; publication approval |
-| E3 | A1, A3, A6, H1–H3 | ₺0 | Symbolic prize (not recommended, P9) | 3 wks | E1 recruits; consent legal review |
+| E3 | A1, A3, A6, C-H1–H4, H6, OD-15 | ₺0 | Symbolic prize (not recommended, P9) | 3 wks | E1 recruits; consent legal review |
 | E4 | A7, A8 | ₺0 | — | with E2 | E2 |
 | E5 | A4, A11 | ₺0 | Diary incentives ≤ ₺1,000 | 2 wks | Accounts (Founder); recruitment approval |
 | **Total** | | **₺0 base** | **≤ ₺3,250 if all optional items are approved (planning cap ₺5,000)** | | |

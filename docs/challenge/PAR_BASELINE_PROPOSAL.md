@@ -108,14 +108,35 @@ The values below are the actual output of a deterministic script run on syntheti
 | Ana (walks) | steps/week | 38,500 · 41,200 · 35,900 · 40,100 | **39,300** | 44,000 | 112.0 % |
 | Deniz (lifts) | sessions/week | 3 · 2 · 3 · 3 | **3** | 3 | 100.0 % |
 | Mert (runs) | km/week | 22.0 · 25.5 · 18.0 · 24.0 | **23.0** | 25.3 | 110.0 % |
+| Selin (Pilates + walks) | active minutes/week | 150 · 160 · 140 · 150 | **150** | 120 | 80.0 % |
 
 The result depends on the open score-cap decision (OD-15):
 
 | Person | Cap 100 % (current C1 rule R-PGR-2) | Bounded cap 120 % (alternative) |
 |---|---|---|
-| Ana | 100 % (shared 1st) | **112 %** (1st) |
-| Mert | 100 % (shared 1st) | 110 % (2nd) |
-| Deniz | 100 % (shared 1st) | 100 % (3rd) |
+| Ana | 100 % (1st, shared) | **112 %** (1st) |
+| Mert | 100 % (1st, shared) | 110 % (2nd) |
+| Deniz | 100 % (1st, shared) | 100 % (3rd) |
+| Selin | 80 % (4th) | 80 % (4th) |
+
+**Tie note (input to OD-04 / OD-15).** With the 100 % cap, 3 of 4 people share first place, and the score only separates whoever is *below* par. In copy this can read as "the score doesn't matter once you hit par". This example is **constructed** to show the mechanism. It says nothing about how often such ties happen in real Crews; that needs the C2 simulation and E3 data. It does show that, under a 100 % cap, the leaderboard works as a "did you hit your par?" board more than a race. Brand copy should present it that way, or OD-15 should choose a bounded cap.
+
+### 5.1 Daily counting caps in user-facing units
+
+Rule R-PGR-1: `cap_day = min(1.5 × par_week / a, absolute ceiling)`, where `a` is the planned active days per week chosen at join. User-facing values are rounded **down** to display precision (steps 100, minutes 1, km 0.1). Count units use whole sessions (see the counterexample below).
+
+| Person | Par / week | Planned days `a` | Daily cap shown to the user |
+|---|---|---|---|
+| Ana | 39,300 steps | 5 | **11,700 steps / day** (a = 7 → 8,400; a = 2 → 29,400) |
+| Deniz | 3 sessions | 3 | **2 sessions / day** (count-unit rule) |
+| Mert | 23.0 km | 4 | **8.6 km / day** (a = 7 → 4.9; a = 2 → 17.2) |
+| Selin | 150 min | 3 | **75 min / day** (a = 5 → 45; a = 2 → 112) |
+
+Absolute ceilings (`[C2]`: 35,000 steps, 4 sessions, 30 km walk/run, 180 min) did not bind in these examples.
+
+**Counterexample (count units).** The continuous formula gives Deniz `1.5 × 3 / 3 = 1.5` sessions per day. With `a = 5` it gives `0.9`, so a single session would only "count 0.9" — or nothing at all if rounded down. This is impossible to explain to users. Proposed fix (CD-026): for count units, `cap_day = max(1, ceil(1.5 × par_week / a))` whole sessions. Deniz: a = 3 → 2 sessions/day; a = 5 → 1 session/day.
+
+**Sensitivity to `a`.** The daily cap depends strongly on the declared planned days: Ana's cap ranges from 8,400 (a = 7) to 29,400 steps (a = 2). At join, the UI must show the resulting cap next to the `a` choice ("With 5 active days, up to 11,700 steps a day count"). That lets users pick a value that matches their real week and makes the trade-off visible.
 
 **Anti-sandbagging (Ece, runs):** about 30 km/week for 11 weeks, then 12 km/week for the last 4.
 - Naive par = 12 km, so running her usual 30 km would give **250 %**.

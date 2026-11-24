@@ -1,18 +1,27 @@
 # PROJECT NEXT — Experiment Log
 
-Every experiment is logged **before** it starts (hypothesis + pass threshold) and updated when it ends. Never edit a threshold after data arrives; add a note instead.
+Every experiment is logged **before** it starts (hypothesis + pass threshold) and updated when it ends. Never edit a threshold after data arrives; add a note instead. Never record an interview, result or sign-up that did not happen (D-022).
 
 | ID | Status | Start | End | Hypothesis | Pass threshold | Result | Decision | Owner |
 |---|---|---|---|---|---|---|---|---|
-| E0 | Approved (D-015); accounts created by Founder | — | — | TR paywall/pricing audit confirms desk prices | n/a (descriptive) | — | — | Founder |
-| E1 | Materials ready ([kit](E1_INTERVIEW_KIT.md)); recruiting awaits OQ-007 | — | — | ≥50% of P1 report a cross-sport fairness problem unprompted | ≥50% pass / <30% fail | — | — | Founder |
-| E2 | Proposed | — | — | Positioning A beats B and C on qualified waitlist conversion | ≥8% best variant, ≥150 visitors/variant | — | — | Founder |
-| E3 | Materials ready ([kit](E3_CONCIERGE_TEST.md), provisional formula); recruiting awaits OQ-007 | — | — | Mixed-sport friend groups complete a 2-week concierge challenge and rate scoring fair | ≥50% completion, fairness ≥3.8/5 | — | — | Founder |
-| E4 | Proposed | — | — | ≥5% of sign-ups reserve Founding Pro at ₺79/mo | ≥5% low price, drop at high price | — | — | Founder |
-| E5 | Proposed | — | — | Global apps fail on ≥25% of common Turkish meals | ≥25% fail rate + ≥1 failure/user/day | — | — | Founder |
+| E0 | Desk part in progress (D-015): App Store TR, DE, GB, US, BR, SA, AE read. Google Play, other storefronts and in-app paywall checks pending (accounts: Founder only) | 2026-11-24 | — | Store listings and paywalls confirm desk price anchors per region | n/a (descriptive) | Partial: COMPETITOR_MATRIX §2a/§2c | — | G1 / Founder |
+| E1 | Materials ready ([kit](E1_INTERVIEW_KIT.md)). Blocked: recruitment approval (D-022), consent legal review (RK-017) | — | — | ≥50% of P1 report a cross-sport fairness problem unprompted | ≥4/7 P1 strong · ≤1/7 fail | — | — | Founder |
+| E2 | Draft only (D-022). Publication blocked by OQ-009 (name) and data-collection terms | — | — | Positioning A beats B and C on qualified waitlist conversion | ≥8% best variant, ≥150 visitors/variant | — | — | Founder |
+| E3 | Materials ready ([kit](E3_CONCIERGE_TEST.md)), aligned with C's E3_SCORING_INPUT (par-based PGR, A/B cap 100 % vs 120 %; RPE kept only as hidden comparison variant). Blocked: recruitment approval, consent legal review | — | — | Mixed-sport groups complete a 14-day par race and rate it fair; C-H1–H4, H6, OD-15 | ≥50% completion, fairness ≥3.8/5, C-H2/H3 majority acceptance | — | — | Founder |
+| E4 | Blocked with E2 (D-022) | — | — | ≥5% of sign-ups reserve Founding Pro at ₺79.90/mo (D-021 set: 79.90 / 99.90 / 129.90) | ≥5% at ₺79.90 and a drop by ₺129.90 | — | — | Founder |
+| E5 | Desk part ready to run once competitor accounts exist (Founder). Diary blocked by recruitment approval | — | — | Global apps fail on ≥25% of common Turkish meals | ≥25% fail rate + ≥1 failure/user/day | — | — | Founder |
 
 ## Desk research log
 | Date | Item | Finding | Source |
 |---|---|---|---|
 | 2026-11-24 | TR App Store IAP prices for 8 competitors | See COMPETITOR_MATRIX §2a | apps.apple.com/tr |
 | 2026-11-24 | Benchmarks: freemium vs hard paywall conversion, H&F retention | See MARKET_RESEARCH §0, §7 | RevenueCat 2026, Adapty 2026, UXCam, Adjust |
+| 2026-11-24 | Regional App Store prices (Strava, MFP, YAZIO, Hevy) for DE, GB, US, BR, SA, AE | See COMPETITOR_MATRIX §2c; regional test bands derived in VALIDATION_PLAN §2.1 (hypotheses) | apps.apple.com/{de,gb,us,br,sa,ae} |
+
+## Change log
+| Date | Change | Reason |
+|---|---|---|
+| 2026-11-24 | Pricing re-based on D-021; ₺149–199 superseded; regional bands added | D-021, D-025 |
+| 2026-11-24 | E3 switched from minutes × RPE to C's par-based PGR; RPE kept as labelled comparison | RK-019, D-018 |
+| 2026-11-24 | Spend/publication limits applied to E1–E5; E2/E4 draft-only | D-022 |
+| 2026-11-24 | Interviews and E3 restricted to 18+; international interview quota added | D-027 / RK-022, D-025 |

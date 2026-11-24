@@ -1,9 +1,10 @@
 # E1 — Customer Interview Kit
 
-**Status:** Proposed. Materials prepared under D-015. **Not in use.** Contacting or recruiting anyone, paying incentives and using the consent text all need Founder approval (OQ-007) and, for consent, legal review.
+**Status:** Proposed (Phase 1 deliverable 5). Materials prepared under D-015. **Not in use.** The interview programme is conditionally approved (D-022). Recruiting, contacting anyone and paying incentives each need Founder approval, and the consent text **must be legally reviewed before any use (RK-017)**.
 **Parent:** [VALIDATION_PLAN.md §1](VALIDATION_PLAN.md) · **Results go to:** [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md)
+**Decisions applied:** D-025 regions (Turkey core + remote international quota) · D-027 product age 16+, but **interviews are 18+ only** until per-region consent rules for 16–17 are cleared (RK-022) · D-017 no nutrition specifics collected.
 
-Contents: 1 Screener form · 2 Recruitment message drafts · 3 Consent text draft · 4 Discussion guide (TR) · 5 Note-taking template · 6 Synthesis sheet · 7 Interviewer rules
+Contents: 1 Screener form · 2 Recruitment message drafts · 3 Consent text draft · 4 Discussion guide (TR) · 4b Discussion guide (EN, international) · 5 Note-taking template · 6 Synthesis sheet · 7 Interviewer rules
 
 ---
 
@@ -13,8 +14,8 @@ Collect the minimum needed. No health conditions, weight or body measurements.
 
 | # | Soru | Tip | Kullanım |
 |---|---|---|---|
-| S1 | Yaşın? | 18'den küçük / 18–21 / 22–24 / 25–30 / 30+ | Under-18 and 30+ → polite end screen |
-| S2 | Hangi şehirde yaşıyorsun? | İstanbul / Diğer (yaz) | Prioritise Istanbul |
+| S1 | Yaşın? | 18'den küçük / 18–21 / 22–24 / 25–30 / 30+ | Under-18 and 30+ → polite end screen, and no data is stored for under-18 (RK-022) |
+| S2 | Hangi ülke ve şehirde yaşıyorsun? | Türkiye–İstanbul / Türkiye–diğer / Avrupa (ülke) / Amerika kıtası (ülke) / Arap ülkeleri (ülke) / Diğer | Core TR quota vs international quota (VALIDATION_PLAN §1.2); picks the consent version (KVKK / GDPR / other) |
 | S3 | Şu an öğrenci misin? | Üniversite / Yüksek lisans / Hayır | Persona assignment |
 | S4 | Son 4 haftada ortalama haftada kaç gün spor/fiziksel aktivite yaptın? | 0 / 1 / 2–3 / 4+ | P1 vs P3 |
 | S5 | Hangi aktiviteleri yapıyorsun? (çoklu) | Fitness/ağırlık · Koşu · Futbol/basketbol/voleybol · Yürüyüş · Bisiklet · Yüzme · Pilates/yoga · Dans · Diğer | Multi-sport flag |
@@ -34,13 +35,18 @@ Collect the minimum needed. No health conditions, weight or body measurements.
 - Lapsed: S9 names a competitor
 - Ties: P1 > P2 > P3 (P1 is the scarcest quota)
 
-## 2. Recruitment message drafts (TR) — **not sent; Founder approval required (OQ-007)**
+## 2. Recruitment message drafts (TR) — **not sent; Founder approval required (D-022)**
 
 **A. Shared in a group where the Founder is already a member**
 > Merhaba! Arkadaşlarla birlikte spor yapma ve motivasyon üzerine küçük bir araştırma yapıyorum. 18–30 yaş arasıysan ve düzenli ya da ara sıra spor yapıyorsan, 40 dakikalık bir görüşmeye katılır mısın? Satış ya da reklam yok, sadece deneyimini dinlemek istiyorum. Katılanlara ₺200 hediye çeki. 2 dakikalık form: [link]
 
 **B. To a university sport-club officer (club's public channel, Founder's own account)**
 > Merhaba, ben [Ad]. Gençlerin arkadaşlarıyla nasıl spor yaptığını ve motivasyonlarını anlamaya çalışan bir araştırma yürütüyorum. Kulübünüzün üyelerine kısa bir katılım formu iletmeniz mümkün olur mu? Katılım tamamen gönüllü; görüşmeye katılanlara ₺200 hediye çeki veriyoruz. Kişisel veriler yalnızca randevu için kullanılıyor ve çalışma bitince siliniyor. Uygun değilse hiç sorun değil, teşekkürler!
+
+*The incentive sentences in A and B are used only if the Founder approves incentives (D-022). Otherwise remove them.*
+
+**D. International (EN), shared only in groups or networks where the Founder is already a member**
+> Hi! I'm running a small research project on how young adults stay motivated to exercise with friends. If you're 18–30 and work out regularly or now and then, would you join a 40-minute video call? Nothing to buy, I just want to hear about your experience. 2-minute form: [link]
 
 **C. Snowball (participant forwards; we never collect third-party contacts)**
 > Görüşme için teşekkürler! Bu konuda konuşmaktan keyif alacak bir arkadaşın varsa şu formu ona iletebilir misin? [link]
@@ -65,6 +71,13 @@ Collect the minimum needed. No health conditions, weight or body measurements.
 2. Who is the data controller before a company exists? The Founder as an individual?
 3. Is a separate aydınlatma metni (information notice) needed in addition to consent? Is VERBİS registration relevant at this scale?
 4. Do Zoom/Google Meet recordings involve cross-border transfer (Art. 9)?
+5. **International participants (D-025):** Do EU/UK residents need a GDPR / UK GDPR notice (Art. 9 special category; Art. 13 information; Art. 27 representative)? Do US participants trigger state consumer-health-data laws (e.g. Washington's My Health My Data Act)? What do Gulf data-protection laws (Saudi PDPL, UAE PDPL) require?
+6. **Age (D-027 / RK-022):** confirm that research with 16–17-year-olds is excluded until guardian consent and an ethics process exist in each region.
+7. Is an English version of this text (for international interviews) acceptable, or must it be in the participant's local language?
+
+**EN version (draft, for international interviews; same legal review applies):**
+> **Research information and consent (DRAFT).** This interview is run by [Founder name / company] to understand how young adults exercise and stay motivated. **We collect:** your name or a nickname, contact details (only for scheduling), what you tell us about your exercise and food-logging habits, and a recording only if you agree. **Purpose:** product research only. Not used for advertising or sales, and not shared with third parties. **Retention:** notes are anonymised (e.g. "INT-EU-01"); recordings and contact details are deleted within 6 months. **Your rights:** you can stop at any time and ask us to delete your data: [contact]. **Health data:** we won't ask about health conditions, weight or medical details; if you mention them, they won't be noted.
+> ☐ I agree to take part. ☐ I agree to be recorded (optional). ☐ I confirm I am 18 or older.
 
 ## 4. Discussion guide (TR, with timings)
 
@@ -106,10 +119,53 @@ Mirrors VALIDATION_PLAN §1.5. **Don't show or describe the product before secti
 **G. Kapanış (3 dk)**
 20. Sormadığım ama sormam gereken bir şey var mı?
 21. Bu konuda konuşmaktan keyif alacak biri aklına geliyor mu? *(Formu ilet; iletişim bilgisi alma.)*
-22. *(İsteğe bağlı, yalnızca P1/P2 için)* İki hafta sürecek, arkadaş grubunla WhatsApp üzerinden yapılacak küçük bir deneye katılmak ister misin? → E3 recruitment, only after OQ-007 approval.
+22. *(İsteğe bağlı, yalnızca P1/P2 için)* İki hafta sürecek, arkadaş grubunla WhatsApp üzerinden yapılacak küçük bir deneye katılmak ister misin? → E3 recruitment, only after Founder approval (D-022). All group members must be 18+.
 
 **Probes:** "Biraz daha anlatır mısın?" · "En son ne zaman oldu?" · "O an ne yaptın?" · "Neden?" (max twice in a row) · 3–5 seconds of silence.
 **Never say:** "Kullanır mıydın?" · "Para öder miydin?" · "Branşlar arası adil puanlama ister miydin?" · "Bu iyi bir fikir mi?"
+
+## 4b. Discussion guide (EN, international quota)
+
+Same structure, rules and timings as §4. Use for Europe, Americas and Arab-country interviews conducted in English. An Arabic, Spanish or Portuguese version needs a native-speaking interviewer or translator, which is an external/paid item needing approval.
+
+**A. Opening (2 min).** Thanks for joining. There are no right or wrong answers; I'm trying to understand your experience. I'm not selling anything, so being critical is the most helpful thing you can do. Is it OK if I record?
+
+**B. Warm-up (3 min)**
+1. Tell me about your last week. What physical activity did you do, if any?
+2. How did each of those happen: planned, spontaneous, with someone?
+
+**C. Motivation & social context (10 min)**
+3. Think of the last time you kept exercising regularly for more than a month. What was going on?
+4. Think of the last time you stopped. What happened around then?
+5. Who do you exercise with or talk to about exercise? How does that work in practice?
+6. Tell me about a time you compared your training with someone else's. How did it go?
+7. *(If in a group chat)* Can you show or describe the last few messages about training in that group?
+8. Have you ever started a challenge or shared goal with friends? Walk me through it from start to end.
+
+**D. Tools & current solutions (10 min)**
+9. Which apps or tools have you used for exercise or food in the last year? Which do you still use?
+10. For the ones you stopped: when did you last open it, and what happened?
+11. If you log food, walk me through how you logged your last meal. Where was it slow or annoying?
+12. What do you do when what you ate isn't in the app?
+13. Have you ever paid for a fitness, nutrition or wellness app or service? What, how much, and what convinced you?
+14. Have you cancelled a subscription in the last six months? Why that one?
+
+**E. Comparison & competition (7 min).** Ask 15–16 only if the topic came up naturally; otherwise only 17.
+15. When people in your group do different activities, how do you compare who "did more", if at all?
+16. Tell me about a time a comparison or leaderboard felt unfair to you or someone else.
+17. What makes a competition between friends fun, and what ruins it?
+
+**F. Spending & priority (5 min)**
+18. Which subscriptions do you pay for each month? Roughly how much in total?
+19. If your phone could keep only three health/fitness apps, which would they be and why?
+
+**G. Close (3 min)**
+20. What didn't I ask that I should have?
+21. Is there someone you think would enjoy talking about this? *(Forward the form; don't collect contacts.)*
+
+**Never say:** "Would you use…?" · "Would you pay…?" · "Would you want fair cross-sport scoring?" · "Is this a good idea?"
+
+Interview IDs for the international quota: `INT-EU-nn`, `INT-AM-nn`, `INT-AR-nn`. They are reported separately and never pooled into the Turkey thresholds.
 
 ## 5. Note-taking template (one per interview)
 
