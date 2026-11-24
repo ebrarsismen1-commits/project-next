@@ -9,7 +9,7 @@
 | Consumers | Brand `docs/design/brand/PAR_EXPLAINER_COPY.md` §6 placeholders; Growth E3; RK-011 |
 | Related | `CHALLENGE_RULES.md` §7 (PGR), R-LOCK-2, R-PGR-1, §15.1 |
 
-> **What "par" is in rules terms.** Par is a participant's weekly baseline in one unit, computed by the system from their own history. In a Personal Goal Race, `T_i = par_week × D_i / 7`. Par is **not** typed in by the user. This differs from C1 R-JOIN-2; see §8, OD-16.
+> **What "par" is in rules terms.** Par is a participant's weekly baseline in one unit, computed by the system from their own history. In a Par Challenge, `T_i = par_week × D_i / 7`. Par is **not** typed in by the user. This differs from C1 R-JOIN-2; see §8, OD-16.
 
 ---
 

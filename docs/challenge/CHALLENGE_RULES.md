@@ -20,6 +20,7 @@
 - Acceptance criteria are numbered `AC-<area>-<n>` and written as Given / When / Then.
 - Decisions taken in this document are logged in `DECISION_LOG.md` as `CD-xxx`. Questions that need the Founder are listed in §14 as `OD-xx` (Open Decision).
 - **Assumption** = believed but not verified. **Finding** = verified, with a source. The two are labelled explicitly.
+- **Mode names (D-037):** Par Challenge = internal `PERSONAL_GOAL_RACE` / rule prefix `PGR`; Consistency Challenge = `CONSISTENCY` / `CON`; Crew Goal = `CREW_GOAL` / `CREW`. Identifiers are unchanged.
 - Challenge decisions use the `CD-` prefix so they don't collide with product decisions (`D-`), open questions (`OQ-`) and risks (`RK-`) in `docs/product/`. Challenge open decisions use `OD-`.
 
 ### 0.1 Alignment with product governance (`docs/product/`, read 2026-11-24)
@@ -98,8 +99,8 @@ Templates are data, not code. Each has `template_id`, `template_version`, mode, 
 
 | Template ID | Mode | Durations (days) | Allowed metrics | Default |
 |---|---|---|---|---|
-| `pgr.move_your_way` | Personal Goal Race | 7, 14, 21, 28 | Any metric in §4.1 except `QUALIFYING_DAYS` (each participant picks their own) | 14 days |
-| `pgr.minutes_only` | Personal Goal Race | 7, 14, 21, 28 | `ACTIVE_MINUTES` only | 14 days |
+| `pgr.move_your_way` | Par Challenge | 7, 14, 21, 28 | Any metric in §4.1 except `QUALIFYING_DAYS` (each participant picks their own) | 14 days |
+| `pgr.minutes_only` | Par Challenge | 7, 14, 21, 28 | `ACTIVE_MINUTES` only | 14 days |
 | `cons.active_days` | Consistency | 14, 21, 28, 42 | Qualifying-day rule on any metric | 28 days, 3 days/week |
 | `crew.active_days_together` | Crew Goal | 14, 21, 28 | `QUALIFYING_DAYS` (each member's own rule) | 28 days |
 | `crew.minutes_together` | Crew Goal | 7, 14, 21, 28 | `ACTIVE_MINUTES` | 14 days |
@@ -245,11 +246,11 @@ Open for legal review (RK-022, RK-020): whether any target region requires guard
 
 ---
 
-## 7. Mode 1 — Personal Goal Race (PGR)
+## 7. Mode 1 — Par Challenge (internal ID `PERSONAL_GOAL_RACE`, rule prefix `PGR`)
 
 ### 7.1 Concept
 
-Each participant sets a personal total in their own metric. Everyone works toward **100 % of their own goal**. The board ranks completion percentage, capped at 100 %. A walker (steps), a Pilates practitioner (sessions), a runner (km) and a lifter (active minutes) can share one race.
+Each participant gets a system-derived weekly **par** in their own unit (D-035). Everyone works toward **100 % of their own par**. The board ranks completion percentage, capped at 100 %. A walker (steps), a Pilates practitioner (sessions), a runner (km) and a lifter (active minutes) can share one race.
 
 > **What this is not:** it does not claim that 100 % of a walking goal equals 100 % of a running goal physiologically. It claims only that each person achieved what they committed to (P1). Note also OD-14: "Race" suggests speed, which is not rewarded.
 
@@ -313,7 +314,7 @@ Each participant sets a personal total in their own metric. Everyone works towar
 
 ### 7.7 User-facing rules (draft copy, to be localised)
 
-1. Pick what you'll count (steps, minutes, sessions or distance) and set your own goal for the challenge.
+1. Pick what you'll count (steps, minutes, sessions or distance). Your par for the challenge is set from your own recent activity.
 2. Your goal locks when the challenge starts for you.
 3. Everyone is ranked by how much of *their own* goal they've completed. 100 % is the top, and going over doesn't move you up.
 4. Each day counts only up to a limit based on your plan, so spreading activity out works better than one huge day.

@@ -16,7 +16,7 @@
 
 | Item | Recommendation |
 |---|---|
-| Mode | **Personal Goal Race** on a weekly **par** (the riskiest hypothesis, H1). Optionally show the Crew a parallel Crew Goal number (§9 rules) as a secondary view, without changing anything else. |
+| Mode | **Par Challenge** on a weekly **par** (the riskiest hypothesis, H1). Optionally show the Crew a parallel Crew Goal number (§9 rules) as a secondary view, without changing anything else. |
 | Duration | 14 days (unchanged) = 2 race weeks. |
 | Variants (OD-15) | **A: cap 100 %** (current rules), co-winners. **B: bounded cap 120 %**. Assign whole groups, not people, to a variant (half the groups each). |
 | Participants | **Keep E3 at 18+**, even though the product is 16+ (D-027). A research test with minors would need guardian consent and an ethics review that isn't in place (RK-017, RK-022). |

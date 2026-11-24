@@ -64,3 +64,35 @@ Constraints:
 3. Test duplicate scenarios: phone + watch, two apps writing the same run.
 4. Background sync options and their limits on both platforms.
 5. Output: a feasibility report with go / adjust recommendations and build estimates. A throwaway prototype outside `apps/mobile`, only after the governance session confirms prototypes are allowed before the Phase 2 gate.
+
+## 6. Feasibility results (D-023) — observed 2026-11-24
+
+Prototype: `prototypes/health-feasibility/` (throwaway; Flutter 3.47.2, `health` 14.0.0; read types STEPS, WORKOUT, DISTANCE_WALKING_RUNNING). It logs counts, ratios and field presence only, never values.
+
+### 6.1 iOS simulator (iPhone 17, iOS 26.5) — seeded data written by the prototype itself
+
+| Check | Observed |
+|---|---|
+| Permission sheet | Shown once; per-type toggles; `requestAuthorization` returned `true`. Status `shouldRequest` → `unnecessary` after answering |
+| `hasPermissions` for read | `null` for all three types (iOS does not reveal read grants) |
+| Seed | 30 records written (step samples incl. 7 deliberate same-source overlaps, 2 running workouts with distance) |
+| STEPS read (30 days) | 28 samples, 35 ms; uuid/sourceId/sourceName filled 28/28; `deviceModel` 0/28; recordingMethod `automatic` 28/28 (the writer sets it, so it can't be trusted as a manual flag) |
+| Same-source overlaps | 7 found; plugin `removeDuplicates` removed 0 (it only removes identical points) |
+| Raw sum vs HealthKit daily totals (7 days) | ratio **1.0** — HealthKit statistics did **not** remove same-source overlapping samples. Cross-source de-duplication was not testable on the simulator (single source) |
+| WORKOUT read | 2 workouts, workoutSummary filled 2/2; workout metadata written with `syncIdentifier` came back **empty** (metadataFilled 0/2) |
+| DISTANCE_WALKING_RUNNING | 0 samples: workout distance is stored only on the workout, not as distance samples |
+| Re-read stability | Same UUID set on a second read for all types |
+
+### 6.2 Real iPhone (iOS 26.6.2) — **blocked, not run**
+
+Build failed at code signing: Xcode reported "No Accounts" and the team provisioning profile lacks the HealthKit capability/entitlements. Needs the Founder to sign in to Xcode → Settings → Accounts (Apple ID with team BD7CG2C5RV); then re-run `flutter run -d <iPhone> --dart-define=AUTORUN=true`.
+
+### 6.3 Android / Health Connect — **not run**
+
+Founder declined downloading an Android emulator image (2026-11-24). No Health Connect observation exists. `health` 14 requires compileSdk 37 and AGP 9.1 (changelog, not built). Phase 1 deliverable 7 is therefore incomplete for Android.
+
+### 6.4 Implications so far (simulator only)
+
+- Server must de-duplicate overlapping step samples itself, or use daily platform totals per declared source (R-MET-4) and not sum raw samples.
+- Don't rely on read-back workout metadata or `recordingMethod` for trust (RK-014).
+- Distance for challenges should come from workout summaries plus distance samples, de-duplicated.

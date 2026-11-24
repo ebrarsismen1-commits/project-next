@@ -22,7 +22,7 @@ Rules: append-only. A change to an approved entry creates a new entry that super
 
 | ID | Decision | Rationale | Alternatives rejected | Status | Ref |
 |---|---|---|---|---|---|
-| CD-001 | Three v1 modes only: Personal Goal Race, Consistency, Crew Goal | Founder-approved modes in the C brief | More modes now | Proposed (scope approved by D-018; validation pending) | §7–9 |
+| CD-001 | Three v1 modes only: Par Challenge, Consistency, Crew Goal | Founder-approved modes in the C brief | More modes now | Proposed (scope approved by D-018; validation pending) | §7–9 |
 | CD-002 | Rank goal completion / consistency, never cross-sport performance | Core product principle (P1) | Effort-normalised scores (METs, calories) | Proposed | P1 |
 | CD-003 | No nutrition metric in any v1 challenge | D-011; eating-disorder risk; stricter than the OQ-001 recommendation | Private logging streaks in v1 | Proposed (consistent with D-017) | §3.1 |
 | CD-004 | No money, stakes or prizes | RK-009, Apple 5.3, likely gambling restrictions in TR | StepBet-style pots | Proposed | P9 |

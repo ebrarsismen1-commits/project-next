@@ -58,8 +58,42 @@
 - A log-scrubbing test proves sensitive fields never appear in logs.
 - Privacy Nutrition Label and Google Play Data safety answers are generated from the data inventory, not written by hand.
 
-## 7. Open points for Founder / governance
+## 7. Age gate (D-027: 16+)
 
-- Target markets: C1 proposes TR + EU and a minimum age of 18 (OQ-010, OD-06/OD-07). If approved, GDPR applies alongside KVKK, affecting the hosting region and consent design.
+| Item | Design |
+|---|---|
+| Collection | Date of birth (month + year is enough) asked **before** account creation and before any health or nutrition data is entered. No pre-filled default, no hint of the "right" answer |
+| Under 16 | Sign-up is refused with a neutral message. Only a non-identifying flag and a timestamp are kept on the device, so the screen can't be retried immediately with another date. No account and no server-side record of the refused birth date |
+| Storage | Store `birth_year_month` only (class I). The age is not shown to other users |
+| 16–17 (proposal, per RK-022) | Stricter defaults: no discovery by strangers (invite-only Crews), nutrition logging without calorie targets or deficit framing, no marketing consent pre-selected. Rules owned by C/B, enforced server-side by an `is_minor` derived flag |
+| Regional consent age | Where the local digital-consent age for processing health-type data is above 16, or parental consent is required for minors, either raise the regional minimum or block sign-up there. **Needs counsel per region** (RK-020, RK-022) |
+| Stores | Apple age rating and Google Play target audience / IARC answers must match 16+ (AC-018, GP-010) |
+| Limits | Self-declared age can't be verified. The gate meets the "reasonable steps" bar only with counsel's sign-off |
+
+## 8. Multi-region privacy (D-025: TR, Europe, Americas, Arab countries)
+
+Design for the strictest common baseline, then add regional switches. The legal mapping below is an engineering starting list, not legal advice; each row needs counsel.
+
+| Region | Laws to assess (non-exhaustive) | Engineering impact |
+|---|---|---|
+| Turkey | KVKK; cross-border transfer rules | Explicit consent for special-category data; transfer mechanism if hosting is outside Turkey; data controller registration (VERBİS) to check |
+| EU / EEA, UK | GDPR / UK GDPR | Art. 9 explicit consent for health data; DPIA; data subject rights (access, export, erasure, objection); EU representative if no EU establishment; transfer safeguards |
+| United States | State consumer-health-data laws (e.g. Washington My Health My Data Act), state privacy laws, FTC Health Breach Notification Rule; COPPA does not apply at 16+ but age assurance matters | Separate consumer-health-data consent and privacy notice; no sale of health data; breach-notification process |
+| Canada, Latin America | PIPEDA / provincial laws; Brazil LGPD and others | Consent records and data subject rights already covered by the baseline; check local representative or registration duties |
+| Gulf / Arab countries | e.g. Saudi PDPL, UAE PDPL, Qatar, Bahrain laws; possible data-localisation rules for health data | Hosting region and transfer rules may require in-region storage for some markets. Decision before E4 hosting choice |
+
+Technical consequences:
+1. **Region attribute per account** (`identity.users.data_region`, set at sign-up from store country + user confirmation). Consent texts, minimum age and feature flags are selected per region.
+2. **Versioned, per-region consent records** (§3) so one account can prove which notice it accepted.
+3. **Data residency option:** keep the schema region-agnostic so a second database region can be added if a market requires localisation. Until counsel confirms, one primary region plus documented transfer safeguards.
+4. **Data subject rights endpoints** (export, delete, correct, withdraw consent) built once, available in every region.
+5. **Localisation:** all consent and privacy screens are translatable, including Arabic RTL. Legal texts are versioned documents, not hard-coded strings.
+6. **Store availability:** the Founder can launch region by region (RK-020 mitigation). The backend enforces the allowed-regions list.
+
+## 9. Open points for Founder / governance
+
+- Legal review per region for health-data consent, minimum age and transfer rules (RK-020, RK-022). External and possibly paid → Founder.
+- Hosting region strategy (single region vs per-region) before E4.
+- Whether to launch all D-025 regions at once or in phases.
 - Legal review budget for the privacy notice and health-data classification (spending → Founder).
 - Hosting region and cross-border data transfer under KVKK (decided in E4).

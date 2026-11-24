@@ -33,7 +33,7 @@ Primary URLs:
 
 | PROJECT NEXT mode | Closest existing mechanic | What is actually different | Is the difference meaningful? |
 |---|---|---|---|
-| **Personal Goal Race** (completion % of own target, capped) | **Apple Activity competitions** [K] (own-goal %, daily cap); **StepBet** [V] (personalised goals) | Each participant picks a **different metric** (steps vs sessions vs km vs minutes) inside one race. Rank is capped at 100 %. Explicit "no early-finish reward". | **Possibly.** In the sources reviewed I found no case of mixed metrics *within one* competition. That is an absence of evidence, not proof of novelty. The underlying idea (compete on % of own goal) is **not new**. |
+| **Par Challenge** (completion % of own target, capped) | **Apple Activity competitions** [K] (own-goal %, daily cap); **StepBet** [V] (personalised goals) | Each participant picks a **different metric** (steps vs sessions vs km vs minutes) inside one race. Rank is capped at 100 %. Explicit "no early-finish reward". | **Possibly.** In the sources reviewed I found no case of mixed metrics *within one* competition. That is an absence of evidence, not proof of novelty. The underlying idea (compete on % of own goal) is **not new**. |
 | **Consistency** (own qualifying-day rule, N days/week, ≤ 6) | **StepBet** [V] (hit goal on N days/week); **Stridekick Streak** [V] | Qualifying rule can be in any metric; built-in rest (≤ 6/week); **no streak-break**; no money. | **Weak.** The core loop matches StepBet's weekly-days structure. The differences are safety and tone, which matter ethically and maybe for retention but are hard for users to notice at first glance. |
 | **Crew Goal** (cooperative shared total, no ranking) | **Strava Group Goal** [V] (shared time/distance target, multi-sport, no leaderboard) | `QUALIFYING_DAYS` unit (each member's own definition of an active day); **per-member cap**; target shrinks when people pause or leave; contributions private by default. | **Moderate at most.** The concept is the same as Strava's. The fairness mechanisms (cap, pause-adjusted target) are refinements that users may or may not value. |
 
@@ -70,4 +70,4 @@ Not done in C1: no interviews, no data. Nothing here is a validated finding.
 
 - Treat Cross-Sport Challenges as **Proposed** until H1–H3 have interview evidence (aligned with OQ-002).
 - Position on **D1 + D2 + D3 together** ("your Crew, your sports, your own goals, no money, rest built in"), and never claim any single mechanic is unique.
-- Prioritise **H1** in Growth's next interview round. It is the main risk to the Personal Goal Race.
+- Prioritise **H1** in Growth's next interview round. It is the main risk to the Par Challenge.

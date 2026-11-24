@@ -75,7 +75,7 @@ All three share the same subheadline, body and form, so that only the headline v
 
 **Hero**
 > # {H-A: Sahayı eşitle. Sonra oyna. | H-B: Senin sporun. Senin parın. Aynı çizgi. | H-C: Kendi standardına ulaş. Kazanmak bu.}
-> Yürüyen, ağırlık çalışan ve koşan üç arkadaş aynı challenge'da yarışabilir. Herkes kendi son aktivitesinden hesaplanan kendi parına (kendi çıtana) göre puanlanır, yani ekibindeki herkes zirveye çıkabilir.
+> Yürüyen, ağırlık çalışan ve koşan üç arkadaş aynı challenge'ı paylaşabilir. Herkes kendi son aktivitesinden hesaplanan kendi parına (kendi çıtana) göre puanlanır, yani ekibindeki herkes zirveye çıkabilir.
 > **[Bekleme listesine katıl]**
 > *{Brand}'i şu an geliştiriyoruz. Kapalı beta açıldığında haber almak için katıl.*
 
