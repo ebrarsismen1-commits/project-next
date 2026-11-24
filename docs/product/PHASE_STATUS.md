@@ -19,11 +19,11 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 | # | Deliverable | Owner | Acceptance criterion | Status |
 |---|---|---|---|---|
 | 1 | Brand positioning decision | Founder / B1 | OQ-008 resolved in DECISION_LOG | Open |
-| 2 | Brand name shortlist re-scored for D-025 regions; trademark search decision | B1 / Founder | Revised NAMING_MATRIX; OQ-009 resolved or search approved | In progress |
-| 3 | C1 challenge rules approved; 16+ rules; par parameter proposal | C1 / Founder | OQ-010 resolved; CHALLENGE_RULES updated for D-027 | In progress |
-| 4 | Joint G+C validation design (E3) aligned with C rules | G1 / C1 | E3 uses CHALLENGE_RULES user-facing rules; RK-019 closed | In progress |
+| 2 | Brand name shortlist re-scored for D-025 regions; trademark search decision | B1 / Founder | Revised NAMING_MATRIX; OQ-009 resolved or search approved | Draft implemented; Founder decision pending |
+| 3 | C1 challenge rules approved; 16+ rules; par parameter proposal | C1 / Founder | OQ-010 resolved; CHALLENGE_RULES updated for D-027 | Drafts implemented (rules-1.1.0); Founder approval pending |
+| 4 | Joint G+C validation design (E3) aligned with C rules | G1 / C1 | E3 uses CHALLENGE_RULES user-facing rules; RK-019 closed | Implemented (E3_CONCIERGE_TEST.md) |
 | 5 | Interview programme ready (script, screener, consent) | G1 | Consent text legally reviewed before any use (RK-017) | In progress (legal review pending) |
-| 6 | Pricing research re-based on D-021 incl. regional pricing | G1 | Docs updated; no price marked Approved | In progress |
+| 6 | Pricing research re-based on D-021 incl. regional pricing | G1 | Docs updated; no price marked Approved | Implemented (incl. regional bands, hypotheses only) |
 | 7 | HealthKit / Health Connect feasibility findings | E1 | Prototype (D-023) results recorded from actual runs only; iPhone + Android emulator | In progress |
 | 8 | Google Play compliance matrix | E1 | File exists with Health Connect, Health apps declaration, Data safety rows | In progress |
 | 9 | Phase 1 end report | Governance | Per D-010 end-of-phase protocol | Pending |

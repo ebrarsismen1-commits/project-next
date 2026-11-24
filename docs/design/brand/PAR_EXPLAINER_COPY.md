@@ -62,9 +62,32 @@ Values from PAR_BASELINE_PROPOSAL §5 (synthetic histories, `[C2]`):
 > **Ana** walks. Par: 39,300 steps a week. Race week: 44,000 → **100 %**, on par.
 > **Mert** runs. Par: 23.0 km a week. Race week: 25.3 km → **100 %**, on par.
 > **Deniz** lifts. Par: 3 sessions a week. Race week: 3 → **100 %**, on par.
-> All three reached their own standard, so they share first place. Different sports, same race.
+> **Selin** does Pilates and walks. Par: 150 active minutes a week. Race week: 120 → **80 %**.
+> Ana, Mert and Deniz reached their own standard, so they share first place. Selin is 4th, 30 minutes short of her par. Different sports, same race.
 
-*Request to C (via governance):* add a fourth synthetic participant who finishes below par (e.g. 80 %). This shows that the ranking is meaningful under the 100 % cap. All-tie examples can read as "the score doesn't matter".
+*(Values: PAR_BASELINE_PROPOSAL §5, synthetic script output `[C2]`. This is a constructed illustration, not data on how often ties happen.)*
+
+**Brand note on ties.** Under the 100 % cap the board behaves more like "did you reach your par?" than a race (C's own observation, OD-04). The copy leans into that: "share the top spot", "on par". If ties feel flat in E3, that is evidence for OD-14 (the word "race") and OD-15 (cap), not something copy should hide.
+
+### 3.3a Join screen: planned active days and daily limit
+
+The daily counting cap depends on the planned active days the user picks (R-PGR-1). Always show the resulting cap next to the choice:
+
+> **How many days a week do you plan to be active?**
+> ( 3 )  ( 4 )  (**5**)  ( 6 )  ( 7 )
+> With 5 active days, up to **11,700 steps a day** count in this race.
+> *Pick what fits your normal week. Rest days are part of the plan.*
+
+Examples from PAR_BASELINE_PROPOSAL §5.1 `[C2]`:
+
+| Person | Par | Planned days | Daily limit shown |
+|---|---|---|---|
+| Ana | 39,300 steps/week | 5 | "up to 11,700 steps a day count" |
+| Deniz | 3 sessions/week | 3 | "up to 2 sessions a day count" |
+| Mert | 23.0 km/week | 4 | "up to 8.6 km a day count" |
+| Selin | 150 min/week | 3 | "up to 75 minutes a day count" |
+
+Sessions are always whole numbers (CD-026): never show "0.9 sessions". Copy must not suggest picking fewer days to raise the daily limit.
 
 ### 3.4 Challenge detail: scoring line
 
@@ -115,7 +138,7 @@ No nudge encourages training beyond par or beyond the daily limit.
 | Surface | Variant copy |
 |---|---|
 | §3.2 step 3 | "**Highest par score wins**, up to 120 % `[C2]`. 112 % beats 110 %, whatever the sport." |
-| §3.3 example | Ana 112 % (1st) · Mert 110 % (2nd) · Deniz 100 % (3rd) |
+| §3.3 example | Ana 112 % (1st) · Mert 110 % (2nd) · Deniz 100 % (3rd) · Selin 80 % (4th) |
 | §3.5 row | "**Ana · 112 % of par** · above par" |
 | §3.6 above par | "{score} % of par. Above par counts up to 120 % `[C2]`." |
 | Definition | **Above par:** you went past your own standard; it counts up to the cap. |
@@ -142,6 +165,6 @@ Brand note for the OD-15 decision: the variant makes "par" feel more competitive
 | Starter par | Yes; 3 levels; max 2 races / 28 days | §3.1 |
 | Comeback | Once per 90 days; no reason asked | §3.2 |
 | Score cap | 100 % (R-PGR-2) · bounded variant pending OD-15 | CHALLENGE_RULES §7, PAR_BASELINE_PROPOSAL §5, §8 |
-| Daily caps | R-PGR-1 (values `[C2]`) | CHALLENGE_RULES §7 |
+| Daily caps | R-PGR-1; per-person examples in §3.3a; sessions whole numbers, `max(1, ceil(1.5 × par / a))` (CD-026) | PAR_BASELINE_PROPOSAL §5.1 |
 
-Still needed from C: the daily cap values in user-facing units, and a below-par example participant (§3.3).
+Nothing further needed from C for this draft. Values remain `Proposed` until C2 calibration.
