@@ -112,7 +112,7 @@ The values below are the actual output of a deterministic script run on syntheti
 
 The result depends on the open score-cap decision (OD-15):
 
-| Person | Cap 100 % (current C1 rule R-PGR-2) | Bounded cap 120 % (alternative) |
+| Person | Cap 100 % (current C1 rule R-PGR-2) | Bounded cap 120 % (alternative, historical: dropped by D-041; cap is 100 %, D-034) |
 |---|---|---|
 | Ana | 100 % (1st, shared) | **112 %** (1st) |
 | Mert | 100 % (1st, shared) | 110 % (2nd) |
@@ -123,7 +123,9 @@ The result depends on the open score-cap decision (OD-15):
 
 ### 5.1 Daily counting caps in user-facing units
 
-Rule R-PGR-1: `cap_day = min(1.5 × par_week / a, absolute ceiling)`, where `a` is the planned active days per week chosen at join. User-facing values are rounded **down** to display precision (steps 100, minutes 1, km 0.1). Count units use whole sessions (see the counterexample below).
+> **Superseded values.** The table and counterexample below use the original C1 multiplier 1.5 and are kept as history. The current rule is D-038 / D-042 / CD-033 (`SCORING_SPEC.md` §4): `cap_day = min(2.0 × par_week / a, 0.75 × par_week, absolute ceiling)`; sessions `max(1, min(⌈2.0·par/a⌉, ⌈0.75·par⌉, par − 1))` for par ≥ 2, par 1 ⇒ 1. Current values are in the "Update after D-038 / D-042" paragraph below.
+
+Original C1 rule (superseded): `cap_day = min(1.5 × par_week / a, absolute ceiling)`, where `a` is the planned active days per week chosen at join. User-facing values are rounded **down** to display precision (steps 100, minutes 1, km 0.1). Count units use whole sessions (see the counterexample below).
 
 | Person | Par / week | Planned days `a` | Daily cap shown to the user |
 |---|---|---|---|
@@ -134,7 +136,7 @@ Rule R-PGR-1: `cap_day = min(1.5 × par_week / a, absolute ceiling)`, where `a` 
 
 Absolute ceilings (`[C2]`: 35,000 steps, 4 sessions, 30 km walk/run, 180 min) did not bind in these examples.
 
-**Counterexample (count units).** The continuous formula gives Deniz `1.5 × 3 / 3 = 1.5` sessions per day. With `a = 5` it gives `0.9`, so a single session would only "count 0.9" — or nothing at all if rounded down. This is impossible to explain to users. Proposed fix (CD-026): for count units, `cap_day = max(1, ceil(1.5 × par_week / a))` whole sessions. Deniz: a = 3 → 2 sessions/day; a = 5 → 1 session/day.
+**Counterexample (count units).** The continuous formula gives Deniz `1.5 × 3 / 3 = 1.5` sessions per day. With `a = 5` it gives `0.9`, so a single session would only "count 0.9" — or nothing at all if rounded down. This is impossible to explain to users. Fix at the time (CD-026): for count units, `cap_day = max(1, ceil(1.5 × par_week / a))` whole sessions. Deniz: a = 3 → 2 sessions/day; a = 5 → 1 session/day. **Superseded** by CD-028 (m = 2.0), CD-032 (0.75 × par limit) and CD-033 (≤ par − 1); under the current rule Deniz gets 2 sessions/day at a = 3 and 2 at a = 5 (`min(⌈2·3/5⌉ = 2, ⌈0.75·3⌉ = 3, 3 − 1 = 2)`).
 
 **Sensitivity to `a`.** The daily cap depends strongly on the declared planned days: Ana's cap ranges from 8,400 (a = 7) to 29,400 steps (a = 2). At join, the UI must show the resulting cap next to the `a` choice ("With 5 active days, up to 11,700 steps a day count"). That lets users pick a value that matches their real week and makes the trade-off visible.
 
@@ -142,7 +144,7 @@ Absolute ceilings (`[C2]`: 35,000 steps, 4 sessions, 30 km walk/run, 180 min) di
 
 **Anti-sandbagging (Ece, runs):** about 30 km/week for 11 weeks, then 12 km/week for the last 4.
 - Naive par = 12 km, so running her usual 30 km would give **250 %**.
-- With the floor, par = max(12, 0.8 × 30) = **24 km**, so 30 km gives **125 %**. The final score is capped at 100 % or 120 % depending on OD-15.
+- With the floor, par = max(12, 0.8 × 30) = **24 km**, so 30 km gives **125 %**. The final score is capped at 100 % (D-034).
 - If the dip was real (injury), Ece declares a comeback (§3.2) and gets a par of 12 km.
 
 **Change limit (Can, sessions):** previous par 4; last 4 weeks 2 · 2 · 2 · 3 (median 2); no comeback declared. The count-unit rule allows at most 1 session down, so par = **3**.
@@ -162,12 +164,12 @@ Daily counting caps (R-PGR-1) still apply inside the race; the example leaves th
 ## 7. Why the cap matters (honest trade-off; no simulation yet)
 
 - **Cap at 100 %.** Sandbagging wins at most a share of first place, and there is no incentive to over-train. But ties are common and "above par" has no competitive meaning, which weakens the par brand.
-- **Bounded cap (e.g. 120 %).** There is a clear winner more often, and "above par" means something. But it rewards up to 20 % extra volume. That is easier for people whose par is understated (sandbaggers, recent returners) and harder for people already near their limit. Whether that feels unfair to experienced athletes is exactly what E3's H1/H2 test.
+- **Bounded cap (the E3 110 % arm, D-041; 120 % was dropped).** There is a clear winner more often, and "above par" means something. But it rewards up to 10 % extra volume. That is easier for people whose par is understated (sandbaggers, recent returners) and harder for people already near their limit. Whether that feels unfair to experienced athletes is exactly what E3's H1/H2 test.
 - C2 will simulate both on synthetic Crews. **Until then this is a design argument, not a result.**
 
 ## 8. New open decisions (to governance → Founder)
 
 | ID | Question | Proposed default |
 |---|---|---|
-| OD-15 | Score cap above par: 100 % (C1) or bounded (e.g. 120 %)? | Run both as A/B variants in E3 before deciding |
+| OD-15 | Score cap above par: 100 % (C1) or bounded (e.g. 120 %)? | ~~Run both as A/B variants in E3 before deciding~~ **Resolved:** 100 % cap (D-034); E3 arms 100 % vs 110 % (D-041) |
 | OD-16 | Is par system-derived (this proposal) rather than a user-typed target (C1 R-JOIN-2)? | Yes, if OQ-008 option A is chosen; comeback par covers legitimately low targets |
