@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/ANTI_CHEAT.md` |
 | Phase | C3. Part 1 sandbagging (approved D-044); parts 2–8 below (Proposed). Adversarial matrix: `TEST_MATRIX.md` |
-| Status | Part 1 approved (D-044); Parts 2–8 approved in principle (D-045), final after Engineering confirms Part 3 |
+| Status | Part 1 approved (D-044); Parts 2–8 final for server and iOS (D-046, 2026-11-26); Health Connect `origin_app` (Part 3 Q3) conditional until the first Health Connect run |
 | Date | 2026-11-25 |
 | Code | `simulations/c3_sandbag_sim.py` (seed 20261125) → `simulations/c3_results.json` |
 
@@ -115,7 +115,7 @@ C2 left a residual sandbagging gain (Par Challenge win 0.367 vs control 0.246; C
 - Every create/update carries an `Idempotency-Key` (ARCHITECTURE §API). Device imports are additionally unique on `(user_id, source, source_id)`, and step totals are upserted on `(user_id, source, local_date)`.
 - Engine-side derived writes (contributions, results, XP) are keyed by `(challenge_id, participant_id, rule_version, input_hash)`, so recomputation never creates duplicates.
 
-**Cross-record overlap (proposed precedence; Engineering to confirm)**
+**Cross-record overlap (joint precedence, confirmed by Engineering 2026-11-26)**
 
 | Step | Rule |
 |---|---|
@@ -130,6 +130,16 @@ C2 left a residual sandbagging gain (Par Challenge win 0.367 vs control 0.246; C
 - The server does not trust platform daily totals when the same source has overlapping samples. It computes a **time-union** per source: samples are converted to a per-second rate, and in an overlapping segment only the **maximum** rate counts.
 - A day where same-source overlap exceeds 10 % of that day's samples `[C3]` is marked `STEPS_OVERLAP_CORRECTED`, visible to the user only.
 - The declared step source still applies (R-MET-4). Cross-source step merging is not attempted in v1.
+
+**Engineering confirmations (2026-11-26; CD-035 final for server and iOS per D-046, Q3 conditional)**
+
+| Q | Answer | Consequence for C3 |
+|---|---|---|
+| Q1 `first_seen_at` | Set by the server on first insert (UTC, DB default), never updated; upserts on `(user_id, source, source_id)` keep the original. It is **not** the event time. Records from one batch can share a value | O-3(c) stands; O-3(d) lowest id is the **required** final tiebreak, not an edge case. Part 5 "late sync" uses `first_seen_at − started_at` as written |
+| Q2 step time-union location | **Server-side**. The client adapter uploads raw step samples (uuid, start, end, value, source) idempotently; raw samples are kept for recomputation | One auditable implementation; rule changes need no app release. Real per-user sample volume is **not measured yet** (real-iPhone run pending) |
+| Q3 Health Connect `origin_app` | Expected per Android API docs; **unverified** through the Flutter plugin (no Android run). **Conditional** until the first Health Connect run (D-046) | Trust rules must not depend on it: a missing `origin_app` never lowers trust, triggers a hold or blocks a record. It is recorded when present and used only as dispute/audit context in v1 |
+
+Handover to Phase 2 (schema/API, not opened): raw step-sample storage and its relation to `track.daily_steps` totals; sample-volume sizing after the real-device run.
 
 ## Part 4 — Implausible activity (holds)
 
