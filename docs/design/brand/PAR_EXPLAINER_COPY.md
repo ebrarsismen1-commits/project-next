@@ -144,7 +144,7 @@ No nudge encourages training beyond par or beyond the daily limit.
 | §3.6 above par | "{score} % of par. Above par counts up to 110 %." |
 | Definition | **Above par:** you went past your own standard; it counts up to the cap. |
 
-Brand note for the OD-15 decision: the variant makes "par" feel more competitive and gives clearer winners. It also rewards up to 20 % extra volume, which conflicts with P2. The copy in the variant deliberately avoids hype words ("crushing it", "setting the pace").
+Brand note on the **110 % variant** (OD-15 → D-041, E3 test arm): the variant makes "par" feel more competitive and gives clearer winners. It also rewards up to 10 % extra volume, which pulls against P2. The copy in the variant deliberately avoids hype words ("crushing it", "setting the pace").
 
 ## 5. Words to avoid around par
 
@@ -165,7 +165,7 @@ Brand note for the OD-15 decision: the variant makes "par" feel more competitive
 | Par lock | At window start; updated only between challenges | §1, R-LOCK-1/2 |
 | Starter par | Yes; 3 levels; max 2 challenges / 28 days | §3.1 |
 | Comeback | Once per 90 days; no reason asked | §3.2 |
-| Score cap | 100 % (R-PGR-2) · bounded variant pending OD-15 | CHALLENGE_RULES §7, PAR_BASELINE_PROPOSAL §5, §8 |
-| Daily caps | R-PGR-1; per-person examples in §3.3a; sessions whole numbers, `max(1, ceil(1.5 × par / a))` (CD-026) | PAR_BASELINE_PROPOSAL §5.1 |
+| Score cap | 100 % (R-PGR-2) · 110 % variant tested as an E3 arm (D-041) | CHALLENGE_RULES §7, PAR_BASELINE_PROPOSAL §5, §8 |
+| Daily caps | R-PGR-1; per-person examples in §3.3a; sessions whole numbers, `max(1, min(ceil(2.0 × par / a), ceil(0.75 × par), par − 1))`, and par 1 → 1 (D-042, CD-033; whole numbers CD-026) | PAR_BASELINE_PROPOSAL §5.1 |
 
 Nothing further needed from C for this draft. Values remain `Proposed` until C2 calibration.
