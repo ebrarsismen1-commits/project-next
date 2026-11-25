@@ -26,7 +26,7 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 | 6 | Pricing research re-based on D-021 incl. regional pricing | G1 | Docs updated; no price marked Approved | Implemented (incl. regional bands, hypotheses only) |
 | 7 | HealthKit / Health Connect feasibility findings | E1 | Prototype (D-023) results recorded from actual runs only; iPhone + Android emulator | Partial: iOS simulator done; real iPhone signing + install + permission prompt proven, data reads not captured (wireless debug dropped; USB re-run pending Founder); Android not run (emulator image download declined) |
 | 8 | Google Play compliance matrix | E1 | File exists with Health Connect, Health apps declaration, Data safety rows | Implemented (GP-001..015) |
-| 9 | Phase 1 end report | Governance | Per D-010 end-of-phase protocol | Pending |
+| 9 | Phase 1 end report | Governance | Per D-010 end-of-phase protocol | Proposed: [PHASE_1_END_REPORT.md](PHASE_1_END_REPORT.md), awaiting Founder gate decision |
 
 ### Risks and assumptions for this phase
 - Interviews cannot start until consent text is legally reviewed and outreach is approved (D-022, RK-017).
