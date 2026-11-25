@@ -3,7 +3,7 @@
 - **Maintainer:** Brand & Product Design workstream
 - **Status:** `Proposed`
 - **Date:** 2026-11-25
-- **Flows and rationale:** [UX_ARCHITECTURE.md](UX_ARCHITECTURE.md) · **Tokens/components:** [DESIGN_TOKENS.md](DESIGN_TOKENS.md), [b2/components.html](b2/components.html)
+- **Flows and rationale:** [UX_ARCHITECTURE.md](UX_ARCHITECTURE.md) · **Tokens/components:** [DESIGN_TOKENS.md](DESIGN_TOKENS.md), [b2/components.html](b2/components.html), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) · **Screen → component map:** [SCREEN_COMPONENT_MAP.md](SCREEN_COMPONENT_MAP.md)
 
 Legend for states: **E** = empty, **L** = loading (skeleton), **O** = offline, **X** = system error. ✓ = the screen needs a designed state; — = not applicable.
 "Minor" = differences for 16–17-year-olds (R-MIN-*). Every screen ships in EN / TR / AR-RTL.

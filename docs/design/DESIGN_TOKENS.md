@@ -5,7 +5,7 @@
 - **Date:** 2026-11-25
 - **Decisions:** D-036 (LEVEL; KIT colours only for Crews), D-037 (mode names), D-017, D-025, D-027, D-034, DD-014 (RTL), DD-020 (Fuel colour rule)
 - **Source of truth:** [tokens/level.tokens.json](tokens/level.tokens.json) (W3C Design Tokens / DTCG format). This document explains it.
-- **Component sketches:** [b2/components.html](b2/components.html)
+- **Component sketches:** [b2/components.html](b2/components.html) · **Design system (Phase 2):** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md); `scrim` and `skeleton` tokens added there (§1.1)
 - **Name-independent:** no logo, wordmark or brand-name token (D-032).
 
 ---

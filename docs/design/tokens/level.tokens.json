@@ -407,6 +407,21 @@
       "onCrew": {
         "$type": "color",
         "$value": "{primitive.neutral.white}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "#0F1A1666",
+        "$description": "Behind sheets and dialogs (#0F1A16 at 40 %) (DESIGN_SYSTEM §1.1)"
+      },
+      "skeleton": {
+        "$type": "color",
+        "$value": "{primitive.neutral.sunken}",
+        "$description": "Loading placeholders (DESIGN_SYSTEM §1.1)"
+      },
+      "skeletonHighlight": {
+        "$type": "color",
+        "$value": "#F6F5F0",
+        "$description": "Shimmer peak; off under Reduce Motion (DESIGN_SYSTEM §1.1)"
       }
     },
     "dark": {
@@ -563,6 +578,21 @@
       "onCrew": {
         "$type": "color",
         "$value": "{primitive.green.900}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "#00000099",
+        "$description": "Behind sheets and dialogs (#000000 at 60 %) (DESIGN_SYSTEM §1.1)"
+      },
+      "skeleton": {
+        "$type": "color",
+        "$value": "{primitive.green.750}",
+        "$description": "Loading placeholders (DESIGN_SYSTEM §1.1)"
+      },
+      "skeletonHighlight": {
+        "$type": "color",
+        "$value": "#1F342C",
+        "$description": "Shimmer peak; off under Reduce Motion (DESIGN_SYSTEM §1.1)"
       }
     },
     "$description": "Macro colours are deliberately independent of brand green and par amber (D-017; governance rejected DD-023)."
