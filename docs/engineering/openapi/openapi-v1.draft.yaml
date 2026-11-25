@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Project Next API (draft)
-  version: 0.1.0-draft
+  version: 0.2.0-draft
   summary: Proposed v1 contract for Profile, Social, Track, Fuel, Arena and Progression.
   description: |
     Status: Proposed (Phase 2 deliverable 2, 2026-11-26). Not implemented.
@@ -726,10 +726,11 @@ paths:
               schema: {$ref: '#/components/schemas/Participant'}
         '409': {$ref: '#/components/responses/Problem'}
   /arena/challenges/{challengeId}/me/pauses:
-    put:
+    post:
       tags: [Arena]
-      operationId: setPauses
-      parameters: [{$ref: '#/components/parameters/ChallengeId'}]
+      operationId: addPauses
+      summary: 'Add pauses for today (only if nothing counted yet) or future dates (R-PAUSE-1)'
+      parameters: [{$ref: '#/components/parameters/ChallengeId'}, {$ref: '#/components/parameters/IdempotencyKey'}]
       requestBody:
         required: true
         content:
@@ -740,9 +741,23 @@ paths:
               properties:
                 dates:
                   type: array
+                  minItems: 1
                   items: {type: string, format: date}
       responses:
-        '200': {description: Pauses saved (no reason required)}
+        '200': {description: 'Pauses added (no reason required)'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /arena/challenges/{challengeId}/me/pauses/{date}:
+    delete:
+      tags: [Arena]
+      operationId: cancelPause
+      summary: Cancel a future pause only
+      parameters:
+        - {$ref: '#/components/parameters/ChallengeId'}
+        - {name: date, in: path, required: true, schema: {type: string, format: date}}
+      responses:
+        '204': {description: Cancelled}
+        '422': {$ref: '#/components/responses/Problem'}
   /arena/challenges/{challengeId}/me/leave:
     post:
       tags: [Arena]
@@ -781,14 +796,248 @@ paths:
           application/json:
             schema:
               type: object
-              required: [participant_id, reason]
+              required: [participant_id, target_type, reason]
               properties:
                 participant_id: {type: string, format: uuid}
-                activity_id: {type: string, format: uuid}
+                target_type: {type: string, enum: [CONTRIBUTION, PAR]}
+                contribution_id: {type: [string, 'null'], format: uuid}
                 reason: {type: string, enum: [IMPLAUSIBLE, DUPLICATE, WRONG_TYPE, OTHER]}
+                note: {type: [string, 'null'], maxLength: 200}
       responses:
         '201': {description: OPEN}
+        '202': {description: 'Routed to moderation (minor flag limit)'}
         '429': {$ref: '#/components/responses/Problem'}
+    get:
+      tags: [Arena]
+      operationId: listDisputes
+      parameters: [{$ref: '#/components/parameters/ChallengeId'}]
+      responses:
+        '200':
+          description: Disputes visible to the caller (§4 projections)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Dispute'}
+
+  /arena/challenges/{challengeId}/draft:
+    patch:
+      tags: [Arena]
+      operationId: updateDraftChallenge
+      parameters: [{$ref: '#/components/parameters/ChallengeId'}, {$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ChallengeInput'}
+      responses:
+        '200':
+          description: Updated draft
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Challenge'}
+        '409': {$ref: '#/components/responses/Problem'}
+  /arena/challenges/{challengeId}/cancel:
+    post:
+      tags: [Arena]
+      operationId: cancelChallenge
+      summary: 'Creator; DRAFT/SCHEDULED always, ACTIVE only within 24 h of active_started_at'
+      parameters: [{$ref: '#/components/parameters/ChallengeId'}, {$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason: {type: string, enum: [CREATOR_CHANGED_MIND, NOT_ENOUGH_PARTICIPANTS, OTHER]}
+      responses:
+        '200': {description: CANCELLED}
+        '409': {$ref: '#/components/responses/Problem'}
+  /arena/challenges/{challengeId}/invitation/decline:
+    post:
+      tags: [Arena]
+      operationId: declineInvitation
+      parameters: [{$ref: '#/components/parameters/ChallengeId'}]
+      responses:
+        '204': {description: DECLINED (can still accept later while joinable)}
+        '410': {$ref: '#/components/responses/Problem'}
+  /arena/challenges/{challengeId}/me/par-preview:
+    get:
+      tags: [Arena]
+      operationId: previewPar
+      summary: 'Read-only par preview incl. D1 comeback prompt and allowed starter levels (AC-Q2: separate GET)'
+      parameters:
+        - {$ref: '#/components/parameters/ChallengeId'}
+        - {name: metric, in: query, required: true, schema: {$ref: '#/components/schemas/Metric'}}
+        - {name: planned_active_days, in: query, schema: {type: integer, minimum: 2, maximum: 7}}
+        - {name: declared_step_source, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Preview
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ParPreview'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /arena/challenges/{challengeId}/me/complete-setup:
+    post:
+      tags: [Arena]
+      operationId: completeSetup
+      parameters: [{$ref: '#/components/parameters/ChallengeId'}, {$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rules_ack_version, sharing_consent_ack, ptz]
+              properties:
+                rules_ack_version: {type: string}
+                sharing_consent_ack: {type: boolean, const: true}
+                ptz: {type: string}
+      responses:
+        '200':
+          description: READY
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Participant'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /arena/challenges/{challengeId}/participants/{participantId}/remove:
+    post:
+      tags: [Arena]
+      operationId: removeParticipant
+      summary: Creator only, before start
+      parameters:
+        - {$ref: '#/components/parameters/ChallengeId'}
+        - {name: participantId, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '204': {description: REMOVED}
+        '409': {$ref: '#/components/responses/Problem'}
+  /arena/challenges/{challengeId}/me/days:
+    get:
+      tags: [Arena]
+      operationId: getMyDays
+      summary: Owner-only day detail (raw, counted, held, paused, qualifies)
+      parameters: [{$ref: '#/components/parameters/ChallengeId'}]
+      responses:
+        '200':
+          description: Days
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/MyDay'}
+  /arena/challenges/{challengeId}/me/sharing:
+    put:
+      tags: [Arena]
+      operationId: updateMySharing
+      parameters: [{$ref: '#/components/parameters/ChallengeId'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                share_activity_list: {type: boolean}
+                share_crew_contribution: {type: boolean}
+      responses:
+        '200': {description: Saved (always false for minors)}
+        '422': {$ref: '#/components/responses/Problem'}
+  /arena/challenges/{challengeId}/results:
+    get:
+      tags: [Arena]
+      operationId: getResults
+      parameters:
+        - {$ref: '#/components/parameters/ChallengeId'}
+        - {name: version, in: query, schema: {type: integer}}
+      responses:
+        '200':
+          description: Provisional or final results (projection per viewer)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Results'}
+  /arena/challenges/{challengeId}/scoring-rules:
+    get:
+      tags: [Arena]
+      operationId: getScoringRules
+      summary: '"How this is scored" for the pinned rule/scoring version'
+      parameters: [{$ref: '#/components/parameters/ChallengeId'}]
+      responses:
+        '200':
+          description: Rules text keys and constants
+          content:
+            application/json:
+              schema: {type: object, additionalProperties: true}
+  /arena/disputes/{disputeId}/respond:
+    post:
+      tags: [Arena]
+      operationId: respondToDispute
+      parameters:
+        - {$ref: '#/components/parameters/DisputeId'}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: {type: string, enum: [keep, remove]}
+                note: {type: [string, 'null'], maxLength: 200}
+      responses:
+        '200': {description: OWNER_RESPONDED or RESOLVED_WITHDRAWN_BY_OWNER}
+        '409': {$ref: '#/components/responses/Problem'}
+  /arena/disputes/{disputeId}/withdraw:
+    post:
+      tags: [Arena]
+      operationId: withdrawDispute
+      parameters: [{$ref: '#/components/parameters/DisputeId'}]
+      responses:
+        '200': {description: RESOLVED_DISMISSED_BY_FLAGGER}
+        '403': {$ref: '#/components/responses/Problem'}
+  /arena/me/holds:
+    get:
+      tags: [Arena]
+      operationId: listMyHolds
+      responses:
+        '200':
+          description: Own open holds with neutral copy keys
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Hold'}
+  /arena/me/holds/{holdId}/confirm:
+    post:
+      tags: [Arena]
+      operationId: confirmHold
+      parameters:
+        - {name: holdId, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      responses:
+        '200': {description: CONFIRMED_BY_OWNER; record counts with SELF_CONFIRMED}
+        '409': {$ref: '#/components/responses/Problem'}
+  /arena/appeals:
+    post:
+      tags: [Arena]
+      operationId: createAppeal
+      summary: Once per item (own hold or platform action)
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [object_type, object_id]
+              properties:
+                object_type: {type: string, enum: [HOLD, PLATFORM_ACTION]}
+                object_id: {type: string, format: uuid}
+                note: {type: [string, 'null'], maxLength: 500}
+      responses:
+        '201': {description: OPEN}
+        '409': {$ref: '#/components/responses/Problem'}
 
   # ---------------- Progression ----------------
   /progression/xp:
@@ -862,6 +1111,11 @@ components:
       schema: {type: string, format: uuid}
     ChallengeId:
       name: challengeId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    DisputeId:
+      name: disputeId
       in: path
       required: true
       schema: {type: string, format: uuid}
@@ -1128,7 +1382,7 @@ components:
       type: object
       properties:
         template_id: {type: string}
-        template_version: {type: integer}
+        template_version: {type: string, description: semver}
         mode: {type: string, enum: [PERSONAL_GOAL_RACE, CONSISTENCY, CREW_GOAL]}
         durations:
           type: array
@@ -1138,11 +1392,16 @@ components:
           items: {$ref: '#/components/schemas/Metric'}
     ChallengeInput:
       type: object
-      required: [template_id, start_date, duration_days]
+      required: [template_id, name, start_date, duration_days]
       properties:
         template_id: {type: string}
+        name: {type: string, minLength: 3, maxLength: 40}
         start_date: {type: string, format: date}
         duration_days: {type: integer, minimum: 7, maximum: 42}
+        late_join_allowed: {type: boolean, default: true}
+        max_participants: {type: integer, minimum: 2, maximum: 10}
+        crew_metric: {anyOf: [{$ref: '#/components/schemas/Metric'}, {type: 'null'}], description: Crew Goal only}
+        pledge_per_week: {type: [number, 'null'], description: 'Crew Goal p'}
     Challenge:
       type: object
       properties:
@@ -1151,9 +1410,24 @@ components:
         template_id: {type: string}
         mode: {type: string, enum: [PERSONAL_GOAL_RACE, CONSISTENCY, CREW_GOAL]}
         state: {type: string, enum: [DRAFT, SCHEDULED, ACTIVE, GRACE, PROVISIONAL, FINAL, CANCELLED]}
+        name: {type: string}
         start_date: {type: string, format: date}
+        duration_days: {type: integer}
         end_date: {type: string, format: date}
+        reference_tz: {type: string, description: Server-set (creator zone)}
+        late_join_allowed: {type: boolean}
+        max_participants: {type: integer}
+        crew_metric: {type: [string, 'null']}
+        pledge_per_week: {type: [number, 'null']}
+        template_version: {type: string}
         rule_version: {type: string}
+        scoring_version: {type: string}
+        cancel_reason: {type: [string, 'null']}
+        active_started_at: {type: [string, 'null'], format: date-time}
+        grace_ends_at: {type: [string, 'null'], format: date-time}
+        provisional_at: {type: [string, 'null'], format: date-time}
+        dispute_window_ends_at: {type: [string, 'null'], format: date-time}
+        provisional_revision: {type: integer}
     ParticipationInput:
       type: object
       required: [metric]
@@ -1161,7 +1435,9 @@ components:
         metric: {$ref: '#/components/schemas/Metric'}
         declared_step_source: {type: string, description: 'source_device_key (phone or watch), CD-037; required when metric = STEPS'}
         planned_active_days: {type: integer, minimum: 2, maximum: 7, description: 'a_i, locked at target lock (R-01)'}
-        qualifying_threshold: {type: number, minimum: 0}
+        comeback: {type: boolean, default: false, description: 'Answer to the D1 prompt (S-1/S-2)'}
+        starter_level: {type: [string, 'null'], description: 'Only levels offered by previewPar'}
+        ptz: {type: string, description: 'IANA zone, confirmed in setup'}
     Participant:
       type: object
       properties:
@@ -1169,6 +1445,11 @@ components:
         state: {type: string, enum: [INVITED, DECLINED, JOINED, READY, ACTIVE, PAUSED, FINISHED, LEFT, WITHDRAWN_HEALTH, REMOVED, EXPIRED, REVOKED]}
         metric: {$ref: '#/components/schemas/Metric'}
         par_value: {type: number, description: System-derived (D-035)}
+        planned_active_days: {type: [integer, 'null']}
+        threshold: {type: [number, 'null'], description: 'System-derived qualifying threshold (D-039)'}
+        weekly_target_days: {type: [integer, 'null'], description: 'w_i, system-derived (D-039)'}
+        declared_step_source: {type: [string, 'null']}
+        ptz: {type: string}
         target_locked_at: {type: [string, 'null'], format: date-time}
     BoardEntry:
       type: object
@@ -1178,11 +1459,17 @@ components:
         participant_id: {type: string, format: uuid}
         display_name: {type: string}
         metric: {$ref: '#/components/schemas/Metric'}
-        completion: {type: number, minimum: 0, maximum: 1.1, description: Share of personal par}
+        completion: {type: number, minimum: 0, maximum: 1, description: 'Share of personal par, capped at 100 % (D-034)'}
+        par_week: {type: number}
+        unit: {type: string}
+        weekly_target_days: {type: [integer, 'null'], description: Consistency only}
+        paused_days_count: {type: integer}
+        late_join_day: {type: [integer, 'null']}
         state: {type: string}
         markers:
           type: array
-          items: {type: string, enum: [SELF_CONFIRMED, DISPUTED, LATE_SYNC, PAUSED, STEPPED_BACK]}
+          description: 'SELF_CONFIRMED is omitted for other viewers on a minor''s record (R-MIN-5). LATE_SYNC is never on the board.'
+          items: {type: string, enum: [STARTER, COMEBACK, LATE_JOIN, SELF_CONFIRMED, DISPUTED, STEPPED_BACK]}
         rank_group: {type: [integer, 'null']}
     Board:
       type: object
@@ -1214,3 +1501,57 @@ components:
         badge_id: {type: string}
         awarded_at: {type: string, format: date-time}
         personal_only: {type: boolean}
+    ParPreview:
+      type: object
+      properties:
+        par: {type: number}
+        par_kind: {type: string}
+        target_total: {type: number, description: T_i}
+        cap_day: {type: number}
+        derivation_trace: {type: object, additionalProperties: true, description: Owner only}
+        comeback_prompt: {type: boolean}
+        comeback_available: {type: boolean}
+        starter_levels:
+          type: array
+          items: {type: string}
+    MyDay:
+      type: object
+      properties:
+        challenge_day: {type: integer}
+        local_date: {type: string, format: date}
+        raw_amount: {type: number}
+        counted_amount: {type: number}
+        held_amount: {type: number}
+        is_paused: {type: boolean}
+        qualifies: {type: [boolean, 'null']}
+        steps_overlap_corrected: {type: boolean}
+        late_sync: {type: boolean}
+    Results:
+      type: object
+      properties:
+        challenge_id: {type: string, format: uuid}
+        status: {type: string, enum: [PROVISIONAL, FINAL]}
+        result_version: {type: integer}
+        provisional_revision: {type: integer}
+        entries:
+          type: array
+          items: {$ref: '#/components/schemas/BoardEntry'}
+    Dispute:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        target_type: {type: string, enum: [CONTRIBUTION, PAR]}
+        state: {type: string, enum: [OPEN, OWNER_RESPONDED, RESOLVED_WITHDRAWN_BY_OWNER, RESOLVED_DISMISSED_BY_FLAGGER, RESOLVED_KEPT_BY_OWNER, RESOLVED_EXPIRED]}
+        reason: {type: string}
+        owner_note: {type: [string, 'null']}
+        is_mine_as_flagger: {type: boolean}
+        is_mine_as_owner: {type: boolean}
+    Hold:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        activity_id: {type: string, format: uuid}
+        rule: {type: string}
+        copy_key: {type: string}
+        state: {type: string}
+        opened_at: {type: string, format: date-time}
