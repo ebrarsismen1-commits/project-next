@@ -37,7 +37,7 @@ Test types: **U** unit · **P** property-based · **I** integration (API + DB) �
 | ADV-22 | T13 privacy | Crew member requests another member's activity list (opt-in off) | Not returned; only progress % | §10.10, R-MIN-2 | I |
 | ADV-23 | T13 nutrition leak | Any board or result payload | Contains no nutrition fields or nutrition XP | R-XP-6, D-017 | I, R |
 | ADV-24 | T14 replay | Same create call ×3 with one `Idempotency-Key` | One activity, one XP transaction | Part 3, CD-031 | I, C |
-| ADV-25 | T14 XP farming | 20 activities in one day | XP ≤ daily cap of 50; active-day XP once | CD-031 | U, P |
+| ADV-25 | T14 XP farming | 20 activities in one day | Behaviour XP ≤ daily cap of 50; active-day XP once; challenge XP awarded in full and not cut by the daily cap | CD-031, CD-036 (D-048) | U, P |
 | ADV-26 | T15 audit content | Inspect the audit row of a hold | IDs and rule only; no health values | Part 7 | I |
 | ADV-27 | Backdating | Manual entry 3 days in the past | Rejected (> 48 h) | R-ACT-3 | U |
 | ADV-28 | Late device sync | Device record arrives 5 days late, inside grace | Counts; "late sync" marker | Part 5 | I |

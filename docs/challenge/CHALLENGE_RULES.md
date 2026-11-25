@@ -643,7 +643,7 @@ Rest days are built in: PGR has no daily requirement (only caps); Consistency ca
 - **R-XP-2** XP, level or history **MUST NOT** influence any rank, bound, cap or challenge result. No XP multipliers or boosts.
 - **R-XP-3** **Leaderboards** are per-challenge only and derived solely from that challenge's progress/consistency values.
 - **R-XP-4** **Achievements** have explicit criteria and MUST NOT be awarded for volume beyond goal, weight change, calorie deficits, or unbroken daily streaks without rest.
-- **R-XP-5** XP per day is capped `[C2]`, so unlimited exercise cannot produce unlimited XP.
+- **R-XP-5 (D-048, CD-036)** **Behaviour XP** (active days, nutrition logging, any future per-day source) is capped at 50 per day, so unlimited exercise cannot produce unlimited XP. Challenge XP (finished, par met / on target, Crew Goal reached) is not subject to the daily cap; it is bounded per challenge (≤ 60) and by the 3-concurrent-challenge limit (R-CRE-4). The UI never shows XP the user does not receive.
 - **R-XP-6** Nutrition-logging XP and badges (D-017) are personal only. They MUST NOT appear in any challenge view, leaderboard, Crew board or result screen, and MUST NOT affect any challenge computation. No mechanic may reward excessive or obsessive logging.
 
 ---

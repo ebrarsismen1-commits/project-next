@@ -42,7 +42,7 @@ Severity:
 | R-16 | `arena` | Constants aren't versioned as data | `arena.scoring_versions(scoring_version PK, rules_version, constants jsonb, released_at)`: m, h, ceilings, bounds, minor factor, `c`, pause share, timers, D1 ratio, days-par share, XP table. Released rows are immutable and all versions stay executable (R-VER-5) |
 | R-17 | `engine_audit` | Part 7 fields are missing | Add `actor_type`, `actor_ref` (HMAC of user id, never raw), `object_type`, `object_id`, `rule_id`, `rule_version`, `decision`. Insert-only grant; 12-month retention, then aggregate-only. Column whitelist test: no values or notes (ADV-26) |
 | R-18 | `xp_ledger` | Source set too coarse for the XP table; no `reverses_id`; no `scoring_version` | `source` ∈ `ACTIVE_DAY`/`CHALLENGE_FINISHED`/`PAR_MET`/`CONSISTENCY_ON_TARGET`/`CREW_GOAL_REACHED`/`NUTRITION_LOG_DAY`/`REVERSAL`; `reverses_id` unique when not null; deterministic idempotency keys (§2.6). `NUTRITION_LOG_DAY` never for a user whose `is_minor` is currently true (R-MIN-4) |
-| R-19 | XP daily cap | **Counterexample → CD-036.** Daily sources max 10 + 5 = 15/day, so the 50 cap binds only on per-challenge XP: 10 + 30 + 30 = 70 → 50 when a Par Challenge finalises. The user is told "+30" and doesn't get it, and XP then depends on scheduler timing | Proposed: the cap applies to daily behaviour sources only; per-challenge XP is bounded per challenge (≤ 60) and by the 3-concurrent-challenge limit. Needs governance; until then E implements the cap behind the constant `xp_cap_scope` |
+| R-19 | XP daily cap | **Counterexample → CD-036.** Daily sources max 10 + 5 = 15/day, so the 50 cap binds only on per-challenge XP: 10 + 30 + 30 = 70 → 50 when a Par Challenge finalises. The user is told "+30" and doesn't get it, and XP then depends on scheduler timing | **Approved (D-048):** the cap applies to daily behaviour sources only; per-challenge XP is bounded per challenge (≤ 60) and by the 3-concurrent-challenge limit. E implements `xp_daily.behaviour_total` for the cap check |
 | R-20 | `badges` | No revocation fields and no per-challenge uniqueness | `challenge_id`, `revoked_at`, `revoke_reason CHECK (= 'CONFIRMED_FRAUD')`; unique `(user_id, badge_id, challenge_id)` (R-FIN-5) |
 | R-21 | §4.2 time-union | Unspecified: midnight-crossing samples, zero-duration samples, and the overlap measure | §3.2 below. The overlap measure is C's: `(raw_sum − union) / raw_sum`. The share of overlapping *samples* (E's step 5) can be high with tiny overlaps. `floor` rounding is accepted |
 | R-22 | `activities` | Activity-family list for O-1 (E's §11 point 1) | §3.1 below |
@@ -182,6 +182,6 @@ Consequences:
 C signs off on `DATABASE_SCHEMA.md` §4 (track parts used by arena), §6 and §7 when:
 1. R-01…R-06 are applied, or E proposes an alternative that C accepts;
 2. R-07…R-22 are applied or explicitly deferred with a reason;
-3. CD-036 (XP cap scope) is decided by governance, or the cap scope is left as a constant.
+3. ~~CD-036 decided~~ Done: D-048 (CD-036, CD-037, CD-038 approved).
 
 D-046's Health Connect condition (Q3) carries over to R-04's fallback and doesn't block sign-off.

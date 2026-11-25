@@ -143,7 +143,7 @@ These are three separate systems. None of them feeds the others' competitive log
 | Par met (100 %) / Consistency on target | 30 | per challenge | All co-winners get it |
 | Crew Goal reached | 30 | per member with ≥ 1 counted day | |
 | Nutrition logging day (D-017) | 5 | 1/day | **Personal only**: never shown in challenge views (R-XP-6), off for 16–17 (R-MIN-4), no streak multiplier |
-| **Daily XP cap** | **50** | | R-XP-5 |
+| **Daily cap, behaviour XP** | **50** | per day | R-XP-5 as amended by D-048 (CD-036): applies to per-day sources only (active day, nutrition). Challenge XP is outside the daily cap, bounded at ≤ 60 per challenge and by 3 concurrent challenges, so a user is never shown "+30" and denied it |
 | Rank / first place | **0** | | No XP for placement, so XP never rewards beating others |
 | Paused / stepped-back days | 0, and no deduction | | Non-punitive |
 
