@@ -5,7 +5,43 @@
 
 ## Current phase
 
-**Phase 1 — Product definition and validation** · Opened 2026-11-24 (D-029) · Gate status: `In progress`
+**Phase 2 — Architecture and design foundations** · Opened 2026-11-26 (D-047) · Gate status: `In progress`
+
+### Objective
+Produce the approved architecture, data model (incl. health-source metadata, raw samples and de-duplication), API contract between Track/Arena/Progression, privacy design, auth decision, and the name-independent design system, so that Phase 3 can be estimated and built.
+
+### Dependencies
+- Approved: D-001…D-047. Challenge rules rules-1.1.0 + CD-028…CD-035 (D-038–D-046). UX decisions D-043.
+- Carried Phase 1 items (below) feed Phase 2 but do not block starting it.
+
+### Deliverables and acceptance criteria
+
+| # | Deliverable | Owner | Acceptance criterion | Status |
+|---|---|---|---|---|
+| 1 | Data model v1 (accounts, track samples + daily totals, dedup, fuel, XP ledger, challenges, Crews) | E1 + C | Schema doc covers ANTI_CHEAT O-1..O-6, time-union, R-021/022/023; reviewed by C | Pending |
+| 2 | API contract (OpenAPI draft) for Track, Fuel, Arena, Progression, Profile | E1 + C | No nutrition field reaches Arena (D-017); no chat endpoint (R-022) | Pending |
+| 3 | Auth decision (ADR-0006) | E1 → Founder | ADR Approved at Phase 2 gate | Proposed |
+| 4 | Privacy design finalised (PRIVACY_BY_DEFAULT) | E1 | Data classes, retention, deletion, export mapped to tables | Proposed |
+| 5 | Hosting / analytics proposal | E1 | ADR with cost estimate; no spend without Founder | Pending |
+| 6 | Name-independent design system (LEVEL tokens, components, RTL) | B2 | Components cover SCREEN_INVENTORY v1; no logo/wordmark (D-032) | In progress (drafts) |
+| 7 | Phase 2 end report | Governance | D-010 protocol | Pending |
+
+### Phase 2 gate conditions (D-047)
+The Phase 2 gate cannot close until:
+- the real-device iOS HealthKit data run is recorded;
+- E1 interview / E3 evidence exists, or the Founder explicitly waives it.
+
+## Carried Phase 1 items (open)
+
+| Phase 1 # | Item | Waiting on |
+|---|---|---|
+| 5 | Interview programme with legally reviewed consent | Founder: legal review |
+| 7 | HealthKit real-device data run; Health Connect run | Founder: USB connection; emulator image approval |
+| 2 | Trademark search | Founder: spend |
+
+## Phase 1 record (closed conditionally 2026-11-26, D-047)
+
+**Phase 1 — Product definition and validation** · Opened 2026-11-24 (D-029) · Closed conditionally 2026-11-26 · End report: [PHASE_1_END_REPORT.md](PHASE_1_END_REPORT.md)
 
 ### Objective
 Fix what the product is and for whom (brand positioning and name), approve the challenge rules, and gather real evidence on the riskiest assumptions (cross-sport fairness, Crews loop, pricing, health-platform feasibility) before architecture and design are locked in Phase 2.
@@ -26,7 +62,7 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 | 6 | Pricing research re-based on D-021 incl. regional pricing | G1 | Docs updated; no price marked Approved | Implemented (incl. regional bands, hypotheses only) |
 | 7 | HealthKit / Health Connect feasibility findings | E1 | Prototype (D-023) results recorded from actual runs only; iPhone + Android emulator | Partial: iOS simulator done; real iPhone signing + install + permission prompt proven, data reads not captured (wireless debug dropped; USB re-run pending Founder); Android not run (emulator image download declined) |
 | 8 | Google Play compliance matrix | E1 | File exists with Health Connect, Health apps declaration, Data safety rows | Implemented (GP-001..015) |
-| 9 | Phase 1 end report | Governance | Per D-010 end-of-phase protocol | Proposed: [PHASE_1_END_REPORT.md](PHASE_1_END_REPORT.md), awaiting Founder gate decision |
+| 9 | Phase 1 end report | Governance | Per D-010 end-of-phase protocol | Done: [PHASE_1_END_REPORT.md](PHASE_1_END_REPORT.md), option A approved (D-047) |
 
 ### Risks and assumptions for this phase
 - Interviews cannot start until consent text is legally reviewed and outreach is approved (D-022, RK-017).
@@ -34,7 +70,7 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 - Pending Founder spend approvals: trademark search (OQ-009), Arabic+Turkish font licence for B2 (DD-014), native-speaker reviewers, interview incentives.
 - Feasibility results from emulator do not prove Android device behaviour (RK-021).
 
-### Workstream sessions
+### Workstream sessions (state at Phase 1 close)
 
 | Workstream | Session | Output folder | State (2026-11-24) |
 |---|---|---|---|
@@ -48,4 +84,5 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 | Phase | Started | Closed | Outcome |
 |---|---|---|---|
 | 0 | 2026-11-24 | 2026-11-24 | Closed — impact report approved (D-029) |
-| 1 | 2026-11-24 | — | In progress |
+| 1 | 2026-11-24 | 2026-11-26 | Closed conditionally (D-047); items 5 and 7 carried |
+| 2 | 2026-11-26 | — | In progress |

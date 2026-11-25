@@ -2,7 +2,7 @@
 
 - **Prepared by:** Governance session
 - **Date:** 2026-11-26
-- **Status:** `Proposed`. Awaiting Founder decision (D-010 protocol). Phase 2 is **not** opened by this document.
+- **Status:** Approved by Founder 2026-11-26, option A (D-047). Phase 1 closed conditionally; Phase 2 opened.
 
 ## 1. Summary
 
