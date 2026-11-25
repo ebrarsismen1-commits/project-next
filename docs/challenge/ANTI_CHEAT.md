@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/ANTI_CHEAT.md` |
 | Phase | C3. Part 1 sandbagging (approved D-044); parts 2–8 below (Proposed). Adversarial matrix: `TEST_MATRIX.md` |
-| Status | **Proposed** |
+| Status | Part 1 approved (D-044); Parts 2–8 approved in principle (D-045), final after Engineering confirms Part 3 |
 | Date | 2026-11-25 |
 | Code | `simulations/c3_sandbag_sim.py` (seed 20261125) → `simulations/c3_results.json` |
 
