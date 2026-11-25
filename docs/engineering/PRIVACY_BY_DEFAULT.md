@@ -99,7 +99,40 @@ Technical consequences:
 | Account deletion | 30-day recovery window, re-auth and export offer (§5) |
 | Permission purpose strings | iOS: `NSHealthShareUsageDescription` (read-only) and `NSCameraUsageDescription` (barcode scanning) only. **No** `NSHealthUpdateUsageDescription` and **no** `NSMotionUsageDescription`. Android: Health Connect read permissions only, plus `CAMERA`. The `health` plugin README asks for both Health keys; the production app must confirm that omitting the update key is accepted when no write access is requested (to verify in Phase 3; the prototype included it only for simulator seeding) |
 
-## 10. Open points for Founder / governance
+## 11. Data map: class, retention, export and deletion per table (Phase 2 deliverable 4)
+
+Tables are from DATABASE_SCHEMA.md. Retention periods are **proposals** pending legal review per region (§8). "Purge" = the 30-day post-deletion purge (§5).
+
+| Table | Class | Visible to | Retention while account active | In export | On account purge |
+|---|---|---|---|---|---|
+| `identity.users` | I | Owner | Account lifetime | Yes (minus internal flags) | Delete |
+| `identity.credentials` | I | Nobody (hash only) | Account lifetime | No | Delete |
+| `identity.sessions` | I | Owner (device list) | Expiry + 30 days; `last_ip` 30 days | Device labels only | Delete |
+| `identity.one_time_tokens` | I | Nobody | Until used or expired + 7 days | No | Delete |
+| `identity.consents` | I | Owner | Account lifetime + legally required proof period (TBD with counsel) | Yes | Keep minimal proof record only if counsel requires; else delete |
+| `identity.data_exports` | I | Owner | File 7 days, row 30 days | — | Delete |
+| `social.profiles` | P | Friends / Crew | Account lifetime | Yes | Delete |
+| `social.friendships`, `blocks` | P | Owner (+ counterpart for friendship) | Account lifetime | Yes | Delete |
+| `social.crews` | P | Members | While ≥ 1 member | Crews created by user | Ownership transfers; crew deleted when empty |
+| `social.crew_members`, `invitations`, `reactions` | P | Members | Invitations: expiry + 30 days | Yes | Delete |
+| `track.activities`, `activity_versions` | A | Owner; goal-relative progress to challenge participants | Account lifetime (user can delete any time) | Yes | Delete |
+| `track.step_samples` | A | Owner | 60 days (engine need: grace snapshot, DATA_MODEL §3.3) | Yes | Delete |
+| `track.daily_steps` | A | Owner; derived progress in challenges | Account lifetime (par needs ≥ 180 days) | Yes | Delete |
+| `fuel.food_logs`, `custom_foods` | S | **Owner only** | Account lifetime (user can delete any time) | Yes | Delete |
+| `fuel.nutrition_targets` | S | **Owner only** | Until disabled | Yes | Delete |
+| `fuel.nutrition_log_days` | S | Owner; read by `progression` service only | Account lifetime | Yes | Delete |
+| `arena.participants`, `contributions`, `results` | A | Challenge participants (goal-relative) | Challenge history kept for the account lifetime | Yes (own rows) | **Anonymise** (pseudonym per challenge, OD-10; legal check) |
+| `arena.disputes` | A | Parties to the dispute | Challenge FINAL + 90 days | Own disputes | Anonymise |
+| `arena.engine_audit` | A | Internal (hashed payloads) | 13 months | No | Already pseudonymous; keep |
+| `progression.xp_ledger`, `xp_daily`, `user_badges` | P | Owner; level visible to friends/Crew | Account lifetime | Yes | Delete |
+| `moderation.reports`, `moderation_actions` | P | Moderators | 12 months after resolution | Own reports | Reporter link removed; content kept for safety record |
+| `core.idempotency_keys` | I | Nobody | 24 h | No | Expires |
+| Application logs | — | Engineers | 30 days; no health, nutrition or token values (§2 rule 5) | No | Expire |
+| Backups | all | Nobody (encrypted) | Rolling (proposal 30 days) | No | Expire; purge list re-applied on restore |
+
+**Export format:** one JSON archive per user with one file per module, produced by the `/me/exports` job (openapi-v1.draft.yaml) and offered before deletion (R-023).
+
+## 12. Open points for Founder / governance
 
 - Legal review per region for health-data consent, minimum age and transfer rules (RK-020, RK-022). External and possibly paid → Founder.
 - Hosting region strategy (single region vs per-region) before E4.

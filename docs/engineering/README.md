@@ -18,4 +18,9 @@ Engineering decision IDs use the `ED-` prefix so they don't collide with shared 
 | [ENGINEERING_DECISION_LOG.md](ENGINEERING_DECISION_LOG.md) | ED- decisions, proposed shared-doc changes, engineering risks | Proposed |
 | [E1_IMPLEMENTATION_PLAN.md](E1_IMPLEMENTATION_PLAN.md) | Step plan to execute once the Phase 2 gate opens | Proposed |
 
-Not yet written (Phase 2+): `DATABASE_SCHEMA.md`, `API_CONTRACTS.md`, `SECURITY.md` (threat model).
+| [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) | Data model v1 (Phase 2 deliverable 1; C review: docs/challenge/DATA_MODEL.md) | Proposed |
+| [openapi/openapi-v1.draft.yaml](openapi/openapi-v1.draft.yaml) | OpenAPI 3.1 draft (deliverable 2; validated with openapi-spec-validator) | Proposed |
+| [ADR/0006-authentication-approach.md](ADR/0006-authentication-approach.md) | Auth decision, ready for the Phase 2 gate (deliverable 3) | Proposed |
+| [ADR/0008-hosting-and-analytics.md](ADR/0008-hosting-and-analytics.md) | Hosting, observability, analytics with cost estimates (deliverable 5) | Proposed |
+
+Not yet written: `SECURITY.md` (E2 threat model).
