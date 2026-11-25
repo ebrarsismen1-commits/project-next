@@ -47,7 +47,7 @@
 
 | Event | Behaviour |
 |---|---|
-| Account deletion (AC-004) | In-app request → immediate deactivation → hard delete of S/A/P/I data within a defined window (proposal: 30 days, so a mistaken deletion can be undone). Leaderboard entries are anonymised so challenge history stays consistent for others. Backups expire on their normal rotation. |
+| Account deletion (AC-004, GP-009, D-043) | In-app request → **re-authentication** → **export offer** (JSON, same as data export) → immediate deactivation (hidden from Crews and friends, sessions revoked) → **30-day recovery window**, clearly disclosed with the exact purge date → hard delete of S/A/P/I data. Signing in during the window cancels the deletion. Leaderboard entries are anonymised so challenge history stays consistent for others. Backups expire on their normal rotation. The window length needs a legal check per region (some laws expect deletion "without undue delay"). A web deletion-request link is also provided for Google Play. |
 | Data export | User can request a machine-readable export (JSON) of their data |
 | Consent revoked | Processing stops; offer to delete the affected class |
 | Inactive accounts | Retention policy TBD with counsel |
@@ -90,7 +90,16 @@ Technical consequences:
 5. **Localisation:** all consent and privacy screens are translatable, including Arabic RTL. Legal texts are versioned documents, not hard-coded strings.
 6. **Store availability:** the Founder can launch region by region (RK-020 mitigation). The backend enforces the allowed-regions list.
 
-## 9. Open points for Founder / governance
+## 9. D-043 requirements (Proposed technical design)
+
+| Item | Design |
+|---|---|
+| Optional personal calorie/macro target | Adults only (server rejects it when `is_minor`). Off by default; stored as class S in `fuel.targets`, owner-only. **Lower bound** is a server-side validation constant, proposed jointly with C and set only after the health-safety review (RK-026). No value is chosen by Engineering alone. No deficit, "remaining" or "over" fields in the API, so the UI can't show that framing |
+| Crew communication | **No free-text chat in v1.** The API offers only structured interactions (e.g. fixed reactions), so there is no UGC message store to moderate. Display names and Crew names remain UGC and need reporting/blocking (AC-002, GP-013) |
+| Account deletion | 30-day recovery window, re-auth and export offer (§5) |
+| Permission purpose strings | iOS: `NSHealthShareUsageDescription` (read-only) and `NSCameraUsageDescription` (barcode scanning) only. **No** `NSHealthUpdateUsageDescription` and **no** `NSMotionUsageDescription`. Android: Health Connect read permissions only, plus `CAMERA`. The `health` plugin README asks for both Health keys; the production app must confirm that omitting the update key is accepted when no write access is requested (to verify in Phase 3; the prototype included it only for simulator seeding) |
+
+## 10. Open points for Founder / governance
 
 - Legal review per region for health-data consent, minimum age and transfer rules (RK-020, RK-022). External and possibly paid → Founder.
 - Hosting region strategy (single region vs per-region) before E4.

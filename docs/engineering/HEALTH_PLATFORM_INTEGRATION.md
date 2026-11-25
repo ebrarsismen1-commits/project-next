@@ -89,7 +89,19 @@ Build failed at code signing on 2026-11-24 and again on 2026-11-25 (`flutter bui
 - "No Accounts: Add a new account in Accounts settings."
 - The provisioning profile "iOS Team Provisioning Profile: *" doesn't include the HealthKit capability or the `com.apple.developer.healthkit` / `.access` entitlements.
 
-The device itself was detected (wireless, iOS 26.6.2). To unblock, the Founder must sign in to Xcode → Settings → Accounts with the Apple ID for team BD7CG2C5RV, then re-run `flutter run -d <iPhone> --dart-define=AUTORUN=true`. Engineering does not sign in on the Founder's behalf.
+The device itself was detected (wireless, iOS 26.6.2). The Founder then signed in to Xcode.
+
+**Run on 2026-11-25/26 (iPhone 15, iOS 26.6.2, wireless):**
+
+| Check | Observed |
+|---|---|
+| Automatic signing with team BD7CG2C5RV + HealthKit entitlement | **Succeeded**; Xcode build 26.7 s; app installed and launched |
+| Permission status before request | `shouldRequest` (logged) |
+| Permission sheet | Founder reports granting all three read types ("Tümünü Aç" → "İzin Ver"). Not logged by the app, because the debug connection was lost |
+| Probe results after permission | **Not captured.** Wireless debugging lost the Dart VM service connection (flutter: "VM Service was not discovered after 75 seconds"; mDNS query failed), so no further PNFEAS lines reached the Mac |
+| Retry over USB | Deferred by the Founder (2026-11-26) |
+
+**Status:** signing and install on a real device are proven. Real-device data behaviour (Apple Watch sources, cross-source de-duplication, real volumes) is still **not observed**. Next step: re-run with the iPhone connected by USB. Permission is already granted, so `AUTORUN=true` runs the probe without a prompt.
 
 ### 6.3 Android / Health Connect — **not run**
 
@@ -108,7 +120,8 @@ Founder declined downloading an Android emulator image (2026-11-24). No Health C
 | 5 | Trust metadata | `recordingMethod` reflects what the writer claims (our writes read back as `automatic`); workout metadata written by us read back empty; `deviceModel` empty | Medium |
 | 6 | Distance | Workout distance does not appear as distance samples; must be read from workout summaries | Medium |
 | 7 | Latency | Reads of 28 / 2 samples took 35 / 9 ms; 14 daily-total calls took 43 ms. Small dataset only, not representative of real history | Low |
-| 8 | Real device, Apple Watch, third-party sources, background sync | **Not observed** (§6.2) | — |
+| 8 | Real device | Signing with HealthKit, install and permission prompt work on an iPhone 15; data reads **not captured** (§6.2) | Low |
+| 8b | Apple Watch, third-party sources, background sync | **Not observed** | — |
 | 9 | Android / Health Connect | **Not observed** (§6.3) | — |
 
 **Design consequences already justified by these observations:**
@@ -117,5 +130,5 @@ Founder declined downloading an Android emulator image (2026-11-24). No Health C
 - Challenge distance comes from workout summaries, de-duplicated against distance samples.
 
 **Recommendation:** D-019 looks technically feasible on iOS, but the feasibility study (RK-012) is **not complete**. Before Phase 3 estimates:
-1. A real iPhone run, ideally with Apple Watch data and one third-party fitness app writing to Apple Health. Blocked on Xcode sign-in.
+1. A real iPhone data run over USB, ideally with Apple Watch data and one third-party fitness app writing to Apple Health. Signing is no longer blocking; the run waits on the Founder connecting the phone by cable.
 2. A Health Connect run, at least on an emulator (blocked on image download approval) and on a real Android device before Phase 5 (RK-021).

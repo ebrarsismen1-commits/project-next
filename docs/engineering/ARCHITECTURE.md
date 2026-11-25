@@ -62,6 +62,14 @@ Rationale and alternatives: [ADR/0001-modular-monolith.md](ADR/0001-modular-mono
 
 Details: [ADR/0004-api-versioning-and-errors.md](ADR/0004-api-versioning-and-errors.md).
 
+### 4.1 Product rules enforced by the backend (Proposed, D-027 / D-043)
+
+- `is_minor` (16–17) is derived from `birth_year_month` and checked server-side. Minors can't set calorie/macro targets and don't get discovery by strangers.
+- Personal calorie/macro targets: adults only, optional, with a lower bound set after the C + health-safety review (RK-026). The API exposes no deficit or "remaining" fields.
+- No Crew free-text chat in v1: there is no messages table and no message endpoint. Crew interactions are structured only.
+- Account deletion: re-auth, export offer, deactivation, 30-day recovery window, then a scheduled hard-delete job (PRIVACY_BY_DEFAULT.md §5).
+- Mobile permissions: Health read-only and camera (barcode) only. No Health write, no motion (PRIVACY_BY_DEFAULT.md §9).
+
 ## 5. Repository layout (single repo, D-016)
 
 ```
