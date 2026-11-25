@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/DATA_MODEL.md` |
 | Phase | 2 (D-047). Documents only; engine code is C4 / Phase 4 |
-| Status | **Re-review 2026-11-26:** R-01…R-06 verified as applied in `DATABASE_SCHEMA.md`. **Sign-off still withheld on one item: R-08** (`w_i` missing). It is reclassified here from N to **B**: C's first review graded it too low, and Consistency scores can't be computed without `w_i`. Once R-08 is applied, C signs off, with R-07 and R-09…R-22 tracked for E's next revision and required before the Phase 3 migrations |
+| Status | **SIGNED OFF by C (2026-11-26)** for `DATABASE_SCHEMA.md` §4 (track parts used by arena), §6 and §7: R-01…R-06 and R-08 verified as applied. R-07 and R-09…R-22 are accepted by E for the next revision and must land before the Phase 3 migrations; C re-checks them then |
 | Split (agreed with E, 2026-11-26) | E owns table shape and final names. C owns rule invariants. Names below are E's; columns marked *(new)* are C's requirements, and E chooses the final names |
 | Sources | `CHALLENGE_RULES.md` rules-1.1.0, `STATE_MACHINE.md`, `SCORING_SPEC.md` scoring-1.0.0, `PAR_BASELINE_PROPOSAL.md`, `ANTI_CHEAT.md` (CD-034/035, D-044/046), `TEST_MATRIX.md` |
 

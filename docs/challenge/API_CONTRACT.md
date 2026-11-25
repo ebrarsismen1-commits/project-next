@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/API_CONTRACT.md` |
 | Phase | 2 (D-047). Documents only |
-| Status | **Proposed** by Challenge (C) |
+| Status | **Proposed** by Challenge (C). YAML 0.2.0-draft checked 2026-11-26: A-01…A-17 applied and AC-Q1…Q4 answered (pauses split; `previewPar` is a GET; internal `/internal/*` router with audit; notification limits set by C and enforced by E, D-050). **One gap open: A-18** |
 | Scope | Behaviour, guards, visibility and error codes for `/arena/*`, `/progression/*` and the arena-relevant parts of `/track/*`. **Paths and schemas live only in** `docs/engineering/openapi/openapi-v1.draft.yaml` (E). This document refers to operations by `operationId` and does not keep its own path list |
 | Sources | `CHALLENGE_RULES.md` rules-1.1.0, `STATE_MACHINE.md`, `SCORING_SPEC.md`, `ANTI_CHEAT.md`, `DATA_MODEL.md`, ADR-0004 |
 
@@ -38,6 +38,12 @@ The YAML is a good base: problem+json, `Idempotency-Key`, a `Metric` enum withou
 | A-15 | Holds: list own, confirm | ANTI_CHEAT Part 4 | `listMyHolds`, `confirmHold` |
 | A-16 | Appeals, once per item | Part 7 | `createAppeal` |
 | A-17 | `setPauses` replaces the whole set with `PUT`, which would allow removing or adding **past** dates (retroactive pause) | R-PAUSE-1, ADV-15 | `addPauses` (POST, today/future) and `cancelPause` (DELETE, future only), or keep `PUT` with the diff rule in §2.5 |
+
+### 1.2a Found on re-check (0.2.0-draft)
+
+| ID | Missing | Rule | Fix |
+|---|---|---|---|
+| A-18 | The `Board` schema has no Crew Goal fields: `crew_progress`, `crew_target_g`, `reached_on_day`, `outcome` (`REACHED`/`NOT_REACHED`/`NO_RESULT`), and per-member status (participating / paused / stepped back / left) without contribution amounts | §9.5, R-CREW-3/4, §4 below | Add a Crew Goal variant of `Board` (e.g. `oneOf` by mode), with `rank_group` always omitted |
 
 ### 1.3 Fine as is
 
