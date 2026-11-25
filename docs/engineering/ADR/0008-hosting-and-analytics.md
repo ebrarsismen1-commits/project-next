@@ -4,7 +4,7 @@
 - **Constraint:** no spend and no account creation without Founder approval. Nothing here has been purchased or signed up for.
 - **Related:** ADR-0001 (modular monolith), ADR-0005 (local dev), PRIVACY_BY_DEFAULT.md §8 (multi-region) and §11 (retention), D-020 (no Firebase backend), D-025 (global regions), RK-020
 
-> **Cost figures are planning estimates**, based on providers' typical public list-price levels as generally known, **not re-checked against live price pages for this draft**. Every figure must be confirmed on the provider's pricing page before the Founder decides. Currency: USD/month, excluding VAT.
+> **Every cost in this ADR is an estimate, unverified.** Figures come from general knowledge of the named providers' typical list-price levels. No live price page was checked, no account was used and nothing was signed up for (governance instruction, 2026-11-26). Each figure must be confirmed on the provider's public pricing page before the Founder decides. Currency: USD/month, excluding VAT.
 
 ## 1. Requirements
 
@@ -19,17 +19,17 @@
 
 ## 2. Hosting options
 
-| Option | What it is | Est. monthly cost, private beta (≤ 1k users) | Est. at ~10k MAU | Pros | Cons |
+| Option | Providers compared | Monthly cost, private beta (≤ 1k users) — **estimate, unverified** | At ~10k MAU — **estimate, unverified** | Pros | Cons |
 |---|---|---|---|---|---|
-| **A. PaaS + managed Postgres (recommended for beta)** | e.g. Fly.io / Render / Railway for containers; managed Postgres from the same provider or Neon / Crunchy | ~20–60 | ~100–300 | Fast setup, managed TLS, deploy from CI, EU regions available | Vendor-specific config; PITR and private networking vary by plan |
-| B. EU VPS (e.g. Hetzner) + self-managed Postgres | Docker Compose or k3s on 1–2 VMs | ~10–30 | ~40–120 | Cheapest; full control; EU data centres | We operate backups, PITR, patching, failover: high ops risk for a small team handling health data |
-| C. Hyperscaler (AWS / GCP / Azure) managed services | ECS / Cloud Run + RDS / Cloud SQL | ~50–150 | ~200–600 | Most regions (incl. Gulf), compliance certifications, easiest later data localisation | Highest cost and complexity |
+| **A. PaaS + managed Postgres (recommended for beta)** | (A1) Fly.io Machines + Fly Managed Postgres; (A2) Render Web Service + Render Postgres; (A3) Railway service + Railway Postgres; Neon as an alternative managed Postgres for any of them | ~20–60 (estimate, unverified) | ~100–300 (estimate, unverified) | Fast setup, managed TLS, deploy from CI, EU regions available | Vendor-specific config; PITR and private networking vary by plan |
+| B. EU VPS + self-managed Postgres | Hetzner Cloud (Germany/Finland) VMs running Docker Compose or k3s | ~10–30 (estimate, unverified) | ~40–120 (estimate, unverified) | Cheapest; full control; EU data centres | We operate backups, PITR, patching, failover: high ops risk for a small team handling health data |
+| C. Hyperscaler managed services | (C1) AWS ECS Fargate + Amazon RDS for PostgreSQL; (C2) Google Cloud Run + Cloud SQL for PostgreSQL | ~50–150 (estimate, unverified) | ~200–600 (estimate, unverified) | Most regions (incl. Gulf), compliance certifications, easiest later data localisation | Highest cost and complexity |
 
 **Recommendation:** Option A for private beta in an EU region, with the database on a plan that includes PITR and encryption at rest. Keep everything containerised and Postgres-standard, so a move to C (e.g. for Gulf data localisation) needs no code changes. Final provider decided in E4 after legal input on regions.
 
 ## 3. Observability and crash reporting
 
-| Option | Est. cost | Notes |
+| Option | Cost — **estimate, unverified** | Notes |
 |---|---|---|
 | **Sentry (hosted, free developer tier at first)** | 0 at beta volume; paid tiers later | Flutter + Python SDKs; scrubbing rules and an EU data region. Requires account creation (Founder) |
 | GlitchTip (self-hosted, Sentry-compatible) | Hosting cost only | Keeps data in our infrastructure; more ops work |
@@ -41,7 +41,7 @@ Logs and metrics: start with the platform's built-in logs (30-day retention) and
 
 ## 4. Product analytics
 
-| Option | Est. cost | Notes |
+| Option | Cost — **estimate, unverified** | Notes |
 |---|---|---|
 | **First-party event table (recommended for v1)** | 0 (runs in our Postgres) | ~20 named events (sign-up completed, challenge joined, day logged…), no health values, pseudonymous IDs, 13-month retention; queried with SQL. Enough for G's beta metrics |
 | PostHog (cloud EU or self-hosted) | Free tier, then usage-based | Funnels and dashboards; a new data processor; consent gating needed |
@@ -49,17 +49,17 @@ Logs and metrics: start with the platform's built-in logs (30-day retention) and
 
 No advertising or attribution SDKs in v1 (AC-007 ATT stays N/A).
 
-## 5. Cost summary (estimates, to verify)
+## 5. Cost summary — all figures are estimates, unverified
 
-| Item | Beta (≤ 1k users) | ~10k MAU |
+| Item | Beta (≤ 1k users), estimate, unverified | ~10k MAU, estimate, unverified |
 |---|---|---|
 | Hosting + managed Postgres (Option A) | 20–60 | 100–300 |
 | Object storage | 0–5 | 5–20 |
 | Error reporting (Sentry free → paid) | 0 | 0–30 |
 | Transactional email (ADR-0006) | 0 (free tier) | 0–20 |
 | Analytics (first-party) | 0 | 0 |
-| **Total (est.)** | **~20–65** | **~105–370** |
-| One-off / yearly, already known | Apple Developer Program USD 99/yr; Google Play USD 25 once | |
+| **Total (estimate, unverified)** | **~20–65** | **~105–370** |
+| One-off / yearly | Apple Developer Program USD 99/yr; Google Play USD 25 once (published fees as generally known; re-check before paying) | |
 
 ## 6. Decisions needed (Founder, later in Phase 2 / E4)
 1. Approve the direction: PaaS + managed Postgres, EU region first; first-party analytics; Sentry-class crash reporting with scrubbing.
