@@ -1490,5 +1490,37 @@
   "regionUnavailableBody": "We're working on it. Nothing you entered has been saved.",
   "@regionUnavailableBody": {
     "description": "[S-903]"
+  },
+  "sourceSyncNow": "Sync now",
+  "@sourceSyncNow": {
+    "description": "[S-330] When connected; replaces Engineering's healthReadNow"
+  },
+  "arenaComingTitle": "Challenges are coming",
+  "@arenaComingTitle": {
+    "description": "[Arena] Phase 3 Arena placeholder; no timing promise"
+  },
+  "arenaComingBody": "Crews and challenges arrive in a later update. The activity you log now already builds your par.",
+  "@arenaComingBody": {
+    "description": "[Arena] DD-036"
+  },
+  "regionTurkey": "Türkiye",
+  "@regionTurkey": {
+    "description": "[S-010] Region list must match counsel/E per D-025"
+  },
+  "regionEurope": "Europe",
+  "@regionEurope": {
+    "description": "[S-010]"
+  },
+  "regionAmericas": "The Americas",
+  "@regionAmericas": {
+    "description": "[S-010]"
+  },
+  "regionArab": "Arab countries",
+  "@regionArab": {
+    "description": "[S-010]"
+  },
+  "profileStatsXp": "XP",
+  "@profileStatsXp": {
+    "description": "[S-500] Activity only (D-040)"
   }
 }

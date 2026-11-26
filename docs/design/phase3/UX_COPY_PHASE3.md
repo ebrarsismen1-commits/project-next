@@ -684,4 +684,19 @@
 | `regionUnavailableBody` | We're working on it. Nothing you entered has been saved. | Üzerinde çalışıyoruz. Girdiğin hiçbir bilgi kaydedilmedi. |  |
 
 
-**Total:** 323 strings. Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.
+### Added after screen review round 1 (2026-11-26)
+
+| Key | EN | TR | Note |
+|---|---|---|---|
+| `sourceSyncNow` | Sync now | Şimdi eşitle | When connected; replaces Engineering's healthReadNow |
+| `arenaComingTitle` | Challenges are coming | Mücadeleler yakında | Phase 3 Arena placeholder; no timing promise |
+| `arenaComingBody` | Crews and challenges arrive in a later update. The activity you log now already builds your par. | Ekipler ve mücadeleler bir sonraki güncellemeyle geliyor. Kaydettiğin aktiviteler şimdiden par hedefini oluşturuyor. | DD-036 |
+| `regionTurkey` | Türkiye | Türkiye | Region list must match counsel/E per D-025 |
+| `regionEurope` | Europe | Avrupa |  |
+| `regionAmericas` | The Americas | Amerika kıtası |  |
+| `regionArab` | Arab countries | Arap ülkeleri |  |
+| `profileStatsXp` | XP | XP | Activity only (D-040) |
+
+Not adopted: `healthReadNow` (use `sourceConnect` / `sourceSyncNow`). `devSignIn` and `legalTextPending` stay app-only, behind the DEV flag and the legal loader.
+
+**Total:** 331 strings (323 + 8 added after review). Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.

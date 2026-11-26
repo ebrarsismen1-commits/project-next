@@ -322,5 +322,13 @@
   "updateRequiredBody": "Bu sürüm artık desteklenmiyor. Devam etmek için güncelle.",
   "updateRequiredAction": "Güncelle",
   "regionUnavailableTitle": "Bölgende henüz kullanılamıyor",
-  "regionUnavailableBody": "Üzerinde çalışıyoruz. Girdiğin hiçbir bilgi kaydedilmedi."
+  "regionUnavailableBody": "Üzerinde çalışıyoruz. Girdiğin hiçbir bilgi kaydedilmedi.",
+  "sourceSyncNow": "Şimdi eşitle",
+  "arenaComingTitle": "Mücadeleler yakında",
+  "arenaComingBody": "Ekipler ve mücadeleler bir sonraki güncellemeyle geliyor. Kaydettiğin aktiviteler şimdiden par hedefini oluşturuyor.",
+  "regionTurkey": "Türkiye",
+  "regionEurope": "Avrupa",
+  "regionAmericas": "Amerika kıtası",
+  "regionArab": "Arap ülkeleri",
+  "profileStatsXp": "XP"
 }
