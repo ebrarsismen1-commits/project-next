@@ -331,7 +331,7 @@
 | `logDistance` | Distance | Mesafe |  |
 | `logSessions` | Sessions | Seans |  |
 | `logDate` | Date | Tarih |  |
-| `logBackdateHint` | You can add activity from the last {days} days. | Son {days} güne ait aktiviteleri ekleyebilirsin. | R-ACT-3 window value comes from C; never hard-code |
+| `logBackdateHint` | You can add activity from the last {hours} hours. | Son {hours} saate ait aktiviteleri ekleyebilirsin. | backdate_hours from config (D-059: 48). Never hard-code |
 | `logSave` | Save activity | Aktiviteyi kaydet |  |
 | `logSaved` | Activity saved | Aktivite kaydedildi |  |
 | `logSavedOffline` | Saved. It will sync when you're online. | Kaydedildi. Çevrimiçi olunca eşitlenecek. |  |

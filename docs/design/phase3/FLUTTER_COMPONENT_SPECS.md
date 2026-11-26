@@ -323,7 +323,7 @@ The age gate comes **before** the account is created: the API needs `birth_year_
 | ID | Widgets | Keys | Golden states |
 |---|---|---|---|
 | S-300 | `LvWeekSummary`, recent `LvActivityRow`s, `LvSourceStatusRow`, "My pars" row | `trackTitle`, `trackSection*`, `trackEmpty*` | all 4 + default |
-| S-310 | `LvChipSelect` (family), `LvMeasureField`s, `LvDateField`, `LvButton` | `logTitle`, `logFamily`, `logDuration`, `logDistance`, `logSessions`, `logDate`, `logBackdateHint(days)`, `logSave`, `logSavedOffline` | `default`, `validation_error`, `offline_saved` |
+| S-310 | `LvChipSelect` (family), `LvMeasureField`s, `LvDateField`, `LvButton` | `logTitle`, `logFamily`, `logDuration`, `logDistance`, `logSessions`, `logDate`, `logBackdateHint(hours)`, `logSave`, `logSavedOffline` | `default`, `validation_error`, `offline_saved` |
 | S-311 | Detail + "Counted in" rows | `activityCountedIn(count)`, `activityMerged`, `source*` | `manual`, `merged` |
 | S-312 | `LvDialog.destructive` | `deleteActivityTitle`, `deleteActivityBody(count)`, `actionDelete`, `actionCancel` | `zero_challenges`, `two_challenges` |
 | S-320 | `LvSegmented` (List / Calendar), rows, `LvCalendar` | `historyTitle`, `historyList`, `historyCalendar`, `historyEmpty*` | `list`, `calendar`, `empty` |
@@ -353,6 +353,8 @@ The age gate comes **before** the account is created: the API needs `birth_year_
 | S-422 | list | `savedMeals*` | `default`, `empty` |
 | S-430 | `LvCalendar` (dots), weekly averages as text | `fuelHistory*` | `default`, `empty` |
 | S-431 | `LvToggleRow` (off), `LvMeasureField` with min bound, preview | `fuelReference*` | `off`, `on`, `below_minimum` (neutral helper). **Minor → not-available screen** |
+
+**S-431 flag (D-059):** the `fuel_reference` flag stays **OFF** until a health-safety review sets the minimum. While it is off, the entry point isn't rendered for anyone.
 
 **S-431 minimum bound:** the value comes from E/C (RK-026) through remote config. The UI shows `fuelReferenceMinimum(kcal)` in neutral helper text, never in error red, unless the field is actually invalid.
 

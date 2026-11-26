@@ -157,7 +157,7 @@
   "logDistance": "Mesafe",
   "logSessions": "Seans",
   "logDate": "Tarih",
-  "logBackdateHint": "Son {days} güne ait aktiviteleri ekleyebilirsin.",
+  "logBackdateHint": "Son {hours} saate ait aktiviteleri ekleyebilirsin.",
   "logSave": "Aktiviteyi kaydet",
   "logSaved": "Aktivite kaydedildi",
   "logSavedOffline": "Kaydedildi. Çevrimiçi olunca eşitlenecek.",

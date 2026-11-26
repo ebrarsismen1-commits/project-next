@@ -691,11 +691,11 @@
   "@logDate": {
     "description": "[S-310]"
   },
-  "logBackdateHint": "You can add activity from the last {days} days.",
+  "logBackdateHint": "You can add activity from the last {hours} hours.",
   "@logBackdateHint": {
-    "description": "[S-310] R-ACT-3 window value comes from C; never hard-code",
+    "description": "[S-310] backdate_hours from config (D-059: 48). Never hard-code",
     "placeholders": {
-      "days": {
+      "hours": {
         "type": "int"
       }
     }
