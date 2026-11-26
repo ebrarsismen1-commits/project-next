@@ -24,7 +24,7 @@ Produce the approved architecture, data model (incl. health-source metadata, raw
 | 4 | Privacy design finalised (PRIVACY_BY_DEFAULT) | E1 | Data classes, retention, deletion, export mapped to tables | Proposed |
 | 5 | Hosting / analytics proposal | E1 | ADR with cost estimate; no spend without Founder | Proposed; decision deferred by Founder (D-052) |
 | 6 | Name-independent design system (LEVEL tokens, components, RTL) | B2 | Components cover SCREEN_INVENTORY v1; no logo/wordmark (D-032) | In progress (drafts) |
-| 7 | Phase 2 end report | Governance | D-010 protocol | Pending |
+| 7 | Phase 2 end report | Governance | D-010 protocol | Proposed: [PHASE_2_END_REPORT.md](PHASE_2_END_REPORT.md), awaiting Founder gate decision |
 
 ### Phase 2 gate conditions (D-047)
 The Phase 2 gate cannot close until:
@@ -36,7 +36,7 @@ The Phase 2 gate cannot close until:
 | Phase 1 # | Item | Waiting on |
 |---|---|---|
 | 5 | Interview programme with legally reviewed consent | Legal review reported done (D-053); Founder to confirm scope and approve recruiting/outreach (D-022) |
-| 7 | HealthKit real-device data run; Health Connect run | Founder will connect iPhone by USB (2026-11-26); emulator image approval |
+| 7 | HealthKit real-device data run; Health Connect run | iOS real-device run recorded 2026-11-26 (single source). Health Connect: Founder emulator image approval |
 | 2 | Trademark search | Founder: spend |
 
 ## Phase 1 record (closed conditionally 2026-11-26, D-047)
