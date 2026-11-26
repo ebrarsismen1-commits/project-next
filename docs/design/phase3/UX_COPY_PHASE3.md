@@ -742,4 +742,19 @@ Spec: [REDESIGN_V1_1.md](REDESIGN_V1_1.md) §7.
 | `homeHeroCalibratingBodyGeneric` | Keep your steps syncing and we'll set it. | Adımların kaydedilmeye devam etsin, hedefin belirlenecek. |
 | `myParsUpdatesDaily` | Your personal par updates daily from your recent weeks. | Kişisel par hedefin son haftalarına göre her gün güncellenir. |
 
-**Total:** 362 strings (323 + 8 after review + 28 for v1.1). Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.
+### Added after screen review round 2 (2026-11-26)
+
+| Key | EN | TR | Note |
+|---|---|---|---|
+| `fuelConsentTitle` | Turn on food logging | Beslenme kaydını aç | Consent-off gate (P0-3). Neutral action, no volt |
+| `fuelConsentBody` | Fuel needs your permission to store what you log. It stays private to you, and you can turn it off anytime in Settings. | Beslenme, kaydettiklerini saklamak için iznine ihtiyaç duyar. Bilgiler yalnızca sende kalır; izni istediğin zaman Ayarlar'dan kapatabilirsin. | Must not contradict the approved privacy text; counsel to confirm |
+| `fuelConsentAction` | Review and turn on | İncele ve aç | Opens a sheet with the approved purpose text and the SENSITIVE_DATA_PROCESSING toggle |
+
+### Added after screen review round 5 (2026-11-26)
+
+| Key | EN | TR | Note |
+|---|---|---|---|
+| `welcomeParIllustration` | Par bar example: 70% of your par | Par çubuğu örneği: par hedefinin %70'i | Semantics label for the Welcome par illustration (R3-1). TR follows DD-036 |
+| `homeHeroNotConnectedBody` | Connect Apple Health or log activity, and we'll set your par. | Apple Health'i bağla ya da aktivite kaydet; par hedefin belirlensin. | Hero body when steps_par_week is null AND no step source is connected (replaces the calibrating body) |
+
+**Total:** 367 strings (323 + 8 after review + 28 for v1.1). Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.

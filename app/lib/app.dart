@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -38,6 +39,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/age', builder: (_, _) => const AgeGateScreen()),
       GoRoute(path: '/under16', builder: (_, _) => const Under16Screen()),
       GoRoute(path: '/consents', builder: (_, _) => const ConsentScreen()),
+      // Deletion (S-531 → S-536) is a focused task outside the tab shell (Brand P1-6).
+      GoRoute(path: '/delete', builder: (_, _) => const DeleteAccountScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _TabShell(shell: shell),
         branches: [
@@ -75,10 +78,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'export',
                     builder: (_, _) => const ExportScreen(),
                   ),
-                  GoRoute(
-                    path: 'delete',
-                    builder: (_, _) => const DeleteAccountScreen(),
-                  ),
                 ],
               ),
             ],
@@ -98,28 +97,36 @@ class _TabShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final tabs = [
-      (Icons.home_outlined, Icons.home, l.tabHome),
-      (Icons.flag_outlined, Icons.flag, l.tabArena),
-      (Icons.directions_run_outlined, Icons.directions_run, l.tabTrack),
-      (Icons.restaurant_outlined, Icons.restaurant, l.tabFuel),
-      (Icons.person_outline, Icons.person, l.tabProfile),
+      (Icons.home_outlined, Icons.home_rounded, l.tabHome),
+      (Icons.flag_outlined, Icons.flag_rounded, l.tabArena),
+      (Icons.directions_run_outlined, Icons.directions_run_rounded, l.tabTrack),
+      (Icons.restaurant_outlined, Icons.restaurant_rounded, l.tabFuel),
+      (Icons.person_outline_rounded, Icons.person_rounded, l.tabProfile),
     ];
     return Scaffold(
       body: shell,
+      // v1.2: bar on `bg` with a top hairline; selected = neutral pill, never volt (Fuel shares it).
       bottomNavigationBar: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.3,
-        child: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) =>
-              shell.goBranch(i, initialLocation: i == shell.currentIndex),
-          destinations: [
-            for (final (outline, filled, label) in tabs)
-              NavigationDestination(
-                icon: Icon(outline),
-                selectedIcon: Icon(filled),
-                label: label,
-              ),
-          ],
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(
+              top: BorderSide(color: Theme.of(context).dividerTheme.color!),
+            ),
+          ),
+          child: NavigationBar(
+            selectedIndex: shell.currentIndex,
+            onDestinationSelected: (i) =>
+                shell.goBranch(i, initialLocation: i == shell.currentIndex),
+            destinations: [
+              for (final (outline, filled, label) in tabs)
+                NavigationDestination(
+                  icon: Icon(outline),
+                  selectedIcon: Icon(filled),
+                  label: label,
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -148,7 +155,13 @@ class ProjectNextApp extends ConsumerWidget {
       builder: (context, child) {
         final locale = Localizations.localeOf(context);
         final b = MediaQuery.platformBrightnessOf(context);
-        return Theme(data: levelTheme(b, locale), child: child!);
+        // Status bar icons follow the theme (dark-first, v1.2).
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: b == Brightness.dark
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark,
+          child: Theme(data: levelTheme(b, locale), child: child!),
+        );
       },
     );
   }

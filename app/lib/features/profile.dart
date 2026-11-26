@@ -5,10 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../core/format.dart';
+
 import '../core/api.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'fuel.dart' show fuelProvider;
+import 'home.dart' show activeDaysBetween, homeProvider, xpBetween;
+import 'track.dart' show trackProvider;
 import 'onboarding.dart' show consentLabel, consentPurposes;
 
 final profileProvider = FutureProvider.autoDispose<Map<String, dynamic>>((
@@ -25,7 +30,7 @@ final profileProvider = FutureProvider.autoDispose<Map<String, dynamic>>((
   return {'me': me, 'xp': xp, 'month': month};
 });
 
-/// S-500 Profile.
+/// S-500 Profile (REDESIGN_V1_1 §4.4).
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -34,109 +39,153 @@ class ProfileScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final data = ref.watch(profileProvider);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l.profileTitle,
-          style: Theme.of(context).textTheme.headlineMedium,
+      body: SafeArea(
+        bottom: false,
+        child: data.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Padding(
+            padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
+            child: LvBanner.error(
+              message: l.errorBody,
+              actionLabel: l.actionRetry,
+              onAction: () => ref.invalidate(profileProvider),
+            ),
+          ),
+          data: (d) => _ProfileBody(d: d),
         ),
       ),
-      body: data.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Padding(
-          padding: const EdgeInsetsDirectional.all(16),
-          child: LvBanner.error(
-            message: l.errorBody,
-            actionLabel: l.actionRetry,
-            onAction: () => ref.invalidate(profileProvider),
+    );
+  }
+}
+
+class _ProfileBody extends ConsumerWidget {
+  const _ProfileBody({required this.d});
+  final Map<String, dynamic> d;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final c = LevelColors.of(context);
+    final t = Theme.of(context).textTheme;
+    final loc = Localizations.localeOf(context).toLanguageTag();
+    final nf = appDecimal(loc);
+    final me = d['me'] as Map;
+    final xp = d['xp'] as Map;
+    final month = d['month'] as List;
+    final now = DateTime.now();
+    final monthStart = DateTime(now.year, now.month);
+    final workouts = month.fold<num>(0, (s, x) => s + (x['sessions'] as num));
+    final since = me['member_since'] as String?;
+    final name = (me['display_name'] as String?)?.trim();
+    return ListView(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        LevelSpace.gutter,
+        16,
+        LevelSpace.gutter,
+        32,
+      ),
+      children: [
+        // Identity header, no card (§4.4 item 1). Profile edit (S-015) is not built, so no edit button yet.
+        LvProfileHeader(
+          initials: me['initials'] as String?,
+          name: (name == null || name.isEmpty) ? l.profileTitle : name,
+          memberSince: since == null
+              ? null
+              : l.profileMemberSince(
+                  appDigits(DateFormat.yMMMM(loc))
+                      .format(DateTime.parse(since)),
+                ),
+        ),
+        const SizedBox(height: LevelSpace.s24),
+        // Stats this month (§4.4 item 2): activity only.
+        LvSection(
+          title: l.profileStatsThisMonth,
+          top: 0,
+          children: [
+            LvStatStrip(
+              stats: [
+                LvStat(
+                  value: nf.format(activeDaysBetween(xp, monthStart, now)),
+                  label: l.profileStatsActiveDays,
+                ),
+                LvStat(
+                  value: nf.format(workouts),
+                  label: l.profileStatsWorkouts,
+                ),
+                LvStat(
+                  value: nf.format(xpBetween(xp, monthStart, now)),
+                  label: l.profileStatsXp,
+                ),
+              ],
+            ),
+          ],
+        ),
+        // Badges (§4.4 item 3): none are awarded in this slice, so the empty line shows.
+        LvSection(
+          title: l.profileBadges,
+          children: [
+            Row(
+              children: [
+                const LvIconTile(icon: Icons.workspace_premium_rounded),
+                const SizedBox(width: LevelSpace.s12),
+                Expanded(
+                  child: Text(
+                    l.badgesEmpty,
+                    style: t.bodyMedium!.copyWith(color: c.inkSecondary),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        // Settings, grouped (§4.4 item 4). Rows not built in this slice are hidden, not disabled.
+        LvSection(
+          title: l.settingsSectionAccount,
+          children: [
+            LvListGroup(
+              children: [
+                LvListRow(
+                  leading: const LvIconTile(icon: Icons.verified_user_outlined),
+                  title: l.settingsConsents,
+                  onTap: () => context.push('/profile/consents'),
+                ),
+                LvListRow(
+                  key: const Key('exportRow'),
+                  leading: const LvIconTile(icon: Icons.download_rounded),
+                  title: l.accountExport,
+                  onTap: () => context.push('/profile/export'),
+                ),
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: LevelSpace.s32),
+        LvButton.outline(
+          key: const Key('signOut'),
+          label: l.accountSignOut,
+          fullWidth: true,
+          onPressed: () async {
+            await ref.read(sessionProvider.notifier).signOut();
+            if (context.mounted) context.go('/welcome');
+          },
+        ),
+        const SizedBox(height: LevelSpace.s16),
+        Center(
+          child: TextButton(
+            key: const Key('deleteRow'),
+            onPressed: () => context.push('/delete'),
+            style: TextButton.styleFrom(
+              foregroundColor: c.error,
+              minimumSize: const Size(88, 48),
+              textStyle: t.bodyMedium!.copyWith(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            child: Text(l.accountDelete),
           ),
         ),
-        data: (d) {
-          final month = d['month'] as List;
-          final activeDays = month
-              .where(
-                (x) =>
-                    (x['active_minutes'] as num) >= 10 ||
-                    ((x['steps'] as num?) ?? 0) >= 2000,
-              )
-              .length;
-          final workouts = month.fold<num>(
-            0,
-            (s, x) => s + (x['sessions'] as num),
-          );
-          final xp = d['xp'] as Map;
-          return ListView(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 24),
-            children: [
-              Text(
-                l.profileStatsThisMonth,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: LevelSpace.s8),
-              Row(
-                children: [
-                  Expanded(
-                    child: LvStatTile(
-                      label: l.profileStatsActiveDays,
-                      value: '$activeDays',
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: LvStatTile(
-                      label: l.profileStatsWorkouts,
-                      value: '$workouts',
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: LvStatTile(
-                      label: l.profileStatsXp,
-                      value: '${xp['total']}',
-                    ),
-                  ),
-                ],
-              ),
-              LvSection(
-                title: l.profileSettings,
-                children: [
-                  LvCard(
-                    child: Column(
-                      children: [
-                        LvListRow(
-                          title: l.settingsConsents,
-                          onTap: () => context.push('/profile/consents'),
-                        ),
-                        const Divider(),
-                        LvListRow(
-                          key: const Key('exportRow'),
-                          title: l.accountExport,
-                          onTap: () => context.push('/profile/export'),
-                        ),
-                        const Divider(),
-                        LvListRow(
-                          title: l.accountSignOut,
-                          showChevron: false,
-                          onTap: () async {
-                            await ref.read(sessionProvider.notifier).signOut();
-                            if (context.mounted) context.go('/welcome');
-                          },
-                        ),
-                        const Divider(),
-                        LvListRow(
-                          key: const Key('deleteRow'),
-                          title: l.accountDelete,
-                          destructiveText: true,
-                          onTap: () => context.push('/profile/delete'),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          );
-        },
-      ),
+      ],
     );
   }
 }
@@ -174,7 +223,7 @@ class _ConsentsSettingsScreenState
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsConsents)),
       body: ListView(
-        padding: const EdgeInsetsDirectional.all(16),
+        padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
         children: [
           const LvLegalSlot(),
           const SizedBox(height: 8),
@@ -190,6 +239,11 @@ class _ConsentsSettingsScreenState
                   'granted': v,
                   'notice_version': 'pending-legal-v0',
                 });
+                // Consent gates what Home, Track and Fuel may read: refetch them.
+                ref
+                  ..invalidate(homeProvider)
+                  ..invalidate(trackProvider)
+                  ..invalidate(fuelProvider);
               },
             ),
         ],
@@ -212,13 +266,15 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final until = DateFormat.yMMMd(
-      Localizations.localeOf(context).toLanguageTag(),
+    final until = appDigits(
+      appDigits(
+        DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()),
+      ),
     ).format(DateTime.now().add(const Duration(days: 7)));
     return Scaffold(
       appBar: AppBar(title: Text(l.exportTitle)),
       body: ListView(
-        padding: const EdgeInsetsDirectional.all(16),
+        padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
         children: [
           Text(l.exportBody, style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 16),
@@ -271,27 +327,39 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
   bool busy = false;
   String? purgeDate;
 
-  String _fmt(DateTime d) =>
-      DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag())
-          .format(d);
+  String _fmt(DateTime d) => appDigits(
+    DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()),
+  ).format(d);
 
   Future<void> _confirm() async {
     final l = AppLocalizations.of(context);
     final until = _fmt(DateTime.now().add(const Duration(days: 30)));
     final ok = await showDialog<bool>(
       context: context,
+      // LvDialog (v1.2 §4): stacked full-width buttons, destructive pill on top, Cancel below.
       builder: (ctx) => AlertDialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+        contentPadding: const EdgeInsetsDirectional.fromSTEB(24, 12, 24, 0),
+        actionsPadding: const EdgeInsetsDirectional.all(24),
         title: Text(l.deleteConfirmTitle),
         content: Text(l.deleteConfirmBody(until)),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.actionCancel),
-          ),
-          LvButton.destructive(
-            key: const Key('deleteConfirm'),
-            label: l.deleteConfirmAction,
-            onPressed: () => Navigator.pop(ctx, true),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              LvButton.destructive(
+                key: const Key('deleteConfirm'),
+                label: l.deleteConfirmAction,
+                fullWidth: true,
+                onPressed: () => Navigator.pop(ctx, true),
+              ),
+              const SizedBox(height: LevelSpace.s4),
+              LvButton.text(
+                label: l.actionCancel,
+                fullWidth: true,
+                onPressed: () => Navigator.pop(ctx, false),
+              ),
+            ],
           ),
         ],
       ),
@@ -315,7 +383,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     final now = DateTime.now();
     final body = switch (step) {
       0 => ListView(
-        padding: const EdgeInsetsDirectional.all(16),
+        padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
         children: [
           Text(
             l.deleteWhatTitle,
@@ -335,12 +403,14 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
               ),
             ],
           ),
+          LvBanner.info(message: l.deleteWhatHealthNote),
+          const SizedBox(height: LevelSpace.s8),
           LvButton.text(
             label: l.deleteWhatExportFirst,
             onPressed: () => context.push('/profile/export'),
           ),
           const SizedBox(height: 16),
-          LvButton.outline(
+          LvButton.tonal(
             key: const Key('deleteNext'),
             label: l.actionContinue,
             fullWidth: true,
@@ -349,7 +419,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
         ],
       ),
       1 => ListView(
-        padding: const EdgeInsetsDirectional.all(16),
+        padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
         children: [
           Text(
             l.deleteReauthTitle,

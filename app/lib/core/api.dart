@@ -78,15 +78,19 @@ final sessionProvider = NotifierProvider<SessionController, SessionState>(
 );
 
 class Api {
-  Api(this._token)
+  Api(this._token, {this.onUnauthorized})
     : _dio = Dio(
         BaseOptions(
           baseUrl: apiBaseUrl,
           connectTimeout: const Duration(seconds: 5),
         ),
       );
-  final String? _token;
+  String? _token;
   final Dio _dio;
+
+  /// Called on a 401 for a signed-in session. Returns a fresh token to retry once, or null.
+  /// Access tokens live 15 min and there is no refresh endpoint until ADR-0006.
+  final Future<String?> Function()? onUnauthorized;
 
   Options get _opts =>
       Options(headers: {if (_token != null) 'Authorization': 'Bearer $_token'});
@@ -100,10 +104,23 @@ class Api {
   Future<dynamic> delete(String path) =>
       _wrap(() => _dio.delete(path, options: _opts));
 
-  Future<dynamic> _wrap(Future<Response<dynamic>> Function() call) async {
+  Future<dynamic> _wrap(
+    Future<Response<dynamic>> Function() call, {
+    bool retried = false,
+  }) async {
     try {
       return (await call()).data;
     } on DioException catch (e) {
+      if (e.response?.statusCode == 401 &&
+          _token != null &&
+          !retried &&
+          onUnauthorized != null) {
+        final fresh = await onUnauthorized!();
+        if (fresh != null) {
+          _token = fresh;
+          return _wrap(call, retried: true);
+        }
+      }
       final data = e.response?.data;
       final code = data is Map && data['code'] is String
           ? data['code'] as String
@@ -113,9 +130,32 @@ class Api {
   }
 }
 
-final apiProvider = Provider<Api>(
-  (ref) => Api(ref.watch(sessionProvider).token),
-);
+Future<String?>? _reauthInFlight;
+
+final apiProvider = Provider<Api>((ref) {
+  final session = ref.read(sessionProvider.notifier);
+  Future<String?> reauth() async {
+    // DEV builds re-run the DEV stub sign-in (local only). Release builds sign out cleanly
+    // instead of leaving screens stuck on 401s.
+    if (devAuthEnabled) {
+      try {
+        final r = await Api(null).post('/auth/dev', {'subject': devSubject});
+        final token = r['access_token'] as String;
+        await session.setToken(token, newAccount: false);
+        return token;
+      } catch (_) {}
+    }
+    await session.signOut();
+    return null;
+  }
+
+  return Api(
+    ref.watch(sessionProvider).token,
+    // Parallel 401s share one re-auth.
+    onUnauthorized: () =>
+        _reauthInFlight ??= reauth().whenComplete(() => _reauthInFlight = null),
+  );
+});
 
 String isoDate(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';

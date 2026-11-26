@@ -2038,6 +2038,12 @@ abstract class AppLocalizations {
   /// **'We\'re working on it. Nothing you entered has been saved.'**
   String get regionUnavailableBody;
 
+  /// [S-330] When connected; replaces Engineering's healthReadNow
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get sourceSyncNow;
+
   /// [Arena] Phase 3 Arena placeholder; no timing promise
   ///
   /// In en, this message translates to:
@@ -2049,18 +2055,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crews and challenges arrive in a later update. The activity you log now already builds your par.'**
   String get arenaComingBody;
-
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
-  ///
-  /// In en, this message translates to:
-  /// **'[Approved legal text pending]'**
-  String get legalTextPending;
-
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
-  ///
-  /// In en, this message translates to:
-  /// **'Continue with DEV sign-in (local build only)'**
-  String get devSignIn;
 
   /// [S-010] Region list must match counsel/E per D-025
   ///
@@ -2092,11 +2086,227 @@ abstract class AppLocalizations {
   /// **'XP'**
   String get profileStatsXp;
 
-  /// [S-330] When connected; replaces Engineering's healthReadNow
+  /// [S-100] v1.1 redesign. 05:00–11:59 local
   ///
   /// In en, this message translates to:
-  /// **'Sync now'**
-  String get sourceSyncNow;
+  /// **'Good morning, {name}'**
+  String greetingMorning(String name);
+
+  /// [S-100] v1.1 redesign. 12:00–17:59 local
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String greetingAfternoon(String name);
+
+  /// [S-100] v1.1 redesign. 18:00–04:59 local
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String greetingEvening(String name);
+
+  /// [S-100] D-062: personal Home par (steps_par_week). Never call it 'challenge par'
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal weekly par'**
+  String get homeHeroTitle;
+
+  /// [S-100] v1.1 redesign. Values pre-formatted with unit
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {par}'**
+  String homeHeroProgress(String done, String par);
+
+  /// [S-100] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Last day of the week} =1{1 day left} other{{count} days left}}'**
+  String homeHeroDaysLeft(int count);
+
+  /// [S-100] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached your par this week.'**
+  String get homeHeroOnPar;
+
+  /// [S-100] v1.1 redesign. No amber line in this state
+  ///
+  /// In en, this message translates to:
+  /// **'Your par is on its way'**
+  String get homeHeroCalibratingTitle;
+
+  /// [S-100] count = par_days_left (calendar days of history, CD-043). Worded as calendar time, so it stays true if syncing pauses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{As your steps sync, your par will be set in about 1 day.} other{As your steps sync, your par will be set in about {count} days.}}'**
+  String homeHeroCalibratingBody(int count);
+
+  /// [S-100] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No active days yet} =1{1 active day} other{{count} active days}}'**
+  String weekActiveDays(int count);
+
+  /// [S-100] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps today'**
+  String get todaySteps;
+
+  /// [S-100] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Active minutes'**
+  String get todayActiveMinutes;
+
+  /// [S-100] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get todayWorkouts;
+
+  /// [S-100] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get homeSectionMonth;
+
+  /// [S-100] v1.1 redesign. Activity only (D-040)
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String xpThisMonth(int xp);
+
+  /// [S-100] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 active day} other{{count} active days}}'**
+  String activeDaysThisMonth(int count);
+
+  /// [S-300] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get chartThisWeek;
+
+  /// [S-300] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chartToday;
+
+  /// [S-300] v1.1 redesign. Past zero day; no judgement
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get chartRest;
+
+  /// [S-300] v1.1 redesign. Amber par line (has par)
+  ///
+  /// In en, this message translates to:
+  /// **'Par/day {value}'**
+  String chartParPerDay(String value);
+
+  /// [S-300] v1.1 redesign. Grey dashed line (no par yet); never amber
+  ///
+  /// In en, this message translates to:
+  /// **'4-week avg {value}'**
+  String chartAvgPerDay(String value);
+
+  /// [S-400] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get mealEmpty;
+
+  /// [S-500] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since {date}'**
+  String profileMemberSince(String date);
+
+  /// [S-500] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileEdit;
+
+  /// [S-500] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges you earn will show up here.'**
+  String get badgesEmpty;
+
+  /// [S-500] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get badgesSeeAll;
+
+  /// [S-500] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & privacy'**
+  String get settingsSectionAccount;
+
+  /// [S-500] v1.1 redesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get settingsSectionHelp;
+
+  /// [S-100] D-062. Info sheet from the hero's info icon
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your recent weeks and updated daily. Your longer history keeps one quiet month from lowering it too much. When you join a challenge, it sets its own par for that challenge, so the two can differ.'**
+  String get homeHeroInfo;
+
+  /// [S-100] D-062: use when the API returns steps_par_week = null without a days-needed count
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your steps syncing and we\'ll set it.'**
+  String get homeHeroCalibratingBodyGeneric;
+
+  /// [S-340] D-062. Replaces myParsNextUpdate for the personal par; myParsNextUpdate stays for challenge pars (Phase 4)
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal par updates daily from your recent weeks.'**
+  String get myParsUpdatesDaily;
+
+  /// [S-400] Consent-off gate (P0-3). Neutral action, no volt
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on food logging'**
+  String get fuelConsentTitle;
+
+  /// [S-400] Must not contradict the approved privacy text; counsel to confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel needs your permission to store what you log. It stays private to you, and you can turn it off anytime in Settings.'**
+  String get fuelConsentBody;
+
+  /// [S-400] Opens a sheet with the approved purpose text and the SENSITIVE_DATA_PROCESSING toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Review and turn on'**
+  String get fuelConsentAction;
+
+  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  ///
+  /// In en, this message translates to:
+  /// **'[Approved legal text pending]'**
+  String get legalTextPending;
+
+  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with DEV sign-in (local build only)'**
+  String get devSignIn;
+
+  /// [S-001] Engineering key (R3-1): semantics label for the Welcome par illustration. Pending Brand copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Par bar example: 70% of your par'**
+  String get welcomeParIllustration;
 }
 
 class _AppLocalizationsDelegate

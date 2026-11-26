@@ -1132,17 +1132,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'We\'re working on it. Nothing you entered has been saved.';
 
   @override
+  String get sourceSyncNow => 'Sync now';
+
+  @override
   String get arenaComingTitle => 'Challenges are coming';
 
   @override
   String get arenaComingBody =>
       'Crews and challenges arrive in a later update. The activity you log now already builds your par.';
-
-  @override
-  String get legalTextPending => '[Approved legal text pending]';
-
-  @override
-  String get devSignIn => 'Continue with DEV sign-in (local build only)';
 
   @override
   String get regionTurkey => 'Türkiye';
@@ -1160,5 +1157,167 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileStatsXp => 'XP';
 
   @override
-  String get sourceSyncNow => 'Sync now';
+  String greetingMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String greetingAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String greetingEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get homeHeroTitle => 'Your personal weekly par';
+
+  @override
+  String homeHeroProgress(String done, String par) {
+    return '$done of $par';
+  }
+
+  @override
+  String homeHeroDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Last day of the week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeHeroOnPar => 'You\'ve reached your par this week.';
+
+  @override
+  String get homeHeroCalibratingTitle => 'Your par is on its way';
+
+  @override
+  String homeHeroCalibratingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'As your steps sync, your par will be set in about $count days.',
+      one: 'As your steps sync, your par will be set in about 1 day.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekActiveDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active days',
+      one: '1 active day',
+      zero: 'No active days yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todaySteps => 'Steps today';
+
+  @override
+  String get todayActiveMinutes => 'Active minutes';
+
+  @override
+  String get todayWorkouts => 'Workouts';
+
+  @override
+  String get homeSectionMonth => 'This month';
+
+  @override
+  String xpThisMonth(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String activeDaysThisMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active days',
+      one: '1 active day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chartThisWeek => 'This week';
+
+  @override
+  String get chartToday => 'Today';
+
+  @override
+  String get chartRest => 'Rest';
+
+  @override
+  String chartParPerDay(String value) {
+    return 'Par/day $value';
+  }
+
+  @override
+  String chartAvgPerDay(String value) {
+    return '4-week avg $value';
+  }
+
+  @override
+  String get mealEmpty => 'Nothing here yet';
+
+  @override
+  String profileMemberSince(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String get profileEdit => 'Edit profile';
+
+  @override
+  String get badgesEmpty => 'Badges you earn will show up here.';
+
+  @override
+  String get badgesSeeAll => 'See all';
+
+  @override
+  String get settingsSectionAccount => 'Account & privacy';
+
+  @override
+  String get settingsSectionHelp => 'Help';
+
+  @override
+  String get homeHeroInfo =>
+      'Based on your recent weeks and updated daily. Your longer history keeps one quiet month from lowering it too much. When you join a challenge, it sets its own par for that challenge, so the two can differ.';
+
+  @override
+  String get homeHeroCalibratingBodyGeneric =>
+      'Keep your steps syncing and we\'ll set it.';
+
+  @override
+  String get myParsUpdatesDaily =>
+      'Your personal par updates daily from your recent weeks.';
+
+  @override
+  String get fuelConsentTitle => 'Turn on food logging';
+
+  @override
+  String get fuelConsentBody =>
+      'Fuel needs your permission to store what you log. It stays private to you, and you can turn it off anytime in Settings.';
+
+  @override
+  String get fuelConsentAction => 'Review and turn on';
+
+  @override
+  String get legalTextPending => '[Approved legal text pending]';
+
+  @override
+  String get devSignIn => 'Continue with DEV sign-in (local build only)';
+
+  @override
+  String get welcomeParIllustration => 'Par bar example: 70% of your par';
 }

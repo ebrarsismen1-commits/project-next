@@ -73,6 +73,7 @@ async def get_me(u: CurrentUser = Depends(current_user), s: AsyncSession = Depen
         "is_minor": is_minor(r.birth_year_month),
         "status": r.status,
         "purge_after": r.purge_after.isoformat() if r.purge_after else None,
+        "member_since": r.created_at.date().isoformat(),
     }
 
 

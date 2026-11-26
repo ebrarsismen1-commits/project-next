@@ -3,25 +3,34 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health/health.dart';
 import 'package:intl/intl.dart';
 
+import '../core/format.dart';
+
 import '../core/api.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'consent_sheets.dart';
-import 'home.dart' show weekSteps;
+import 'home.dart'
+    show daySemantic, fetchWeek, stepsText, weekDays, weekReference;
 
-final trackProvider = FutureProvider.autoDispose<Map<String, dynamic>>((
-  ref,
-) async {
-  final api = ref.watch(apiProvider);
-  final today = DateTime.now();
-  final week = await api.get('/track/daily-summary', {
-    'from_date': isoDate(today.subtract(const Duration(days: 6))),
-    'to_date': isoDate(today),
-  }) as List;
-  final acts = await api.get('/track/activities') as List;
-  return {'week': week, 'activities': acts};
-});
+final trackProvider = FutureProvider.autoDispose
+    .family<Map<String, dynamic>, int>((ref, firstDayOfWeekIndex) async {
+      final api = ref.watch(apiProvider);
+      final results = await Future.wait([
+        fetchWeek(api, firstDayOfWeekIndex),
+        api.get('/track/activities'),
+        api.get('/home/summary', {'day': isoDate(DateTime.now())}),
+        api.get('/me/consents'),
+      ]);
+      return {
+        'week': results[0],
+        'activities': results[1],
+        'summary': results[2],
+        'healthConsent': (results[3] as List).any(
+          (c) => c['purpose'] == 'HEALTH_STEPS' && c['granted'] == true,
+        ),
+      };
+    });
 
 const _families = <String, String>{
   'walking': 'sportWalking',
@@ -35,28 +44,30 @@ const _families = <String, String>{
 };
 
 IconData sportIcon(String type) => switch (type) {
-  'walking' || 'hiking' => Icons.directions_walk,
-  'running' || 'treadmill' => Icons.directions_run,
-  'cycling' || 'biking' => Icons.directions_bike,
-  'swimming' => Icons.pool,
+  'walking' || 'hiking' => Icons.directions_walk_rounded,
+  'running' || 'treadmill' => Icons.directions_run_rounded,
+  'cycling' || 'biking' => Icons.directions_bike_rounded,
+  'swimming' => Icons.pool_rounded,
   'traditional_strength_training' ||
-  'strength_training' => Icons.fitness_center,
-  'yoga' || 'pilates' => Icons.self_improvement,
-  'soccer' || 'basketball' => Icons.sports_soccer,
-  _ => Icons.bolt,
+  'functional_strength_training' ||
+  'strength_training' => Icons.fitness_center_rounded,
+  'yoga' || 'pilates' => Icons.self_improvement_rounded,
+  'soccer' || 'basketball' => Icons.sports_soccer_rounded,
+  _ => Icons.bolt_rounded,
 };
 
-String sportLabel(AppLocalizations l, String type) =>
-    switch (_families[type] ?? 'sportOther') {
-      'sportWalking' => l.sportWalking,
-      'sportRunning' => l.sportRunning,
-      'sportCycling' => l.sportCycling,
-      'sportSwimming' => l.sportSwimming,
-      'sportStrength' => l.sportStrength,
-      'sportPilatesYoga' => l.sportPilatesYoga,
-      'sportTeam' => l.sportTeam,
-      _ => l.sportOther,
-    };
+String sportLabel(AppLocalizations l, String type) => switch (type) {
+  'walking' || 'hiking' => l.sportWalking,
+  'running' || 'treadmill' => l.sportRunning,
+  'cycling' || 'biking' => l.sportCycling,
+  'swimming' => l.sportSwimming,
+  'traditional_strength_training' ||
+  'functional_strength_training' ||
+  'strength_training' => l.sportStrength,
+  'yoga' || 'pilates' => l.sportPilatesYoga,
+  'soccer' || 'basketball' => l.sportTeam,
+  _ => l.sportOther,
+};
 
 /// S-300 Track.
 class TrackScreen extends ConsumerStatefulWidget {
@@ -66,7 +77,7 @@ class TrackScreen extends ConsumerStatefulWidget {
 }
 
 class _TrackScreenState extends ConsumerState<TrackScreen> {
-  String? healthStatus;
+  String? healthStatus, healthError;
   bool syncing = false;
 
   /// Read-only HealthKit import: steps + workouts for the last 7 days, uploaded idempotently.
@@ -81,7 +92,10 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
         'HEALTH_DISTANCE',
       ]);
     }
-    setState(() => syncing = true);
+    setState(() {
+      syncing = true;
+      healthError = null;
+    });
     final health = Health();
     final types = [HealthDataType.STEPS, HealthDataType.WORKOUT];
     try {
@@ -143,7 +157,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
       );
       ref.invalidate(trackProvider);
     } catch (_) {
-      setState(() => healthStatus = l.signInFailed);
+      setState(() => healthError = l.sourceSyncError(l.sourceAppleHealth));
     } finally {
       if (mounted) setState(() => syncing = false);
     }
@@ -152,137 +166,209 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final c = LevelColors.of(context);
-    final data = ref.watch(trackProvider);
+    final n = LevelNumerics.of(context);
+    final t = Theme.of(context).textTheme;
+    final firstDay = MaterialLocalizations.of(context).firstDayOfWeekIndex;
+    final data = ref.watch(trackProvider(firstDay));
     final loc = Localizations.localeOf(context).toLanguageTag();
-    final nf = NumberFormat.decimalPattern(loc);
+    final nf = appDecimal(loc);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l.trackTitle,
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
-        actions: [
-          IconButton(
-            key: const Key('logActivity'),
-            tooltip: l.logTitle,
-            icon: const Icon(Icons.add),
-            onPressed: () async {
-              final saved = await showModalBottomSheet<bool>(
-                context: context,
-                isScrollControlled: true,
-                useSafeArea: true,
-                builder: (_) => const LogActivitySheet(),
-              );
-              if (saved == true) ref.invalidate(trackProvider);
-            },
+      body: SafeArea(
+        bottom: false,
+        child: data.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Padding(
+            padding: const EdgeInsetsDirectional.all(16),
+            child: LvBanner.error(
+              message: l.errorBody,
+              actionLabel: l.actionRetry,
+              onAction: () => ref.invalidate(trackProvider),
+            ),
           ),
-        ],
-      ),
-      body: data.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Padding(
-          padding: const EdgeInsetsDirectional.all(16),
-          child: LvBanner.error(
-            message: l.errorBody,
-            actionLabel: l.actionRetry,
-            onAction: () => ref.invalidate(trackProvider),
-          ),
-        ),
-        data: (d) {
-          final week = d['week'] as List;
-          final acts = (d['activities'] as List)
-              .where((a) => a['merged_into_id'] == null)
-              .take(10)
-              .toList();
-          final total = week.fold<num>(
-            0,
-            (s, x) => s + ((x['steps'] as num?) ?? 0),
-          );
-          return ListView(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 24),
-            children: [
-              LvCard(
-                child: LvWeekSummary(
-                  days: weekSteps(context, week),
-                  totalLabel: l.weekTotal(
-                    l
-                        .unitSteps(total.toInt())
-                        .replaceAll('${total.toInt()}', nf.format(total)),
-                  ),
+          data: (d) {
+            final days = weekDays(d['week'] as List, firstDay);
+            final summary = d['summary'] as Map;
+            final all = d['activities'] as List;
+            final acts = all
+                .where((a) => a['merged_into_id'] == null)
+                .take(10)
+                .toList();
+            final mergedInto = {
+              for (final a in all)
+                if (a['merged_into_id'] != null) a['merged_into_id'],
+            };
+            final total = days.fold<double>(0, (s, x) => s + x.value);
+            final connected = d['healthConsent'] == true;
+            final lastDevice = all
+                .where((a) => (a['source'] as String).startsWith('DEVICE'))
+                .map((a) => DateTime.parse(a['ended_at'] as String).toLocal())
+                .fold<DateTime?>(
+                  null,
+                  (m, x) => m == null || x.isAfter(m) ? x : m,
+                );
+            final status =
+                healthStatus ??
+                (connected && lastDevice != null
+                    ? l.sourceConnected(
+                        appDigits(DateFormat.MMMd(loc))
+                            .add_Hm()
+                            .format(lastDevice),
+                      )
+                    : l.sourceNotConnected);
+            final par = summary['steps_par_week'] as num?;
+            final totalText = stepsText(l, nf, total);
+            return RefreshIndicator(
+              onRefresh: () async => ref.invalidate(trackProvider),
+              child: ListView(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  LevelSpace.gutter,
+                  8,
+                  LevelSpace.gutter,
+                  32,
                 ),
-              ),
-              LvSection(
-                title: l.trackSectionSources,
                 children: [
-                  LvCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        LvListRow(
-                          leading: Icon(
-                            Icons.favorite_border,
-                            color: c.inkSecondary,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: MediaQuery.withClampedTextScaling(
+                          maxScaleFactor: 1.6,
+                          child: Semantics(
+                            header: true,
+                            child: Text(l.trackTitle, style: t.headlineMedium),
                           ),
-                          title: l.sourceAppleHealth,
-                          subtitle: healthStatus ?? l.sourceNotConnected,
                         ),
-                        LvButton.tonal(
-                          key: const Key('readHealth'),
-                          label: syncing
-                              ? l.loading
-                              : (healthStatus == null
-                                    ? l.sourceConnect
-                                    : l.sourceSyncNow),
-                          onPressed: syncing ? null : _readHealth,
-                          disabledReason: l.loading,
-                        ),
-                      ],
-                    ),
+                      ),
+                      LvIconButton(
+                        key: const Key('logActivity'),
+                        icon: Icons.add_rounded,
+                        tooltip: l.logTitle,
+                        onPressed: () async {
+                          final saved = await showModalBottomSheet<bool>(
+                            context: context,
+                            isScrollControlled: true,
+                            useSafeArea: true,
+                            builder: (_) => const LogActivitySheet(),
+                          );
+                          if (saved == true) ref.invalidate(trackProvider);
+                        },
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              LvSection(
-                title: l.trackSectionRecent,
-                children: [
-                  if (acts.isEmpty)
-                    LvEmptyState(
-                      icon: Icons.directions_run,
-                      title: l.trackEmptyTitle,
-                      body: l.trackEmptyBody,
-                    )
-                  else
-                    LvCard(
-                      child: Column(
-                        children: [
-                          for (final a in acts)
-                            LvListRow(
-                              leading: Icon(
-                                sportIcon(a['activity_type'] as String),
-                                color: c.inkSecondary,
-                              ),
-                              title: sportLabel(
-                                l,
-                                a['activity_type'] as String,
-                              ),
-                              subtitle:
-                                  '${a['source'] == 'MANUAL' ? l.sourceManual : l.sourceAppleHealth} · '
-                                  '${DateFormat.MMMd(loc).add_Hm().format(DateTime.parse(a['started_at'] as String).toLocal())}',
-                              trailing: Text(
-                                l.unitMinutes(
+                  const SizedBox(height: LevelSpace.s24),
+                  // "Bu hafta" label + total, then the full chart; no card (v1.2 §5.3).
+                  Row(
+                    children: [
+                      Expanded(child: Text(l.chartThisWeek, style: n.label)),
+                      summary['steps_history_days'] == null
+                          ? Text('–', style: n.row)
+                          : LvValue(
+                              text: totalText,
+                              number: nf.format(total.round()),
+                              style: n.row,
+                            ),
+                    ],
+                  ),
+                  const SizedBox(height: LevelSpace.s16),
+                  LvWeekChart(
+                    days: days,
+                    reference: weekReference(summary),
+                    showRest: summary['steps_history_days'] != null,
+                    semanticFor: daySemantic(context),
+                  ),
+                  if (healthError != null) ...[
+                    const SizedBox(height: LevelSpace.s12),
+                    LvBanner.error(message: healthError!),
+                  ],
+                  LvSection(
+                    title: l.trackSectionSources,
+                    children: [
+                      LvSourceRow(
+                        title: l.sourceAppleHealth,
+                        status: status,
+                        connected: connected,
+                        syncing: syncing,
+                        onConnect: _readHealth,
+                        onSync: _readHealth,
+                      ),
+                    ],
+                  ),
+                  LvSection(
+                    title: l.trackSectionRecent,
+                    children: [
+                      if (acts.isEmpty)
+                        LvEmptyState(
+                          icon: Icons.directions_run_rounded,
+                          title: l.trackEmptyTitle,
+                          body: l.trackEmptyBody,
+                        )
+                      else
+                        LvListGroup(
+                          children: [
+                            for (final a in acts)
+                              LvActivityRow(
+                                icon: sportIcon(a['activity_type'] as String),
+                                title: sportLabel(
+                                  l,
+                                  a['activity_type'] as String,
+                                ),
+                                subtitle:
+                                    '${a['source'] == 'MANUAL' ? l.sourceManual : l.sourceAppleHealth} · '
+                                    '${appDigits(DateFormat.MMMd(loc)).add_Hm().format(DateTime.parse(a['started_at'] as String).toLocal())}',
+                                valueText: l.unitMinutes(
                                   ((a['duration_s'] as num) / 60).round(),
                                 ),
-                                style: LevelNumerics.of(context).inline,
+                                valueNumber:
+                                    '${((a['duration_s'] as num) / 60).round()}',
+                                merged: mergedInto.contains(a['id']),
                               ),
+                          ],
+                        ),
+                    ],
+                  ),
+                  // My pars (§4.2 item 5). S-340 is not built yet, so this row has no chevron.
+                  LvSection(
+                    title: l.trackSectionPars,
+                    children: [
+                      Row(
+                        children: [
+                          const LvIconTile(icon: Icons.directions_walk_rounded),
+                          const SizedBox(width: LevelSpace.s12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (par != null) ...[
+                                  Text(l.homeHeroTitle, style: n.label),
+                                  const SizedBox(height: 2),
+                                  LvValue(
+                                    text: stepsText(l, nf, par),
+                                    number: nf.format(par),
+                                    style: n.row,
+                                  ),
+                                ] else
+                                  Text(
+                                    l.myParsEmptyTitle,
+                                    style: t.titleMedium,
+                                  ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  par != null
+                                      ? l.myParsUpdatesDaily
+                                      : l.myParsEmptyBody,
+                                  style: t.bodySmall,
+                                ),
+                              ],
                             ),
+                          ),
                         ],
                       ),
-                    ),
+                    ],
+                  ),
                 ],
               ),
-            ],
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -335,13 +421,13 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
         IconButton(
           tooltip: '−',
           onPressed: dec,
-          icon: const Icon(Icons.remove_circle_outline),
+          icon: const Icon(Icons.remove_circle_outline_rounded),
         ),
         Text(value, style: LevelNumerics.of(context).row),
         IconButton(
           tooltip: '+',
           onPressed: inc,
-          icon: const Icon(Icons.add_circle_outline),
+          icon: const Icon(Icons.add_circle_outline_rounded),
         ),
       ],
     );

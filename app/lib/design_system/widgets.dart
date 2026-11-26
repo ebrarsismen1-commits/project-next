@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 
+import '../core/format.dart';
+
 import '../l10n/gen/app_localizations.dart';
+import 'level_components.dart';
 import 'level_theme.dart';
 
-enum LvButtonKind { primary, tonal, outline, text, destructive }
+export 'level_components.dart';
 
-/// Height 48, radius md. A disabled button must show a visible reason (spec §3.2).
+enum LvButtonKind { primary, neutral, tonal, outline, text, destructive }
+
+/// Pill, 52 high (REDESIGN_V1_2 §4). A disabled button shows a visible reason (spec §3.2).
+/// Inside Fuel use `LvButton.neutral` (volt never appears there; FuelScope also enforces it).
 class LvButton extends StatelessWidget {
   const LvButton._(
     this.kind, {
@@ -14,6 +20,7 @@ class LvButton extends StatelessWidget {
     this.disabledReason,
     this.loading = false,
     this.fullWidth = false,
+    this.compact = false,
     this.icon,
     super.key,
   }) : assert(
@@ -27,6 +34,7 @@ class LvButton extends StatelessWidget {
     String? disabledReason,
     bool loading = false,
     bool fullWidth = false,
+    bool compact = false,
     IconData? icon,
     Key? key,
   }) : this._(
@@ -36,6 +44,27 @@ class LvButton extends StatelessWidget {
          disabledReason: disabledReason,
          loading: loading,
          fullWidth: fullWidth,
+         compact: compact,
+         icon: icon,
+         key: key,
+       );
+  const LvButton.neutral({
+    required String label,
+    VoidCallback? onPressed,
+    String? disabledReason,
+    bool loading = false,
+    bool fullWidth = false,
+    bool compact = false,
+    IconData? icon,
+    Key? key,
+  }) : this._(
+         LvButtonKind.neutral,
+         label: label,
+         onPressed: onPressed,
+         disabledReason: disabledReason,
+         loading: loading,
+         fullWidth: fullWidth,
+         compact: compact,
          icon: icon,
          key: key,
        );
@@ -77,6 +106,8 @@ class LvButton extends StatelessWidget {
     required String label,
     VoidCallback? onPressed,
     bool fullWidth = false,
+    bool compact = false,
+    IconData? icon,
     Key? key,
   }) : this._(
          LvButtonKind.text,
@@ -84,6 +115,8 @@ class LvButton extends StatelessWidget {
          onPressed: onPressed,
          disabledReason: '',
          fullWidth: fullWidth,
+         compact: compact,
+         icon: icon,
          key: key,
        );
   const LvButton.destructive({
@@ -106,28 +139,36 @@ class LvButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final String? disabledReason;
-  final bool loading, fullWidth;
+  final bool loading, fullWidth, compact;
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(LevelRadius.md),
-    );
-    const min = Size(88, 48);
-    const pad = EdgeInsetsDirectional.symmetric(horizontal: LevelSpace.s16);
+    final t = Theme.of(context).textTheme;
     final enabled = onPressed != null && !loading;
+    final (Color bg, Color fg, BorderSide? side) = switch (kind) {
+      LvButtonKind.primary => (c.brandPrimary, c.onBrandPrimary, null),
+      LvButtonKind.neutral => (c.actionNeutral, c.onActionNeutral, null),
+      LvButtonKind.tonal => (c.actionTonal, c.onActionTonal, null),
+      LvButtonKind.outline => (
+        Colors.transparent,
+        c.inkPrimary,
+        BorderSide(color: c.lineStrong, width: 1.5),
+      ),
+      // Text: volt in dark, ink in light; FuelScope turns it into ink in Fuel.
+      LvButtonKind.text => (
+        Colors.transparent,
+        c.isDark ? c.brandPrimary : c.inkPrimary,
+        null,
+      ),
+      LvButtonKind.destructive => (c.error, c.onError, null),
+    };
+    final height = compact ? 36.0 : 52.0;
     final child = loading
-        ? SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              color: kind == LvButtonKind.primary
-                  ? c.onBrandPrimary
-                  : c.brandPrimary,
-            ),
+        ? SizedBox.square(
+            dimension: 20,
+            child: CircularProgressIndicator(strokeWidth: 2, color: fg),
           )
         : Row(
             mainAxisSize: MainAxisSize.min,
@@ -139,62 +180,28 @@ class LvButton extends StatelessWidget {
               Flexible(child: Text(label, textAlign: TextAlign.center)),
             ],
           );
-    final Widget button = switch (kind) {
-      LvButtonKind.primary => FilledButton(
-        onPressed: enabled ? onPressed : null,
-        style: FilledButton.styleFrom(
-          minimumSize: min,
-          padding: pad,
-          shape: shape,
-          backgroundColor: c.brandPrimary,
-          foregroundColor: c.onBrandPrimary,
-        ),
-        child: child,
-      ),
-      LvButtonKind.tonal => FilledButton.tonal(
-        onPressed: enabled ? onPressed : null,
-        style: FilledButton.styleFrom(
-          minimumSize: min,
-          padding: pad,
-          shape: shape,
-          backgroundColor: c.primaryContainer,
-          foregroundColor: c.onPrimaryContainer,
-        ),
-        child: child,
-      ),
-      LvButtonKind.outline => OutlinedButton(
-        onPressed: enabled ? onPressed : null,
-        style: OutlinedButton.styleFrom(
-          minimumSize: min,
-          padding: pad,
-          shape: shape,
-          foregroundColor: c.inkPrimary,
-          side: BorderSide(color: c.lineStrong),
-        ),
-        child: child,
-      ),
-      LvButtonKind.text => TextButton(
+    final button = Opacity(
+      opacity: enabled || loading ? 1 : 0.38,
+      child: TextButton(
         onPressed: enabled ? onPressed : null,
         style: TextButton.styleFrom(
-          minimumSize: min,
-          padding: pad,
-          shape: shape,
-          foregroundColor: c.brandPrimary,
+          backgroundColor: bg,
+          foregroundColor: fg,
+          disabledBackgroundColor: bg,
+          disabledForegroundColor: fg,
+          minimumSize: Size(compact ? 64 : 88, height),
+          tapTargetSize: compact
+              ? MaterialTapTargetSize.padded
+              : MaterialTapTargetSize.shrinkWrap,
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: kind == LvButtonKind.text ? 12 : 24,
+          ),
+          shape: StadiumBorder(side: side ?? BorderSide.none),
+          textStyle: t.labelLarge,
         ),
         child: child,
       ),
-      LvButtonKind.destructive => FilledButton(
-        onPressed: enabled ? onPressed : null,
-        style: FilledButton.styleFrom(
-          minimumSize: min,
-          padding: pad,
-          shape: shape,
-          backgroundColor: c.error,
-          foregroundColor: c.onError,
-        ),
-        child: child,
-      ),
-    };
+    );
     final showReason =
         onPressed == null && (disabledReason?.isNotEmpty ?? false) && !loading;
     return Semantics(
@@ -212,7 +219,7 @@ class LvButton extends StatelessWidget {
               padding: const EdgeInsetsDirectional.only(top: LevelSpace.s4),
               child: Text(
                 disabledReason!,
-                style: Theme.of(context).textTheme.bodySmall,
+                style: t.bodySmall,
                 textAlign: TextAlign.center,
               ),
             ),
@@ -222,96 +229,85 @@ class LvButton extends StatelessWidget {
   }
 }
 
+/// Raised unit for things that are interactive as a whole (previews, notices).
+/// v1.2 has no content cards: screens group with `LvSection` + `LvListGroup` instead.
 class LvCard extends StatelessWidget {
   const LvCard({
     required this.child,
     this.onTap,
     this.semanticLabel,
+    this.padding = const EdgeInsetsDirectional.all(LevelSpace.s16),
     super.key,
   });
   final Widget child;
   final VoidCallback? onTap;
   final String? semanticLabel;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
-    final inner = Padding(
-      padding: const EdgeInsetsDirectional.all(LevelSpace.s16),
-      child: child,
-    );
+    final inner = Padding(padding: padding, child: child);
     return Semantics(
       label: semanticLabel,
       button: onTap != null,
       container: true,
       child: Material(
-        color: c.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(LevelRadius.lg),
-          side: BorderSide(color: c.lineDefault),
-        ),
+        color: c.isDark ? c.surfaceRaised : c.surfaceSunken,
+        borderRadius: BorderRadius.circular(LevelRadius.md),
         clipBehavior: Clip.antiAlias,
-        child: onTap == null
-            ? inner
-            : InkWell(
-                onTap: onTap,
-                child: Row(
-                  children: [
-                    Expanded(child: inner),
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                        end: LevelSpace.s12,
-                      ),
-                      child: Icon(
-                        Icons.chevron_right,
-                        color: c.inkTertiary,
-                        textDirection: Directionality.of(context),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+        child: onTap == null ? inner : InkWell(onTap: onTap, child: inner),
       ),
     );
   }
 }
 
+/// Section: sentence-case `label` + optional trailing link, 32 above, 12 below. No card (v1.2 §4).
 class LvSection extends StatelessWidget {
   const LvSection({
     required this.title,
     required this.children,
     this.actionLabel,
     this.onAction,
+    this.trailing,
+    this.top = LevelSpace.s32,
     super.key,
   });
   final String title;
   final List<Widget> children;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final Widget? trailing;
+  final double top;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.only(top: LevelSpace.s24),
+      padding: EdgeInsetsDirectional.only(top: top),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    title,
-                    style: Theme.of(context).textTheme.titleMedium,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 24),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(title, style: LevelNumerics.of(context).label),
                   ),
                 ),
-              ),
-              if (actionLabel != null)
-                TextButton(onPressed: onAction, child: Text(actionLabel!)),
-            ],
+                ?trailing,
+                if (actionLabel != null)
+                  LvButton.text(
+                    label: actionLabel!,
+                    compact: true,
+                    onPressed: onAction,
+                  ),
+              ],
+            ),
           ),
-          const SizedBox(height: LevelSpace.s8),
+          const SizedBox(height: LevelSpace.s12),
           ...children,
         ],
       ),
@@ -319,6 +315,29 @@ class LvSection extends StatelessWidget {
   }
 }
 
+/// Rows on `bg` separated by hairlines; no outer border, no fill (v1.2 §4).
+class LvListGroup extends StatelessWidget {
+  const LvListGroup({required this.children, this.indent = 52, super.key});
+  final List<Widget> children;
+
+  /// Divider start inset: 52 aligns with the text after a 40 px tile.
+  final double indent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < children.length; i++) ...[
+          if (i > 0) Divider(height: 1, indent: indent),
+          children[i],
+        ],
+      ],
+    );
+  }
+}
+
+/// List row: 56 min, 12 vertical padding, optional leading tile and chevron (v1.2 §4).
 class LvListRow extends StatelessWidget {
   const LvListRow({
     required this.title,
@@ -343,7 +362,7 @@ class LvListRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48),
+        constraints: const BoxConstraints(minHeight: 56),
         child: Padding(
           padding: const EdgeInsetsDirectional.symmetric(
             vertical: LevelSpace.s12,
@@ -361,6 +380,8 @@ class LvListRow extends StatelessWidget {
                     Text(
                       title,
                       style: t.bodyLarge!.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
                         color: destructiveText ? c.error : c.inkPrimary,
                       ),
                     ),
@@ -371,7 +392,8 @@ class LvListRow extends StatelessWidget {
               ?trailing,
               if (onTap != null && trailing == null && showChevron)
                 Icon(
-                  Icons.chevron_right,
+                  Icons.chevron_right_rounded,
+                  size: 24 * iconScale(context),
                   color: c.inkTertiary,
                   textDirection: Directionality.of(context),
                 ),
@@ -517,7 +539,11 @@ class LvPrivacyLine extends StatelessWidget {
     final c = LevelColors.of(context);
     return Row(
       children: [
-        Icon(Icons.lock_outline, size: 16, color: c.inkSecondary),
+        Icon(
+          Icons.lock_outline_rounded,
+          size: 16 * iconScale(context),
+          color: c.inkSecondary,
+        ),
         const SizedBox(width: LevelSpace.s8),
         Flexible(
           child: Text(
@@ -530,25 +556,36 @@ class LvPrivacyLine extends StatelessWidget {
   }
 }
 
-/// Segments by grams, 2 px gaps, no end line. Excluded from semantics: the legend carries values.
+/// Segments by grams, 3 px gaps, radius 4 at the ends, no end line (DD-030; v1.2 §4: 12 px).
+/// Excluded from semantics: the legend carries the values.
 class LvMacroSplitBar extends StatelessWidget {
   const LvMacroSplitBar({
     required this.protein,
     required this.carbs,
     required this.fat,
+    this.height = 12,
     super.key,
   });
   final double protein, carbs, fat;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
     final total = protein + carbs + fat;
+    final segs = [
+      for (final (v, color) in [
+        (protein, c.macroProtein),
+        (carbs, c.macroCarbs),
+        (fat, c.macroFat),
+      ])
+        if (v > 0) (v, color),
+    ];
     return ExcludeSemantics(
       child: ClipRRect(
         borderRadius: BorderRadius.circular(LevelRadius.sm),
         child: SizedBox(
-          height: 12,
+          height: height,
           child: total <= 0
               ? ColoredBox(
                   color: c.surfaceSunken,
@@ -556,22 +593,19 @@ class LvMacroSplitBar extends StatelessWidget {
                 )
               : Row(
                   children: [
-                    for (final (v, color) in [
-                      (protein, c.macroProtein),
-                      (carbs, c.macroCarbs),
-                      (fat, c.macroFat),
-                    ])
-                      if (v > 0)
-                        Expanded(
-                          flex: (v * 1000).round(),
-                          child: Padding(
-                            padding: const EdgeInsetsDirectional.only(end: 2),
-                            child: ColoredBox(
-                              color: color,
-                              child: const SizedBox.expand(),
-                            ),
+                    for (var i = 0; i < segs.length; i++)
+                      Expanded(
+                        flex: (segs[i].$1 * 1000).round(),
+                        child: Padding(
+                          padding: EdgeInsetsDirectional.only(
+                            end: i < segs.length - 1 ? 3 : 0,
+                          ),
+                          child: ColoredBox(
+                            color: segs[i].$2,
+                            child: const SizedBox.expand(),
                           ),
                         ),
+                      ),
                   ],
                 ),
         ),
@@ -580,6 +614,7 @@ class LvMacroSplitBar extends StatelessWidget {
   }
 }
 
+/// 3-column legend: colour square + macro name, then grams + "g" (§4.3). Stacks above 1.35× text.
 class LvMacroLegend extends StatelessWidget {
   const LvMacroLegend({
     required this.protein,
@@ -593,102 +628,85 @@ class LvMacroLegend extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
     final l = AppLocalizations.of(context);
-    Widget item(Color color, String text) => Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(width: 10, height: 10, color: color),
-        const SizedBox(width: LevelSpace.s4),
-        Text(
-          text,
-          style: Theme.of(context).textTheme.bodySmall!
-              .copyWith(color: c.inkPrimary),
-        ),
-      ],
-    );
-    String g(double v) => v.round().toString();
-    return Wrap(
-      spacing: LevelSpace.s16,
-      runSpacing: LevelSpace.s4,
-      children: [
-        item(c.macroProtein, l.macroProtein(g(protein))),
-        item(c.macroCarbs, l.macroCarbs(g(carbs))),
-        item(c.macroFat, l.macroFat(g(fat))),
-      ],
-    );
-  }
-}
-
-class DayValue {
-  const DayValue(this.label, this.semantic, this.value);
-  final String label, semantic;
-  final double value;
-}
-
-/// 7 neutral columns; never par or green. Zero days show a 2 px stub.
-class LvWeekSummary extends StatelessWidget {
-  const LvWeekSummary({
-    required this.days,
-    required this.totalLabel,
-    this.compact = false,
-    super.key,
-  });
-  final List<DayValue> days;
-  final String totalLabel;
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = LevelColors.of(context);
-    final maxV = days.fold<double>(0, (m, d) => d.value > m ? d.value : m);
-    final h = compact ? 56.0 : 96.0;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          height: h + 20,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+    final n = LevelNumerics.of(context);
+    final nf = appDecimal(Localizations.localeOf(context).toLanguageTag());
+    final stack = MediaQuery.textScalerOf(context).scale(10) > 13.5;
+    Widget item(Color color, String Function(String) template, double v) {
+      final g = nf.format(v.round());
+      return Semantics(
+        container: true,
+        label: template(g),
+        child: ExcludeSemantics(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              for (final d in days)
-                Expanded(
-                  child: Semantics(
-                    label: d.semantic,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Container(
-                          margin: const EdgeInsetsDirectional.symmetric(
-                            horizontal: 4,
-                          ),
-                          height: maxV <= 0 || d.value <= 0
-                              ? 2
-                              : (d.value / maxV) * h,
-                          decoration: BoxDecoration(
-                            color: c.inkSecondary,
-                            borderRadius: BorderRadius.circular(LevelRadius.xs),
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        ExcludeSemantics(
-                          child: Text(
-                            d.label,
-                            style: Theme.of(context).textTheme.labelMedium,
-                          ),
-                        ),
-                      ],
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: color,
+                      borderRadius: BorderRadius.circular(LevelRadius.xs),
                     ),
                   ),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(templateLabel(template), style: n.label),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 2),
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: g,
+                      style: n.row.copyWith(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    TextSpan(
+                      text: '\u2009${templateUnit(template)}',
+                      style: n.unit,
+                    ),
+                  ],
                 ),
+              ),
             ],
           ),
         ),
-        const SizedBox(height: LevelSpace.s8),
-        Text(totalLabel, style: Theme.of(context).textTheme.bodySmall),
-      ],
+      );
+    }
+
+    final items = [
+      item(c.macroProtein, (v) => l.macroProtein(v), protein),
+      item(c.macroCarbs, (v) => l.macroCarbs(v), carbs),
+      item(c.macroFat, (v) => l.macroFat(v), fat),
+    ];
+    if (stack) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final i in items)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(bottom: 8),
+              child: i,
+            ),
+        ],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [for (final i in items) Expanded(child: i)],
     );
   }
 }
 
+/// 64 px icon circle, title 20/700, body 15 `ink.secondary`, one button; max width 300 (v1.2 §4).
 class LvEmptyState extends StatelessWidget {
   const LvEmptyState({
     required this.icon,
@@ -696,6 +714,7 @@ class LvEmptyState extends StatelessWidget {
     required this.body,
     this.actionLabel,
     this.onAction,
+    this.neutralAction = false,
     super.key,
   });
   final IconData icon;
@@ -703,33 +722,59 @@ class LvEmptyState extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
+  /// Fuel uses the neutral action (volt never appears there).
+  final bool neutralAction;
+
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
-    return Padding(
-      padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 40, color: c.inkSecondary),
-          const SizedBox(height: LevelSpace.s12),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleMedium,
-            textAlign: TextAlign.center,
+    final t = Theme.of(context).textTheme;
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 300),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.symmetric(
+            vertical: LevelSpace.s24,
           ),
-          const SizedBox(height: LevelSpace.s8),
-          Text(
-            body,
-            style: Theme.of(context).textTheme.bodyMedium!
-                .copyWith(color: c.inkSecondary),
-            textAlign: TextAlign.center,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: c.surfaceSunken,
+                ),
+                child: Icon(icon, size: 28, color: c.inkSecondary),
+              ),
+              const SizedBox(height: LevelSpace.s16),
+              Text(
+                title,
+                style: t.titleLarge!.copyWith(fontSize: 20),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: LevelSpace.s8),
+              Text(
+                body,
+                style: t.bodyMedium!.copyWith(
+                  color: c.inkSecondary,
+                  fontSize: 15,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              if (actionLabel != null) ...[
+                const SizedBox(height: LevelSpace.s20),
+                neutralAction
+                    ? LvButton.neutral(label: actionLabel!, onPressed: onAction)
+                    : LvButton.primary(
+                        label: actionLabel!,
+                        onPressed: onAction,
+                      ),
+              ],
+            ],
           ),
-          if (actionLabel != null) ...[
-            const SizedBox(height: LevelSpace.s16),
-            LvButton.tonal(label: actionLabel!, onPressed: onAction),
-          ],
-        ],
+        ),
       ),
     );
   }
@@ -818,6 +863,7 @@ class LvTimeline extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
+    final t = Theme.of(context).textTheme;
     return Column(
       children: [
         for (var i = 0; i < steps.length; i++)
@@ -825,40 +871,45 @@ class LvTimeline extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Column(
-                  children: [
-                    Container(
-                      width: 12,
-                      height: 12,
-                      margin: const EdgeInsetsDirectional.only(top: 4),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: c.lineStrong, width: 2),
+                SizedBox(
+                  width: 10,
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 10,
+                        height: 10,
+                        margin: const EdgeInsetsDirectional.only(top: 6),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: c.inkSecondary,
+                        ),
                       ),
-                    ),
-                    if (i < steps.length - 1)
-                      Expanded(
-                        child: Container(width: 2, color: c.lineDefault),
-                      ),
-                  ],
+                      if (i < steps.length - 1)
+                        Expanded(
+                          child: Container(width: 1, color: c.lineDefault),
+                        ),
+                    ],
+                  ),
                 ),
-                const SizedBox(width: LevelSpace.s12),
+                const SizedBox(width: LevelSpace.s16),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsetsDirectional.only(
-                      bottom: LevelSpace.s16,
+                      bottom: LevelSpace.s20,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           steps[i].title,
-                          style: Theme.of(context).textTheme.titleMedium,
+                          style: t.titleMedium!.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
+                        const SizedBox(height: 2),
                         Text(
                           steps[i].body,
-                          style: Theme.of(context).textTheme.bodyMedium!
-                              .copyWith(color: c.inkSecondary),
+                          style: t.bodyMedium!.copyWith(color: c.inkSecondary),
                         ),
                       ],
                     ),
@@ -872,34 +923,20 @@ class LvTimeline extends StatelessWidget {
   }
 }
 
-class LvStatTile extends StatelessWidget {
-  const LvStatTile({required this.label, required this.value, super.key});
-  final String label, value;
-  @override
-  Widget build(BuildContext context) {
-    return LvCard(
-      semanticLabel: '$label, $value',
-      child: ExcludeSemantics(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(value, style: LevelNumerics.of(context).row),
-            const SizedBox(height: LevelSpace.s4),
-            Text(label, style: Theme.of(context).textTheme.bodySmall),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class LvBanner extends StatelessWidget {
   const LvBanner.error({
     required this.message,
     this.actionLabel,
     this.onAction,
     super.key,
-  });
+  }) : info = false;
+  const LvBanner.info({
+    required this.message,
+    this.actionLabel,
+    this.onAction,
+    super.key,
+  }) : info = true;
+  final bool info;
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
@@ -912,13 +949,22 @@ class LvBanner extends StatelessWidget {
       child: Container(
         padding: const EdgeInsetsDirectional.all(LevelSpace.s12),
         decoration: BoxDecoration(
-          color: c.errorContainer,
+          color: info ? c.surfaceRaised : c.errorContainer,
           borderRadius: BorderRadius.circular(LevelRadius.md),
         ),
         child: Row(
           children: [
+            if (info) ...[
+              Icon(Icons.info_outline, size: 20, color: c.inkSecondary),
+              const SizedBox(width: LevelSpace.s8),
+            ],
             Expanded(
-              child: Text(message, style: TextStyle(color: c.onErrorContainer)),
+              child: Text(
+                message,
+                style: TextStyle(
+                  color: info ? c.inkPrimary : c.onErrorContainer,
+                ),
+              ),
             ),
             if (actionLabel != null)
               TextButton(onPressed: onAction, child: Text(actionLabel!)),

@@ -1,0 +1,35 @@
+// Shared locale formatting (Brand round 2: R2-3, R2-4, R2-5; DD-032).
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+
+enum DigitStyle { western, eastern }
+
+/// The one digit setting for the whole app (Brand R2-4 / R4-1). Every NumberFormat and DateFormat
+/// goes through the helpers below, so dates and numbers always match. S-015 ("Rakamlar") sets this
+/// once that screen exists; until then it stays Western and S-015 offers no choice.
+DigitStyle digitStyle = DigitStyle.western;
+
+bool get _eastern => digitStyle == DigitStyle.eastern;
+
+/// Eastern Arabic digits come from the `ar_EG` number symbols; other locales are unchanged.
+String? _numLocale(String? loc) =>
+    _eastern && (loc?.startsWith('ar') ?? false) ? 'ar_EG' : loc;
+
+DateFormat appDigits(DateFormat f) => f..useNativeDigits = _eastern;
+NumberFormat appDecimal(String? loc) =>
+    NumberFormat.decimalPattern(_numLocale(loc));
+NumberFormat appCompact(String? loc) =>
+    NumberFormat.compact(locale: _numLocale(loc));
+NumberFormat appPercent(String? loc) =>
+    NumberFormat.percentPattern(_numLocale(loc));
+
+/// Wraps a pre-formatted value (number, number + unit) in an LTR isolate when the surrounding
+/// text is RTL, so "41,912 / 55,800" never reorders inside an Arabic sentence (DD-032).
+String bidi(BuildContext context, String value) =>
+    Directionality.of(context) == TextDirection.rtl
+    ? '\u2066$value\u2069'
+    : value;
+
+/// Inline icons grow with text up to 1.6× (lock, chevrons).
+double iconScale(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);

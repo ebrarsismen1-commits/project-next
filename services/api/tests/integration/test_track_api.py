@@ -193,3 +193,39 @@ async def test_home_summary_reference_fields(client):
     s = (await client.get(f"/home/summary?day={Y}", headers=h)).json()
     assert {"typical_daily_steps", "active_days_7d"} <= set(s) and s["typical_daily_steps"] is None
     assert (await client.get("/me", headers=h)).json()["initials"] == "AY"
+
+
+async def test_home_reference_needs_four_calibration_days(client):
+    from datetime import date, datetime, timedelta
+
+    h = await sign_in(client)
+    today = date.fromisoformat(Y) + timedelta(days=1)
+
+    async def steps_on(d, n):
+        start = datetime(d.year, d.month, d.day, 9, 0).astimezone()
+        r = await client.post(
+            "/track/step-samples/batch",
+            headers=h,
+            json={
+                "items": [
+                    {
+                        "source": "DEVICE:healthkit",
+                        "source_device_key": "healthkit:phone",
+                        "source_id": f"cal-{d}",
+                        "started_at": start.isoformat(),
+                        "ended_at": (start + timedelta(minutes=30)).isoformat(),
+                        "steps": n,
+                    }
+                ]
+            },
+        )
+        assert r.status_code == 200
+
+    for back, n in ((1, 6000), (2, 8000), (3, 7000)):
+        await steps_on(today - timedelta(days=back), n)
+    s = (await client.get(f"/home/summary?day={today}", headers=h)).json()
+    assert s["typical_daily_steps"] is None and s["steps_history_days"] == 3 and s["calibration_days"] == 4
+    await steps_on(today - timedelta(days=4), 9000)
+    s = (await client.get(f"/home/summary?day={today}", headers=h)).json()
+    assert s["steps_history_days"] == 4 and s["typical_daily_steps"] == 7500
+    assert (await client.get("/me", headers=h)).json()["member_since"] is not None

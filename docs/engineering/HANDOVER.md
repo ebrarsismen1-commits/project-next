@@ -1,4 +1,4 @@
-# Engineering handover — Phase 3 slice (2026-11-27)
+# Engineering handover — Phase 3 slice (updated 2026-11-26 by Engineering 2)
 
 The previous Engineering session ran out of context. Check git for what is committed.
 
@@ -23,3 +23,25 @@ The previous Engineering session ran out of context. Check git for what is commi
 - Port 5432 belongs to another local container; Project Next uses 54329.
 - The GateGuard hook asks for facts before each new file; answer them.
 - Integration tests use "yesterday" dates because of the 48 h backdate rule.
+
+
+## Engineering 2 update (2026-11-26) — all uncommitted, for governance review
+- **Done:** 1 demo reset (`make db-reset && make migrate && make seed-demo`; seed now has 35 days of HealthKit-style history + device workouts, display name "Deniz Yıldız"). 4 + 5 + 6 + 7 below.
+- **Backend:** `/home/summary` adds `steps_par_week` (CD-043 / D-062: median of 4 blocks ending yesterday, floor after 56 days, half-up to 100, clamp 7k–140k, minors ×0.75; null under 28 days or < 4 recorded days in the last 14), `par_days_left`, `steps_history_days`, `calibration_days`; `typical_daily_steps` only with ≥ 4 days. `/me` adds `member_since`. Tests: `tests/unit/test_par_baseline.py` (HP-1..5 + clamp, verified by Challenge), one integration test. **78 passed, 1 skipped.**
+- **App = REDESIGN_V1_2 "Night track" (D-064/D-065) on the v1.1 layout (D-061):** `tokens.g.dart` regenerated from level.tokens.json v1.2 (generator ROLE_MAP extended); `LevelColors` v1.2 roles; `FuelScope` (volt-free Fuel subtree incl. its sheets); pill buttons + `LvButton.neutral`; `LvListGroup`; no content cards; `LvParHero` (dark: no block, light: ink block, glowing amber line), `LvStatStrip`, `LvWeekChart` (calendar week by locale, today accent, Rest, par ÷ 7 amber line / dashed average), `LvSourceRow`, `LvActivityRow`, `LvProfileHeader`. ARBs synced from docs/design/phase3/l10n (364 keys).
+- **Fixes found on device:** 15-min token expiry had no handling → `Api` now retries once after a DEV re-auth (DEV builds) or signs out cleanly (release); strength_training label; Fuel pull-to-refresh; consent changes refetch Home/Track/Fuel; status bar follows theme.
+- **Brand P1:** 1/2/3/4/7 done; 5 (Health note banner) and 6 (deletion outside the tab shell, route `/delete`) done; 8 (back on S-014) not done — the account exists at S-014 so the router sends it straight back; needs a product call. 9: the built flow really ends at S-014, so "3/3" is accurate today.
+- **Captures:** `docs/engineering/screenshots/v1_2/` (24) — S-100/300/400/500 × dark_tr, light_tr, dark_tr_ax5, dark_ar; S-100 scrolled; S-400 consent-off; S-001 dark/light; S-002; deletion S-531, S-533, S-534 (dialog cancelled, nothing deleted).
+- **Onboarding/deletion v1.2:** Welcome as list rows + mini par illustration (ink block in light); `LvStepHeader` (label + 3 px progress) on S-010/S-011/S-014; S-531 tonal Devam et; S-534 stacked dialog (destructive pill on top). Other settings screens inherit the theme only.
+- **Open:** Arabic copy is English fallback (0/364 translated) → English sentences reorder inside RTL; par placeholders should move to `arena.scoring_versions` (Challenge DM-7, needs a migration); no unit test yet for the 401 retry path.
+- **Simulator:** shared with Morning Cup sessions — check appearance/text size before capturing. App left on Home, dark, signed in (`flutter run` in background, DEV_AUTH=true).
+
+## Engineering 2 — Brand round 2 fixes (2026-11-26, uncommitted)
+- P0-1/P0-2 evidence: `S-300__dark_tr_1.0_health_off`, `S-331__dark_tr_1.0_primer` (Bağla → primer before any OS prompt), `S-100__dark_tr_1.0_health_off`; API 403 tests in `tests/integration/test_consent_enforcement.py`.
+- R2-1 Fuel gate: `fuelConsent*` keys (ARB 367), action opens the Fuel consent sheet, Continue turns it on and refetches. Captures `S-400__dark_tr_1.0_consent_off`, `..._consent_sheet`.
+- R2-2 titles clamped at 1.6× (Home greeting, Track, Fuel); R2-3 inline icons scale to 1.6× (`core/format.dart iconScale`).
+- R2-4 one digit setting: every DateFormat goes through `latinDigits`; R2-5 `bidi()` LTR isolates for values in hero progress, chart chip, Fuel kcal; ar golden `hero_progress__dark_ar_1.0`.
+- P2: chip shows full value (7.970); both date chevrons, forward disabled on today; Track heart in ink. Unknown (consent-off) days no longer read "Rest"; week total shows "–".
+- P1-8 closed by design: S-014 has `PopScope(canPop: false)`.
+- Light AX5 + en captures added; `docs/engineering/screenshots/v1_2/` now 36 PNGs. Gates: pytest 78 passed/1 skipped; analyze clean; flutter test 19 passed.
+- Round 3 (2026-11-26): R3-1 Welcome caption removed, illustration has a semantics label (new Engineering ARB key `welcomeParIllustration`, en/tr, pending Brand copy review). Captures S-010/S-011/S-014 (step header, 3/3 real total, no back on S-014), S-100 new user, S-536 (outside the tab shell) — taken with a throwaway local DEV account `capture-user` (built with `--dart-define=DEV_SUBJECT=capture-user`), which was then deleted through the real flow; demo account verified ACTIVE afterwards. Profile avatar shows a person icon when there are no initials. 41 PNGs.

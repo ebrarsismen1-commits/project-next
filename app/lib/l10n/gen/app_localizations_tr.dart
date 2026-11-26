@@ -1122,17 +1122,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Üzerinde çalışıyoruz. Girdiğin hiçbir bilgi kaydedilmedi.';
 
   @override
+  String get sourceSyncNow => 'Şimdi eşitle';
+
+  @override
   String get arenaComingTitle => 'Mücadeleler yakında';
 
   @override
   String get arenaComingBody =>
       'Ekipler ve mücadeleler bir sonraki güncellemeyle geliyor. Kaydettiğin aktiviteler şimdiden par hedefini oluşturuyor.';
-
-  @override
-  String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
-
-  @override
-  String get devSignIn => 'DEV girişiyle devam et (yalnızca yerel derleme)';
 
   @override
   String get regionTurkey => 'Türkiye';
@@ -1150,5 +1147,164 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileStatsXp => 'XP';
 
   @override
-  String get sourceSyncNow => 'Şimdi eşitle';
+  String greetingMorning(String name) {
+    return 'Günaydın, $name';
+  }
+
+  @override
+  String greetingAfternoon(String name) {
+    return 'İyi günler, $name';
+  }
+
+  @override
+  String greetingEvening(String name) {
+    return 'İyi akşamlar, $name';
+  }
+
+  @override
+  String get homeHeroTitle => 'Kişisel haftalık par hedefin';
+
+  @override
+  String homeHeroProgress(String done, String par) {
+    return '$done / $par';
+  }
+
+  @override
+  String homeHeroDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün kaldı',
+      zero: 'Haftanın son günü',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeHeroOnPar => 'Bu hafta par hedefine ulaştın.';
+
+  @override
+  String get homeHeroCalibratingTitle => 'Par hedefin hazırlanıyor';
+
+  @override
+  String homeHeroCalibratingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Adımların eşitlendikçe hedefin yaklaşık $count gün içinde belirlenecek.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekActiveDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aktif gün',
+      zero: 'Henüz aktif gün yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todaySteps => 'Bugünkü adım';
+
+  @override
+  String get todayActiveMinutes => 'Aktif dakika';
+
+  @override
+  String get todayWorkouts => 'Antrenman';
+
+  @override
+  String get homeSectionMonth => 'Bu ay';
+
+  @override
+  String xpThisMonth(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String activeDaysThisMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aktif gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chartThisWeek => 'Bu hafta';
+
+  @override
+  String get chartToday => 'Bugün';
+
+  @override
+  String get chartRest => 'Dinlenme';
+
+  @override
+  String chartParPerDay(String value) {
+    return 'Günlük par $value';
+  }
+
+  @override
+  String chartAvgPerDay(String value) {
+    return '4 haftalık ort. $value';
+  }
+
+  @override
+  String get mealEmpty => 'Henüz bir şey yok';
+
+  @override
+  String profileMemberSince(String date) {
+    return 'Üyelik: $date';
+  }
+
+  @override
+  String get profileEdit => 'Profili düzenle';
+
+  @override
+  String get badgesEmpty => 'Kazandığın rozetler burada görünecek.';
+
+  @override
+  String get badgesSeeAll => 'Tümü';
+
+  @override
+  String get settingsSectionAccount => 'Hesap ve gizlilik';
+
+  @override
+  String get settingsSectionHelp => 'Yardım';
+
+  @override
+  String get homeHeroInfo =>
+      'Son haftalarına dayanır ve her gün güncellenir. Uzun dönem geçmişin, tek bir sakin ayın onu fazla düşürmesini engeller. Bir mücadeleye katıldığında o mücadele kendi par hedefini belirler; bu yüzden ikisi farklı olabilir.';
+
+  @override
+  String get homeHeroCalibratingBodyGeneric =>
+      'Adımların kaydedilmeye devam etsin, hedefin belirlenecek.';
+
+  @override
+  String get myParsUpdatesDaily =>
+      'Kişisel par hedefin son haftalarına göre her gün güncellenir.';
+
+  @override
+  String get fuelConsentTitle => 'Beslenme kaydını aç';
+
+  @override
+  String get fuelConsentBody =>
+      'Beslenme, kaydettiklerini saklamak için iznine ihtiyaç duyar. Bilgiler yalnızca sende kalır; izni istediğin zaman Ayarlar\'dan kapatabilirsin.';
+
+  @override
+  String get fuelConsentAction => 'İncele ve aç';
+
+  @override
+  String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
+
+  @override
+  String get devSignIn => 'DEV girişiyle devam et (yalnızca yerel derleme)';
+
+  @override
+  String get welcomeParIllustration => 'Par çubuğu örneği: hedefin %70\'i';
 }

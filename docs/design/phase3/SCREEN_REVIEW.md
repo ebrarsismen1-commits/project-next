@@ -96,3 +96,140 @@ Suggested file names: `S-400__dark_en_1.0.png`, `S-400__light_ar_1.0.png`, `S-40
 1. Fixes for P0-1 to P0-3, with a screenshot of the S-331 primer and of the consent-off behaviour on Track and Fuel.
 2. The missing variants (P0-4): `en`, `ar` and AX5 for S-011, S-014, S-100, S-300, S-400 and the deletion steps.
 3. The screens not yet captured: S-310, S-412, export (S-535).
+
+---
+
+## Round 2: v1.2 "Night track" (2026-11-26)
+
+- **Captures:** `docs/engineering/screenshots/v1_2/`, 18 PNGs. S-100, S-300, S-400 and S-500, each in dark-tr, light-tr, dark-tr-AX5 and dark-ar, plus Home scrolled and Fuel consent-off.
+- **Reviewed against:** [REDESIGN_V1_2.md](REDESIGN_V1_2.md) §7.
+
+### Acceptance §7: what passes
+| # | Check | Result |
+|---|---|---|
+| 1 | No card boxes | ✅ Grouping uses space, hairlines and labels |
+| 2 | Zero volt in Fuel | ✅ Dark, light and the consent gate. "Ekle" is ink and the tab pill is ink. Home's Fuel summary has no volt either |
+| 3 | Amber par-only | ✅ Hero par tick, chart par/day line and chip. Glow is on in dark only |
+| 4 | Plex Sans tnum; mega/hero sizes | ✅ %53 mega with a volt % sign; Fuel 1.260 hero; units are separate spans |
+| 5 | Pills 52, no shadows | ✅ Outline "Çıkış yap", neutral pill on the gate |
+| 6 | Icons render | ✅ |
+| 8 | Light: ink hero, volt only on ink | ✅ Today bar ink, par #A87400, "Takip" ink |
+| 9 | RTL mirroring | ✅ Fill from the right, par line on the left, week starts Saturday, rank and labels mirrored |
+| — | Round 1 P0-3 (Fuel consent) | ✅ A gate now blocks Fuel while SENSITIVE_DATA_PROCESSING is off |
+| — | Round 1 P1-1, P1-2, P1-3, P1-4, P2-1, P2-2, P2-3 | ✅ Calendar week (Mon start in TR), sport icons, "Şimdi eşitle", Arena copy, Sans numerals, macro captions, Fuel empty state |
+
+### Still open: P0
+| # | Finding | Needed |
+|---|---|---|
+| P0-1 (round 1) | Health primer S-331 can't be checked: the captures show Apple Health already connected | A capture of the not-connected state: the "Bağla" tap must open `LvPermissionPrimer` before the OS prompt |
+| P0-2 (round 1) | Health consent enforcement (app + API 403) is still unverified | A capture of the HEALTH_* consent-off state, plus confirmation that the API test covers the 403 |
+
+### P1: fix before release
+| # | Screen | Finding | Fix |
+|---|---|---|---|
+| R2-1 | S-400 consent gate | The copy reuses the onboarding sentence ("Her seçenek sen açana kadar…"), the title is just the purpose label "Beslenme kaydı", and the button "Onayların" sends the user to a settings list | Use the new keys `fuelConsentTitle` / `fuelConsentBody` / `fuelConsentAction` ("Beslenme kaydını aç" / … / "İncele ve aç"). The action opens a sheet with the approved purpose text and the toggle; turning it on returns straight to Fuel. Keep the neutral pill (no volt) |
+| R2-2 | Screen titles at AX5 | "Beslenme" breaks **mid-word** ("Beslen / me"); Home's greeting fills the whole first screen | Clamp `screenTitle` and the greeting at **1.6×** (`TextScaler.clamp(maxScaleFactor: 1.6)`) and never break inside a word: if one word still doesn't fit, use `FittedBox(fit: scaleDown)`. Body and labels keep full scaling |
+| R2-3 | AX5 icons | The privacy lock (16 px) and the date chevrons stay tiny next to AX5 text | Scale inline icons with text up to 1.6× (`IconTheme` size × clamped scaler) |
+| R2-4 | AR digits | The date uses Eastern Arabic digits (٢٦ نوفمبر) while the stats, chart and hero use Western digits | One rule from the user's digit setting (S-015) for **all** numbers. Pass the locale + `numberingSystem` to every `NumberFormat`/`DateFormat` |
+| R2-5 | AR bidi | Even with English fallback strings, mixed runs reorder ("of 55,800 steps 41,912", "day left 1"). Once the Arabic copy lands, the same will happen to numbers | Wrap every placeholder value in an LTR isolate (`⁦…⁩`) when the ambient direction is RTL (DD-032). Add an `ar` golden that asserts the order |
+
+### P2: polish
+| # | Finding | Fix |
+|---|---|---|
+| R2-6 | The chart chip shows "Günlük par 7,97 B": a two-decimal compact form is hard to read | Show the full rounded value, "Günlük par 7.970" (`NumberFormat.decimalPattern`, rounded to 10). Keep compact only for the today bar value |
+| R2-7 | The Fuel date switcher has no right chevron on today, so the layout jumps between days | Always render both chevrons; disable the forward one on today (38 %, semantics "unavailable") |
+| R2-8 | The Track source tile shows a volt filled heart for "connected" | Acceptable (Track, not Fuel). Prefer `ink.primary` for the icon and keep volt for the action only, so volt stays "do something" rather than status. Low priority |
+| R2-9 | Badges show `badgesEmpty` instead of dashed tiles | Fine while no badges exist. Show the dashed tiles once the badge catalogue ships |
+
+### Product call: P1-8 (no back on S-014)
+**Decision (Brand): close P1-8 as "by design".** The account already exists at S-014, and region and age are submitted, so going back to the sign-in screens would be misleading. Conditions:
+- S-014 must not trap the user. Every toggle can stay off and "Devam et" is always enabled; that's already the case.
+- Quitting the app at S-014 resumes onboarding at S-014.
+- If the user wants out completely, Account → Delete stays reachable after onboarding.
+
+No back arrow is shown, and the system back gesture is disabled on this step only.
+
+### Still not captured
+- en variants.
+- Light AX5.
+- Onboarding, Welcome, deletion flow and sheets in v1.2 (Engineering lists these as out of this pass).
+- The primer and Health consent-off states for P0-1/P0-2.
+
+---
+
+## Round 3: Welcome, sign-in and deletion in v1.2 (2026-11-26)
+
+Captures: S-001 dark/light, S-002 dark, S-531, S-533, S-534 dark (`v1_2/`).
+
+| Screen | Result |
+|---|---|
+| S-001 Welcome | ✅ `onboardingTitle`; mini par illustration (volt fill, glowing amber line; on an ink block in light); list rows with icon tiles, not cards; volt pill "Başla" in dark and ink + volt label in light; ink/volt text "Zaten hesabım var". No logo or app name |
+| S-002 Sign-in | ✅ for a DEV build: outline provider pills, disabled with a reason. P1-7 still stands: the DEV button and the English reason must be compile-time DEV only. When ADR-0006 lands, the Apple button follows Apple's HIG style (white filled on dark, black on light), not a generic outline |
+| S-531 | ✅ No tab bar; timeline with the real dates (26 Ara 2026); Health banner (closes round 1 P1-5); export as a text action; **tonal** "Devam et", not destructive |
+| S-533 | ✅ No tab bar; re-auth (DEV only for now) |
+| S-534 | ✅ Radius-20 dialog, 700 title, the date in the body, destructive pill on top, "Vazgeç" below as a normal-weight text action. No guilt copy, no countdown |
+
+**P2:**
+- **R3-1 (Welcome):** the caption under the par illustration repeats welcome row 2 word for word ("Kendi par hedefinin %100'üne ulaş, zirveyi paylaş."). Drop the caption and give the illustration a semantics label instead ("Par çubuğu örneği: hedefin %70'i"). Alternatively, keep the caption and change row 2's body to the explainer line "Par hedefin kendi geçmişinden gelir; herkes kendi çizgisine koşar." Brand prefers dropping the caption.
+
+**Still to capture:**
+- **S-536** (signed out / deleted, outside the tab shell, "Bitti" → Welcome).
+- The onboarding steps with the new `LvStepHeader` (S-010, S-011, S-014), to check P1-9 (real step total).
+- The P0-1 / P0-2 states from round 2.
+- `en` and light AX5.
+
+---
+
+## Round 4: fixes for rounds 1–2 (2026-11-26)
+
+Captures in `v1_2/`: `S-300…health_off`, `S-331…primer`, `S-100…health_off`, `S-400…consent_off` / `consent_sheet`, the `light_tr_ax5` set and the `dark_en` set. Plus the API test `test_consent_enforcement.py`.
+
+| Item | Result |
+|---|---|
+| **P0-1 Health primer** | ✅ **Closed.** "Bağla" opens `LvPermissionPrimer` (reads, never-list, "Devam et" / "Şimdi değil" with equal weight); the OS prompt is reachable only through Continue |
+| **P0-2 Health consent enforcement** | ✅ **Closed.** Health-off Home shows the hero calibrating with "Bağla", **no amber**, steps "–", no "Dinlenme" labels. The API returns 403 `consent_required` for steps, workouts, distance and fuel, including after revoke (test reported by Engineering; Brand has not run it) |
+| R2-1 Fuel gate | ✅ New copy; "İncele ve aç" opens a sheet with the neutral "Devam et" (no volt), privacy line, settings note. The legal body is the pending-legal slot, as expected until counsel's versions arrive |
+| R2-2 / R2-3 AX5 | ✅ Titles are clamped at 1.6× with no mid-word break; icons scale with text |
+| R2-5 RTL isolates | ✅ An ar golden covers hero progress |
+| P2 chip / chevrons / heart | ✅ "Günlük par 7.970"; both chevrons, forward disabled; heart in ink |
+| P1-8 S-014 back | ✅ Blocked by PopScope, as decided |
+
+**Residual**
+
+| # | Finding | Fix |
+|---|---|---|
+| R4-1 (P1, refines R2-4) | Engineering forced **Western digits for all `DateFormat`s**. That fixes the mismatch, but it ignores the user's digit choice in S-015 ("٠ ١ ٢ ٣"). | All number and date formatting follows the **user's digit setting**: Western by default; Eastern Arabic if chosen (e.g. `NumberFormat(…, 'ar')` with the `arab` numbering system, and `DateFormat` with the same). One helper, used everywhere. If the setting isn't built yet, hide the "Rakamlar" choice in S-015 rather than offer a choice that does nothing |
+| R4-2 (P2) | The S-331 primer opens as a sheet over Track with the tab bar visible. The spec says a full-screen primer | A full-screen route with no tab bar (Back = "Şimdi değil"). The sheet is acceptable for the beta if that's quicker |
+| R4-3 (note) | The primer lists 3 reads (Adımlar, Antrenmanlar, Mesafe), not the 4 drafted ("Aktif süre" dropped) | Correct if that's exactly what is read; the list must match the real HealthKit types and the approved privacy text. No change needed if accurate |
+
+**Still open for full sign-off:**
+- R3-1 (Welcome caption duplicate).
+- The S-536 capture.
+- Onboarding step-header captures (P1-9).
+- R4-1.
+
+---
+
+## Round 5: onboarding, S-536, new user (2026-11-26)
+
+| Item | Result |
+|---|---|
+| R3-1 Welcome caption | ✅ Removed; the illustration has a semantics label. **Copy:** TR is `welcomeParIllustration` = "Par çubuğu örneği: par hedefinin %70'i" (DD-036, not "hedefin"); EN "Par bar example: 70% of your par" is OK. Now in the design ARB files |
+| P1-9 step count | ✅ "Adım 1/3 · 2/3 · 3/3" matches the built flow (S-010 → S-011 → S-014). Disabled Continue on S-011 shows its reason |
+| S-014 | ✅ All 5 toggles off, no back arrow, legal slot pending, the "use without turning any on" footer |
+| S-536 | ✅ Outside the tab shell, the real date, no guilt copy, "Bitti" → Welcome |
+| New-user Home | ✅ No amber; calibrating hero; empty state |
+| Avatar fallback | ✅ A person icon instead of "·" is good |
+
+**New findings:**
+
+| # | Pri | Finding | Fix |
+|---|---|---|---|
+| R5-1 | P2 | The new-user Home shows **two volt primary pills** at once ("Bağla" in the hero and "İlk aktiviteni kaydet" in the empty state). The system allows one primary per screen | Keep "Bağla" primary in the hero; make the empty-state button `LvButton.tonal` |
+| R5-2 | P1 | When no step source is connected, the hero body says "Adımların kaydedilmeye devam etsin…", which assumes a connection | Use the new key `homeHeroNotConnectedBody`: "Apple Health'i bağla ya da aktivite kaydet; par hedefin belirlensin." / "Connect Apple Health or log activity, and we'll set your par." Keep `homeHeroCalibratingBodyGeneric` for connected-but-calibrating |
+| R5-3 | note | With no display name, the greeting falls back to "Ana sayfa". Fine as a fallback, but S-015 "About you" (display name, units, digits) and S-016–S-018 are not in the built onboarding | Not a design defect. Flag to governance as a scope gap: without S-015 there is no name (so no "Günaydın, Ana"), and the digit choice from R4-1 has nowhere to live yet |
+
+**Still open from earlier:** R4-1 (digit setting; hiding the choice is acceptable while S-015 isn't built), R4-2 (primer full screen, P2).
+
+### Brand sign-off: iOS vertical slice, v1.2
+**Signed off for Founder review on the simulator.** All P0s are closed (P0-1 to P0-4). The v1.2 visual system meets REDESIGN_V1_2 §7 in dark and light, TR, EN, AR (layout) and AX5. The remaining items are R4-1 (P1, can be satisfied by hiding the digit choice) and R5-2 (P1, one copy key), plus P2 polish (R4-2, R5-1). None of them blocks a demo. Before an external beta: R4-1, R5-2, the counsel-approved legal texts in the legal slots, the Arabic copy (native copywriter), and Sign in with Apple per HIG once ADR-0006 lands.

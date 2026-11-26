@@ -1709,5 +1709,25 @@
   "myParsUpdatesDaily": "Your personal par updates daily from your recent weeks.",
   "@myParsUpdatesDaily": {
     "description": "[S-340] D-062. Replaces myParsNextUpdate for the personal par; myParsNextUpdate stays for challenge pars (Phase 4)"
+  },
+  "fuelConsentTitle": "Turn on food logging",
+  "@fuelConsentTitle": {
+    "description": "[S-400] Consent-off gate (P0-3). Neutral action, no volt"
+  },
+  "fuelConsentBody": "Fuel needs your permission to store what you log. It stays private to you, and you can turn it off anytime in Settings.",
+  "@fuelConsentBody": {
+    "description": "[S-400] Must not contradict the approved privacy text; counsel to confirm"
+  },
+  "fuelConsentAction": "Review and turn on",
+  "@fuelConsentAction": {
+    "description": "[S-400] Opens a sheet with the approved purpose text and the SENSITIVE_DATA_PROCESSING toggle"
+  },
+  "welcomeParIllustration": "Par bar example: 70% of your par",
+  "@welcomeParIllustration": {
+    "description": "[S-001] Semantics label for the Welcome par illustration (R3-1). TR follows DD-036"
+  },
+  "homeHeroNotConnectedBody": "Connect Apple Health or log activity, and we'll set your par.",
+  "@homeHeroNotConnectedBody": {
+    "description": "[S-100] Hero body when steps_par_week is null AND no step source is connected (replaces the calibrating body)"
   }
 }

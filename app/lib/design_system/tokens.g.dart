@@ -2,19 +2,19 @@
 import 'package:flutter/painting.dart';
 
 abstract final class LevelTokensLight {
-  static const bg = Color(0xFFF3F1EA);
+  static const bg = Color(0xFFFFFFFF);
   static const surface = Color(0xFFFFFFFF);
   static const surfaceRaised = Color(0xFFFFFFFF);
-  static const surfaceSunken = Color(0xFFECEAE2);
-  static const inkPrimary = Color(0xFF0F1A16);
-  static const inkSecondary = Color(0xFF4B5A54);
-  static const inkTertiary = Color(0xFF5F6C66);
-  static const lineDefault = Color(0xFFD6D9D2);
-  static const lineStrong = Color(0xFF8A948E);
-  static const brandPrimary = Color(0xFF0F6B4F);
-  static const onBrandPrimary = Color(0xFFFFFFFF);
-  static const primaryContainer = Color(0xFFDCEFE6);
-  static const onPrimaryContainer = Color(0xFF0B4A37);
+  static const surfaceSunken = Color(0xFFF2F3F4);
+  static const inkPrimary = Color(0xFF0A0A0A);
+  static const inkSecondary = Color(0xFF5C5F66);
+  static const inkTertiary = Color(0xFF686C73);
+  static const lineDefault = Color(0xFFE4E5E8);
+  static const lineStrong = Color(0xFF80868D);
+  static const brandPrimary = Color(0xFF0A0A0A);
+  static const onBrandPrimary = Color(0xFFC6F432);
+  static const primaryContainer = Color(0xFFF2F3F4);
+  static const onPrimaryContainer = Color(0xFF0A0A0A);
   static const par = Color(0xFFA87400);
   static const parContainer = Color(0xFFFFF1CC);
   static const onParContainer = Color(0xFF5C4000);
@@ -27,9 +27,25 @@ abstract final class LevelTokensLight {
   static const macroCarbs = Color(0xFF1F7F86);
   static const macroFat = Color(0xFF7A4E9E);
   static const onCrew = Color(0xFFFFFFFF);
-  static const scrim = Color(0x660F1A16);
-  static const skeleton = Color(0xFFECEAE2);
-  static const skeletonHighlight = Color(0xFFF6F5F0);
+  static const scrim = Color(0x660A0A0A);
+  static const skeleton = Color(0xFFF2F3F4);
+  static const skeletonHighlight = Color(0xFFF8F9FA);
+  static const actionNeutral = Color(0xFF0A0A0A);
+  static const onActionNeutral = Color(0xFFFFFFFF);
+  static const actionTonal = Color(0xFFF2F3F4);
+  static const onActionTonal = Color(0xFF0A0A0A);
+  static const heroSurface = Color(0xFF0A0A0A);
+  static const heroInk = Color(0xFFFFFFFF);
+  static const heroInkMuted = Color(0xFFB9BBC0);
+  static const heroTrack = Color(0xFF2A2A2A);
+  static const heroFill = Color(0xFFC6F432);
+  static const heroPar = Color(0xFFFFC233);
+  static const chartBar = Color(0xFF8A9097);
+  static const chartBarToday = Color(0xFF0A0A0A);
+  static const chartBarEmpty = Color(0xFFE4E5E8);
+  static const tabSelected = Color(0xFF0A0A0A);
+  static const tabSelectedPill = Color(0xFFF2F3F4);
+  static const tabUnselected = Color(0xFF5C5F66);
   static const crew = <Color>[
     Color(0xFF5B3DF5),
     Color(0xFF00806C),
@@ -41,34 +57,50 @@ abstract final class LevelTokensLight {
 }
 
 abstract final class LevelTokensDark {
-  static const bg = Color(0xFF0A1310);
-  static const surface = Color(0xFF12201B);
-  static const surfaceRaised = Color(0xFF182A23);
-  static const surfaceSunken = Color(0xFF0D1814);
-  static const inkPrimary = Color(0xFFEEF2EE);
-  static const inkSecondary = Color(0xFF9DB0A8);
-  static const inkTertiary = Color(0xFF82948C);
-  static const lineDefault = Color(0xFF24352E);
-  static const lineStrong = Color(0xFF5A6F66);
-  static const brandPrimary = Color(0xFF3FCF98);
-  static const onBrandPrimary = Color(0xFF0A1310);
-  static const primaryContainer = Color(0xFF134A38);
-  static const onPrimaryContainer = Color(0xFFBFF3DD);
+  static const bg = Color(0xFF0B0D0C);
+  static const surface = Color(0xFF121513);
+  static const surfaceRaised = Color(0xFF1A1E1C);
+  static const surfaceSunken = Color(0xFF151917);
+  static const inkPrimary = Color(0xFFF4F5F2);
+  static const inkSecondary = Color(0xFFA3A9A4);
+  static const inkTertiary = Color(0xFF8A918C);
+  static const lineDefault = Color(0xFF232825);
+  static const lineStrong = Color(0xFF666D68);
+  static const brandPrimary = Color(0xFFC6F432);
+  static const onBrandPrimary = Color(0xFF0B0D0C);
+  static const primaryContainer = Color(0xFF26300F);
+  static const onPrimaryContainer = Color(0xFFD9F77A);
   static const par = Color(0xFFFFC233);
-  static const parContainer = Color(0xFF3A2E0A);
-  static const onParContainer = Color(0xFFFFE299);
+  static const parContainer = Color(0xFF2E2610);
+  static const onParContainer = Color(0xFFFFD66B);
   static const error = Color(0xFFFF8A80);
   static const onError = Color(0xFF3B0906);
-  static const errorContainer = Color(0xFF5C1712);
+  static const errorContainer = Color(0xFF3A1310);
   static const onErrorContainer = Color(0xFFFFDAD5);
   static const focus = Color(0xFF8AB4FF);
   static const macroProtein = Color(0xFF7FB2E8);
   static const macroCarbs = Color(0xFF5CC9CF);
   static const macroFat = Color(0xFFC9A3EA);
-  static const onCrew = Color(0xFF0A1310);
-  static const scrim = Color(0x99000000);
-  static const skeleton = Color(0xFF182A23);
-  static const skeletonHighlight = Color(0xFF1F342C);
+  static const onCrew = Color(0xFF0B0D0C);
+  static const scrim = Color(0xB3000000);
+  static const skeleton = Color(0xFF1A1E1C);
+  static const skeletonHighlight = Color(0xFF232825);
+  static const actionNeutral = Color(0xFFF4F5F2);
+  static const onActionNeutral = Color(0xFF0B0D0C);
+  static const actionTonal = Color(0xFF1F2421);
+  static const onActionTonal = Color(0xFFF4F5F2);
+  static const heroSurface = Color(0xFF0B0D0C);
+  static const heroInk = Color(0xFFF4F5F2);
+  static const heroInkMuted = Color(0xFFA3A9A4);
+  static const heroTrack = Color(0xFF232825);
+  static const heroFill = Color(0xFFC6F432);
+  static const heroPar = Color(0xFFFFC233);
+  static const chartBar = Color(0xFF5B625D);
+  static const chartBarToday = Color(0xFFC6F432);
+  static const chartBarEmpty = Color(0xFF232825);
+  static const tabSelected = Color(0xFFF4F5F2);
+  static const tabSelectedPill = Color(0xFF1F2421);
+  static const tabUnselected = Color(0xFF8A918C);
   static const crew = <Color>[
     Color(0xFFA08FFF),
     Color(0xFF2FD6B8),
@@ -104,6 +136,21 @@ abstract final class LevelTypeLatin {
   static const subhead = LevelTypeSpec('IBMPlexSans', 400, 15.0, 1.33, 0.0);
   static const footnote = LevelTypeSpec('IBMPlexSans', 400, 13.0, 1.38, 0.0);
   static const caption = LevelTypeSpec('IBMPlexSans', 500, 12.0, 1.33, 0.01);
+  static const label = LevelTypeSpec('IBMPlexSans', 700, 13.0, 1.23, 0.02);
+  static const screenTitle = LevelTypeSpec(
+    'IBMPlexSans',
+    700,
+    30.0,
+    1.13,
+    -0.015,
+  );
+  static const onboardingTitle = LevelTypeSpec(
+    'IBMPlexSans',
+    700,
+    36.0,
+    1.1,
+    -0.02,
+  );
 }
 
 abstract final class LevelTypeArabic {
@@ -167,7 +214,12 @@ abstract final class LevelTypeArabic {
 }
 
 abstract final class LevelTypeNumeric {
-  static const score = LevelTypeSpec('IBMPlexMono', 600, 28.0, 1.0, -0.02);
-  static const row = LevelTypeSpec('IBMPlexMono', 600, 18.0, 1.1, 0.0);
-  static const inline = LevelTypeSpec('IBMPlexMono', 500, 15.0, 1.3, 0.0);
+  static const mega = LevelTypeSpec('IBMPlexSans', 700, 88.0, 0.95, -0.04);
+  static const hero = LevelTypeSpec('IBMPlexSans', 700, 72.0, 1.0, -0.035);
+  static const display = LevelTypeSpec('IBMPlexSans', 700, 48.0, 1.05, -0.02);
+  static const score = LevelTypeSpec('IBMPlexSans', 700, 28.0, 1.1, -0.01);
+  static const row = LevelTypeSpec('IBMPlexSans', 600, 17.0, 1.3, 0.0);
+  static const inline = LevelTypeSpec('IBMPlexSans', 500, 15.0, 1.33, 0.0);
+  static const unit = LevelTypeSpec('IBMPlexSans', 500, 13.0, 1.23, 0.0);
+  static const meta = LevelTypeSpec('IBMPlexMono', 500, 12.0, 1.33, 0.0);
 }

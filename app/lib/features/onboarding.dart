@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../core/format.dart';
+
 import '../core/api.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 
-/// S-001 Welcome. No logo and no app name in the title (D-032).
+/// S-001 Welcome (v1.2 §5.1). No logo and no app name in the title (D-032).
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
@@ -17,20 +19,23 @@ class WelcomeScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final t = Theme.of(context).textTheme;
     final c = LevelColors.of(context);
-    Widget card(String title, String body, IconData icon) => Padding(
-      padding: const EdgeInsetsDirectional.only(bottom: LevelSpace.s12),
-      child: LvCard(
+    Widget row(String title, String body, IconData icon) => Padding(
+      padding: const EdgeInsetsDirectional.symmetric(vertical: LevelSpace.s12),
+      child: MergeSemantics(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: c.brandPrimary),
+            LvIconTile(icon: icon),
             const SizedBox(width: LevelSpace.s12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: t.titleMedium),
-                  const SizedBox(height: LevelSpace.s4),
+                  Text(
+                    title,
+                    style: t.titleMedium!.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 2),
                   Text(
                     body,
                     style: t.bodyMedium!.copyWith(color: c.inkSecondary),
@@ -42,35 +47,125 @@ class WelcomeScreen extends StatelessWidget {
         ),
       ),
     );
+    // Mini par illustration: par content, so amber is allowed (D-036). Light: on an ink block.
+    // R3-1: no caption (it repeated row 2); one semantics label instead.
+    final illustration = Semantics(
+      image: true,
+      label: l.welcomeParIllustration,
+      child: Container(
+        color: c.heroSurface,
+        padding: EdgeInsetsDirectional.symmetric(
+          horizontal: LevelSpace.gutter,
+          vertical: c.isDark ? 0 : LevelSpace.s20,
+        ),
+        child: const LvParBar(fraction: 0.7, onHero: true),
+      ),
+    );
     return Scaffold(
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: LevelSpace.s32),
-            Semantics(
-              header: true,
-              child: Text(l.welcomeTitle, style: t.headlineMedium),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsetsDirectional.only(top: 48),
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: LevelSpace.gutter,
+                    ),
+                    child: Semantics(
+                      header: true,
+                      child: Text(l.welcomeTitle, style: t.displayLarge),
+                    ),
+                  ),
+                  const SizedBox(height: LevelSpace.s32),
+                  illustration,
+                  const SizedBox(height: LevelSpace.s24),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: LevelSpace.gutter,
+                    ),
+                    child: LvListGroup(
+                      children: [
+                        row(
+                          l.welcomeCard1Title,
+                          l.welcomeCard1Body,
+                          Icons.directions_run_rounded,
+                        ),
+                        row(
+                          l.welcomeCard2Title,
+                          l.welcomeCard2Body,
+                          Icons.flag_rounded,
+                        ),
+                        row(
+                          l.welcomeCard3Title,
+                          l.welcomeCard3Body,
+                          Icons.lock_outline_rounded,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: LevelSpace.s24),
-            card(l.welcomeCard1Title, l.welcomeCard1Body, Icons.directions_run),
-            card(l.welcomeCard2Title, l.welcomeCard2Body, Icons.flag_outlined),
-            card(l.welcomeCard3Title, l.welcomeCard3Body, Icons.lock_outline),
-            const SizedBox(height: LevelSpace.s24),
-            LvButton.primary(
-              label: l.welcomeStart,
-              fullWidth: true,
-              onPressed: () => context.push('/sign-in'),
-            ),
-            const SizedBox(height: LevelSpace.s8),
-            LvButton.text(
-              label: l.welcomeSignIn,
-              fullWidth: true,
-              onPressed: () => context.push('/sign-in'),
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                LevelSpace.gutter,
+                LevelSpace.s12,
+                LevelSpace.gutter,
+                LevelSpace.s8,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  LvButton.primary(
+                    label: l.welcomeStart,
+                    fullWidth: true,
+                    onPressed: () => context.push('/sign-in'),
+                  ),
+                  const SizedBox(height: LevelSpace.s4),
+                  LvButton.text(
+                    label: l.welcomeSignIn,
+                    fullWidth: true,
+                    onPressed: () => context.push('/sign-in'),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// LvStepHeader (v1.2 §5.1): "Adım 2/3" label + a 3 px progress line.
+class LvStepHeader extends StatelessWidget {
+  const LvStepHeader({required this.step, required this.total, super.key});
+  final int step, total;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LevelColors.of(context);
+    final l = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.stepOf(step, total), style: LevelNumerics.of(context).label),
+        const SizedBox(height: LevelSpace.s8),
+        ExcludeSemantics(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(1.5),
+            child: LinearProgressIndicator(
+              value: step / total,
+              minHeight: 3,
+              color: c.brandPrimary,
+              backgroundColor: c.lineDefault,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -186,7 +281,7 @@ class RegionScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
           children: [
-            Text(l.stepOf(1, 3), style: Theme.of(context).textTheme.bodySmall),
+            const LvStepHeader(step: 1, total: 3),
             const SizedBox(height: LevelSpace.s8),
             Semantics(
               header: true,
@@ -254,7 +349,7 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final months = [
       for (var m = 1; m <= 12; m++)
-        DateFormat.MMMM(locale).format(DateTime(2000, m)),
+        appDigits(DateFormat.MMMM(locale)).format(DateTime(2000, m)),
     ];
     return Scaffold(
       appBar: AppBar(),
@@ -264,10 +359,7 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                l.stepOf(2, 3),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+              const LvStepHeader(step: 2, total: 3),
               const SizedBox(height: LevelSpace.s8),
               Semantics(
                 header: true,
@@ -367,43 +459,54 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(automaticallyImplyLeading: false),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
-          children: [
-            Text(l.stepOf(3, 3), style: Theme.of(context).textTheme.bodySmall),
-            const SizedBox(height: LevelSpace.s8),
-            Semantics(
-              header: true,
-              child: Text(
-                l.consentTitle,
-                style: Theme.of(context).textTheme.headlineMedium,
+    // P1-8 (Brand round 2): the account exists at S-014, so no back arrow and no back gesture.
+    // Continue always works with every toggle off, so the user is never trapped.
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        appBar: AppBar(automaticallyImplyLeading: false),
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
+            children: [
+              const LvStepHeader(step: 3, total: 3),
+              const SizedBox(height: LevelSpace.s8),
+              Semantics(
+                header: true,
+                child: Text(
+                  l.consentTitle,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
               ),
-            ),
-            const SizedBox(height: LevelSpace.s8),
-            Text(l.consentIntro, style: Theme.of(context).textTheme.bodyMedium),
-            const SizedBox(height: LevelSpace.s16),
-            const LvLegalSlot(),
-            LvButton.text(label: l.consentReadFull, onPressed: () {}),
-            for (final p in consentPurposes)
-              LvToggleRow(
-                title: consentLabel(l, p),
-                value: values[p]!,
-                onChanged: (v) => setState(() => values[p] = v),
+              const SizedBox(height: LevelSpace.s8),
+              Text(
+                l.consentIntro,
+                style: Theme.of(context).textTheme.bodyMedium,
               ),
-            const SizedBox(height: LevelSpace.s16),
-            Text(l.consentFooter, style: Theme.of(context).textTheme.bodySmall),
-            const SizedBox(height: LevelSpace.s16),
-            LvButton.primary(
-              key: const Key('consentContinue'),
-              label: l.actionContinue,
-              fullWidth: true,
-              loading: busy,
-              onPressed: _continue,
-            ),
-          ],
+              const SizedBox(height: LevelSpace.s16),
+              const LvLegalSlot(),
+              LvButton.text(label: l.consentReadFull, onPressed: () {}),
+              for (final p in consentPurposes)
+                LvToggleRow(
+                  title: consentLabel(l, p),
+                  value: values[p]!,
+                  onChanged: (v) => setState(() => values[p] = v),
+                ),
+              const SizedBox(height: LevelSpace.s16),
+              Text(
+                l.consentFooter,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: LevelSpace.s16),
+              LvButton.primary(
+                key: const Key('consentContinue'),
+                label: l.actionContinue,
+                fullWidth: true,
+                loading: busy,
+                onPressed: _continue,
+              ),
+            ],
+          ),
         ),
       ),
     );

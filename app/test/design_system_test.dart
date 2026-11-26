@@ -6,10 +6,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:project_next/core/api.dart' show devAuthEnabled;
+import 'package:project_next/core/format.dart';
 import 'package:project_next/design_system/level_theme.dart';
 import 'package:project_next/design_system/tokens.g.dart';
 import 'package:project_next/design_system/widgets.dart';
+import 'package:project_next/features/home.dart' show weekStart, weekReference;
 import 'package:project_next/features/onboarding.dart';
 import 'package:project_next/l10n/gen/app_localizations.dart';
 
@@ -53,7 +56,8 @@ void main() {
 
   test('semantic colours come from the generated tokens', () {
     expect(LevelColors.light.brandPrimary, LevelTokensLight.brandPrimary);
-    expect(LevelColors.light.brandPrimary, const Color(0xFF0F6B4F));
+    expect(LevelColors.light.brandPrimary, const Color(0xFF0A0A0A)); // v1.2: ink is the light brand
+    expect(LevelColors.dark.brandPrimary, const Color(0xFFC6F432)); // v1.2: volt (dark default)
     expect(LevelColors.dark.par, const Color(0xFFFFC233));
     expect(LevelColors.light.crew.length, 6);
   });
@@ -61,7 +65,7 @@ void main() {
   testWidgets('disabled button shows its reason (spec §3.2)', (t) async {
     await t.pumpWidget(harness(const LvButton.primary(label: 'Continue', disabledReason: 'Choose month and year')));
     expect(find.text('Choose month and year'), findsOneWidget);
-    final btn = t.widget<FilledButton>(find.byType(FilledButton));
+    final btn = t.widget<TextButton>(find.byType(TextButton));
     expect(btn.onPressed, isNull);
   });
 
@@ -69,8 +73,8 @@ void main() {
     await t.pumpWidget(harness(const AgeGateScreen()));
     await t.pumpAndSettle();
     expect(find.text('Choose month and year'), findsOneWidget);
-    final cont = find.descendant(of: find.byKey(const Key('ageContinue')), matching: find.byType(FilledButton));
-    expect(t.widget<FilledButton>(cont).onPressed, isNull);
+    final cont = find.descendant(of: find.byKey(const Key('ageContinue')), matching: find.byType(TextButton));
+    expect(t.widget<TextButton>(cont).onPressed, isNull);
     expect(t.widget<DropdownButtonFormField<int>>(find.byKey(const Key('month'))).initialValue, isNull);
     expect(t.widget<DropdownButtonFormField<int>>(find.byKey(const Key('year'))).initialValue, isNull);
   });
@@ -87,35 +91,52 @@ void main() {
     expect(find.text('[Approved legal text pending]'), findsOneWidget);
   });
 
-  testWidgets('Fuel widgets never paint par, brand or error colours (spec §2.3 rule 7)', (t) async {
-    await t.pumpWidget(harness(const Column(children: [
-      LvMacroSplitBar(protein: 82, carbs: 180, fat: 54),
-      LvMacroLegend(protein: 82, carbs: 180, fat: 54),
-      LvPrivacyLine(),
-    ])));
-    final c = LevelColors.light;
-    final forbidden = {c.par, c.brandPrimary, c.error};
-    final painted = <Color>{
-      ...t.widgetList<ColoredBox>(find.byType(ColoredBox)).map((w) => w.color),
-      ...t.widgetList<Container>(find.byType(Container)).map((w) => w.color).whereType<Color>(),
-    };
-    expect(painted.intersection(forbidden), isEmpty);
-    expect(painted, containsAll({c.macroProtein, c.macroCarbs, c.macroFat}));
-  });
+  // v1.2 §5.4 CI probe: Fuel never paints volt, par amber, today's-bar or error, in either mode.
+  for (final b in [Brightness.dark, Brightness.light]) {
+    testWidgets('Fuel widgets are volt-free and never paint par or error (${b.name})', (t) async {
+      await t.pumpWidget(harness(
+        const FuelScope(
+          child: Column(children: [
+            LvMacroSplitBar(protein: 82, carbs: 180, fat: 54),
+            LvMacroLegend(protein: 82, carbs: 180, fat: 54),
+            LvPrivacyLine(),
+            LvButton.neutral(label: 'Add', onPressed: _noop),
+            LvButton.primary(label: 'Continue', onPressed: _noop),
+          ]),
+        ),
+        b: b,
+      ));
+      final c = b == Brightness.dark ? LevelColors.dark : LevelColors.light;
+      const volt = Color(0xFFC6F432);
+      final forbidden = {volt, c.par, c.error, if (c.isDark) c.chartBarToday};
+      final painted = <Color>{
+        ...t.widgetList<ColoredBox>(find.byType(ColoredBox)).map((w) => w.color),
+        ...t.widgetList<Container>(find.byType(Container)).map((w) {
+          final d = w.decoration;
+          return w.color ?? (d is BoxDecoration ? d.color : null);
+        }).whereType<Color>(),
+        ...t.widgetList<TextButton>(find.byType(TextButton))
+            .map((w) => w.style?.backgroundColor?.resolve({}))
+            .whereType<Color>(),
+      };
+      expect(painted.intersection(forbidden), isEmpty);
+      expect(painted, containsAll({c.macroProtein, c.macroCarbs, c.macroFat}));
+    });
+  }
 
   for (final (name, b, locale, scale) in [
-    ('light_en_1.0', Brightness.light, const Locale('en'), 1.0),
-    ('dark_ar_2.0', Brightness.dark, const Locale('ar'), 2.0),
-    ('light_tr_1.0', Brightness.light, const Locale('tr'), 1.0),
+    ('dark_en_1.0', Brightness.dark, const Locale('en'), 1.0),
+    ('light_ar_2.0', Brightness.light, const Locale('ar'), 2.0),
+    ('dark_tr_1.0', Brightness.dark, const Locale('tr'), 1.0),
   ]) {
     testWidgets('golden fuel_summary__$name', (t) async {
-      t.view.physicalSize = const Size(360 * 2, 420 * 2); // height = content (spec §2.1)
+      t.view.physicalSize = Size(360 * 2, (scale > 1.35 ? 640 : 300) * 2); // height = content (spec §2.1)
       t.view.devicePixelRatio = 2;
       addTearDown(t.view.reset);
       await t.pumpWidget(harness(
         const Padding(
           padding: EdgeInsetsDirectional.all(16),
-          child: LvCard(
+          child: FuelScope(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               LvPrivacyLine(),
               SizedBox(height: 12),
@@ -130,7 +151,7 @@ void main() {
         scale: scale,
       ));
       expect(t.takeException(), isNull);
-      await expectLater(find.byType(LvCard), matchesGoldenFile('goldens/fuel_summary__$name.png'));
+      await expectLater(find.byType(FuelScope), matchesGoldenFile('goldens/fuel_summary__$name.png'));
     });
   }
 
@@ -147,4 +168,137 @@ void main() {
     expect(find.text('Continue with Apple'), findsOneWidget);
   });
 
+
+  // REDESIGN_V1_1 §5 / Brand P1-1: the chart shows the locale's calendar week.
+  test('week starts Monday (TR) or Sunday (EN US) in the current calendar week', () {
+    final thu = DateTime(2026, 11, 26);
+    expect(weekStart(thu, 1), DateTime(2026, 11, 23));
+    expect(weekStart(thu, 0), DateTime(2026, 11, 22));
+    expect(weekStart(DateTime(2026, 11, 22), 1), DateTime(2026, 11, 16));
+  });
+
+  // Amber is par-only (D-036): the 4-week average is never a par line; par wins when both exist.
+  test('chart reference: par ÷ 7 when par exists, else dashed average with ≥ 7 days', () {
+    final withPar = weekReference({'steps_par_week': 55800, 'typical_daily_steps': 9000, 'steps_history_days': 24})!;
+    expect(withPar.kind, WeekReferenceKind.par);
+    expect(withPar.value, closeTo(7971.4, 0.1));
+    final avg = weekReference({'steps_par_week': null, 'typical_daily_steps': 9000, 'steps_history_days': 10})!;
+    expect(avg.kind, WeekReferenceKind.average);
+    expect(weekReference({'steps_par_week': null, 'typical_daily_steps': 9000, 'steps_history_days': 6}), isNull);
+  });
+
+  List<Color> paintedColors(WidgetTester t) => [
+    ...t.widgetList<ColoredBox>(find.byType(ColoredBox)).map((w) => w.color),
+    ...t.widgetList<DecoratedBox>(find.byType(DecoratedBox)).map((w) {
+      final d = w.decoration;
+      return d is BoxDecoration ? d.color : null;
+    }).whereType<Color>(),
+    ...t.widgetList<Container>(find.byType(Container)).map((w) {
+      final d = w.decoration;
+      return w.color ?? (d is BoxDecoration ? d.color : null);
+    }).whereType<Color>(),
+  ];
+
+  WeekDayValue day(int i, double v) => WeekDayValue(
+    date: DateTime(2026, 11, 23 + i),
+    value: v,
+    isToday: i == 3,
+    isFuture: i > 3,
+  );
+
+  testWidgets('week chart paints amber only for a par reference; today uses the today-bar role', (t) async {
+    final days = [for (var i = 0; i < 7; i++) day(i, i == 2 ? 0 : 8000)];
+    await t.pumpWidget(harness(LvWeekChart(
+      days: days,
+      semanticFor: (d) => '${d.value}',
+      reference: const WeekReference(WeekReferenceKind.average, 9000),
+    )));
+    expect(paintedColors(t), isNot(contains(LevelColors.light.par)));
+    expect(paintedColors(t), contains(LevelColors.light.chartBarToday));
+    expect(paintedColors(t), isNot(contains(const Color(0xFFC6F432)))); // volt never on white
+    expect(find.text('Rest'), findsOneWidget); // past zero day
+    await t.pumpWidget(harness(LvWeekChart(
+      days: days,
+      semanticFor: (d) => '${d.value}',
+      reference: const WeekReference(WeekReferenceKind.par, 7971),
+    )));
+    expect(paintedColors(t), contains(LevelColors.light.par));
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('par hero: amber line with a par, none while calibrating', (t) async {
+    await t.pumpWidget(harness(const LvParHero(
+      state: LvParHeroState.par, percentText: '54%', fraction: .54, progressText: '30,300 of 55,800 steps',
+      daysLeft: 3, activeDays: 4,
+    )));
+    expect(paintedColors(t), contains(LevelColors.light.heroPar));
+    await t.pumpWidget(harness(const LvParHero(state: LvParHeroState.calibrating, calibrationDone: 2, calibrationDaysLeft: 9)));
+    expect(paintedColors(t), isNot(contains(LevelColors.light.heroPar)));
+    expect(find.text('Your par is on its way'), findsOneWidget);
+  });
+
+  testWidgets('stat strip and legend stack above 1.35× text without overflow', (t) async {
+    await t.pumpWidget(harness(
+      const SingleChildScrollView(child: Column(children: [
+        LvStatStrip(stats: [LvStat(value: '5,200', label: 'Steps today'), LvStat(value: '30', unit: 'min', label: 'Active minutes'), LvStat(value: '1', label: 'Workouts')]),
+        LvMacroLegend(protein: 82, carbs: 180, fat: 54),
+      ])),
+      scale: 2,
+    ));
+    expect(t.takeException(), isNull);
+    expect(find.byType(VerticalDivider), findsNothing);
+  });
+
+  // R2-4 / R4-1: one digit setting for dates and numbers; Western by default, Eastern when chosen.
+  test('one digit setting drives every number and date format', () {
+    final day = DateTime(2026, 11, 26);
+    final easternDigit = RegExp('[\u0660-\u0669]');
+    expect(digitStyle, DigitStyle.western);
+    expect(easternDigit.hasMatch(appDigits(DateFormat.MMMMEEEEd('ar')).format(day)), isFalse);
+    expect(easternDigit.hasMatch(appDecimal('ar').format(41912)), isFalse);
+    digitStyle = DigitStyle.eastern;
+    addTearDown(() => digitStyle = DigitStyle.western);
+    expect(easternDigit.hasMatch(appDigits(DateFormat.MMMMEEEEd('ar')).format(day)), isTrue);
+    expect(easternDigit.hasMatch(appDecimal('ar').format(41912)), isTrue);
+    expect(appDecimal('tr').format(41912), '41.912'); // other locales unchanged
+  });
+
+  // R2-5: values inside RTL sentences are LTR-isolated, so "41,912 / 55,800" keeps its order.
+  testWidgets('golden hero_progress__dark_ar_1.0 (bidi order)', (t) async {
+    t.view.physicalSize = const Size(360 * 2, 120 * 2);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(harness(
+      Builder(builder: (context) {
+        final l = AppLocalizations.of(context);
+        return Padding(
+          padding: const EdgeInsetsDirectional.all(16),
+          child: Text(
+            l.homeHeroProgress(bidi(context, '41,912'), bidi(context, '55,800 steps')),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+        );
+      }),
+      b: Brightness.dark,
+      locale: const Locale('ar'),
+    ));
+    final text = t.widget<Text>(find.byType(Text)).data!;
+    expect(text, contains('\u206641,912\u2069'));
+    await expectLater(find.byType(Padding).first, matchesGoldenFile('goldens/hero_progress__dark_ar_1.0.png'));
+  });
+
+  // R2-2: screen titles clamp at 1.6× and never break inside a word at AX5.
+  testWidgets('Fuel title at AX5 stays on one line', (t) async {
+    await t.pumpWidget(harness(
+      MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.6,
+        child: Builder(builder: (c) => Text('Beslenme', style: Theme.of(c).textTheme.headlineMedium)),
+      ),
+      locale: const Locale('tr'),
+      scale: 3.1,
+    ));
+    expect(t.getSize(find.text('Beslenme')).height, lessThan(30 * 1.6 * 1.3));
+  });
 }
+
+void _noop() {}

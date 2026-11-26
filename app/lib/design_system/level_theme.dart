@@ -1,8 +1,10 @@
+// LevelColors body is generated from the v1.2 role list (tokens.g.dart); keep the field list in sync with
+// tool/gen_tokens.py ROLE_MAP. REDESIGN_V1_2 §2 (D-064, D-065).
 import 'package:flutter/material.dart';
 
 import 'tokens.g.dart';
 
-/// Semantic colour roles (FLUTTER_COMPONENT_SPECS §1). Feature code uses only these.
+/// Semantic colour roles (FLUTTER_COMPONENT_SPECS §1, REDESIGN_V1_2 §2). Feature code uses only these.
 @immutable
 class LevelColors extends ThemeExtension<LevelColors> {
   const LevelColors({
@@ -34,7 +36,24 @@ class LevelColors extends ThemeExtension<LevelColors> {
     required this.scrim,
     required this.skeleton,
     required this.skeletonHighlight,
+    required this.actionNeutral,
+    required this.onActionNeutral,
+    required this.actionTonal,
+    required this.onActionTonal,
+    required this.heroSurface,
+    required this.heroInk,
+    required this.heroInkMuted,
+    required this.heroTrack,
+    required this.heroFill,
+    required this.heroPar,
+    required this.chartBar,
+    required this.chartBarToday,
+    required this.chartBarEmpty,
+    required this.tabSelected,
+    required this.tabSelectedPill,
+    required this.tabUnselected,
     required this.crew,
+    required this.isDark,
   });
 
   final Color bg,
@@ -43,29 +62,46 @@ class LevelColors extends ThemeExtension<LevelColors> {
       surfaceSunken,
       inkPrimary,
       inkSecondary,
-      inkTertiary;
-  final Color lineDefault,
+      inkTertiary,
+      lineDefault,
       lineStrong,
       brandPrimary,
       onBrandPrimary,
       primaryContainer,
-      onPrimaryContainer;
-  final Color par,
+      onPrimaryContainer,
+      par,
       parContainer,
       onParContainer,
       error,
       onError,
       errorContainer,
       onErrorContainer,
-      focus;
-  final Color macroProtein,
+      focus,
+      macroProtein,
       macroCarbs,
       macroFat,
       onCrew,
       scrim,
       skeleton,
-      skeletonHighlight;
+      skeletonHighlight,
+      actionNeutral,
+      onActionNeutral,
+      actionTonal,
+      onActionTonal,
+      heroSurface,
+      heroInk,
+      heroInkMuted,
+      heroTrack,
+      heroFill,
+      heroPar,
+      chartBar,
+      chartBarToday,
+      chartBarEmpty,
+      tabSelected,
+      tabSelectedPill,
+      tabUnselected;
   final List<Color> crew;
+  final bool isDark;
 
   static const light = LevelColors(
     bg: LevelTokensLight.bg,
@@ -96,7 +132,24 @@ class LevelColors extends ThemeExtension<LevelColors> {
     scrim: LevelTokensLight.scrim,
     skeleton: LevelTokensLight.skeleton,
     skeletonHighlight: LevelTokensLight.skeletonHighlight,
+    actionNeutral: LevelTokensLight.actionNeutral,
+    onActionNeutral: LevelTokensLight.onActionNeutral,
+    actionTonal: LevelTokensLight.actionTonal,
+    onActionTonal: LevelTokensLight.onActionTonal,
+    heroSurface: LevelTokensLight.heroSurface,
+    heroInk: LevelTokensLight.heroInk,
+    heroInkMuted: LevelTokensLight.heroInkMuted,
+    heroTrack: LevelTokensLight.heroTrack,
+    heroFill: LevelTokensLight.heroFill,
+    heroPar: LevelTokensLight.heroPar,
+    chartBar: LevelTokensLight.chartBar,
+    chartBarToday: LevelTokensLight.chartBarToday,
+    chartBarEmpty: LevelTokensLight.chartBarEmpty,
+    tabSelected: LevelTokensLight.tabSelected,
+    tabSelectedPill: LevelTokensLight.tabSelectedPill,
+    tabUnselected: LevelTokensLight.tabUnselected,
     crew: LevelTokensLight.crew,
+    isDark: false,
   );
 
   static const dark = LevelColors(
@@ -128,14 +181,137 @@ class LevelColors extends ThemeExtension<LevelColors> {
     scrim: LevelTokensDark.scrim,
     skeleton: LevelTokensDark.skeleton,
     skeletonHighlight: LevelTokensDark.skeletonHighlight,
+    actionNeutral: LevelTokensDark.actionNeutral,
+    onActionNeutral: LevelTokensDark.onActionNeutral,
+    actionTonal: LevelTokensDark.actionTonal,
+    onActionTonal: LevelTokensDark.onActionTonal,
+    heroSurface: LevelTokensDark.heroSurface,
+    heroInk: LevelTokensDark.heroInk,
+    heroInkMuted: LevelTokensDark.heroInkMuted,
+    heroTrack: LevelTokensDark.heroTrack,
+    heroFill: LevelTokensDark.heroFill,
+    heroPar: LevelTokensDark.heroPar,
+    chartBar: LevelTokensDark.chartBar,
+    chartBarToday: LevelTokensDark.chartBarToday,
+    chartBarEmpty: LevelTokensDark.chartBarEmpty,
+    tabSelected: LevelTokensDark.tabSelected,
+    tabSelectedPill: LevelTokensDark.tabSelectedPill,
+    tabUnselected: LevelTokensDark.tabUnselected,
     crew: LevelTokensDark.crew,
+    isDark: true,
   );
 
   static LevelColors of(BuildContext context) =>
       Theme.of(context).extension<LevelColors>()!;
 
+  /// Par-line glow on dark (§2); dropped in light and under high contrast.
+  List<BoxShadow> parGlow(BuildContext context) =>
+      isDark && !MediaQuery.highContrastOf(context)
+      ? const [BoxShadow(color: Color(0x8CFFC233), blurRadius: 10)]
+      : const [];
+
+  /// FuelScope (§6): the brand role becomes the neutral action, so nothing in Fuel can paint volt.
+  LevelColors fuel() => copyWith(
+    brandPrimary: actionNeutral,
+    onBrandPrimary: onActionNeutral,
+    primaryContainer: actionTonal,
+    onPrimaryContainer: onActionTonal,
+  );
+
   @override
-  LevelColors copyWith() => this;
+  LevelColors copyWith({
+    Color? bg,
+    Color? surface,
+    Color? surfaceRaised,
+    Color? surfaceSunken,
+    Color? inkPrimary,
+    Color? inkSecondary,
+    Color? inkTertiary,
+    Color? lineDefault,
+    Color? lineStrong,
+    Color? brandPrimary,
+    Color? onBrandPrimary,
+    Color? primaryContainer,
+    Color? onPrimaryContainer,
+    Color? par,
+    Color? parContainer,
+    Color? onParContainer,
+    Color? error,
+    Color? onError,
+    Color? errorContainer,
+    Color? onErrorContainer,
+    Color? focus,
+    Color? macroProtein,
+    Color? macroCarbs,
+    Color? macroFat,
+    Color? onCrew,
+    Color? scrim,
+    Color? skeleton,
+    Color? skeletonHighlight,
+    Color? actionNeutral,
+    Color? onActionNeutral,
+    Color? actionTonal,
+    Color? onActionTonal,
+    Color? heroSurface,
+    Color? heroInk,
+    Color? heroInkMuted,
+    Color? heroTrack,
+    Color? heroFill,
+    Color? heroPar,
+    Color? chartBar,
+    Color? chartBarToday,
+    Color? chartBarEmpty,
+    Color? tabSelected,
+    Color? tabSelectedPill,
+    Color? tabUnselected,
+  }) => LevelColors(
+    bg: bg ?? this.bg,
+    surface: surface ?? this.surface,
+    surfaceRaised: surfaceRaised ?? this.surfaceRaised,
+    surfaceSunken: surfaceSunken ?? this.surfaceSunken,
+    inkPrimary: inkPrimary ?? this.inkPrimary,
+    inkSecondary: inkSecondary ?? this.inkSecondary,
+    inkTertiary: inkTertiary ?? this.inkTertiary,
+    lineDefault: lineDefault ?? this.lineDefault,
+    lineStrong: lineStrong ?? this.lineStrong,
+    brandPrimary: brandPrimary ?? this.brandPrimary,
+    onBrandPrimary: onBrandPrimary ?? this.onBrandPrimary,
+    primaryContainer: primaryContainer ?? this.primaryContainer,
+    onPrimaryContainer: onPrimaryContainer ?? this.onPrimaryContainer,
+    par: par ?? this.par,
+    parContainer: parContainer ?? this.parContainer,
+    onParContainer: onParContainer ?? this.onParContainer,
+    error: error ?? this.error,
+    onError: onError ?? this.onError,
+    errorContainer: errorContainer ?? this.errorContainer,
+    onErrorContainer: onErrorContainer ?? this.onErrorContainer,
+    focus: focus ?? this.focus,
+    macroProtein: macroProtein ?? this.macroProtein,
+    macroCarbs: macroCarbs ?? this.macroCarbs,
+    macroFat: macroFat ?? this.macroFat,
+    onCrew: onCrew ?? this.onCrew,
+    scrim: scrim ?? this.scrim,
+    skeleton: skeleton ?? this.skeleton,
+    skeletonHighlight: skeletonHighlight ?? this.skeletonHighlight,
+    actionNeutral: actionNeutral ?? this.actionNeutral,
+    onActionNeutral: onActionNeutral ?? this.onActionNeutral,
+    actionTonal: actionTonal ?? this.actionTonal,
+    onActionTonal: onActionTonal ?? this.onActionTonal,
+    heroSurface: heroSurface ?? this.heroSurface,
+    heroInk: heroInk ?? this.heroInk,
+    heroInkMuted: heroInkMuted ?? this.heroInkMuted,
+    heroTrack: heroTrack ?? this.heroTrack,
+    heroFill: heroFill ?? this.heroFill,
+    heroPar: heroPar ?? this.heroPar,
+    chartBar: chartBar ?? this.chartBar,
+    chartBarToday: chartBarToday ?? this.chartBarToday,
+    chartBarEmpty: chartBarEmpty ?? this.chartBarEmpty,
+    tabSelected: tabSelected ?? this.tabSelected,
+    tabSelectedPill: tabSelectedPill ?? this.tabSelectedPill,
+    tabUnselected: tabUnselected ?? this.tabUnselected,
+    crew: crew,
+    isDark: isDark,
+  );
 
   @override
   LevelColors lerp(ThemeExtension<LevelColors>? other, double t) {
@@ -170,20 +346,44 @@ class LevelColors extends ThemeExtension<LevelColors> {
       scrim: l(scrim, other.scrim),
       skeleton: l(skeleton, other.skeleton),
       skeletonHighlight: l(skeletonHighlight, other.skeletonHighlight),
+      actionNeutral: l(actionNeutral, other.actionNeutral),
+      onActionNeutral: l(onActionNeutral, other.onActionNeutral),
+      actionTonal: l(actionTonal, other.actionTonal),
+      onActionTonal: l(onActionTonal, other.onActionTonal),
+      heroSurface: l(heroSurface, other.heroSurface),
+      heroInk: l(heroInk, other.heroInk),
+      heroInkMuted: l(heroInkMuted, other.heroInkMuted),
+      heroTrack: l(heroTrack, other.heroTrack),
+      heroFill: l(heroFill, other.heroFill),
+      heroPar: l(heroPar, other.heroPar),
+      chartBar: l(chartBar, other.chartBar),
+      chartBarToday: l(chartBarToday, other.chartBarToday),
+      chartBarEmpty: l(chartBarEmpty, other.chartBarEmpty),
+      tabSelected: l(tabSelected, other.tabSelected),
+      tabSelectedPill: l(tabSelectedPill, other.tabSelectedPill),
+      tabUnselected: l(tabUnselected, other.tabUnselected),
       crew: [for (var i = 0; i < crew.length; i++) l(crew[i], other.crew[i])],
+      isDark: t < 0.5 ? isDark : other.isDark,
     );
   }
 }
 
-/// Tabular numeric styles (Plex Mono in Latin locales, Plex Sans Arabic in `ar`).
+/// Numeric styles (REDESIGN_V1_2 §3): Plex Sans (Sans Arabic in `ar`) with tabular figures.
+/// A value and its unit are two spans. `meta` (Plex Mono) is only for error codes and rule versions.
 @immutable
 class LevelNumerics extends ThemeExtension<LevelNumerics> {
   const LevelNumerics({
+    required this.mega,
+    required this.hero,
+    required this.display,
     required this.score,
     required this.row,
     required this.inline,
+    required this.unit,
+    required this.meta,
+    required this.label,
   });
-  final TextStyle score, row, inline;
+  final TextStyle mega, hero, display, score, row, inline, unit, meta, label;
 
   static LevelNumerics of(BuildContext context) =>
       Theme.of(context).extension<LevelNumerics>()!;
@@ -205,10 +405,18 @@ abstract final class LevelSpace {
       s24 = 24.0,
       s32 = 32.0;
   static const s40 = 40.0, s48 = 48.0, s64 = 64.0;
+
+  /// Screen gutter (v1.2).
+  static const gutter = 20.0;
 }
 
 abstract final class LevelRadius {
-  static const xs = 2.0, sm = 4.0, md = 6.0, lg = 10.0;
+  static const xs = 2.0,
+      sm = 4.0,
+      bar = 6.0,
+      md = 10.0,
+      lg = 20.0,
+      pill = 999.0;
 }
 
 abstract final class LevelMotion {
@@ -236,21 +444,21 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
       ? LevelColors.dark
       : LevelColors.light;
   final ar = locale.languageCode == 'ar';
+  final sans = ar ? 'IBMPlexSansArabic' : 'IBMPlexSans';
   LevelTypeSpec pick(LevelTypeSpec latin, LevelTypeSpec arabic) =>
       ar ? arabic : latin;
+  TextStyle latin(LevelTypeSpec s, Color ink) => _style(s, ink).copyWith(
+    fontFamily: sans,
+    letterSpacing: ar ? 0 : null,
+    fontSize: s.size + (ar ? 1 : 0),
+  );
   final text = TextTheme(
-    displayLarge: _style(
-      pick(LevelTypeLatin.display, LevelTypeArabic.display),
-      c.inkPrimary,
-    ),
-    headlineMedium: _style(
-      pick(LevelTypeLatin.title1, LevelTypeArabic.title1),
-      c.inkPrimary,
-    ),
+    displayLarge: latin(LevelTypeLatin.onboardingTitle, c.inkPrimary),
+    headlineMedium: latin(LevelTypeLatin.screenTitle, c.inkPrimary),
     titleLarge: _style(
       pick(LevelTypeLatin.title2, LevelTypeArabic.title2),
       c.inkPrimary,
-    ),
+    ).copyWith(fontWeight: FontWeight.w700),
     titleMedium: _style(
       pick(LevelTypeLatin.headline, LevelTypeArabic.headline),
       c.inkPrimary,
@@ -266,7 +474,7 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
     labelLarge: _style(
       pick(LevelTypeLatin.subhead, LevelTypeArabic.subhead),
       c.inkPrimary,
-    ).copyWith(fontWeight: FontWeight.w600),
+    ).copyWith(fontWeight: FontWeight.w700, fontSize: ar ? 17 : 16),
     bodySmall: _style(
       pick(LevelTypeLatin.footnote, LevelTypeArabic.footnote),
       c.inkSecondary,
@@ -276,13 +484,25 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
       c.inkSecondary,
     ),
   );
-  TextStyle num(LevelTypeSpec s) {
-    final st = _style(s, c.inkPrimary, tabular: true);
-    return st.copyWith(
-      fontFamily: ar ? 'IBMPlexSansArabic' : 'IBMPlexSans',
-      letterSpacing: 0,
-    );
-  }
+  TextStyle num(LevelTypeSpec s, {Color? color}) =>
+      _style(s, color ?? c.inkPrimary, tabular: true).copyWith(
+        fontFamily: s.family == 'IBMPlexMono' ? s.family : sans,
+        letterSpacing: ar ? 0 : null,
+      );
+  final numerics = LevelNumerics(
+    mega: num(LevelTypeNumeric.mega),
+    hero: num(LevelTypeNumeric.hero),
+    display: num(LevelTypeNumeric.display),
+    score: num(LevelTypeNumeric.score),
+    row: num(LevelTypeNumeric.row),
+    inline: num(LevelTypeNumeric.inline),
+    unit: num(
+      LevelTypeNumeric.unit,
+      color: c.inkSecondary,
+    ).copyWith(fontSize: LevelTypeNumeric.unit.size + (ar ? 1 : 0)),
+    meta: num(LevelTypeNumeric.meta, color: c.inkTertiary),
+    label: latin(LevelTypeLatin.label, c.inkSecondary),
+  );
 
   final scheme = ColorScheme(
     brightness: brightness,
@@ -291,55 +511,72 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
     primaryContainer: c.primaryContainer,
     onPrimaryContainer: c.onPrimaryContainer,
     secondary: c.inkSecondary,
-    onSecondary: c.surface,
+    onSecondary: c.bg,
+    secondaryContainer: c.actionTonal,
+    onSecondaryContainer: c.onActionTonal,
     error: c.error,
     onError: c.onError,
     errorContainer: c.errorContainer,
     onErrorContainer: c.onErrorContainer,
-    surface: c.surface,
+    surface: c.bg,
     onSurface: c.inkPrimary,
+    onSurfaceVariant: c.inkSecondary,
+    surfaceContainerHigh: c.surfaceRaised,
     surfaceContainerHighest: c.surfaceSunken,
+    surfaceTint: Colors.transparent,
     outline: c.lineStrong,
     outlineVariant: c.lineDefault,
     scrim: c.scrim,
+    inverseSurface: c.inkPrimary,
+    onInverseSurface: c.bg,
+  );
+  const pill = StadiumBorder();
+  final raisedShape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(LevelRadius.lg),
+    side: c.isDark ? BorderSide.none : BorderSide(color: c.lineDefault),
   );
   return ThemeData(
     useMaterial3: true,
+    brightness: brightness,
     colorScheme: scheme,
     scaffoldBackgroundColor: c.bg,
-    fontFamily: ar ? 'IBMPlexSansArabic' : 'IBMPlexSans',
+    canvasColor: c.bg,
+    fontFamily: sans,
     textTheme: text,
-    extensions: [
-      c,
-      LevelNumerics(
-        score: num(LevelTypeNumeric.score),
-        row: num(LevelTypeNumeric.row),
-        inline: num(LevelTypeNumeric.inline),
-      ),
-    ],
+    splashFactory: InkSparkle.splashFactory,
+    extensions: [c, numerics],
     appBarTheme: AppBarTheme(
       backgroundColor: c.bg,
       foregroundColor: c.inkPrimary,
+      surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
+      titleTextStyle: text.titleMedium,
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: c.surface,
-      indicatorColor: c.primaryContainer,
+      backgroundColor: c.bg,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      height: 64,
+      indicatorColor: c.tabSelectedPill,
+      indicatorShape: pill,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       iconTheme: WidgetStateProperty.resolveWith(
         (s) => IconThemeData(
+          size: 24,
           color: s.contains(WidgetState.selected)
-              ? c.brandPrimary
-              : c.inkSecondary,
+              ? c.tabSelected
+              : c.tabUnselected,
         ),
       ),
       labelTextStyle: WidgetStateProperty.resolveWith(
         (s) => text.labelMedium!.copyWith(
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
           color: s.contains(WidgetState.selected)
-              ? c.brandPrimary
-              : c.inkSecondary,
+              ? c.tabSelected
+              : c.tabUnselected,
         ),
       ),
     ),
@@ -352,17 +589,145 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
       trackColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected) ? c.brandPrimary : c.lineStrong,
       ),
-      thumbColor: WidgetStatePropertyAll(c.surface),
+      thumbColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected)
+            ? c.onBrandPrimary
+            : (c.isDark ? c.inkPrimary : Colors.white),
+      ),
       trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        shape: pill,
+        minimumSize: const Size(88, 52),
+        textStyle: text.labelLarge,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        shape: pill,
+        minimumSize: const Size(88, 52),
+        foregroundColor: c.inkPrimary,
+        side: BorderSide(color: c.lineStrong, width: 1.5),
+        textStyle: text.labelLarge,
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        shape: pill,
+        foregroundColor: c.brandPrimary,
+        textStyle: text.labelLarge,
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: c.bg,
+      selectedColor: c.primaryContainer,
+      checkmarkColor: c.onPrimaryContainer,
+      side: BorderSide(color: c.lineStrong),
+      labelStyle: text.bodyMedium,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(LevelRadius.md),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: c.surfaceSunken,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(LevelRadius.md),
+        borderSide: BorderSide(color: c.lineStrong),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(LevelRadius.md),
+        borderSide: BorderSide(color: c.lineStrong),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(LevelRadius.md),
+        borderSide: BorderSide(color: c.brandPrimary, width: 2),
+      ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: c.surfaceRaised,
+      surfaceTintColor: Colors.transparent,
       modalBarrierColor: c.scrim,
+      elevation: 0,
+      showDragHandle: true,
+      dragHandleColor: c.lineStrong,
+      dragHandleSize: const Size(36, 4),
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadiusDirectional.vertical(
+        borderRadius: BorderRadius.vertical(
           top: Radius.circular(LevelRadius.lg),
         ),
       ),
     ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: c.surfaceRaised,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      shape: raisedShape,
+      titleTextStyle: text.titleLarge,
+      contentTextStyle: text.bodyMedium!.copyWith(color: c.inkSecondary),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: c.inkPrimary,
+      contentTextStyle: text.bodyMedium!.copyWith(color: c.bg),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(LevelRadius.md),
+      ),
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: c.surfaceRaised,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(LevelRadius.md),
+      ),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: c.inkSecondary),
   );
+}
+
+/// FuelScope (REDESIGN_V1_2 §6): swaps the brand role for the neutral action in the whole Fuel
+/// subtree, so neither Lv widgets nor default Material widgets can paint volt there (D-017, D-064).
+class FuelScope extends StatelessWidget {
+  const FuelScope({required this.child, super.key});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final c = LevelColors.of(context).fuel();
+    return Theme(
+      data: theme.copyWith(
+        colorScheme: theme.colorScheme.copyWith(
+          primary: c.brandPrimary,
+          onPrimary: c.onBrandPrimary,
+          primaryContainer: c.primaryContainer,
+          onPrimaryContainer: c.onPrimaryContainer,
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            shape: const StadiumBorder(),
+            foregroundColor: c.inkPrimary,
+            textStyle: theme.textTheme.labelLarge,
+          ),
+        ),
+        switchTheme: theme.switchTheme.copyWith(
+          trackColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? c.actionNeutral
+                : c.lineStrong,
+          ),
+          thumbColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? c.onActionNeutral
+                : (c.isDark ? c.inkPrimary : Colors.white),
+          ),
+        ),
+        extensions: [c, LevelNumerics.of(context)],
+      ),
+      child: child,
+    );
+  }
 }

@@ -111,6 +111,8 @@ Worked examples (synthetic; values from a script):
 | HP-4 | Only 20 days of data | — | **null** |
 | HP-5 | Phone 6,000 and watch 5,000 every day (28 days) | — | **42,000** (highest key per day, not 77,000) |
 
+**Verified by C (2026-11-27):** `home/router.py` `steps_par_week` matches the rules above. `tests/unit/test_par_baseline.py` asserts HP-1…HP-5, the clamp (140,000; minor 105,000) and the 4-recorded-days rule. C's own run: `uv run pytest -q` → 78 passed, 1 skipped. Open (non-blocking): the thresholds are module constants. They should move to `scoring_versions` (DM-7), so this display value and the challenge par read the same placeholders.
+
 ## 4. Anomaly handling (C1 placeholders; trust model in C3)
 
 | Signal | Detection `[C3]` | Action (neutral) | User-facing |

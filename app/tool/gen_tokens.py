@@ -43,6 +43,13 @@ ROLE_MAP = {  # token path → Dart field name (FLUTTER_COMPONENT_SPECS §1)
     "state.onErrorContainer": "onErrorContainer", "focus": "focus",
     "macro.protein": "macroProtein", "macro.carbs": "macroCarbs", "macro.fat": "macroFat",
     "onCrew": "onCrew", "scrim": "scrim", "skeleton": "skeleton", "skeletonHighlight": "skeletonHighlight",
+    # v1.2 roles (REDESIGN_V1_2 §2, D-064/D-065)
+    "action.neutral": "actionNeutral", "action.onNeutral": "onActionNeutral",
+    "action.tonal": "actionTonal", "action.onTonal": "onActionTonal",
+    "hero.surface": "heroSurface", "hero.ink": "heroInk", "hero.inkMuted": "heroInkMuted",
+    "hero.track": "heroTrack", "hero.fill": "heroFill", "hero.par": "heroPar",
+    "chart.bar": "chartBar", "chart.barToday": "chartBarToday", "chart.barEmpty": "chartBarEmpty",
+    "tab.selected": "tabSelected", "tab.selectedPill": "tabSelectedPill", "tab.unselected": "tabUnselected",
 }
 
 

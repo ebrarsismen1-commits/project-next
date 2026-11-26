@@ -25,11 +25,16 @@ Future<void> grantConsents(WidgetRef ref, List<String> purposes) async {
 Future<bool> showHealthPrimer(BuildContext context) async {
   final l = AppLocalizations.of(context);
   final c = LevelColors.of(context);
+  // v1.2 §4: checks in brand.primary, minus signs in ink.tertiary.
   Widget row(IconData icon, String text) => Padding(
     padding: const EdgeInsetsDirectional.symmetric(vertical: 4),
     child: Row(
       children: [
-        Icon(icon, size: 20, color: c.inkSecondary),
+        Icon(
+          icon,
+          size: 20,
+          color: icon == Icons.check ? c.brandPrimary : c.inkTertiary,
+        ),
         const SizedBox(width: 12),
         Expanded(child: Text(text)),
       ],
@@ -86,36 +91,36 @@ Future<bool> showFuelConsent(BuildContext context) async {
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (ctx) => Padding(
-      padding: const EdgeInsetsDirectional.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l.consentPurposeSensitive,
-            style: Theme.of(ctx).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 12),
-          const LvPrivacyLine(),
-          const SizedBox(height: 12),
-          const LvLegalSlot(),
-          const SizedBox(height: 8),
-          Text(l.primerChangeLater, style: Theme.of(ctx).textTheme.bodySmall),
-          const SizedBox(height: 16),
-          LvButton.primary(
-            key: const Key('fuelConsentContinue'),
-            label: l.actionContinue,
-            fullWidth: true,
-            onPressed: () => Navigator.pop(ctx, true),
-          ),
-          const SizedBox(height: 8),
-          LvButton.text(
-            label: l.actionNotNow,
-            fullWidth: true,
-            onPressed: () => Navigator.pop(ctx, false),
-          ),
-        ],
+    // Fuel consent is part of Fuel: volt-free (D-064).
+    builder: (ctx) => FuelScope(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(24, 0, 24, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.fuelConsentTitle, style: Theme.of(ctx).textTheme.titleLarge),
+            const SizedBox(height: 12),
+            const LvPrivacyLine(),
+            const SizedBox(height: 12),
+            const LvLegalSlot(),
+            const SizedBox(height: 8),
+            Text(l.primerChangeLater, style: Theme.of(ctx).textTheme.bodySmall),
+            const SizedBox(height: 16),
+            LvButton.primary(
+              key: const Key('fuelConsentContinue'),
+              label: l.actionContinue,
+              fullWidth: true,
+              onPressed: () => Navigator.pop(ctx, true),
+            ),
+            const SizedBox(height: 8),
+            LvButton.text(
+              label: l.actionNotNow,
+              fullWidth: true,
+              onPressed: () => Navigator.pop(ctx, false),
+            ),
+          ],
+        ),
       ),
     ),
   );
