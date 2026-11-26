@@ -271,3 +271,17 @@ Captures in `v1_2/`: `S-300…health_off`, `S-331…primer`, `S-100…health_off
 | R7-3 | P2 copy | S-018 step 1 still says "son 4 haftalık aktivitenden", while the Home copy says "recent weeks" because of the longer-history floor | `parHowStep1` updated in the ARB files: "Par hedefini son haftalarındaki aktivitenden hesaplarız. …" / "We work out your par from your recent weeks of activity. …" |
 
 **Status:** nothing at P0 or P1 is open in the slice. The Brand sign-off stands; only the three P2s above remain. The beta prerequisites are unchanged: legal texts, Arabic copy, ADR-0006.
+
+---
+
+## Round 8: R7 closure and restore (2026-11-26)
+
+| Item | Result |
+|---|---|
+| R7-1 / R7-2 / R7-3 | ✅ Back chevrons on S-016 to S-018 (S-015 blocked); no X on the onboarding S-017; `parHowStep1` uses "recent weeks" |
+| Round 1 P2-6 (S-011 labels) | ✅ Labels above the fields; no default value; disabled Continue with the reason "Ay ve yılı seç" |
+| Round 1 P2-7 (region chevrons) | ✅ Kept; the age gate follows as a sub-step |
+| `unitMi` | ✅ Confirmed: EN "{value} mi" / TR "{value} mil" (already in the design ARB files) |
+| Restore after deletion (D-066) | ✅ Real date, primary "Hesabı geri yükle", text "Silmeye devam et", no guilt copy, restore keys. **ID note:** SCREEN_INVENTORY already lists this screen as **S-004 Restore account**. Engineering captured it as "S-537". Use S-004 in file names and code so the inventory and the map stay in sync |
+
+**Status:** all review items from rounds 1 to 7 are closed. Nothing open in the slice at any priority, apart from the screen-ID rename (housekeeping). The beta prerequisites are unchanged: legal texts, Arabic copy, ADR-0006.

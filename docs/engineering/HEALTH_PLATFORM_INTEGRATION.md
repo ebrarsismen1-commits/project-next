@@ -148,3 +148,29 @@ Founder declined downloading an Android emulator image (2026-11-24). No Health C
 **Recommendation:** D-019 looks technically feasible on iOS, but the feasibility study (RK-012) is **not complete**. Before Phase 3 estimates:
 1. Done for a phone-only user (§6.2). Still needed: a run with **Apple Watch** data and at least one **third-party fitness app** writing to Apple Health, plus a second run days later to measure revision frequency.
 2. A Health Connect run, at least on an emulator (blocked on image download approval) and on a real Android device before Phase 5 (RK-021).
+
+## 7. Product app end to end on the simulator — observed 2026-11-26
+
+Run of the real app (not the prototype) against the local API and Postgres. Simulator iPhone 18 Pro, iOS 27.0, Flutter 3.47.2, `health` ^14.0.0, DEV sign-in, demo account seeded by `scripts/seed_demo.py` (its steps use device key `healthkit:phone`).
+
+**Seeding.** The throwaway prototype `prototypes/health-feasibility` (built with `--dart-define=SEED=true`, bundle `dev.projectnext.healthfeasibility`) wrote **29 records** to HealthKit on the simulator: 3 step samples a day (08:00, 13:00, 19:00; 30 min each), one overlapping same-source sample a day (08:10–08:25, 500 steps), and 2 running workouts (5,000 m each). That gives a **second source** beside the seeded `healthkit:phone` data.
+
+**Steps in the app.**
+1. Profile → Onaylar: turned off "Apple Health … adımlar" (HEALTH_STEPS). Track then showed no steps (consent enforced on reads). Screenshot: `screenshots/v1_2/HK-1_track_before__dark_tr_1.0.png`.
+2. Track → Apple Health "Bağla" → the S-331 primer → "Devam et" → the OS sheet. It asked for **read access to two types only (Adım, Antrenmanlar)**, with no write section. Screenshot: `HK-2_os_sheet_read_only__dark_tr_1.0.png`. Granted "Son 30 gün", Allow.
+3. The app imported, and the source row changed to "Kurulum tamam". Screenshot: `HK-3_track_after_sync__dark_tr_1.0.png`. API log: `POST /track/step-samples/batch 200`, `POST /track/device-activities/batch 200`.
+4. "Şimdi eşitle" again (idempotency): both POSTs 200, row counts unchanged.
+5. Home: `HK-4_home_after_sync__dark_tr_1.0.png`.
+
+**Observed in Postgres (demo user, after both syncs):**
+
+| Check | Result |
+|---|---|
+| New step samples, key `healthkit:dev.projectnext.healthfeasibility` | **27** samples, raw sum **26,110** (the OS returned 27 of the 29 records as steps in the 7-day window; 2 records are workouts) |
+| Per-device union (same-source overlap) | **3,400**/day for past days (raw 3,900: the 500-step overlap is removed), **2,210** today; `overlap_corrected = true` on all 7 rows |
+| Cross-device day total (`max` per device key) | Unchanged where the phone key is higher: 23–26 Nov stay 8,360 / 8,928 / 7,288 / 5,200. 22 Nov had no phone data and now has 3,400 from the new key |
+| What the user sees | Track "Bu hafta" **29,776** = 8,360 + 8,928 + 7,288 + 5,200; Home today **5,200**, not 7,410 (no double count across sources) |
+| Workouts | 2 new `DEVICE:healthkit` runs (24 and 25 Nov, 35 min, `distance_m` 5,000 from the workout summary); shown in Track "Son aktiviteler" as Apple Health |
+| Re-sync | Still 27 samples, 3 device runs in the last 4 days, 7 daily rows for the new key |
+
+**Limits.** Simulator, data written by our own prototype; HealthKit `sourceId` is the writing app's bundle ID, so the "device key" is really an origin app. Not yet observed: Apple Watch, third-party apps, background delivery, a real device with this app build, Health Connect (§6.3). Read grants stay invisible (`hasPermissions` = null), so "no data" remains a normal state in the UI.

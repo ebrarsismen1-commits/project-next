@@ -56,6 +56,12 @@ The previous Engineering session ran out of context. Check git for what is commi
 
 ## Engineering 2 — D-066 + round 7 P2s (2026-11-26, uncommitted)
 - D-066: migration `0003_token_version`; access tokens carry `tv`; `current_user` rejects a mismatch with 401 `session_revoked`; a deletion request bumps `token_version` (all devices signed out). Cancel/restore only after a fresh sign-in. `test_deletion_window_cancel_and_purge` now re-authenticates before cancelling; new `test_deletion_revokes_every_device_d066`. pytest 80 passed / 1 skipped.
-- App: `session_revoked` never triggers the DEV silent re-auth — it signs out. Signing in to an account inside its window routes to S-537 restore (`RestoreScreen`, restore* keys; `routeGuard` + test). Verified on device: old-device revocation → Welcome; fresh sign-in → S-537 → restored Home; restore of a revoked token at launch → Welcome.
+- App: `session_revoked` never triggers the DEV silent re-auth — it signs out. Signing in to an account inside its window routes to S-004 restore (`RestoreScreen`, restore* keys; `routeGuard` + test). Verified on device: old-device revocation → Welcome; fresh sign-in → S-004 → restored Home; restore of a revoked token at launch → Welcome.
 - R7-1 back chevrons on S-016..S-018 (S-015 blocked like S-014), R7-2 S-017 in onboarding has no close X, R7-3 ARB synced (370). Round-1 P2-6 (S-011 labels above fields) done; P2-7 kept (a sub-step follows the region choice, per Brand's own rule).
-- Captures added: S-537, S-011, S-015, S-016, S-017 (dark tr). flutter test 22 passed.
+- Captures added: S-004, S-011, S-015, S-016, S-017 (dark tr). flutter test 22 passed.
+
+## Engineering 2 — HealthKit end to end, captures, Phase 3 status (2026-11-26, uncommitted)
+- HealthKit read run end to end on the iPhone 18 Pro simulator with the product app; results in `HEALTH_PLATFORM_INTEGRATION.md` §7 (seeded by the throwaway prototype with `SEED=true`; 27 step samples imported; per-device union 3,400/day; cross-device max keeps Home at 5,200 today; re-sync idempotent). Captures `HK-1`…`HK-4`.
+- Captures: S-310 log sheet, S-410 food search, S-412 portion sheet, S-535 export (dark tr). Nothing was saved from the sheets.
+- `PHASE3_STATUS.md` maps deliverables 1–6 to Done / Partial with evidence. Gates: pytest 80 passed / 1 skipped; ruff clean; flutter analyze clean; flutter test 22 passed.
+- Throwaway local accounts left in `PENDING_DELETION` (local DB only). Simulator Health store now contains the prototype's seed data.

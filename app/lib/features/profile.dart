@@ -462,7 +462,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
   }
 }
 
-/// S-537 Restore (D-066): an account inside its deletion window, after a fresh sign-in.
+/// S-004 Restore (D-066): an account inside its deletion window, after a fresh sign-in.
 class RestoreScreen extends ConsumerStatefulWidget {
   const RestoreScreen({super.key});
   @override

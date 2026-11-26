@@ -43,7 +43,7 @@ class SessionState {
   /// S-015 → S-018 finished (server `onboarding_done`). New accounts start false.
   final bool onboardingDone;
 
-  /// Set when the account is inside its 30-day deletion window (D-066): only S-537 restore is shown.
+  /// Set when the account is inside its 30-day deletion window (D-066): only S-004 restore is shown.
   final DateTime? pendingPurge;
   bool get signedIn => token != null;
   SessionState copyWith({
@@ -97,7 +97,7 @@ class SessionController extends Notifier<SessionState> {
     DateTime? purge;
     if (!newAccount) {
       // An existing account that quit mid-onboarding resumes at S-015; one inside its deletion
-      // window is offered S-537 restore (D-066).
+      // window is offered S-004 restore (D-066).
       try {
         final me = await Api(token).get('/me') as Map;
         done = me['onboarding_done'] != false;

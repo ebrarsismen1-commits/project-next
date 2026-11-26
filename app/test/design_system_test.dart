@@ -355,7 +355,7 @@ void main() {
     const done = SessionState(token: 't', consentsDone: true);
     expect(routeGuard(done, '/home'), isNull);
     expect(routeGuard(done, '/welcome'), '/home');
-    // D-066: an account inside its deletion window only sees S-537 restore after a fresh sign-in.
+    // D-066: an account inside its deletion window only sees S-004 restore after a fresh sign-in.
     final pending = SessionState(token: 't', consentsDone: true, pendingPurge: DateTime(2026, 12, 26));
     expect(routeGuard(pending, '/home'), '/restore');
     expect(routeGuard(pending, '/restore'), isNull);
