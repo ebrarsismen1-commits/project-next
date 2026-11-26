@@ -431,6 +431,8 @@ Every pair passes. Disabled controls (38 % opacity) are exempt under WCAG 1.4.3,
 ---
 
 ## 16. Flutter mapping (proposal for B4 / Engineering)
+
+> Phase 3: widget APIs, golden tests and copy keys are in [phase3/FLUTTER_COMPONENT_SPECS.md](phase3/FLUTTER_COMPONENT_SPECS.md) and [phase3/UX_COPY_PHASE3.md](phase3/UX_COPY_PHASE3.md).
 - `ThemeData` from a `ColorScheme` built from the semantic roles, plus `ThemeExtension`s `LevelColors` (par, macro, crew, scrim, skeleton), `LevelNumerics` and `LevelSpace`.
 - One widget per component. Each component gets golden tests for {light, dark} × {LTR en, RTL ar} × {text scale 1.0, 2.0}, which is 8 goldens.
 - `EdgeInsetsDirectional` and `AlignmentDirectional` are used everywhere. A lint rule bans `EdgeInsets.only(left:/right:)` and `Alignment.centerLeft/Right`.

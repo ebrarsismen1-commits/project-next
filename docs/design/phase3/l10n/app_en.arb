@@ -1,0 +1,1494 @@
+{
+  "@@locale": "en",
+  "actionContinue": "Continue",
+  "@actionContinue": {
+    "description": "[common]"
+  },
+  "actionCancel": "Cancel",
+  "@actionCancel": {
+    "description": "[common]"
+  },
+  "actionBack": "Back",
+  "@actionBack": {
+    "description": "[common]"
+  },
+  "actionNotNow": "Not now",
+  "@actionNotNow": {
+    "description": "[common]"
+  },
+  "actionSave": "Save",
+  "@actionSave": {
+    "description": "[common]"
+  },
+  "actionDelete": "Delete",
+  "@actionDelete": {
+    "description": "[common]"
+  },
+  "actionEdit": "Edit",
+  "@actionEdit": {
+    "description": "[common]"
+  },
+  "actionDone": "Done",
+  "@actionDone": {
+    "description": "[common]"
+  },
+  "actionRetry": "Try again",
+  "@actionRetry": {
+    "description": "[common]"
+  },
+  "actionUndo": "Undo",
+  "@actionUndo": {
+    "description": "[common]"
+  },
+  "actionClose": "Close",
+  "@actionClose": {
+    "description": "[common]"
+  },
+  "actionLearnMore": "Learn more",
+  "@actionLearnMore": {
+    "description": "[common]"
+  },
+  "actionQuickLog": "Log",
+  "@actionQuickLog": {
+    "description": "[common] Top-bar + button semantics label"
+  },
+  "stepOf": "Step {step} of {total}",
+  "@stepOf": {
+    "description": "[common] Step header",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedNotAvailable": "Not available on your account",
+  "@lockedNotAvailable": {
+    "description": "[common] Shown for 16–17 accounts; never mention age"
+  },
+  "loading": "Loading",
+  "@loading": {
+    "description": "[common] Screen reader label for skeletons"
+  },
+  "syncWaiting": "Waiting to sync",
+  "@syncWaiting": {
+    "description": "[common]"
+  },
+  "offlineBanner": "You're offline. Changes will sync later.",
+  "@offlineBanner": {
+    "description": "[S-900]"
+  },
+  "lastUpdated": "Last updated {time}",
+  "@lastUpdated": {
+    "description": "[S-900]",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "[shell]"
+  },
+  "tabArena": "Arena",
+  "@tabArena": {
+    "description": "[shell]"
+  },
+  "tabTrack": "Track",
+  "@tabTrack": {
+    "description": "[shell]"
+  },
+  "tabFuel": "Fuel",
+  "@tabFuel": {
+    "description": "[shell]"
+  },
+  "tabProfile": "Profile",
+  "@tabProfile": {
+    "description": "[shell]"
+  },
+  "percentOfPar": "{percent} of your par",
+  "@percentOfPar": {
+    "description": "[common] percent pre-formatted by NumberFormat.percentPattern. TR avoids a suffix after the number (vowel harmony)",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "parLabel": "Par",
+  "@parLabel": {
+    "description": "[common]"
+  },
+  "welcomeTitle": "Everyone aims for their own par.",
+  "@welcomeTitle": {
+    "description": "[S-001] No app name (D-032)"
+  },
+  "welcomeCard1Title": "Any sport counts",
+  "@welcomeCard1Title": {
+    "description": "[S-001]"
+  },
+  "welcomeCard1Body": "Walk, run, lift or swim. Your par comes from your own recent activity.",
+  "@welcomeCard1Body": {
+    "description": "[S-001]"
+  },
+  "welcomeCard2Title": "Fair with friends",
+  "@welcomeCard2Title": {
+    "description": "[S-001]"
+  },
+  "welcomeCard2Body": "Reach 100 % of your own par and you share the top spot.",
+  "@welcomeCard2Body": {
+    "description": "[S-001]"
+  },
+  "welcomeCard3Title": "Food stays private",
+  "@welcomeCard3Title": {
+    "description": "[S-001]"
+  },
+  "welcomeCard3Body": "Only you can see what you eat. It's never part of a challenge.",
+  "@welcomeCard3Body": {
+    "description": "[S-001]"
+  },
+  "welcomeStart": "Get started",
+  "@welcomeStart": {
+    "description": "[S-001]"
+  },
+  "welcomeSignIn": "I already have an account",
+  "@welcomeSignIn": {
+    "description": "[S-001]"
+  },
+  "signInTitle": "Sign in to continue",
+  "@signInTitle": {
+    "description": "[S-002]"
+  },
+  "signInApple": "Continue with Apple",
+  "@signInApple": {
+    "description": "[S-002] Follow Apple button guidelines; the system button may supply its own label"
+  },
+  "signInGoogle": "Continue with Google",
+  "@signInGoogle": {
+    "description": "[S-002] Follow Google branding guidelines"
+  },
+  "signInLegal": "By continuing you agree to the Terms. Read how we use your data in the Privacy Notice.",
+  "@signInLegal": {
+    "description": "[S-002] Links open the approved documents"
+  },
+  "signInFailed": "Sign-in didn't work. Please try again.",
+  "@signInFailed": {
+    "description": "[S-002]"
+  },
+  "signInLinkRequired": "This email already has an account. Sign in the way you did before, then link this method in Settings.",
+  "@signInLinkRequired": {
+    "description": "[S-002] API 409 account_exists_link_required"
+  },
+  "restoreTitle": "Restore your account?",
+  "@restoreTitle": {
+    "description": "[S-004]"
+  },
+  "restoreBody": "Your account is scheduled for deletion on {date}. Restore it to keep everything.",
+  "@restoreBody": {
+    "description": "[S-004]",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreConfirm": "Restore account",
+  "@restoreConfirm": {
+    "description": "[S-004]"
+  },
+  "restoreContinueDeletion": "Continue with deletion",
+  "@restoreContinueDeletion": {
+    "description": "[S-004]"
+  },
+  "regionTitle": "Where do you live?",
+  "@regionTitle": {
+    "description": "[S-010]"
+  },
+  "regionBody": "This decides which privacy rules apply to your data.",
+  "@regionBody": {
+    "description": "[S-010]"
+  },
+  "ageGateTitle": "When were you born?",
+  "@ageGateTitle": {
+    "description": "[S-011]"
+  },
+  "ageGateBody": "We ask so we can apply the right rules for your age. We only keep the month and year.",
+  "@ageGateBody": {
+    "description": "[S-011]"
+  },
+  "ageGateMonth": "Month",
+  "@ageGateMonth": {
+    "description": "[S-011]"
+  },
+  "ageGateYear": "Year",
+  "@ageGateYear": {
+    "description": "[S-011]"
+  },
+  "ageGateChooseBoth": "Choose month and year",
+  "@ageGateChooseBoth": {
+    "description": "[S-011] Disabled-button reason"
+  },
+  "under16Title": "You can't create an account yet",
+  "@under16Title": {
+    "description": "[S-012]"
+  },
+  "under16Body": "This app is for people aged 16 and over. Nothing you entered has been saved.",
+  "@under16Body": {
+    "description": "[S-012] Neutral; no workaround hints"
+  },
+  "guardianTitle": "A parent or guardian needs to agree first",
+  "@guardianTitle": {
+    "description": "[S-013] Body = counsel-approved guardian notice, loaded verbatim (D-054)"
+  },
+  "consentTitle": "Your privacy choices",
+  "@consentTitle": {
+    "description": "[S-014]"
+  },
+  "consentIntro": "Each choice stays off until you turn it on. You can change any of them later in Settings.",
+  "@consentIntro": {
+    "description": "[S-014]"
+  },
+  "consentReadFull": "Read the full privacy notice",
+  "@consentReadFull": {
+    "description": "[S-014]"
+  },
+  "consentPurposeSensitive": "Food logging (Fuel)",
+  "@consentPurposeSensitive": {
+    "description": "[S-014] Purpose SENSITIVE_DATA_PROCESSING. Must match the approved notice; counsel to confirm"
+  },
+  "consentPurposeHealthSteps": "Steps from Apple Health or Health Connect",
+  "@consentPurposeHealthSteps": {
+    "description": "[S-014] Purpose HEALTH_STEPS; counsel to confirm"
+  },
+  "consentPurposeHealthWorkouts": "Workouts and active time",
+  "@consentPurposeHealthWorkouts": {
+    "description": "[S-014] Purpose HEALTH_WORKOUTS; counsel to confirm"
+  },
+  "consentPurposeHealthDistance": "Distance",
+  "@consentPurposeHealthDistance": {
+    "description": "[S-014] Purpose HEALTH_DISTANCE; counsel to confirm"
+  },
+  "consentPurposeAnalytics": "Help improve the app with usage data",
+  "@consentPurposeAnalytics": {
+    "description": "[S-014] Purpose ANALYTICS. 'Anonymous' left out until E confirms it is accurate"
+  },
+  "consentFooter": "You can use the app without turning any of these on.",
+  "@consentFooter": {
+    "description": "[S-014]"
+  },
+  "aboutTitle": "About you",
+  "@aboutTitle": {
+    "description": "[S-015]"
+  },
+  "aboutName": "Display name",
+  "@aboutName": {
+    "description": "[S-015]"
+  },
+  "aboutNameHelp": "Your crew sees this name.",
+  "@aboutNameHelp": {
+    "description": "[S-015]"
+  },
+  "aboutUnits": "Units",
+  "@aboutUnits": {
+    "description": "[S-015]"
+  },
+  "aboutUnitsMetric": "Metric (km, kg)",
+  "@aboutUnitsMetric": {
+    "description": "[S-015]"
+  },
+  "aboutUnitsImperial": "Imperial (mi, lb)",
+  "@aboutUnitsImperial": {
+    "description": "[S-015]"
+  },
+  "aboutDigits": "Numbers",
+  "@aboutDigits": {
+    "description": "[S-015]"
+  },
+  "aboutDigitsWestern": "0 1 2 3",
+  "@aboutDigitsWestern": {
+    "description": "[S-015]"
+  },
+  "aboutDigitsEastern": "٠ ١ ٢ ٣",
+  "@aboutDigitsEastern": {
+    "description": "[S-015]"
+  },
+  "activitiesTitle": "What do you usually do?",
+  "@activitiesTitle": {
+    "description": "[S-016]"
+  },
+  "activitiesBody": "Pick any. This only sets up your shortcuts.",
+  "@activitiesBody": {
+    "description": "[S-016]"
+  },
+  "sportWalking": "Walking",
+  "@sportWalking": {
+    "description": "[S-016]"
+  },
+  "sportRunning": "Running",
+  "@sportRunning": {
+    "description": "[S-016]"
+  },
+  "sportCycling": "Cycling",
+  "@sportCycling": {
+    "description": "[S-016]"
+  },
+  "sportSwimming": "Swimming",
+  "@sportSwimming": {
+    "description": "[S-016]"
+  },
+  "sportStrength": "Strength",
+  "@sportStrength": {
+    "description": "[S-016]"
+  },
+  "sportPilatesYoga": "Pilates & yoga",
+  "@sportPilatesYoga": {
+    "description": "[S-016]"
+  },
+  "sportTeam": "Team sports",
+  "@sportTeam": {
+    "description": "[S-016]"
+  },
+  "sportOther": "Other",
+  "@sportOther": {
+    "description": "[S-016]"
+  },
+  "parIntroTitle": "Everyone aims for their own par.",
+  "@parIntroTitle": {
+    "description": "[S-018] PAR_EXPLAINER_COPY §3.1. TR 'par hedefi' gloss; E3 tests 'par' vs 'çıta'"
+  },
+  "parIntroBody": "Your par comes from your own recent activity, so a walker, a lifter and a runner can share the same challenge.",
+  "@parIntroBody": {
+    "description": "[S-018]"
+  },
+  "parIntroHow": "How it works",
+  "@parIntroHow": {
+    "description": "[S-018]"
+  },
+  "parHowTitle": "How par works",
+  "@parHowTitle": {
+    "description": "[S-018]"
+  },
+  "parHowStep1": "We work out your par from your last 4 weeks of activity. New here? Pick a starter par, and we'll learn your level as you go.",
+  "@parHowStep1": {
+    "description": "[S-018] §3.2; 4 weeks [C2]"
+  },
+  "parHowStep2": "Workouts that match the challenge's rules count, up to a daily limit. So one huge day can't decide the challenge.",
+  "@parHowStep2": {
+    "description": "[S-018]"
+  },
+  "parHowStep3": "Reach 100 % of your par to share the top spot. The board ranks how close everyone is to their own par, whatever the sport.",
+  "@parHowStep3": {
+    "description": "[S-018]"
+  },
+  "parHowWhyNotLow": "Why can't I just pick a low par? Your par comes from what you've actually done. It's locked when a challenge starts and only updates between challenges.",
+  "@parHowWhyNotLow": {
+    "description": "[S-018]"
+  },
+  "healthPrimerTitle": "Count your workouts automatically",
+  "@healthPrimerTitle": {
+    "description": "[S-017/S-331] Lists must match the approved privacy text (D-054)"
+  },
+  "healthPrimerReads": "What we read",
+  "@healthPrimerReads": {
+    "description": "[S-331]"
+  },
+  "healthPrimerReadSteps": "Steps",
+  "@healthPrimerReadSteps": {
+    "description": "[S-331]"
+  },
+  "healthPrimerReadWorkouts": "Workouts",
+  "@healthPrimerReadWorkouts": {
+    "description": "[S-331]"
+  },
+  "healthPrimerReadActiveTime": "Active time",
+  "@healthPrimerReadActiveTime": {
+    "description": "[S-331]"
+  },
+  "healthPrimerReadDistance": "Distance",
+  "@healthPrimerReadDistance": {
+    "description": "[S-331]"
+  },
+  "healthPrimerNever": "What we never do",
+  "@healthPrimerNever": {
+    "description": "[S-331]"
+  },
+  "healthPrimerNeverAds": "Use it for ads",
+  "@healthPrimerNeverAds": {
+    "description": "[S-331]"
+  },
+  "healthPrimerNeverSell": "Sell it",
+  "@healthPrimerNeverSell": {
+    "description": "[S-331]"
+  },
+  "healthPrimerNeverShare": "Show it to your crew unless you choose",
+  "@healthPrimerNeverShare": {
+    "description": "[S-331]"
+  },
+  "healthPrimerNeverWrite": "Write anything to your Health data",
+  "@healthPrimerNeverWrite": {
+    "description": "[S-331] Read-only, D-019"
+  },
+  "primerChangeLater": "You can change this anytime in Settings.",
+  "@primerChangeLater": {
+    "description": "[primers]"
+  },
+  "healthResultIosTitle": "You're set up",
+  "@healthResultIosTitle": {
+    "description": "[S-332]"
+  },
+  "healthResultIosBody": "New activity from Apple Health will appear in Track. If nothing shows up, check Health → Sharing → Apps.",
+  "@healthResultIosBody": {
+    "description": "[S-332] No claim about what was denied"
+  },
+  "healthResultAndroidTitle": "Here's what you shared",
+  "@healthResultAndroidTitle": {
+    "description": "[S-332]"
+  },
+  "healthResultAndroidGranted": "Shared",
+  "@healthResultAndroidGranted": {
+    "description": "[S-332]"
+  },
+  "healthResultAndroidNotGranted": "Not shared",
+  "@healthResultAndroidNotGranted": {
+    "description": "[S-332]"
+  },
+  "healthNoDataTitle": "No activity found yet",
+  "@healthNoDataTitle": {
+    "description": "[S-333]"
+  },
+  "healthNoDataBody": "It can take a few minutes. You can also log activity yourself.",
+  "@healthNoDataBody": {
+    "description": "[S-333]"
+  },
+  "healthNoDataManual": "Log manually",
+  "@healthNoDataManual": {
+    "description": "[S-333]"
+  },
+  "hcUnavailableTitle": "Health Connect is needed",
+  "@hcUnavailableTitle": {
+    "description": "[S-335]"
+  },
+  "hcUnavailableBody": "Install or update Health Connect to import activity, or log it yourself.",
+  "@hcUnavailableBody": {
+    "description": "[S-335]"
+  },
+  "hcUnavailableInstall": "Open Play Store",
+  "@hcUnavailableInstall": {
+    "description": "[S-335]"
+  },
+  "hcRationaleTitle": "How we use your Health Connect data",
+  "@hcRationaleTitle": {
+    "description": "[S-336] Body must be the approved privacy text"
+  },
+  "cameraPrimerTitle": "Scan food barcodes",
+  "@cameraPrimerTitle": {
+    "description": "[S-413]"
+  },
+  "cameraPrimerBody": "We use the camera only to read barcodes. No photos are saved.",
+  "@cameraPrimerBody": {
+    "description": "[S-413]"
+  },
+  "notifPrimerTitle": "Know when a challenge starts or ends",
+  "@notifPrimerTitle": {
+    "description": "[S-904]"
+  },
+  "notifPrimerBody": "You choose which notifications you get.",
+  "@notifPrimerBody": {
+    "description": "[S-904]"
+  },
+  "notifPrimerQuietHours": "No challenge notifications between 21:00 and 09:00.",
+  "@notifPrimerQuietHours": {
+    "description": "[S-904] Shown to 16–17 accounts as a plain fact"
+  },
+  "homeTitle": "Home",
+  "@homeTitle": {
+    "description": "[S-100]"
+  },
+  "homeSectionChallenges": "Challenges",
+  "@homeSectionChallenges": {
+    "description": "[S-100]"
+  },
+  "homeSectionWeek": "This week",
+  "@homeSectionWeek": {
+    "description": "[S-100]"
+  },
+  "homeSectionFuel": "Fuel",
+  "@homeSectionFuel": {
+    "description": "[S-100]"
+  },
+  "homeEmptyTitle": "Your week starts here",
+  "@homeEmptyTitle": {
+    "description": "[S-100]"
+  },
+  "homeEmptyBody": "Log an activity or connect Apple Health or Health Connect.",
+  "@homeEmptyBody": {
+    "description": "[S-100]"
+  },
+  "homeEmptyAction": "Log your first activity",
+  "@homeEmptyAction": {
+    "description": "[S-100]"
+  },
+  "challengeDaysLeft": "{count, plural, =0{Last day} =1{1 day left} other{{count} days left}}",
+  "@challengeDaysLeft": {
+    "description": "[S-100]",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteFrom": "Invite from {name}",
+  "@inviteFrom": {
+    "description": "[S-100]",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteJoin": "Join",
+  "@inviteJoin": {
+    "description": "[S-100]"
+  },
+  "modeParChallenge": "Par Challenge",
+  "@modeParChallenge": {
+    "description": "[S-100] D-037; TR alternative 'Çıta Mücadelesi' in E3"
+  },
+  "modeConsistencyChallenge": "Consistency Challenge",
+  "@modeConsistencyChallenge": {
+    "description": "[S-100] D-037"
+  },
+  "modeCrewGoal": "Crew Goal",
+  "@modeCrewGoal": {
+    "description": "[S-100] D-037"
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "[S-110]"
+  },
+  "notificationsEmptyTitle": "Nothing new",
+  "@notificationsEmptyTitle": {
+    "description": "[S-110]"
+  },
+  "notificationsEmptyBody": "Invitations and challenge results will show up here.",
+  "@notificationsEmptyBody": {
+    "description": "[S-110]"
+  },
+  "quickLogTitle": "What do you want to log?",
+  "@quickLogTitle": {
+    "description": "[S-120]"
+  },
+  "quickLogActivity": "Activity",
+  "@quickLogActivity": {
+    "description": "[S-120]"
+  },
+  "quickLogFood": "Food",
+  "@quickLogFood": {
+    "description": "[S-120]"
+  },
+  "trackTitle": "Track",
+  "@trackTitle": {
+    "description": "[S-300]"
+  },
+  "trackSectionRecent": "Recent activity",
+  "@trackSectionRecent": {
+    "description": "[S-300]"
+  },
+  "trackSectionSources": "Sources",
+  "@trackSectionSources": {
+    "description": "[S-300]"
+  },
+  "trackSectionPars": "My pars",
+  "@trackSectionPars": {
+    "description": "[S-300]"
+  },
+  "trackEmptyTitle": "No activity yet",
+  "@trackEmptyTitle": {
+    "description": "[S-300]"
+  },
+  "trackEmptyBody": "Log a workout or connect a source to see your week.",
+  "@trackEmptyBody": {
+    "description": "[S-300]"
+  },
+  "weekTotal": "Total: {value}",
+  "@weekTotal": {
+    "description": "[S-300] value pre-formatted with unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSteps": "{count, plural, =1{1 step} other{{count} steps}}",
+  "@unitSteps": {
+    "description": "[units]",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitSessions": "{count, plural, =1{1 session} other{{count} sessions}}",
+  "@unitSessions": {
+    "description": "[units]",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitMinutes": "{count} min",
+  "@unitMinutes": {
+    "description": "[units]",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitKm": "{value} km",
+  "@unitKm": {
+    "description": "[units] value from NumberFormat",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "unitKcal": "{value} kcal",
+  "@unitKcal": {
+    "description": "[units]",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "logTitle": "Log activity",
+  "@logTitle": {
+    "description": "[S-310]"
+  },
+  "logFamily": "Type",
+  "@logFamily": {
+    "description": "[S-310]"
+  },
+  "logDuration": "Duration",
+  "@logDuration": {
+    "description": "[S-310]"
+  },
+  "logDistance": "Distance",
+  "@logDistance": {
+    "description": "[S-310]"
+  },
+  "logSessions": "Sessions",
+  "@logSessions": {
+    "description": "[S-310]"
+  },
+  "logDate": "Date",
+  "@logDate": {
+    "description": "[S-310]"
+  },
+  "logBackdateHint": "You can add activity from the last {days} days.",
+  "@logBackdateHint": {
+    "description": "[S-310] R-ACT-3 window value comes from C; never hard-code",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "logSave": "Save activity",
+  "@logSave": {
+    "description": "[S-310]"
+  },
+  "logSaved": "Activity saved",
+  "@logSaved": {
+    "description": "[S-310]"
+  },
+  "logSavedOffline": "Saved. It will sync when you're online.",
+  "@logSavedOffline": {
+    "description": "[S-310]"
+  },
+  "logErrorDuration": "Enter a duration",
+  "@logErrorDuration": {
+    "description": "[S-310]"
+  },
+  "sourceAppleHealth": "Apple Health",
+  "@sourceAppleHealth": {
+    "description": "[S-311]"
+  },
+  "sourceHealthConnect": "Health Connect",
+  "@sourceHealthConnect": {
+    "description": "[S-311]"
+  },
+  "sourceManual": "Added by you",
+  "@sourceManual": {
+    "description": "[S-311]"
+  },
+  "activityCountedIn": "{count, plural, =0{Not counted in a challenge} =1{Counted in 1 challenge} other{Counted in {count} challenges}}",
+  "@activityCountedIn": {
+    "description": "[S-311]",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityMerged": "Merged with a matching Health workout, so it isn't counted twice.",
+  "@activityMerged": {
+    "description": "[S-311] RK-013"
+  },
+  "deleteActivityTitle": "Delete this activity?",
+  "@deleteActivityTitle": {
+    "description": "[S-312]"
+  },
+  "deleteActivityBody": "{count, plural, =0{It will be removed from your history.} =1{It will be removed from your history and from 1 challenge.} other{It will be removed from your history and from {count} challenges.}}",
+  "@deleteActivityBody": {
+    "description": "[S-312]",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyTitle": "History",
+  "@historyTitle": {
+    "description": "[S-320]"
+  },
+  "historyList": "List",
+  "@historyList": {
+    "description": "[S-320]"
+  },
+  "historyCalendar": "Calendar",
+  "@historyCalendar": {
+    "description": "[S-320]"
+  },
+  "historyEmptyTitle": "Nothing logged yet",
+  "@historyEmptyTitle": {
+    "description": "[S-320]"
+  },
+  "sourcesTitle": "Sources",
+  "@sourcesTitle": {
+    "description": "[S-330]"
+  },
+  "sourceConnected": "Connected · synced {time}",
+  "@sourceConnected": {
+    "description": "[S-330]",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceNotConnected": "Not connected",
+  "@sourceNotConnected": {
+    "description": "[S-330]"
+  },
+  "sourcePartial": "Partly connected: {types}",
+  "@sourcePartial": {
+    "description": "[S-330] types = localised list",
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceConnect": "Connect",
+  "@sourceConnect": {
+    "description": "[S-330]"
+  },
+  "sourceSyncError": "Couldn't sync with {source}.",
+  "@sourceSyncError": {
+    "description": "[S-330] System fault → LvBanner.error",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "disconnectTitle": "Disconnect {source}?",
+  "@disconnectTitle": {
+    "description": "[S-334]",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "disconnectKeep": "Keep activities already imported",
+  "@disconnectKeep": {
+    "description": "[S-334]"
+  },
+  "disconnectDelete": "Delete activities imported from {source}",
+  "@disconnectDelete": {
+    "description": "[S-334]",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "disconnectConfirm": "Disconnect",
+  "@disconnectConfirm": {
+    "description": "[S-334]"
+  },
+  "disconnectHowToRemoveIos": "To remove access completely, also turn it off in Health → Sharing → Apps.",
+  "@disconnectHowToRemoveIos": {
+    "description": "[S-334]"
+  },
+  "disconnectHowToRemoveAndroid": "To remove access completely, also turn it off in Health Connect → App permissions.",
+  "@disconnectHowToRemoveAndroid": {
+    "description": "[S-334]"
+  },
+  "myParsTitle": "My pars",
+  "@myParsTitle": {
+    "description": "[S-340]"
+  },
+  "myParsNextUpdate": "Updates after your current challenges end, on {date} at the earliest.",
+  "@myParsNextUpdate": {
+    "description": "[S-340]",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "myParsEmptyTitle": "No par yet",
+  "@myParsEmptyTitle": {
+    "description": "[S-340]"
+  },
+  "myParsEmptyBody": "Your par appears after about 2 weeks of activity, or when you pick a starter par in a challenge.",
+  "@myParsEmptyBody": {
+    "description": "[S-340] 14-day calibration [C2]"
+  },
+  "parBreakdownTitle": "How your par was set",
+  "@parBreakdownTitle": {
+    "description": "[S-341]"
+  },
+  "parBreakdownBody": "Your par is based on your last 4 weeks.",
+  "@parBreakdownBody": {
+    "description": "[S-341]"
+  },
+  "parFloorNote": "This par also uses your longer history, so one quiet month doesn't lower it too much.",
+  "@parFloorNote": {
+    "description": "[S-341] Neutral wording for the floor"
+  },
+  "parComeback": "Comeback par",
+  "@parComeback": {
+    "description": "[S-340] Chip"
+  },
+  "parStarter": "Starter par",
+  "@parStarter": {
+    "description": "[S-340] Chip"
+  },
+  "fuelTitle": "Fuel",
+  "@fuelTitle": {
+    "description": "[S-400]"
+  },
+  "fuelPrivacyLine": "Only you can see Fuel",
+  "@fuelPrivacyLine": {
+    "description": "[S-400] On every Fuel screen"
+  },
+  "fuelToday": "Today",
+  "@fuelToday": {
+    "description": "[S-400]"
+  },
+  "fuelYesterday": "Yesterday",
+  "@fuelYesterday": {
+    "description": "[S-400]"
+  },
+  "mealBreakfast": "Breakfast",
+  "@mealBreakfast": {
+    "description": "[S-400]"
+  },
+  "mealLunch": "Lunch",
+  "@mealLunch": {
+    "description": "[S-400]"
+  },
+  "mealDinner": "Dinner",
+  "@mealDinner": {
+    "description": "[S-400]"
+  },
+  "mealSnacks": "Snacks",
+  "@mealSnacks": {
+    "description": "[S-400]"
+  },
+  "fuelAdd": "Add",
+  "@fuelAdd": {
+    "description": "[S-400]"
+  },
+  "fuelAddTo": "Add to {meal}",
+  "@fuelAddTo": {
+    "description": "[S-400] TR avoids a case suffix on a variable",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "macroProtein": "Protein {grams} g",
+  "@macroProtein": {
+    "description": "[S-400]",
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "macroCarbs": "Carbs {grams} g",
+  "@macroCarbs": {
+    "description": "[S-400]",
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "macroFat": "Fat {grams} g",
+  "@macroFat": {
+    "description": "[S-400]",
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelSplitNote": "Today's split by grams",
+  "@fuelSplitNote": {
+    "description": "[S-400] Never 'progress'"
+  },
+  "fuelEmptyTitle": "Nothing logged today",
+  "@fuelEmptyTitle": {
+    "description": "[S-400]"
+  },
+  "fuelEmptyBody": "Add what you eat when it suits you. No targets, no judgement.",
+  "@fuelEmptyBody": {
+    "description": "[S-400]"
+  },
+  "fuelDailyReference": "Your daily reference: {kcal}",
+  "@fuelDailyReference": {
+    "description": "[S-431] Adults, opt-in only. Never remaining/over",
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelDeleted": "Entry deleted",
+  "@fuelDeleted": {
+    "description": "[S-400]"
+  },
+  "foodSearchHint": "Search foods",
+  "@foodSearchHint": {
+    "description": "[S-410]"
+  },
+  "foodSearchRecents": "Recent",
+  "@foodSearchRecents": {
+    "description": "[S-410]"
+  },
+  "foodSearchFavourites": "Favourites",
+  "@foodSearchFavourites": {
+    "description": "[S-410]"
+  },
+  "foodSearchNoResults": "No match for “{query}”",
+  "@foodSearchNoResults": {
+    "description": "[S-410]",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "foodSearchCreate": "Create a food",
+  "@foodSearchCreate": {
+    "description": "[S-410]"
+  },
+  "foodSearchOffline": "You're offline, so only your recent foods are shown.",
+  "@foodSearchOffline": {
+    "description": "[S-410]"
+  },
+  "foodSourceYours": "Your food",
+  "@foodSourceYours": {
+    "description": "[S-410]"
+  },
+  "foodSourceDatabase": "Database",
+  "@foodSourceDatabase": {
+    "description": "[S-410]"
+  },
+  "scanTitle": "Scan a barcode",
+  "@scanTitle": {
+    "description": "[S-411]"
+  },
+  "scanTorch": "Light",
+  "@scanTorch": {
+    "description": "[S-411]"
+  },
+  "scanEnterManually": "Enter manually",
+  "@scanEnterManually": {
+    "description": "[S-411]"
+  },
+  "scanLookupQueued": "Saved. We'll look it up when you're online.",
+  "@scanLookupQueued": {
+    "description": "[S-411]"
+  },
+  "barcodeNotFoundTitle": "We don't know this one yet",
+  "@barcodeNotFoundTitle": {
+    "description": "[S-414]"
+  },
+  "barcodeNotFoundBody": "Add it once and it will be in your foods next time.",
+  "@barcodeNotFoundBody": {
+    "description": "[S-414]"
+  },
+  "barcodeNotFoundCreate": "Add this food",
+  "@barcodeNotFoundCreate": {
+    "description": "[S-414]"
+  },
+  "portionTitle": "How much?",
+  "@portionTitle": {
+    "description": "[S-412]"
+  },
+  "portionServing": "Serving",
+  "@portionServing": {
+    "description": "[S-412]"
+  },
+  "portionGrams": "Grams",
+  "@portionGrams": {
+    "description": "[S-412]"
+  },
+  "myFoodsTitle": "My foods",
+  "@myFoodsTitle": {
+    "description": "[S-420]"
+  },
+  "myFoodsEmpty": "Foods you create appear here.",
+  "@myFoodsEmpty": {
+    "description": "[S-420]"
+  },
+  "createFoodTitle": "Create a food",
+  "@createFoodTitle": {
+    "description": "[S-421]"
+  },
+  "createFoodName": "Name",
+  "@createFoodName": {
+    "description": "[S-421]"
+  },
+  "createFoodServing": "Serving size",
+  "@createFoodServing": {
+    "description": "[S-421]"
+  },
+  "createFoodEnergy": "Energy (kcal)",
+  "@createFoodEnergy": {
+    "description": "[S-421]"
+  },
+  "createFoodProtein": "Protein (g)",
+  "@createFoodProtein": {
+    "description": "[S-421]"
+  },
+  "createFoodCarbs": "Carbs (g)",
+  "@createFoodCarbs": {
+    "description": "[S-421]"
+  },
+  "createFoodFat": "Fat (g)",
+  "@createFoodFat": {
+    "description": "[S-421]"
+  },
+  "createFoodErrorName": "Enter a name",
+  "@createFoodErrorName": {
+    "description": "[S-421]"
+  },
+  "savedMealsTitle": "Saved meals",
+  "@savedMealsTitle": {
+    "description": "[S-422]"
+  },
+  "savedMealsEmpty": "Save a meal you often eat to add it in one tap.",
+  "@savedMealsEmpty": {
+    "description": "[S-422]"
+  },
+  "mealSaveAs": "Save as meal",
+  "@mealSaveAs": {
+    "description": "[S-401]"
+  },
+  "mealCopyTo": "Copy to another day",
+  "@mealCopyTo": {
+    "description": "[S-401]"
+  },
+  "fuelHistoryTitle": "Fuel history",
+  "@fuelHistoryTitle": {
+    "description": "[S-430]"
+  },
+  "fuelHistoryWeekAvg": "Weekly average: {kcal} a day",
+  "@fuelHistoryWeekAvg": {
+    "description": "[S-430] Neutral; no good/bad marks",
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelReferenceTitle": "Daily reference",
+  "@fuelReferenceTitle": {
+    "description": "[S-431]"
+  },
+  "fuelReferenceToggle": "Show a daily reference",
+  "@fuelReferenceToggle": {
+    "description": "[S-431]"
+  },
+  "fuelReferenceBody": "Off by default. It appears as a plain number next to your total. It never counts down or marks a day.",
+  "@fuelReferenceBody": {
+    "description": "[S-431]"
+  },
+  "fuelReferenceMinimum": "The lowest reference you can set is {kcal}.",
+  "@fuelReferenceMinimum": {
+    "description": "[S-431] Minimum from E/C (RK-026); neutral helper",
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTitle": "Profile",
+  "@profileTitle": {
+    "description": "[S-500]"
+  },
+  "profileStatsActiveDays": "Active days",
+  "@profileStatsActiveDays": {
+    "description": "[S-500]"
+  },
+  "profileStatsWorkouts": "Workouts",
+  "@profileStatsWorkouts": {
+    "description": "[S-500]"
+  },
+  "profileStatsThisMonth": "This month",
+  "@profileStatsThisMonth": {
+    "description": "[S-500]"
+  },
+  "profileBadges": "Badges",
+  "@profileBadges": {
+    "description": "[S-500]"
+  },
+  "profileSettings": "Settings",
+  "@profileSettings": {
+    "description": "[S-500]"
+  },
+  "xpEntry": "+{xp} XP · {reason}",
+  "@xpEntry": {
+    "description": "[S-510] Activity only (D-040)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "statsEmpty": "Your stats grow as you log activity.",
+  "@statsEmpty": {
+    "description": "[S-510]"
+  },
+  "badgeHowToEarn": "How to earn",
+  "@badgeHowToEarn": {
+    "description": "[S-511]"
+  },
+  "badgeEarnedOn": "Earned {date}",
+  "@badgeEarnedOn": {
+    "description": "[S-511]",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "[S-520]"
+  },
+  "settingsPrivacy": "Privacy & visibility",
+  "@settingsPrivacy": {
+    "description": "[S-520]"
+  },
+  "settingsConsents": "Your consents",
+  "@settingsConsents": {
+    "description": "[S-520]"
+  },
+  "settingsSafety": "Safety",
+  "@settingsSafety": {
+    "description": "[S-520]"
+  },
+  "settingsNotifications": "Notifications",
+  "@settingsNotifications": {
+    "description": "[S-520]"
+  },
+  "settingsLanguage": "Language, region & units",
+  "@settingsLanguage": {
+    "description": "[S-520]"
+  },
+  "settingsHelp": "Help & legal",
+  "@settingsHelp": {
+    "description": "[S-520]"
+  },
+  "settingsAccount": "Account",
+  "@settingsAccount": {
+    "description": "[S-520]"
+  },
+  "privacyProfileVisibility": "Who can see my profile",
+  "@privacyProfileVisibility": {
+    "description": "[S-521]"
+  },
+  "privacyCrewOnly": "My crews only",
+  "@privacyCrewOnly": {
+    "description": "[S-521]"
+  },
+  "consentsVersion": "Notice {version} · {date}",
+  "@consentsVersion": {
+    "description": "[S-522]",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "consentsOn": "On",
+  "@consentsOn": {
+    "description": "[S-522]"
+  },
+  "consentsOff": "Off",
+  "@consentsOff": {
+    "description": "[S-522]"
+  },
+  "revokeTitle": "Turn this off?",
+  "@revokeTitle": {
+    "description": "[S-522] Purpose shown as the dialog subtitle"
+  },
+  "revokeBody": "We'll stop using this data. You can also delete the data we already have.",
+  "@revokeBody": {
+    "description": "[S-522]"
+  },
+  "revokeKeep": "Turn off, keep my data",
+  "@revokeKeep": {
+    "description": "[S-522]"
+  },
+  "revokeDelete": "Turn off and delete my data",
+  "@revokeDelete": {
+    "description": "[S-522]"
+  },
+  "safetyEmpty": "You haven't blocked or reported anyone.",
+  "@safetyEmpty": {
+    "description": "[S-523]"
+  },
+  "notifSettingsQuietHours": "Quiet hours",
+  "@notifSettingsQuietHours": {
+    "description": "[S-524]"
+  },
+  "notifSettingsQuietFixed": "21:00–09:00 on your account",
+  "@notifSettingsQuietFixed": {
+    "description": "[S-524] 16–17 accounts, stated as fact"
+  },
+  "localeLanguage": "Language",
+  "@localeLanguage": {
+    "description": "[S-525]"
+  },
+  "localeRegion": "Region",
+  "@localeRegion": {
+    "description": "[S-525]"
+  },
+  "localeRegionChange": "If you change your region, we may ask you to review your privacy choices again.",
+  "@localeRegionChange": {
+    "description": "[S-525]"
+  },
+  "helpPrivacyNotice": "Privacy notice",
+  "@helpPrivacyNotice": {
+    "description": "[S-526]"
+  },
+  "helpTerms": "Terms",
+  "@helpTerms": {
+    "description": "[S-526]"
+  },
+  "helpContact": "Contact us",
+  "@helpContact": {
+    "description": "[S-526]"
+  },
+  "accountTitle": "Account",
+  "@accountTitle": {
+    "description": "[S-530]"
+  },
+  "accountSignInMethods": "Sign-in methods",
+  "@accountSignInMethods": {
+    "description": "[S-530]"
+  },
+  "accountExport": "Download my data",
+  "@accountExport": {
+    "description": "[S-530]"
+  },
+  "accountSignOut": "Sign out",
+  "@accountSignOut": {
+    "description": "[S-530]"
+  },
+  "accountDelete": "Delete account",
+  "@accountDelete": {
+    "description": "[S-530] Destructive text style"
+  },
+  "exportTitle": "Download your data",
+  "@exportTitle": {
+    "description": "[S-535]"
+  },
+  "exportBody": "We'll prepare a file (JSON) with your account, activity, food logs and settings.",
+  "@exportBody": {
+    "description": "[S-535]"
+  },
+  "exportRequest": "Prepare my file",
+  "@exportRequest": {
+    "description": "[S-535]"
+  },
+  "exportPending": "We're preparing your file. You can leave this screen.",
+  "@exportPending": {
+    "description": "[S-535]"
+  },
+  "exportReady": "Your file is ready. The link works until {date}.",
+  "@exportReady": {
+    "description": "[S-535] File kept 7 days",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "exportDownload": "Download",
+  "@exportDownload": {
+    "description": "[S-535]"
+  },
+  "exportExpired": "This link has expired. Prepare a new file.",
+  "@exportExpired": {
+    "description": "[S-535]"
+  },
+  "deleteWhatTitle": "What happens when you delete your account",
+  "@deleteWhatTitle": {
+    "description": "[S-531]"
+  },
+  "deleteWhatToday": "Today",
+  "@deleteWhatToday": {
+    "description": "[S-531]"
+  },
+  "deleteWhatTodayBody": "Your account is deactivated and you're signed out. Your crews no longer see you.",
+  "@deleteWhatTodayBody": {
+    "description": "[S-531]"
+  },
+  "deleteWhatWindow": "Until {date}",
+  "@deleteWhatWindow": {
+    "description": "[S-531]",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWhatWindowBody": "Sign in to restore everything.",
+  "@deleteWhatWindowBody": {
+    "description": "[S-531]"
+  },
+  "deleteWhatPurge": "On {date}",
+  "@deleteWhatPurge": {
+    "description": "[S-531]",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWhatPurgeBody": "Your data is permanently deleted. Your rows in past challenges become anonymous.",
+  "@deleteWhatPurgeBody": {
+    "description": "[S-531]"
+  },
+  "deleteWhatHealthNote": "Apple Health and Health Connect data stays on your phone. Remove our access there too.",
+  "@deleteWhatHealthNote": {
+    "description": "[S-531]"
+  },
+  "deleteWhatExportFirst": "Download my data first",
+  "@deleteWhatExportFirst": {
+    "description": "[S-531]"
+  },
+  "deleteReauthTitle": "Confirm it's you",
+  "@deleteReauthTitle": {
+    "description": "[S-533]"
+  },
+  "deleteReauthBody": "Sign in again to continue.",
+  "@deleteReauthBody": {
+    "description": "[S-533]"
+  },
+  "deleteConfirmTitle": "Delete your account?",
+  "@deleteConfirmTitle": {
+    "description": "[S-534]"
+  },
+  "deleteConfirmBody": "You can restore it until {date}. After that, everything is deleted.",
+  "@deleteConfirmBody": {
+    "description": "[S-534]",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteConfirmAction": "Delete account",
+  "@deleteConfirmAction": {
+    "description": "[S-534]"
+  },
+  "deleteDone": "Your account will be deleted on {date}. Sign in before then to restore it.",
+  "@deleteDone": {
+    "description": "[S-536] No 'sad to see you go'",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "signedOutTitle": "You're signed out",
+  "@signedOutTitle": {
+    "description": "[S-536]"
+  },
+  "errorTitle": "Something went wrong on our side",
+  "@errorTitle": {
+    "description": "[S-901]"
+  },
+  "errorBody": "Your data is safe. Try again in a moment.",
+  "@errorBody": {
+    "description": "[S-901]"
+  },
+  "errorGetHelp": "Get help",
+  "@errorGetHelp": {
+    "description": "[S-901]"
+  },
+  "errorCode": "Error code: {code}",
+  "@errorCode": {
+    "description": "[S-901]",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateRequiredTitle": "Update needed",
+  "@updateRequiredTitle": {
+    "description": "[S-902]"
+  },
+  "updateRequiredBody": "This version is no longer supported. Update to keep going.",
+  "@updateRequiredBody": {
+    "description": "[S-902]"
+  },
+  "updateRequiredAction": "Update",
+  "@updateRequiredAction": {
+    "description": "[S-902]"
+  },
+  "regionUnavailableTitle": "Not available in your region yet",
+  "@regionUnavailableTitle": {
+    "description": "[S-903]"
+  },
+  "regionUnavailableBody": "We're working on it. Nothing you entered has been saved.",
+  "@regionUnavailableBody": {
+    "description": "[S-903]"
+  }
+}

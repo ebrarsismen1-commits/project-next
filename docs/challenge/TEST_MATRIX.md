@@ -68,6 +68,8 @@ Test types: **U** unit · **P** property-based · **I** integration (API + DB) �
 | CON-03 | Two scheduler workers process the same tick | Exactly one transition (STATE_MACHINE INV-2) |
 | CON-04 | Leave and pause submitted at the same time | One wins deterministically; state stays consistent (X-5) |
 
+> Phase 3 fixtures with exact expected values for time-union (TU-1…9), overlap precedence (OV-1…12) and the XP ledger (XP-1…13): `PHASE3_TEST_REVIEW.md`.
+
 ## 4. Simulation regression anchors (synthetic)
 
 Pinned from `simulations/results.json` (seed 20261124, approved config `R14_approved_D042`). Re-run on any scoring change. These are **synthetic regression anchors, not product KPIs**.
