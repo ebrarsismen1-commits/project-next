@@ -1,7 +1,7 @@
 # Visual Redesign v1.1 — Home, Track, Fuel, Profile
 
 - **Maintainer:** Brand & Product Design workstream
-- **Status:** `Proposed`, urgent. Requested by governance after the Founder's simulator review ("the UI is bad"). Implement now; the P0 privacy fixes in [SCREEN_REVIEW.md](SCREEN_REVIEW.md) still apply in parallel.
+- **Status:** ✅ **Approved (D-061)**, urgent. Requested by governance after the Founder's simulator review ("the UI is bad"). Implement now; the P0 privacy fixes in [SCREEN_REVIEW.md](SCREEN_REVIEW.md) still apply in parallel.
 - **Date:** 2026-11-26
 - **Board:** [../system/redesign-board.html](../system/redesign-board.html) shows the 4 screens in light and dark.
 - **Stays inside:** LEVEL (D-036). Amber is par-only. Fuel is private and non-competitive (D-017, D-043, D-049): no rings, goals, "remaining", amber, data-green or error. Arena and Crews are Phase 4 (D-056). No logo (D-032).
