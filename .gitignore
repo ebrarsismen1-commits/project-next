@@ -18,3 +18,6 @@ build/
 **/ios/Flutter/ephemeral/
 # OS
 .DS_Store
+
+# Flutter golden failure artefacts
+**/test/failures/
