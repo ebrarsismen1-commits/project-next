@@ -33,3 +33,20 @@ String bidi(BuildContext context, String value) =>
 /// Inline icons grow with text up to 1.6× (lock, chevrons).
 double iconScale(BuildContext context) =>
     MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
+
+/// Profile preferences from S-015/S-016 (server `/me`). Distances show in miles when imperial;
+/// the log sheet lists the user's sport shortcuts first. Never used for scoring or par.
+bool unitsImperial = false;
+List<String> sportShortcuts = const [];
+
+const metresPerMile = 1609.344;
+
+void applyPrefs(Map me) {
+  digitStyle = me['digit_style'] == 'eastern'
+      ? DigitStyle.eastern
+      : DigitStyle.western;
+  unitsImperial = me['units'] == 'imperial';
+  sportShortcuts = [
+    for (final s in (me['sport_shortcuts'] as List?) ?? const []) s as String,
+  ];
+}

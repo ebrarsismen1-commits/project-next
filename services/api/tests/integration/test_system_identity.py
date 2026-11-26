@@ -139,3 +139,34 @@ async def test_export_contains_own_data_only(client):
     )
     exp = (await client.post("/me/exports", headers=a)).json()
     assert exp["food_logs"] == [] and exp["profile"]["identities"] == ["DEV"]
+
+
+async def test_profile_prefs_s015_s016(client):
+    h = await sign_in(client, subject="prefs-user")
+    me = (await client.get("/me", headers=h)).json()
+    assert (me["units"], me["digit_style"], me["sport_shortcuts"], me["onboarding_done"]) == (
+        "metric",
+        "western",
+        [],
+        False,
+    )
+    r = await client.patch(
+        "/me",
+        headers=h,
+        json={
+            "display_name": "  Ece Kaya ",
+            "units": "imperial",
+            "digit_style": "eastern",
+            "sport_shortcuts": ["running", "walking", "running"],
+            "onboarding_done": True,
+        },
+    )
+    assert r.status_code == 200
+    me = r.json()
+    assert me["display_name"] == "Ece Kaya" and me["initials"] == "EK"
+    assert me["units"] == "imperial" and me["digit_style"] == "eastern" and me["onboarding_done"] is True
+    assert me["sport_shortcuts"] == ["running", "walking"]
+    for bad in ({"units": "stone"}, {"digit_style": "roman"}, {"sport_shortcuts": ["chess"]}, {"display_name": "   "}):
+        assert (await client.patch("/me", headers=h, json=bad)).status_code == 422
+    export = (await client.post("/me/exports", headers=h)).json()
+    assert '"digit_style"' in str(export).replace("'", '"')

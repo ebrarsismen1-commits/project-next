@@ -21,67 +21,148 @@ Future<void> grantConsents(WidgetRef ref, List<String> purposes) async {
   }
 }
 
-/// S-331 LvPermissionPrimer for Health. "Continue" records the consents; only then may the OS prompt appear.
+/// S-331 LvPermissionPrimer for Health (v1.2 §4, Brand R4-2): a full-screen route on the root
+/// navigator, so no tab bar. "Continue" records the consents; only then may the OS prompt appear.
+/// The reads listed match what the import requests: HealthKit STEPS and WORKOUT (distance comes
+/// from the workout summary).
 Future<bool> showHealthPrimer(BuildContext context) async {
-  final l = AppLocalizations.of(context);
-  final c = LevelColors.of(context);
-  // v1.2 §4: checks in brand.primary, minus signs in ink.tertiary.
-  Widget row(IconData icon, String text) => Padding(
-    padding: const EdgeInsetsDirectional.symmetric(vertical: 4),
-    child: Row(
-      children: [
-        Icon(
-          icon,
-          size: 20,
-          color: icon == Icons.check ? c.brandPrimary : c.inkTertiary,
-        ),
-        const SizedBox(width: 12),
-        Expanded(child: Text(text)),
-      ],
-    ),
-  );
-  final ok = await showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    builder: (ctx) => Padding(
-      padding: const EdgeInsetsDirectional.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l.healthPrimerTitle, style: Theme.of(ctx).textTheme.titleLarge),
-          const SizedBox(height: 16),
-          Text(l.healthPrimerReads, style: Theme.of(ctx).textTheme.titleMedium),
-          row(Icons.check, l.healthPrimerReadSteps),
-          row(Icons.check, l.healthPrimerReadWorkouts),
-          row(Icons.check, l.healthPrimerReadDistance),
-          const SizedBox(height: 12),
-          Text(l.healthPrimerNever, style: Theme.of(ctx).textTheme.titleMedium),
-          row(Icons.remove, l.healthPrimerNeverAds),
-          row(Icons.remove, l.healthPrimerNeverSell),
-          row(Icons.remove, l.healthPrimerNeverShare),
-          row(Icons.remove, l.healthPrimerNeverWrite),
-          const SizedBox(height: 8),
-          Text(l.primerChangeLater, style: Theme.of(ctx).textTheme.bodySmall),
-          const SizedBox(height: 16),
-          LvButton.primary(
-            key: const Key('primerContinue'),
-            label: l.actionContinue,
-            fullWidth: true,
-            onPressed: () => Navigator.pop(ctx, true),
-          ),
-          const SizedBox(height: 8),
-          LvButton.text(
-            label: l.actionNotNow,
-            fullWidth: true,
-            onPressed: () => Navigator.pop(ctx, false),
-          ),
-        ],
-      ),
+  final ok = await Navigator.of(context, rootNavigator: true).push<bool>(
+    MaterialPageRoute(
+      fullscreenDialog: true,
+      builder: (ctx) =>
+          HealthPrimerView(onDone: (ok) => Navigator.pop(ctx, ok)),
     ),
   );
   return ok == true;
+}
+
+/// LvPermissionPrimer content (S-331 route, S-017 onboarding step). [header] shows the step header.
+class HealthPrimerView extends StatelessWidget {
+  const HealthPrimerView({required this.onDone, this.header, super.key});
+  final ValueChanged<bool> onDone;
+  final Widget? header;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = LevelColors.of(context);
+    final t = Theme.of(context).textTheme;
+    Widget row(bool read, String text) => Padding(
+      padding: const EdgeInsetsDirectional.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Icon(
+            read ? Icons.check_rounded : Icons.remove_rounded,
+            size: 22,
+            color: read ? c.brandPrimary : c.inkTertiary,
+          ),
+          const SizedBox(width: LevelSpace.s12),
+          Expanded(child: Text(text, style: t.bodyLarge)),
+        ],
+      ),
+    );
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        actions: [
+          LvIconButton(
+            icon: Icons.close_rounded,
+            tooltip: l.actionNotNow,
+            onPressed: () => onDone(false),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: SafeArea(
+        top: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: LevelSpace.gutter,
+                ),
+                children: [
+                  if (header != null) ...[
+                    header!,
+                    const SizedBox(height: LevelSpace.s24),
+                  ],
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Container(
+                      width: 64,
+                      height: 64,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: c.surfaceSunken,
+                      ),
+                      child: Icon(
+                        Icons.favorite_rounded,
+                        size: 28,
+                        color: c.inkPrimary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: LevelSpace.s20),
+                  Semantics(
+                    header: true,
+                    child: Text(l.healthPrimerTitle, style: t.displayLarge),
+                  ),
+                  const SizedBox(height: LevelSpace.s24),
+                  Text(
+                    l.healthPrimerReads,
+                    style: LevelNumerics.of(context).label,
+                  ),
+                  const SizedBox(height: LevelSpace.s4),
+                  row(true, l.healthPrimerReadSteps),
+                  row(true, l.healthPrimerReadWorkouts),
+                  row(true, l.healthPrimerReadDistance),
+                  const SizedBox(height: LevelSpace.s20),
+                  Text(
+                    l.healthPrimerNever,
+                    style: LevelNumerics.of(context).label,
+                  ),
+                  const SizedBox(height: LevelSpace.s4),
+                  row(false, l.healthPrimerNeverAds),
+                  row(false, l.healthPrimerNeverSell),
+                  row(false, l.healthPrimerNeverShare),
+                  row(false, l.healthPrimerNeverWrite),
+                  const SizedBox(height: LevelSpace.s16),
+                  Text(l.primerChangeLater, style: t.bodySmall),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                LevelSpace.gutter,
+                LevelSpace.s12,
+                LevelSpace.gutter,
+                LevelSpace.s8,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  LvButton.primary(
+                    key: const Key('primerContinue'),
+                    label: l.actionContinue,
+                    fullWidth: true,
+                    onPressed: () => onDone(true),
+                  ),
+                  const SizedBox(height: LevelSpace.s4),
+                  LvButton.text(
+                    label: l.actionNotNow,
+                    fullWidth: true,
+                    onPressed: () => onDone(false),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Fuel consent before the first entry (Brand P0-3). Legal body = approved text (placeholder slot).

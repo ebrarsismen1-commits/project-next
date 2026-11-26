@@ -7,13 +7,15 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
-import 'package:project_next/core/api.dart' show devAuthEnabled;
+import 'package:project_next/app.dart' show routeGuard;
+import 'package:project_next/core/api.dart' show SessionState, devAuthEnabled;
 import 'package:project_next/core/format.dart';
 import 'package:project_next/design_system/level_theme.dart';
 import 'package:project_next/design_system/tokens.g.dart';
 import 'package:project_next/design_system/widgets.dart';
 import 'package:project_next/features/home.dart' show weekStart, weekReference;
 import 'package:project_next/features/onboarding.dart';
+import 'package:project_next/features/onboarding_profile.dart';
 import 'package:project_next/l10n/gen/app_localizations.dart';
 
 Future<void> _loadFonts() async {
@@ -299,6 +301,64 @@ void main() {
     ));
     expect(t.getSize(find.text('Beslenme')).height, lessThan(30 * 1.6 * 1.3));
   });
+
+  // S-015 (R4-1): the digits choice is offered only where it changes something (Arabic);
+  // no weight, height or body-goal fields.
+  testWidgets('S-015 shows digits only in ar and never asks for body data', (t) async {
+    await t.pumpWidget(harness(const AboutScreen(), locale: const Locale('tr')));
+    await t.pump();
+    await t.pump(const Duration(seconds: 6));
+    expect(find.text('Seni tanıyalım'), findsOneWidget);
+    expect(find.text('Rakamlar'), findsNothing);
+    expect(find.text('Metrik (km, kg)'), findsOneWidget);
+    expect(find.textContaining(RegExp('Kilo|Boy|Weight|Height', caseSensitive: false)), findsNothing);
+    await t.pumpWidget(harness(const AboutScreen(), locale: const Locale('ar')));
+    await t.pump();
+    expect(find.text('٠ ١ ٢ ٣'), findsOneWidget);
+    await t.pump(const Duration(seconds: 6)); // let the offline /me request time out
+    expect(t.takeException(), isNull);
+  });
+
+  // S-018: the example bar carries the amber par line (par content), 3 numbered steps, step 7/7.
+  testWidgets('S-018 shows the par example and three steps', (t) async {
+    t.view.physicalSize = const Size(402 * 3, 1400 * 3);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(harness(const ParIntroScreen(), b: Brightness.dark));
+    expect(find.text('Step 7 of 7'), findsOneWidget);
+    for (final n in ['1', '2', '3']) {
+      expect(find.text(n), findsOneWidget);
+    }
+    expect(paintedColors(t), contains(LevelColors.dark.heroPar));
+    expect(t.takeException(), isNull);
+  });
+
+  // Onboarding routing: no redirect loops, unfinished accounts resume at S-015, done → app.
+  test('route guard walks consents → S-015..S-018 → home without loops', () {
+    const out = SessionState();
+    expect(routeGuard(out, '/home'), '/welcome');
+    expect(routeGuard(out, '/sign-in'), isNull);
+    const newAcct = SessionState(token: 't', onboardingDone: false);
+    expect(routeGuard(newAcct, '/consents'), isNull); // the loop that shipped briefly
+    expect(routeGuard(newAcct, '/home'), '/consents');
+    const consented = SessionState(token: 't', consentsDone: true, onboardingDone: false);
+    expect(routeGuard(consented, '/consents'), '/about');
+    for (final r in ['/about', '/activities', '/health-intro', '/par-intro']) {
+      expect(routeGuard(consented, r), isNull);
+    }
+    expect(routeGuard(consented, '/home'), '/about');
+    const done = SessionState(token: 't', consentsDone: true);
+    expect(routeGuard(done, '/home'), isNull);
+    expect(routeGuard(done, '/welcome'), '/home');
+    // every redirect target is itself allowed (no ping-pong)
+    for (final s in [out, newAcct, consented, done]) {
+      for (final r in ['/home', '/welcome', '/consents', '/about', '/par-intro', '/delete']) {
+        final to = routeGuard(s, r);
+        if (to != null) expect(routeGuard(s, to), isNull, reason: '$r → $to');
+      }
+    }
+  });
 }
+
 
 void _noop() {}

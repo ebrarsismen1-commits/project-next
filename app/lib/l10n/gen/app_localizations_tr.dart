@@ -1300,11 +1300,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fuelConsentAction => 'İncele ve aç';
 
   @override
+  String get welcomeParIllustration =>
+      'Par çubuğu örneği: par hedefinin %70\'i';
+
+  @override
+  String get homeHeroNotConnectedBody =>
+      'Apple Health\'i bağla ya da aktivite kaydet; par hedefin belirlensin.';
+
+  @override
   String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
 
   @override
   String get devSignIn => 'DEV girişiyle devam et (yalnızca yerel derleme)';
 
   @override
-  String get welcomeParIllustration => 'Par çubuğu örneği: hedefin %70\'i';
+  String unitMi(String value) {
+    return '$value mil';
+  }
 }

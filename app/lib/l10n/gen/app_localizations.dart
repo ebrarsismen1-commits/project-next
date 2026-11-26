@@ -2290,6 +2290,18 @@ abstract class AppLocalizations {
   /// **'Review and turn on'**
   String get fuelConsentAction;
 
+  /// [S-001] Semantics label for the Welcome par illustration (R3-1). TR follows DD-036
+  ///
+  /// In en, this message translates to:
+  /// **'Par bar example: 70% of your par'**
+  String get welcomeParIllustration;
+
+  /// [S-100] Hero body when steps_par_week is null AND no step source is connected (replaces the calibrating body)
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Apple Health or log activity, and we\'ll set your par.'**
+  String get homeHeroNotConnectedBody;
+
   /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
   ///
   /// In en, this message translates to:
@@ -2302,11 +2314,11 @@ abstract class AppLocalizations {
   /// **'Continue with DEV sign-in (local build only)'**
   String get devSignIn;
 
-  /// [S-001] Engineering key (R3-1): semantics label for the Welcome par illustration. Pending Brand copy review.
+  /// Engineering key (S-015 imperial units): distance in miles. Pending Brand copy review.
   ///
   /// In en, this message translates to:
-  /// **'Par bar example: 70% of your par'**
-  String get welcomeParIllustration;
+  /// **'{value} mi'**
+  String unitMi(String value);
 }
 
 class _AppLocalizationsDelegate

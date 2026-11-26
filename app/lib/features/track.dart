@@ -374,6 +374,22 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
   }
 }
 
+/// Activity types for the log sheet, the user's S-016 shortcuts first.
+List<String> _orderedFamilies() {
+  const map = {
+    'walking': 'walking',
+    'running': 'running',
+    'cycling': 'cycling',
+    'swimming': 'swimming',
+    'strength': 'traditional_strength_training',
+    'pilates_yoga': 'yoga',
+    'team': 'soccer',
+    'other': 'other',
+  };
+  final first = [for (final s in sportShortcuts) ?map[s]];
+  return [...first, ..._families.keys.where((t) => !first.contains(t))];
+}
+
 /// S-310 Log activity (manual).
 class LogActivitySheet extends ConsumerStatefulWidget {
   const LogActivitySheet({super.key});
@@ -396,7 +412,7 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
       'started_at': start.toIso8601String(),
       'ended_at': end.toIso8601String(),
       'timezone': 'Europe/Istanbul',
-      if (km > 0) 'distance_m': km * 1000,
+      if (km > 0) 'distance_m': unitsImperial ? km * metresPerMile : km * 1000,
     });
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -450,7 +466,7 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final t in _families.keys)
+              for (final t in _orderedFamilies())
                 ChoiceChip(
                   label: Text(sportLabel(l, t)),
                   selected: type == t,
@@ -467,7 +483,10 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
           ),
           stepper(
             l.logDistance,
-            l.unitKm(km.toStringAsFixed(1)),
+            // `km` holds the value in the user's unit (S-015): miles when imperial.
+            unitsImperial
+                ? l.unitMi(km.toStringAsFixed(1))
+                : l.unitKm(km.toStringAsFixed(1)),
             () => setState(() => km = (km - 0.5).clamp(0, 300)),
             () => setState(() => km = (km + 0.5).clamp(0, 300)),
           ),

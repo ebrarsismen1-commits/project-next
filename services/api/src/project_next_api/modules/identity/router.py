@@ -2,9 +2,10 @@
 
 import uuid
 from datetime import UTC, datetime
+from typing import Literal
 
 from fastapi import APIRouter, Depends, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -74,20 +75,42 @@ async def get_me(u: CurrentUser = Depends(current_user), s: AsyncSession = Depen
         "status": r.status,
         "purge_after": r.purge_after.isoformat() if r.purge_after else None,
         "member_since": r.created_at.date().isoformat(),
+        "units": r.units,
+        "digit_style": r.digit_style,
+        "sport_shortcuts": list(r.sport_shortcuts),
+        "onboarding_done": r.onboarding_done,
     }
 
 
+Sport = Literal["walking", "running", "cycling", "swimming", "strength", "pilates_yoga", "team", "other"]
+
+
 class MeUpdate(BaseModel):
-    display_name: str | None = Field(default=None, max_length=30)
+    display_name: str | None = Field(default=None, min_length=1, max_length=30)
     locale: str | None = None
     timezone: str | None = None
     data_region: str | None = None
+    # S-015 / S-016 (no weight, height or body goals by design)
+    units: Literal["metric", "imperial"] | None = None
+    digit_style: Literal["western", "eastern"] | None = None
+    sport_shortcuts: list[Sport] | None = Field(default=None, max_length=8)
+    onboarding_done: bool | None = None
+
+    @field_validator("display_name")
+    @classmethod
+    def _strip(cls, v: str | None) -> str | None:
+        if v is not None and not v.strip():
+            raise ValueError("display_name must not be blank")
+        return v.strip() if v is not None else v
 
 
 @router.patch("/me")
 async def update_me(body: MeUpdate, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
     fields = body.model_dump(exclude_none=True)
     for k, v in fields.items():
+        if k == "sport_shortcuts":
+            v = sorted(set(v))
+        # k is one of MeUpdate's declared fields, never user input.
         await s.execute(text(f"update identity.users set {k}=:v, updated_at=now() where id=:u"), {"v": v, "u": u.id})
     return await get_me(u, s)
 

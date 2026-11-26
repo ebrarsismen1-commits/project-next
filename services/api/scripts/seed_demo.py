@@ -35,6 +35,8 @@ def main() -> None:
         )
         r.raise_for_status()
         h = {"Authorization": f"Bearer {r.json()['access_token']}"}
+        # The demo account has finished onboarding (S-015..S-018).
+        c.patch("/me", headers=h, json={"onboarding_done": True}).raise_for_status()
         for p in ("SENSITIVE_DATA_PROCESSING", "HEALTH_STEPS", "HEALTH_WORKOUTS", "HEALTH_DISTANCE"):
             c.post("/me/consents", headers=h, json={"purpose": p, "granted": True, "notice_version": "demo"})
         today = datetime.now(UTC).astimezone().date()

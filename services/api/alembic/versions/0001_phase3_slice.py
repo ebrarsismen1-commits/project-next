@@ -228,8 +228,14 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON progression.xp_daily TO pn_app;
 """
 
 SCORING_V1 = {
-    "xp": {"ACTIVE_DAY": 10, "NUTRITION_LOG_DAY": 5, "CHALLENGE_FINISHED": 30, "PAR_MET": 30,
-           "CONSISTENCY_ON_TARGET": 30, "CREW_GOAL_REACHED": 30},
+    "xp": {
+        "ACTIVE_DAY": 10,
+        "NUTRITION_LOG_DAY": 5,
+        "CHALLENGE_FINISHED": 30,
+        "PAR_MET": 30,
+        "CONSISTENCY_ON_TARGET": 30,
+        "CREW_GOAL_REACHED": 30,
+    },
     "behaviour_sources": ["ACTIVE_DAY", "NUTRITION_LOG_DAY"],
     "behaviour_daily_cap": 50,
     "challenge_xp_cap": 60,
@@ -253,13 +259,28 @@ def upgrade() -> None:
     for f in foods:
         op.execute(
             "INSERT INTO fuel.foods VALUES ("
-            + ", ".join(_q(f[k]) for k in ["id", "source", "licence", "name_en", "name_tr", "kcal_100", "protein_100",
-                                            "carb_100", "fat_100", "basis"])
+            + ", ".join(
+                _q(f[k])
+                for k in [
+                    "id",
+                    "source",
+                    "licence",
+                    "name_en",
+                    "name_tr",
+                    "kcal_100",
+                    "protein_100",
+                    "carb_100",
+                    "fat_100",
+                    "basis",
+                ]
+            )
             + ")"
         )
         for sv in f["servings"]:
-            op.execute(f"INSERT INTO fuel.servings VALUES ({_q(sv['id'])}, {_q(f['id'])}, {_q(sv['label_en'])}, "
-                       f"{_q(sv['label_tr'])}, {sv['grams']})")
+            op.execute(
+                f"INSERT INTO fuel.servings VALUES ({_q(sv['id'])}, {_q(f['id'])}, {_q(sv['label_en'])}, "
+                f"{_q(sv['label_tr'])}, {sv['grams']})"
+            )
 
 
 def _q(v) -> str:

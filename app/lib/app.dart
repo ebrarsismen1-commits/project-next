@@ -9,6 +9,7 @@ import 'design_system/level_theme.dart';
 import 'features/fuel.dart';
 import 'features/home.dart';
 import 'features/onboarding.dart';
+import 'features/onboarding_profile.dart';
 import 'features/profile.dart';
 import 'features/track.dart';
 import 'l10n/gen/app_localizations.dart';
@@ -18,20 +19,26 @@ const _forcedLocale = String.fromEnvironment('LOCALE');
 
 const _onboarding = {'/welcome', '/sign-in', '/region', '/age', '/under16'};
 
+/// Where a session may be: signed out → welcome flow; consents → S-014; unfinished onboarding →
+/// S-015..S-018 (quitting resumes there); otherwise the app. Pure, so it is unit-tested.
+String? routeGuard(SessionState s, String loc) {
+  if (!s.signedIn) return _onboarding.contains(loc) ? null : '/welcome';
+  if (!s.consentsDone) return loc == '/consents' ? null : '/consents';
+  if (!s.onboardingDone) {
+    return onboardingProfileRoutes.contains(loc) ? null : '/about';
+  }
+  if (_onboarding.contains(loc) || loc == '/consents') return '/home';
+  return null;
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
   return GoRouter(
     initialLocation: '/home',
     refreshListenable: refresh,
-    redirect: (context, state) {
-      final s = ref.read(sessionProvider);
-      final loc = state.matchedLocation;
-      if (!s.signedIn) return _onboarding.contains(loc) ? null : '/welcome';
-      if (!s.consentsDone && loc != '/consents') return '/consents';
-      if (_onboarding.contains(loc)) return '/home';
-      return null;
-    },
+    redirect: (context, state) =>
+        routeGuard(ref.read(sessionProvider), state.matchedLocation),
     routes: [
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
       GoRoute(path: '/sign-in', builder: (_, _) => const SignInScreen()),
@@ -39,6 +46,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/age', builder: (_, _) => const AgeGateScreen()),
       GoRoute(path: '/under16', builder: (_, _) => const Under16Screen()),
       GoRoute(path: '/consents', builder: (_, _) => const ConsentScreen()),
+      GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),
+      GoRoute(path: '/activities', builder: (_, _) => const ActivitiesScreen()),
+      GoRoute(
+        path: '/health-intro',
+        builder: (_, _) => const HealthIntroScreen(),
+      ),
+      GoRoute(path: '/par-intro', builder: (_, _) => const ParIntroScreen()),
       // Deletion (S-531 → S-536) is a focused task outside the tab shell (Brand P1-6).
       GoRoute(path: '/delete', builder: (_, _) => const DeleteAccountScreen()),
       StatefulShellRoute.indexedStack(

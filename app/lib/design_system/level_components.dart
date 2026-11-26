@@ -291,7 +291,10 @@ class LvParHero extends StatelessWidget {
         ],
       );
     } else {
-      final bodyText = calibrationDaysLeft == null
+      // R5-2: no step source → say how to start; connected but calibrating → the time-based copy.
+      final bodyText = state == LvParHeroState.notConnected
+          ? l.homeHeroNotConnectedBody
+          : calibrationDaysLeft == null
           ? l.homeHeroCalibratingBodyGeneric
           : l.homeHeroCalibratingBody(calibrationDaysLeft!);
       semantics = '${l.homeHeroCalibratingTitle}, $bodyText';

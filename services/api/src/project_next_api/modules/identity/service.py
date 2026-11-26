@@ -74,7 +74,8 @@ async def export_user(s: AsyncSession, user_id) -> dict:
         (
             await s.execute(
                 text(
-                    "select id, display_name, birth_year_month, data_region, locale, timezone, status, created_at"
+                    "select id, display_name, birth_year_month, data_region, locale, timezone, status, created_at,"
+                    " units, digit_style, sport_shortcuts, onboarding_done"
                     " from identity.users where id=:u"
                 ),
                 {"u": user_id},

@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import 'format.dart';
+
 /// Local backend by default (`make app-run` passes it explicitly).
 const apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
@@ -27,17 +29,30 @@ class ApiError implements Exception {
 }
 
 class SessionState {
-  const SessionState({this.token, this.region, this.consentsDone = false});
+  const SessionState({
+    this.token,
+    this.region,
+    this.consentsDone = false,
+    this.onboardingDone = true,
+  });
   final String? token;
   final String? region;
   final bool consentsDone;
+
+  /// S-015 → S-018 finished (server `onboarding_done`). New accounts start false.
+  final bool onboardingDone;
   bool get signedIn => token != null;
-  SessionState copyWith({String? token, String? region, bool? consentsDone}) =>
-      SessionState(
-        token: token ?? this.token,
-        region: region ?? this.region,
-        consentsDone: consentsDone ?? this.consentsDone,
-      );
+  SessionState copyWith({
+    String? token,
+    String? region,
+    bool? consentsDone,
+    bool? onboardingDone,
+  }) => SessionState(
+    token: token ?? this.token,
+    region: region ?? this.region,
+    consentsDone: consentsDone ?? this.consentsDone,
+    onboardingDone: onboardingDone ?? this.onboardingDone,
+  );
 }
 
 class SessionController extends Notifier<SessionState> {
@@ -49,14 +64,40 @@ class SessionController extends Notifier<SessionState> {
   Future<void> restore() async {
     try {
       final t = await _storage.read(key: 'access_token');
-      if (t != null) state = state.copyWith(token: t, consentsDone: true);
+      if (t != null) {
+        // Quitting mid-onboarding resumes there; an unreachable API falls back to Home.
+        var done = true;
+        try {
+          final me = await Api(t).get('/me') as Map;
+          done = me['onboarding_done'] != false;
+          applyPrefs(me);
+        } catch (_) {}
+        state = state.copyWith(
+          token: t,
+          consentsDone: true,
+          onboardingDone: done,
+        );
+      }
     } catch (_) {
       /* keychain unavailable in tests */
     }
   }
 
   Future<void> setToken(String token, {required bool newAccount}) async {
-    state = state.copyWith(token: token, consentsDone: !newAccount);
+    var done = !newAccount;
+    if (!newAccount) {
+      // An existing account that quit mid-onboarding resumes at S-015.
+      try {
+        final me = await Api(token).get('/me') as Map;
+        done = me['onboarding_done'] != false;
+        applyPrefs(me);
+      } catch (_) {}
+    }
+    state = state.copyWith(
+      token: token,
+      consentsDone: !newAccount,
+      onboardingDone: done,
+    );
     try {
       await _storage.write(key: 'access_token', value: token);
     } catch (_) {}
@@ -64,6 +105,7 @@ class SessionController extends Notifier<SessionState> {
 
   void setRegion(String region) => state = state.copyWith(region: region);
   void consentsCompleted() => state = state.copyWith(consentsDone: true);
+  void onboardingCompleted() => state = state.copyWith(onboardingDone: true);
 
   Future<void> signOut() async {
     state = const SessionState();
@@ -99,6 +141,8 @@ class Api {
       _wrap(() => _dio.get(path, queryParameters: q, options: _opts));
   Future<dynamic> post(String path, [Object? body]) =>
       _wrap(() => _dio.post(path, data: body, options: _opts));
+  Future<dynamic> patch(String path, [Object? body]) =>
+      _wrap(() => _dio.patch(path, data: body, options: _opts));
   Future<dynamic> put(String path, [Object? body]) =>
       _wrap(() => _dio.put(path, data: body, options: _opts));
   Future<dynamic> delete(String path) =>

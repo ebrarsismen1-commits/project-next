@@ -1,8 +1,8 @@
 """Alembic runs as the database owner (not the app role). URL from PN_DATABASE_URL."""
 
-from alembic import context
 from sqlalchemy import create_engine
 
+from alembic import context
 from project_next_api.core.config import get_settings
 
 

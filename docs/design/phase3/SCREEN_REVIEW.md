@@ -233,3 +233,15 @@ Captures in `v1_2/`: `S-300…health_off`, `S-331…primer`, `S-100…health_off
 
 ### Brand sign-off: iOS vertical slice, v1.2
 **Signed off for Founder review on the simulator.** All P0s are closed (P0-1 to P0-4). The v1.2 visual system meets REDESIGN_V1_2 §7 in dark and light, TR, EN, AR (layout) and AX5. The remaining items are R4-1 (P1, can be satisfied by hiding the digit choice) and R5-2 (P1, one copy key), plus P2 polish (R4-2, R5-1). None of them blocks a demo. Before an external beta: R4-1, R5-2, the counsel-approved legal texts in the legal slots, the Arabic copy (native copywriter), and Sign in with Apple per HIG once ADR-0006 lands.
+
+---
+
+## Round 6: closure of R4 (2026-11-26)
+
+| Item | Result |
+|---|---|
+| R4-1 digit setting | ✅ **Closed.** One `digitStyle` drives every number and date (`app/lib/core/format.dart`), with a test. No "Rakamlar" choice is offered until S-015 exists |
+| R4-2 primer full screen | ✅ **Closed.** Root route with no tab bar: 64 icon circle, `onboardingTitle`, read and never lists, close X and "Şimdi değil" both cancel, only "Devam et" reaches the OS prompt |
+| R4-3 primer reads | ✅ **Closed.** HealthKit STEPS + WORKOUT (distance from the workout summary) matches the 3 primer lines |
+
+**Remaining (all minor; sent in round 5):** R5-1 (one primary pill on the new-user Home), R5-2 (`homeHeroNotConnectedBody`), the `welcomeParIllustration` TR wording. Sign-off for the Founder demo stands.

@@ -281,7 +281,7 @@ class RegionScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
           children: [
-            const LvStepHeader(step: 1, total: 3),
+            const LvStepHeader(step: 1, total: 7),
             const SizedBox(height: LevelSpace.s8),
             Semantics(
               header: true,
@@ -359,7 +359,7 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const LvStepHeader(step: 2, total: 3),
+              const LvStepHeader(step: 2, total: 7),
               const SizedBox(height: LevelSpace.s8),
               Semantics(
                 header: true,
@@ -453,7 +453,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
       });
     }
     ref.read(sessionProvider.notifier).consentsCompleted();
-    if (mounted) context.go('/home');
+    if (mounted) context.go('/about'); // S-015 next
   }
 
   @override
@@ -469,7 +469,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
           child: ListView(
             padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
             children: [
-              const LvStepHeader(step: 3, total: 3),
+              const LvStepHeader(step: 3, total: 7),
               const SizedBox(height: LevelSpace.s8),
               Semantics(
                 header: true,

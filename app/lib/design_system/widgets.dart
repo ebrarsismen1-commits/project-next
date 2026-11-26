@@ -715,12 +715,16 @@ class LvEmptyState extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.neutralAction = false,
+    this.tonalAction = false,
     super.key,
   });
   final IconData icon;
   final String title, body;
   final String? actionLabel;
   final VoidCallback? onAction;
+
+  /// Secondary empty state next to a primary elsewhere on screen: one volt pill per view (R5-1).
+  final bool tonalAction;
 
   /// Fuel uses the neutral action (volt never appears there).
   final bool neutralAction;
@@ -767,6 +771,8 @@ class LvEmptyState extends StatelessWidget {
                 const SizedBox(height: LevelSpace.s20),
                 neutralAction
                     ? LvButton.neutral(label: actionLabel!, onPressed: onAction)
+                    : tonalAction
+                    ? LvButton.tonal(label: actionLabel!, onPressed: onAction)
                     : LvButton.primary(
                         label: actionLabel!,
                         onPressed: onAction,

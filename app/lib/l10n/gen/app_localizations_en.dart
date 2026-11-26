@@ -1313,11 +1313,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fuelConsentAction => 'Review and turn on';
 
   @override
+  String get welcomeParIllustration => 'Par bar example: 70% of your par';
+
+  @override
+  String get homeHeroNotConnectedBody =>
+      'Connect Apple Health or log activity, and we\'ll set your par.';
+
+  @override
   String get legalTextPending => '[Approved legal text pending]';
 
   @override
   String get devSignIn => 'Continue with DEV sign-in (local build only)';
 
   @override
-  String get welcomeParIllustration => 'Par bar example: 70% of your par';
+  String unitMi(String value) {
+    return '$value mi';
+  }
 }

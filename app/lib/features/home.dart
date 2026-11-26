@@ -114,6 +114,7 @@ final homeProvider = FutureProvider.autoDispose
         api.get('/progression/xp'),
         api.get('/me'),
       ]);
+      applyPrefs(results[3] as Map); // S-015/S-016 preferences (digits, units)
       return {
         ...(results[0] as Map<String, dynamic>),
         'week': results[1],
@@ -306,6 +307,7 @@ class _HomeBody extends ConsumerWidget {
                   title: l.homeEmptyTitle,
                   body: l.homeEmptyBody,
                   actionLabel: l.homeEmptyAction,
+                  tonalAction: true,
                   onAction: () => context.go('/track'),
                 )
               else
