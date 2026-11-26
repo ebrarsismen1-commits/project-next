@@ -1583,7 +1583,7 @@
   "@homeHeroCalibratingTitle": {
     "description": "[S-100] v1.1 redesign. No amber line in this state"
   },
-  "homeHeroCalibratingBody": "{count, plural, =1{Log activity on 1 more day and we'll set it.} other{Log activity on {count} more days and we'll set it.}}",
+  "homeHeroCalibratingBody": "{count, plural, =1{1 more day of steps and we'll set it.} other{{count} more days of steps and we'll set it.}}",
   "@homeHeroCalibratingBody": {
     "description": "[S-100] v1.1 redesign.",
     "placeholders": {
@@ -1698,15 +1698,15 @@
   "@settingsSectionHelp": {
     "description": "[S-500] v1.1 redesign."
   },
-  "homeHeroInfo": "Based on your last 4 weeks and updated daily. When you join a challenge, it sets its own par for that challenge, so the two can differ.",
+  "homeHeroInfo": "Based on your recent weeks and updated daily. Your longer history keeps one quiet month from lowering it too much. When you join a challenge, it sets its own par for that challenge, so the two can differ.",
   "@homeHeroInfo": {
     "description": "[S-100] D-062. Info sheet from the hero's info icon"
   },
-  "homeHeroCalibratingBodyGeneric": "Keep logging activity and we'll set it.",
+  "homeHeroCalibratingBodyGeneric": "Keep your steps syncing and we'll set it.",
   "@homeHeroCalibratingBodyGeneric": {
     "description": "[S-100] D-062: use when the API returns steps_par_week = null without a days-needed count"
   },
-  "myParsUpdatesDaily": "Your personal par updates daily from your last 4 weeks.",
+  "myParsUpdatesDaily": "Your personal par updates daily from your recent weeks.",
   "@myParsUpdatesDaily": {
     "description": "[S-340] D-062. Replaces myParsNextUpdate for the personal par; myParsNextUpdate stays for challenge pars (Phase 4)"
   }

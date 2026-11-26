@@ -339,7 +339,7 @@
   "homeHeroDaysLeft": "{count, plural, =0{Haftanın son günü} other{{count} gün kaldı}}",
   "homeHeroOnPar": "Bu hafta par hedefine ulaştın.",
   "homeHeroCalibratingTitle": "Par hedefin hazırlanıyor",
-  "homeHeroCalibratingBody": "{count, plural, other{{count} gün daha aktivite kaydet, hedefini birlikte belirleyelim.}}",
+  "homeHeroCalibratingBody": "{count, plural, other{{count} gün daha adım verisi gelince hedefin belirlenecek.}}",
   "weekActiveDays": "{count, plural, =0{Henüz aktif gün yok} other{{count} aktif gün}}",
   "todaySteps": "Bugünkü adım",
   "todayActiveMinutes": "Aktif dakika",
@@ -359,7 +359,7 @@
   "badgesSeeAll": "Tümü",
   "settingsSectionAccount": "Hesap ve gizlilik",
   "settingsSectionHelp": "Yardım",
-  "homeHeroInfo": "Son 4 haftana dayanır ve her gün güncellenir. Bir mücadeleye katıldığında o mücadele kendi par hedefini belirler; bu yüzden ikisi farklı olabilir.",
-  "homeHeroCalibratingBodyGeneric": "Aktivite kaydetmeye devam et, hedefini birlikte belirleyelim.",
-  "myParsUpdatesDaily": "Kişisel par hedefin son 4 haftana göre her gün güncellenir."
+  "homeHeroInfo": "Son haftalarına dayanır ve her gün güncellenir. Uzun dönem geçmişin, tek bir sakin ayın onu fazla düşürmesini engeller. Bir mücadeleye katıldığında o mücadele kendi par hedefini belirler; bu yüzden ikisi farklı olabilir.",
+  "homeHeroCalibratingBodyGeneric": "Adımların kaydedilmeye devam etsin, hedefin belirlenecek.",
+  "myParsUpdatesDaily": "Kişisel par hedefin son haftalarına göre her gün güncellenir."
 }

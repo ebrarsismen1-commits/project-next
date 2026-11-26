@@ -713,7 +713,7 @@ Spec: [REDESIGN_V1_1.md](REDESIGN_V1_1.md) §7.
 | `homeHeroDaysLeft` | {count, plural, =0{Last day of the week} =1{1 day left} other{{count} days left}} | {count, plural, =0{Haftanın son günü} other{{count} gün kaldı}} |  |
 | `homeHeroOnPar` | You've reached your par this week. | Bu hafta par hedefine ulaştın. |  |
 | `homeHeroCalibratingTitle` | Your par is on its way | Par hedefin hazırlanıyor | No amber line in this state |
-| `homeHeroCalibratingBody` | {count, plural, =1{Log activity on 1 more day and we'll set it.} other{Log activity on {count} more days and we'll set it.}} | {count, plural, other{{count} gün daha aktivite kaydet, hedefini birlikte belirleyelim.}} |  |
+| `homeHeroCalibratingBody` | {count, plural, =1{1 more day of steps and we'll set it.} other{{count} more days of steps and we'll set it.}} | {count, plural, other{{count} gün daha adım verisi gelince hedefin belirlenecek.}} |  |
 | `weekActiveDays` | {count, plural, =0{No active days yet} =1{1 active day} other{{count} active days}} | {count, plural, =0{Henüz aktif gün yok} other{{count} aktif gün}} |  |
 | `todaySteps` | Steps today | Bugünkü adım |  |
 | `todayActiveMinutes` | Active minutes | Aktif dakika |  |
@@ -738,8 +738,8 @@ Spec: [REDESIGN_V1_1.md](REDESIGN_V1_1.md) §7.
 
 | Key | EN | TR |
 |---|---|---|
-| `homeHeroInfo` | Based on your last 4 weeks and updated daily. When you join a challenge, it sets its own par for that challenge, so the two can differ. | Son 4 haftana dayanır ve her gün güncellenir. Bir mücadeleye katıldığında o mücadele kendi par hedefini belirler; bu yüzden ikisi farklı olabilir. |
-| `homeHeroCalibratingBodyGeneric` | Keep logging activity and we'll set it. | Aktivite kaydetmeye devam et, hedefini birlikte belirleyelim. |
-| `myParsUpdatesDaily` | Your personal par updates daily from your last 4 weeks. | Kişisel par hedefin son 4 haftana göre her gün güncellenir. |
+| `homeHeroInfo` | Based on your recent weeks and updated daily. Your longer history keeps one quiet month from lowering it too much. When you join a challenge, it sets its own par for that challenge, so the two can differ. | Son haftalarına dayanır ve her gün güncellenir. Uzun dönem geçmişin, tek bir sakin ayın onu fazla düşürmesini engeller. Bir mücadeleye katıldığında o mücadele kendi par hedefini belirler; bu yüzden ikisi farklı olabilir. |
+| `homeHeroCalibratingBodyGeneric` | Keep your steps syncing and we'll set it. | Adımların kaydedilmeye devam etsin, hedefin belirlenecek. |
+| `myParsUpdatesDaily` | Your personal par updates daily from your recent weeks. | Kişisel par hedefin son haftalarına göre her gün güncellenir. |
 
 **Total:** 362 strings (323 + 8 after review + 28 for v1.1). Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.
