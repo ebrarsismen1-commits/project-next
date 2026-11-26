@@ -1,6 +1,6 @@
 # E1 — Customer Interview Kit
 
-**Status:** Proposed (Phase 1 deliverable 5). Materials prepared under D-015. **Not in use.** The interview programme is conditionally approved (D-022). Recruiting, contacting anyone and paying incentives each need Founder approval, and the consent text **must be legally reviewed before any use (RK-017)**.
+**Status:** Proposed (Phase 1 deliverable 5). Materials prepared under D-015. **Not in use.** The interview programme is conditionally approved (D-022). Recruiting, contacting anyone and paying incentives each need Founder approval, and the consent text **must be legally reviewed before any use (RK-017)**. *Update 2026-11-26:* the Founder reports counsel approved the consent texts (D-053/D-054); §3 must not be changed without re-review. Recruiting request: [E1_RECRUITING_REQUEST.md](E1_RECRUITING_REQUEST.md).
 **Parent:** [VALIDATION_PLAN.md §1](VALIDATION_PLAN.md) · **Results go to:** [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md)
 **Decisions applied:** D-025 regions (Turkey core + remote international quota) · D-027 product age 16+, but **interviews are 18+ only** until per-region consent rules for 16–17 are cleared (RK-022) · D-017 no nutrition specifics collected.
 
