@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Project Next API (draft)
-  version: 0.2.0-draft
+  version: 0.3.0-draft
   summary: Proposed v1 contract for Profile, Social, Track, Fuel, Arena and Progression.
   description: |
     Status: Proposed (Phase 2 deliverable 2, 2026-11-26). Not implemented.
@@ -1472,14 +1472,52 @@ components:
           items: {type: string, enum: [STARTER, COMEBACK, LATE_JOIN, SELF_CONFIRMED, DISPUTED, STEPPED_BACK]}
         rank_group: {type: [integer, 'null']}
     Board:
+      description: 'One shape per mode (A-18). PERSONAL_GOAL_RACE and CONSISTENCY use IndividualBoard; CREW_GOAL uses CrewGoalBoard.'
+      oneOf:
+        - $ref: '#/components/schemas/IndividualBoard'
+        - $ref: '#/components/schemas/CrewGoalBoard'
+      discriminator:
+        propertyName: mode
+        mapping:
+          PERSONAL_GOAL_RACE: '#/components/schemas/IndividualBoard'
+          CONSISTENCY: '#/components/schemas/IndividualBoard'
+          CREW_GOAL: '#/components/schemas/CrewGoalBoard'
+    IndividualBoard:
       type: object
+      required: [mode, challenge_id, state, entries]
       properties:
+        mode: {type: string, enum: [PERSONAL_GOAL_RACE, CONSISTENCY]}
         challenge_id: {type: string, format: uuid}
         state: {type: string}
         updated_at: {type: string, format: date-time}
         entries:
           type: array
           items: {$ref: '#/components/schemas/BoardEntry'}
+    CrewGoalBoard:
+      type: object
+      description: 'Cooperative mode: no individual ranking and no per-member contribution amounts (OD-09, R-CREW). rank_group is never present.'
+      additionalProperties: false
+      required: [mode, challenge_id, state, crew_progress, crew_target_g, members]
+      properties:
+        mode: {type: string, const: CREW_GOAL}
+        challenge_id: {type: string, format: uuid}
+        state: {type: string}
+        updated_at: {type: string, format: date-time}
+        unit: {type: string}
+        crew_progress: {type: number, minimum: 0}
+        crew_target_g: {type: number, minimum: 0}
+        reached_on_day: {type: [integer, 'null']}
+        outcome: {type: [string, 'null'], enum: [REACHED, NOT_REACHED, NO_RESULT, null], description: 'Set from PROVISIONAL on'}
+        members:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [participant_id, display_name, status]
+            properties:
+              participant_id: {type: string, format: uuid}
+              display_name: {type: string}
+              status: {type: string, enum: [PARTICIPATING, PAUSED, STEPPED_BACK, LEFT]}
     XpSummary:
       type: object
       properties:
