@@ -2038,16 +2038,16 @@ abstract class AppLocalizations {
   /// **'We\'re working on it. Nothing you entered has been saved.'**
   String get regionUnavailableBody;
 
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  /// [Arena] Phase 3 Arena placeholder; no timing promise
   ///
   /// In en, this message translates to:
-  /// **'Challenges are coming soon'**
+  /// **'Challenges are coming'**
   String get arenaComingTitle;
 
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  /// [Arena] DD-036
   ///
   /// In en, this message translates to:
-  /// **'Crews and challenges arrive in the next update. Your activity already counts toward your par.'**
+  /// **'Crews and challenges arrive in a later update. The activity you log now already builds your par.'**
   String get arenaComingBody;
 
   /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
@@ -2062,41 +2062,41 @@ abstract class AppLocalizations {
   /// **'Continue with DEV sign-in (local build only)'**
   String get devSignIn;
 
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  /// [S-010] Region list must match counsel/E per D-025
   ///
   /// In en, this message translates to:
   /// **'Türkiye'**
   String get regionTurkey;
 
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  /// [S-010]
   ///
   /// In en, this message translates to:
   /// **'Europe'**
   String get regionEurope;
 
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  /// [S-010]
   ///
   /// In en, this message translates to:
-  /// **'Americas'**
+  /// **'The Americas'**
   String get regionAmericas;
 
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  /// [S-010]
   ///
   /// In en, this message translates to:
   /// **'Arab countries'**
   String get regionArab;
 
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  /// [S-500] Activity only (D-040)
   ///
   /// In en, this message translates to:
   /// **'XP'**
   String get profileStatsXp;
 
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  /// [S-330] When connected; replaces Engineering's healthReadNow
   ///
   /// In en, this message translates to:
-  /// **'Read from Apple Health'**
-  String get healthReadNow;
+  /// **'Sync now'**
+  String get sourceSyncNow;
 }
 
 class _AppLocalizationsDelegate

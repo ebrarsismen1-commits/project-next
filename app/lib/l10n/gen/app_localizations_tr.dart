@@ -1122,11 +1122,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Üzerinde çalışıyoruz. Girdiğin hiçbir bilgi kaydedilmedi.';
 
   @override
-  String get arenaComingTitle => 'Challenge\'lar çok yakında';
+  String get arenaComingTitle => 'Mücadeleler yakında';
 
   @override
   String get arenaComingBody =>
-      'Crew\'ler ve challenge\'lar bir sonraki güncellemeyle geliyor. Aktivitelerin şimdiden par\'ına sayılıyor.';
+      'Ekipler ve mücadeleler bir sonraki güncellemeyle geliyor. Kaydettiğin aktiviteler şimdiden par hedefini oluşturuyor.';
 
   @override
   String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
@@ -1141,7 +1141,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get regionEurope => 'Avrupa';
 
   @override
-  String get regionAmericas => 'Amerika';
+  String get regionAmericas => 'Amerika kıtası';
 
   @override
   String get regionArab => 'Arap ülkeleri';
@@ -1150,5 +1150,5 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileStatsXp => 'XP';
 
   @override
-  String get healthReadNow => 'Apple Sağlık\'tan oku';
+  String get sourceSyncNow => 'Şimdi eşitle';
 }

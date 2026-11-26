@@ -65,7 +65,10 @@ async def client():
     await dispose_engine()
 
 
-async def sign_in(client, subject="dev-user-1", birth="1995-06", **extra) -> dict:
+ALL_CONSENTS = ("SENSITIVE_DATA_PROCESSING", "HEALTH_STEPS", "HEALTH_WORKOUTS", "HEALTH_DISTANCE")
+
+
+async def sign_in(client, subject="dev-user-1", birth="1995-06", consents=True, **extra) -> dict:
     body = {
         "subject": subject,
         "birth_year_month": birth,
@@ -77,4 +80,8 @@ async def sign_in(client, subject="dev-user-1", birth="1995-06", **extra) -> dic
     r = await client.post("/auth/dev", json=body)
     assert r.status_code in (200, 201), r.text
     tok = r.json()["access_token"]
-    return {"Authorization": f"Bearer {tok}"}
+    h = {"Authorization": f"Bearer {tok}"}
+    if consents:
+        for p in ALL_CONSENTS:
+            await client.post("/me/consents", headers=h, json={"purpose": p, "granted": True, "notice_version": "test"})
+    return h

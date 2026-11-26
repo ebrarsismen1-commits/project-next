@@ -7,6 +7,7 @@ import '../core/api.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'consent_sheets.dart';
 import 'home.dart' show weekSteps;
 
 final trackProvider = FutureProvider.autoDispose<Map<String, dynamic>>((ref) async {
@@ -54,6 +55,11 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
   /// Read-only HealthKit import: steps + workouts for the last 7 days, uploaded idempotently.
   Future<void> _readHealth() async {
     final l = AppLocalizations.of(context);
+    // Brand P0-1/P0-2: consent via the S-331 primer first; the OS prompt only after Continue.
+    if (!await hasConsent(ref, 'HEALTH_STEPS')) {
+      if (!mounted || !await showHealthPrimer(context)) return;
+      await grantConsents(ref, ['HEALTH_STEPS', 'HEALTH_WORKOUTS', 'HEALTH_DISTANCE']);
+    }
     setState(() => syncing = true);
     final health = Health();
     final types = [HealthDataType.STEPS, HealthDataType.WORKOUT];
@@ -151,7 +157,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                       subtitle: healthStatus ?? l.sourceNotConnected),
                   LvButton.tonal(
                       key: const Key('readHealth'),
-                      label: syncing ? l.loading : l.healthReadNow,
+                      label: syncing ? l.loading : (healthStatus == null ? l.sourceConnect : l.sourceSyncNow),
                       onPressed: syncing ? null : _readHealth,
                       disabledReason: l.loading),
                 ]),

@@ -6,6 +6,7 @@ import '../core/api.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'consent_sheets.dart';
 
 final fuelProvider = FutureProvider.autoDispose<Map<String, dynamic>>((ref) async {
   final api = ref.watch(apiProvider);
@@ -78,6 +79,11 @@ class FuelScreen extends ConsumerWidget {
                 title: mealLabel(l, m),
                 actionLabel: l.fuelAdd,
                 onAction: () async {
+                  if (!await hasConsent(ref, 'SENSITIVE_DATA_PROCESSING')) {
+                    if (!context.mounted || !await showFuelConsent(context)) return;
+                    await grantConsents(ref, ['SENSITIVE_DATA_PROCESSING']);
+                  }
+                  if (!context.mounted) return;
                   final added = await showModalBottomSheet<bool>(
                       context: context, isScrollControlled: true, useSafeArea: true, builder: (_) => FoodSearchSheet(meal: m));
                   if (added == true) ref.invalidate(fuelProvider);

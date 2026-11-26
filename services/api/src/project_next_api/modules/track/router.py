@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from project_next_api.core.consent import require_consent
 from project_next_api.core.db import get_session
 from project_next_api.core.errors import ApiError
 from project_next_api.core.security import CurrentUser, current_user
@@ -163,6 +164,10 @@ async def import_device_activities(
     body: dict, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
 ):
     items = [DeviceActivityInput.model_validate(i) for i in body.get("items", [])][:500]
+    if items:
+        await require_consent(s, u.id, "HEALTH_WORKOUTS")
+        if any(i.distance_m is not None for i in items):
+            await require_consent(s, u.id, "HEALTH_DISTANCE")
     res = {"inserted": 0, "updated": 0, "unchanged": 0, "rejected": []}
     if not items:
         return res
@@ -232,6 +237,8 @@ async def import_step_samples(
     body: dict, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
 ):
     items = [StepSampleInput.model_validate(i) for i in body.get("items", [])][:5000]
+    if items:
+        await require_consent(s, u.id, "HEALTH_STEPS")
     res = {"inserted": 0, "updated": 0, "unchanged": 0, "rejected": []}
     touched: dict[tuple[str, str], set[date]] = {}
     tz = ZoneInfo(u.timezone)

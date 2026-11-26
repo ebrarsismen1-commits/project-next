@@ -11,6 +11,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from project_next_api.core.config import get_settings
+from project_next_api.core.consent import require_consent
 from project_next_api.core.db import get_session
 from project_next_api.core.errors import ApiError
 from project_next_api.core.security import CurrentUser, current_user
@@ -90,6 +91,7 @@ def _log_out(r) -> dict:
 async def create_log(
     body: FoodLogInput, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
 ):
+    await require_consent(s, u.id, "SENSITIVE_DATA_PROCESSING")
     food = (await s.execute(text("select * from fuel.foods where id=:f"), {"f": body.food_id})).one_or_none()
     if food is None:
         raise ApiError(404, "food_not_found", "Food not found")

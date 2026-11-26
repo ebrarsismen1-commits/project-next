@@ -1132,11 +1132,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'We\'re working on it. Nothing you entered has been saved.';
 
   @override
-  String get arenaComingTitle => 'Challenges are coming soon';
+  String get arenaComingTitle => 'Challenges are coming';
 
   @override
   String get arenaComingBody =>
-      'Crews and challenges arrive in the next update. Your activity already counts toward your par.';
+      'Crews and challenges arrive in a later update. The activity you log now already builds your par.';
 
   @override
   String get legalTextPending => '[Approved legal text pending]';
@@ -1151,7 +1151,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get regionEurope => 'Europe';
 
   @override
-  String get regionAmericas => 'Americas';
+  String get regionAmericas => 'The Americas';
 
   @override
   String get regionArab => 'Arab countries';
@@ -1160,5 +1160,5 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileStatsXp => 'XP';
 
   @override
-  String get healthReadNow => 'Read from Apple Health';
+  String get sourceSyncNow => 'Sync now';
 }

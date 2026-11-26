@@ -1491,13 +1491,13 @@
   "@regionUnavailableBody": {
     "description": "[S-903]"
   },
-  "arenaComingTitle": "Challenges are coming soon",
+  "arenaComingTitle": "Challenges are coming",
   "@arenaComingTitle": {
-    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+    "description": "[Arena] Phase 3 Arena placeholder; no timing promise"
   },
-  "arenaComingBody": "Crews and challenges arrive in the next update. Your activity already counts toward your par.",
+  "arenaComingBody": "Crews and challenges arrive in a later update. The activity you log now already builds your par.",
   "@arenaComingBody": {
-    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+    "description": "[Arena] DD-036"
   },
   "legalTextPending": "[Approved legal text pending]",
   "@legalTextPending": {
@@ -1509,26 +1509,26 @@
   },
   "regionTurkey": "Türkiye",
   "@regionTurkey": {
-    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+    "description": "[S-010] Region list must match counsel/E per D-025"
   },
   "regionEurope": "Europe",
   "@regionEurope": {
-    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+    "description": "[S-010]"
   },
-  "regionAmericas": "Americas",
+  "regionAmericas": "The Americas",
   "@regionAmericas": {
-    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+    "description": "[S-010]"
   },
   "regionArab": "Arab countries",
   "@regionArab": {
-    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+    "description": "[S-010]"
   },
   "profileStatsXp": "XP",
   "@profileStatsXp": {
-    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+    "description": "[S-500] Activity only (D-040)"
   },
-  "healthReadNow": "Read from Apple Health",
-  "@healthReadNow": {
-    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+  "sourceSyncNow": "Sync now",
+  "@sourceSyncNow": {
+    "description": "[S-330] When connected; replaces Engineering's healthReadNow"
   }
 }

@@ -323,14 +323,14 @@
   "updateRequiredAction": "Güncelle",
   "regionUnavailableTitle": "Bölgende henüz kullanılamıyor",
   "regionUnavailableBody": "Üzerinde çalışıyoruz. Girdiğin hiçbir bilgi kaydedilmedi.",
-  "arenaComingTitle": "Challenge'lar çok yakında",
-  "arenaComingBody": "Crew'ler ve challenge'lar bir sonraki güncellemeyle geliyor. Aktivitelerin şimdiden par'ına sayılıyor.",
+  "arenaComingTitle": "Mücadeleler yakında",
+  "arenaComingBody": "Ekipler ve mücadeleler bir sonraki güncellemeyle geliyor. Kaydettiğin aktiviteler şimdiden par hedefini oluşturuyor.",
   "legalTextPending": "[Onaylı yasal metin bekleniyor]",
   "devSignIn": "DEV girişiyle devam et (yalnızca yerel derleme)",
   "regionTurkey": "Türkiye",
   "regionEurope": "Avrupa",
-  "regionAmericas": "Amerika",
+  "regionAmericas": "Amerika kıtası",
   "regionArab": "Arap ülkeleri",
   "profileStatsXp": "XP",
-  "healthReadNow": "Apple Sağlık'tan oku"
+  "sourceSyncNow": "Şimdi eşitle"
 }
