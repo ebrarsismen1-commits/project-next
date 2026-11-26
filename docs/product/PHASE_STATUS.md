@@ -5,6 +5,28 @@
 
 ## Current phase
 
+**Phase 4 — Challenge Engine and Crews** · Opened 2026-11-26 (D-067) · Gate status: `In progress`
+
+### Objective
+Build Arena: Par Challenge, Consistency Challenge and Crew Goal per CHALLENGE_RULES rules-1.1.0. Also Crews (create, invite, join, leave; no chat), scoring per SCORING_SPEC, trust/anti-cheat per ANTI_CHEAT, and the Arena UI in v1.2 Night track. All of it runs locally on the simulator.
+
+### Deliverables and acceptance criteria
+
+| # | Deliverable | Owner | Acceptance criterion | Status |
+|---|---|---|---|---|
+| 1 | Arena schema migration (DATABASE_SCHEMA §12) + scoring_versions | E + C | C re-checks the migration against DATA_MODEL | Pending |
+| 2 | Challenge engine (C4): state machine, par snapshot, daily credit, caps, completion ≤ 100 %, co-winners | C + E | STATE_MACHINE, SCORING_SPEC tests; XP-12 unskipped | Pending |
+| 3 | Trust layer: overlap precedence, plausibility holds, late-sync marker, appeals | C + E | TEST_MATRIX ADV cases pass | Pending |
+| 4 | Crews: create/invite/join/leave, roles, report/block; no chat | E + C | R-022, AC-002/GP-013, minors rules | Pending |
+| 5 | Arena API per API_CONTRACT / OpenAPI | E | Contract tests; no nutrition field reachable (D-017) | Pending |
+| 6 | Arena app screens (v1.2) | B + E | Brand review with no P0/P1; RTL/AX goldens | Pending |
+| 7 | Phase 4 end report | Governance | D-010; gate needs E1 evidence or waiver (D-056) | Pending |
+
+### Carried Phase 3 items
+See [PHASE_3_END_REPORT.md](PHASE_3_END_REPORT.md) §3. All are waiting on Founder actions.
+
+## Phase 3 record (closed conditionally 2026-11-26, D-067)
+
 **Phase 3 — Core build** · Opened 2026-11-26 (D-056) · Gate status: `In progress`
 
 ### Objective
@@ -26,7 +48,7 @@ Build and test the v1 core that does not depend on challenge validation: account
 | 4 | Fuel: calories/macros, optional adult target | E + B | R-001/002/021; no deficit fields; D-049 split bar | Pending |
 | 5 | Progression: personal XP ledger | E + C | D-040/D-048 | Pending |
 | 6 | Flutter app shell + Home/Track/Fuel/Profile screens | E + B | DESIGN_SYSTEM components; RTL and accessibility goldens | Pending |
-| 7 | Phase 3 end report | Governance | D-010 | Pending |
+| 7 | Phase 3 end report | Governance | D-010 | Done: [PHASE_3_END_REPORT.md](PHASE_3_END_REPORT.md) (D-067) |
 
 ### Founder actions affecting Phase 3
 - Complete the Apple Developer and Google Cloud OAuth setup.
@@ -119,4 +141,5 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 | 0 | 2026-11-24 | 2026-11-24 | Closed — impact report approved (D-029) |
 | 1 | 2026-11-24 | 2026-11-26 | Closed conditionally (D-047); items 5 and 7 carried |
 | 2 | 2026-11-26 | 2026-11-26 | Closed (D-056); E1/E3 condition moved to Phase 4 gate |
-| 3 | 2026-11-26 | — | In progress |
+| 3 | 2026-11-26 | 2026-11-26 | Closed conditionally (D-067); partial items carried |
+| 4 | 2026-11-26 | — | In progress |
