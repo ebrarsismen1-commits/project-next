@@ -245,3 +245,29 @@ Captures in `v1_2/`: `S-300…health_off`, `S-331…primer`, `S-100…health_off
 | R4-3 primer reads | ✅ **Closed.** HealthKit STEPS + WORKOUT (distance from the workout summary) matches the 3 primer lines |
 
 **Remaining (all minor; sent in round 5):** R5-1 (one primary pill on the new-user Home), R5-2 (`homeHeroNotConnectedBody`), the `welcomeParIllustration` TR wording. Sign-off for the Founder demo stands.
+
+---
+
+## Round 7: R5 closure and onboarding S-015 – S-018 (2026-11-26)
+
+| Item | Result |
+|---|---|
+| R5-1 one primary | ✅ "Bağla" is volt; "İlk aktiviteni kaydet" is tonal |
+| R5-2 not-connected body | ✅ "Apple Health'i bağla ya da aktivite kaydet; par hedefin belirlensin." |
+| welcomeParIllustration TR | ✅ |
+| S-015 About you (4/7) | ✅ Label above the field, helper "Ekibin bu adı görür.", unit chips (selected = volt container + check), no body fields; the digit choice shows only in `ar` |
+| S-016 Activities (5/7) | ✅ Sport chips with the correct icons, multi-select with checks, the "kısayollar" explainer |
+| S-017 Health (6/7) | ✅ Primer as an onboarding step; Continue reaches the OS prompt; "Şimdi değil" skips |
+| S-018 How par works (7/7) | ✅ Headline, par illustration (volt fill and glowing amber, par content), 3 numbered steps with volt numerals, "Başla" |
+| `unitMi` | ✅ EN "{value} mi" / TR "{value} mil"; added to the design ARB files |
+| New-user Home | ✅ Greeting with the name ("İyi günler, Ece"), calibrating hero, one volt pill |
+
+**Findings:**
+
+| # | Pri | Finding | Fix |
+|---|---|---|---|
+| R7-1 | P2 | S-015 to S-018 have no back arrow. Only S-014 must block back (the account exists); after it, the user should be able to step back and correct the name, units or activities | Show the back chevron on 5/7–7/7 (back to the previous step). On 4/7 (S-015), back stays blocked like S-014, because the step before it is consent |
+| R7-2 | P2 | S-017 in onboarding has both a close X and "Şimdi değil", two exits that do the same thing | In the onboarding context, hide the X; "Şimdi değil" is the skip. Keep the X on the standalone primer from Track/Home |
+| R7-3 | P2 copy | S-018 step 1 still says "son 4 haftalık aktivitenden", while the Home copy says "recent weeks" because of the longer-history floor | `parHowStep1` updated in the ARB files: "Par hedefini son haftalarındaki aktivitenden hesaplarız. …" / "We work out your par from your recent weeks of activity. …" |
+
+**Status:** nothing at P0 or P1 is open in the slice. The Brand sign-off stands; only the three P2s above remain. The beta prerequisites are unchanged: legal texts, Arabic copy, ADR-0006.

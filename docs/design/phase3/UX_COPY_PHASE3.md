@@ -757,4 +757,11 @@ Spec: [REDESIGN_V1_1.md](REDESIGN_V1_1.md) §7.
 | `welcomeParIllustration` | Par bar example: 70% of your par | Par çubuğu örneği: par hedefinin %70'i | Semantics label for the Welcome par illustration (R3-1). TR follows DD-036 |
 | `homeHeroNotConnectedBody` | Connect Apple Health or log activity, and we'll set your par. | Apple Health'i bağla ya da aktivite kaydet; par hedefin belirlensin. | Hero body when steps_par_week is null AND no step source is connected (replaces the calibrating body) |
 
-**Total:** 367 strings (323 + 8 after review + 28 for v1.1). Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.
+### Round 7 changes (2026-11-26)
+
+| Key | EN | TR | Note |
+|---|---|---|---|
+| `unitMi` | {value} mi | {value} mil | New, from Engineering; approved |
+| `parHowStep1` (changed) | We work out your par from your recent weeks of activity. … | Par hedefini son haftalarındaki aktivitenden hesaplarız. … | "last 4 weeks" → "recent weeks" (floor rule) |
+
+**Total:** 368 strings (323 + 8 after review + 28 for v1.1). Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.
