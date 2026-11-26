@@ -1,7 +1,7 @@
 # Visual System v1.2 "Night track" — delta for all Phase 3 screens
 
 - **Maintainer:** Brand & Product Design workstream
-- **Status:** ✅ Direction approved (**D-064**). This delta is `Proposed` until governance confirms it. Engineering 2 implements it.
+- **Status:** ✅ **Approved**: direction D-064, delta D-065. Engineering 2 implements it.
 - **Date:** 2026-11-26
 - **Tokens:** [../tokens/level.tokens.json](../tokens/level.tokens.json) **v1.2** (`$extensions.level.version = "1.2"`, `defaultMode = "dark"`). The v1.1 values are in git history.
 - **Reference board:** [../system/directions-v1_2.html](../system/directions-v1_2.html), direction A (Home and Fuel).
