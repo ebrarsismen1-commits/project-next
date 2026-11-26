@@ -1522,5 +1522,180 @@
   "profileStatsXp": "XP",
   "@profileStatsXp": {
     "description": "[S-500] Activity only (D-040)"
+  },
+  "greetingMorning": "Good morning, {name}",
+  "@greetingMorning": {
+    "description": "[S-100] v1.1 redesign. 05:00–11:59 local",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "Good afternoon, {name}",
+  "@greetingAfternoon": {
+    "description": "[S-100] v1.1 redesign. 12:00–17:59 local",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Good evening, {name}",
+  "@greetingEvening": {
+    "description": "[S-100] v1.1 redesign. 18:00–04:59 local",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHeroTitle": "Your weekly par",
+  "@homeHeroTitle": {
+    "description": "[S-100] v1.1 redesign. LvParHero"
+  },
+  "homeHeroProgress": "{done} of {par}",
+  "@homeHeroProgress": {
+    "description": "[S-100] v1.1 redesign. Values pre-formatted with unit",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "par": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHeroDaysLeft": "{count, plural, =0{Last day of the week} =1{1 day left} other{{count} days left}}",
+  "@homeHeroDaysLeft": {
+    "description": "[S-100] v1.1 redesign.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeHeroOnPar": "You've reached your par this week.",
+  "@homeHeroOnPar": {
+    "description": "[S-100] v1.1 redesign."
+  },
+  "homeHeroCalibratingTitle": "Your par is on its way",
+  "@homeHeroCalibratingTitle": {
+    "description": "[S-100] v1.1 redesign. No amber line in this state"
+  },
+  "homeHeroCalibratingBody": "{count, plural, =1{Log activity on 1 more day and we'll set it.} other{Log activity on {count} more days and we'll set it.}}",
+  "@homeHeroCalibratingBody": {
+    "description": "[S-100] v1.1 redesign.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekActiveDays": "{count, plural, =0{No active days yet} =1{1 active day} other{{count} active days}}",
+  "@weekActiveDays": {
+    "description": "[S-100] v1.1 redesign.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todaySteps": "Steps today",
+  "@todaySteps": {
+    "description": "[S-100] v1.1 redesign."
+  },
+  "todayActiveMinutes": "Active minutes",
+  "@todayActiveMinutes": {
+    "description": "[S-100] v1.1 redesign."
+  },
+  "todayWorkouts": "Workouts",
+  "@todayWorkouts": {
+    "description": "[S-100] v1.1 redesign."
+  },
+  "homeSectionMonth": "This month",
+  "@homeSectionMonth": {
+    "description": "[S-100] v1.1 redesign."
+  },
+  "xpThisMonth": "+{xp} XP",
+  "@xpThisMonth": {
+    "description": "[S-100] v1.1 redesign. Activity only (D-040)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "activeDaysThisMonth": "{count, plural, =1{1 active day} other{{count} active days}}",
+  "@activeDaysThisMonth": {
+    "description": "[S-100] v1.1 redesign.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chartThisWeek": "This week",
+  "@chartThisWeek": {
+    "description": "[S-300] v1.1 redesign."
+  },
+  "chartToday": "Today",
+  "@chartToday": {
+    "description": "[S-300] v1.1 redesign."
+  },
+  "chartRest": "Rest",
+  "@chartRest": {
+    "description": "[S-300] v1.1 redesign. Past zero day; no judgement"
+  },
+  "chartParPerDay": "Par/day {value}",
+  "@chartParPerDay": {
+    "description": "[S-300] v1.1 redesign. Amber par line (has par)",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "chartAvgPerDay": "4-week avg {value}",
+  "@chartAvgPerDay": {
+    "description": "[S-300] v1.1 redesign. Grey dashed line (no par yet); never amber",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mealEmpty": "Nothing here yet",
+  "@mealEmpty": {
+    "description": "[S-400] v1.1 redesign."
+  },
+  "profileMemberSince": "Member since {date}",
+  "@profileMemberSince": {
+    "description": "[S-500] v1.1 redesign.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileEdit": "Edit profile",
+  "@profileEdit": {
+    "description": "[S-500] v1.1 redesign."
+  },
+  "badgesEmpty": "Badges you earn will show up here.",
+  "@badgesEmpty": {
+    "description": "[S-500] v1.1 redesign."
+  },
+  "badgesSeeAll": "See all",
+  "@badgesSeeAll": {
+    "description": "[S-500] v1.1 redesign."
+  },
+  "settingsSectionAccount": "Account & privacy",
+  "@settingsSectionAccount": {
+    "description": "[S-500] v1.1 redesign."
+  },
+  "settingsSectionHelp": "Help",
+  "@settingsSectionHelp": {
+    "description": "[S-500] v1.1 redesign."
   }
 }

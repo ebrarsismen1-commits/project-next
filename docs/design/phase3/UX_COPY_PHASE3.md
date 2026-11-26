@@ -699,4 +699,39 @@
 
 Not adopted: `healthReadNow` (use `sourceConnect` / `sourceSyncNow`). `devSignIn` and `legalTextPending` stay app-only, behind the DEV flag and the legal loader.
 
-**Total:** 331 strings (323 + 8 added after review). Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.
+### Added for redesign v1.1 (2026-11-26)
+
+Spec: [REDESIGN_V1_1.md](REDESIGN_V1_1.md) §7.
+
+| Key | EN | TR | Note |
+|---|---|---|---|
+| `greetingMorning` | Good morning, {name} | Günaydın, {name} | 05:00–11:59 local |
+| `greetingAfternoon` | Good afternoon, {name} | İyi günler, {name} | 12:00–17:59 local |
+| `greetingEvening` | Good evening, {name} | İyi akşamlar, {name} | 18:00–04:59 local |
+| `homeHeroTitle` | Your weekly par | Haftalık par hedefin | LvParHero |
+| `homeHeroProgress` | {done} of {par} | {done} / {par} | Values pre-formatted with unit |
+| `homeHeroDaysLeft` | {count, plural, =0{Last day of the week} =1{1 day left} other{{count} days left}} | {count, plural, =0{Haftanın son günü} other{{count} gün kaldı}} |  |
+| `homeHeroOnPar` | You've reached your par this week. | Bu hafta par hedefine ulaştın. |  |
+| `homeHeroCalibratingTitle` | Your par is on its way | Par hedefin hazırlanıyor | No amber line in this state |
+| `homeHeroCalibratingBody` | {count, plural, =1{Log activity on 1 more day and we'll set it.} other{Log activity on {count} more days and we'll set it.}} | {count, plural, other{{count} gün daha aktivite kaydet, hedefini birlikte belirleyelim.}} |  |
+| `weekActiveDays` | {count, plural, =0{No active days yet} =1{1 active day} other{{count} active days}} | {count, plural, =0{Henüz aktif gün yok} other{{count} aktif gün}} |  |
+| `todaySteps` | Steps today | Bugünkü adım |  |
+| `todayActiveMinutes` | Active minutes | Aktif dakika |  |
+| `todayWorkouts` | Workouts | Antrenman |  |
+| `homeSectionMonth` | This month | Bu ay |  |
+| `xpThisMonth` | +{xp} XP | +{xp} XP | Activity only (D-040) |
+| `activeDaysThisMonth` | {count, plural, =1{1 active day} other{{count} active days}} | {count, plural, other{{count} aktif gün}} |  |
+| `chartThisWeek` | This week | Bu hafta |  |
+| `chartToday` | Today | Bugün |  |
+| `chartRest` | Rest | Dinlenme | Past zero day; no judgement |
+| `chartParPerDay` | Par/day {value} | Günlük par {value} | Amber par line (has par) |
+| `chartAvgPerDay` | 4-week avg {value} | 4 haftalık ort. {value} | Grey dashed line (no par yet); never amber |
+| `mealEmpty` | Nothing here yet | Henüz bir şey yok |  |
+| `profileMemberSince` | Member since {date} | Üyelik: {date} |  |
+| `profileEdit` | Edit profile | Profili düzenle |  |
+| `badgesEmpty` | Badges you earn will show up here. | Kazandığın rozetler burada görünecek. |  |
+| `badgesSeeAll` | See all | Tümü |  |
+| `settingsSectionAccount` | Account & privacy | Hesap ve gizlilik |  |
+| `settingsSectionHelp` | Help | Yardım |  |
+
+**Total:** 359 strings (323 + 8 after review + 28 for v1.1). Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.
