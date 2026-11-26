@@ -1,5 +1,5 @@
 {
-  "$description": "LEVEL design tokens (D-036). Status: Proposed. DTCG format. Name-independent; no brand marks.",
+  "$description": "LEVEL design tokens v1.2 (D-064: 'Night track'). Dark is the default mode; light is derived (mono structure, volt-on-ink). Volt never appears in Fuel; amber is par-only. Previous v1.1 values are in git history.",
   "primitive": {
     "green": {
       "900": {
@@ -250,304 +250,314 @@
         "$type": "color",
         "$value": "#C9A3EA"
       }
+    },
+    "volt": {
+      "500": {
+        "$type": "color",
+        "$value": "#C6F432"
+      },
+      "container": {
+        "$type": "color",
+        "$value": "#26300F"
+      },
+      "onContainer": {
+        "$type": "color",
+        "$value": "#D9F77A"
+      }
+    },
+    "night": {
+      "950": {
+        "$type": "color",
+        "$value": "#0B0D0C"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#121513"
+      },
+      "850": {
+        "$type": "color",
+        "$value": "#151917"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#1A1E1C"
+      },
+      "750": {
+        "$type": "color",
+        "$value": "#1F2421"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#232825"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#5B625D"
+      },
+      "450": {
+        "$type": "color",
+        "$value": "#666D68"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#8A918C"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#A3A9A4"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#F4F5F2"
+      }
+    },
+    "mono": {
+      "ink": {
+        "$type": "color",
+        "$value": "#0A0A0A"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2A2A2A"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#5C5F66"
+      },
+      "550": {
+        "$type": "color",
+        "$value": "#686C73"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#80868D"
+      },
+      "450": {
+        "$type": "color",
+        "$value": "#8A9097"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#B9BBC0"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#E4E5E8"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#F2F3F4"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#F8F9FA"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
     }
   },
   "color": {
-    "light": {
+    "dark": {
       "bg": {
         "$type": "color",
-        "$value": "{primitive.neutral.bone}"
+        "$value": "#0B0D0C"
       },
       "surface": {
         "$type": "color",
-        "$value": "{primitive.neutral.white}"
+        "$value": "#121513"
       },
       "surfaceRaised": {
         "$type": "color",
-        "$value": "{primitive.neutral.white}"
+        "$value": "#1A1E1C"
       },
       "surfaceSunken": {
         "$type": "color",
-        "$value": "{primitive.neutral.sunken}"
+        "$value": "#151917"
       },
       "ink": {
         "primary": {
           "$type": "color",
-          "$value": "{primitive.neutral.ink}"
+          "$value": "#F4F5F2"
         },
         "secondary": {
           "$type": "color",
-          "$value": "{primitive.neutral.ink2}"
+          "$value": "#A3A9A4"
         },
         "tertiary": {
           "$type": "color",
-          "$value": "{primitive.neutral.ink3}"
+          "$value": "#8A918C"
         }
       },
       "line": {
         "default": {
           "$type": "color",
-          "$value": "{primitive.neutral.line}"
+          "$value": "#232825"
         },
         "strong": {
           "$type": "color",
-          "$value": "{primitive.neutral.lineStrong}"
+          "$value": "#666D68"
         }
       },
       "brand": {
         "primary": {
           "$type": "color",
-          "$value": "{primitive.green.500}"
+          "$value": "#C6F432",
+          "$description": "Volt. Never in Fuel; never as data colour."
         },
         "onPrimary": {
           "$type": "color",
-          "$value": "{primitive.neutral.white}"
+          "$value": "#0B0D0C"
         },
         "primaryContainer": {
           "$type": "color",
-          "$value": "{primitive.green.50}"
+          "$value": "#26300F"
         },
         "onPrimaryContainer": {
           "$type": "color",
-          "$value": "{primitive.green.550}"
+          "$value": "#D9F77A"
+        }
+      },
+      "action": {
+        "neutral": {
+          "$type": "color",
+          "$value": "#F4F5F2",
+          "$description": "Primary action colour inside Fuel (replaces brand.primary there)."
+        },
+        "onNeutral": {
+          "$type": "color",
+          "$value": "#0B0D0C"
+        },
+        "tonal": {
+          "$type": "color",
+          "$value": "#1F2421"
+        },
+        "onTonal": {
+          "$type": "color",
+          "$value": "#F4F5F2"
         }
       },
       "accent": {
         "par": {
           "$type": "color",
-          "$value": "{primitive.amber.600}"
+          "$value": "#FFC233",
+          "$description": "Par-only signature (D-036)."
         },
         "parContainer": {
           "$type": "color",
-          "$value": "{primitive.amber.50}"
+          "$value": "#2E2610"
         },
         "onParContainer": {
           "$type": "color",
-          "$value": "{primitive.amber.700}"
+          "$value": "#FFD66B"
+        }
+      },
+      "hero": {
+        "surface": {
+          "$type": "color",
+          "$value": "#0B0D0C"
+        },
+        "ink": {
+          "$type": "color",
+          "$value": "#F4F5F2"
+        },
+        "inkMuted": {
+          "$type": "color",
+          "$value": "#A3A9A4"
+        },
+        "track": {
+          "$type": "color",
+          "$value": "#232825"
+        },
+        "fill": {
+          "$type": "color",
+          "$value": "#C6F432"
+        },
+        "par": {
+          "$type": "color",
+          "$value": "#FFC233"
+        }
+      },
+      "chart": {
+        "bar": {
+          "$type": "color",
+          "$value": "#5B625D"
+        },
+        "barToday": {
+          "$type": "color",
+          "$value": "#C6F432"
+        },
+        "barEmpty": {
+          "$type": "color",
+          "$value": "#232825"
         }
       },
       "state": {
-        "onPar": {
-          "$type": "color",
-          "$value": "{primitive.green.500}"
-        },
-        "behind": {
-          "$type": "color",
-          "$value": "{primitive.neutral.ink2}"
-        },
-        "hold": {
-          "$type": "color",
-          "$value": "{primitive.neutral.ink2}"
-        },
-        "holdContainer": {
-          "$type": "color",
-          "$value": "{primitive.neutral.sunken}"
-        },
         "error": {
           "$type": "color",
-          "$value": "{primitive.red.600}"
+          "$value": "#FF8A80"
         },
         "onError": {
           "$type": "color",
-          "$value": "{primitive.neutral.white}"
+          "$value": "#3B0906"
         },
         "errorContainer": {
           "$type": "color",
-          "$value": "{primitive.red.50}"
+          "$value": "#3A1310"
         },
         "onErrorContainer": {
           "$type": "color",
-          "$value": "{primitive.red.800}"
+          "$value": "#FFDAD5"
         }
       },
       "focus": {
         "$type": "color",
-        "$value": "{primitive.blue.focus}"
+        "$value": "#8AB4FF"
+      },
+      "tab": {
+        "selected": {
+          "$type": "color",
+          "$value": "#F4F5F2"
+        },
+        "selectedPill": {
+          "$type": "color",
+          "$value": "#1F2421"
+        },
+        "unselected": {
+          "$type": "color",
+          "$value": "#8A918C"
+        }
       },
       "macro": {
         "protein": {
           "$type": "color",
-          "$value": "{primitive.macro.proteinLight}"
+          "$value": "#7FB2E8"
         },
         "carbs": {
           "$type": "color",
-          "$value": "{primitive.macro.carbsLight}"
+          "$value": "#5CC9CF"
         },
         "fat": {
           "$type": "color",
-          "$value": "{primitive.macro.fatLight}"
-        }
-      },
-      "crew": {
-        "violet": {
-          "$type": "color",
-          "$value": "{primitive.crew.light.violet}"
-        },
-        "teal": {
-          "$type": "color",
-          "$value": "{primitive.crew.light.teal}"
-        },
-        "rose": {
-          "$type": "color",
-          "$value": "{primitive.crew.light.rose}"
-        },
-        "sky": {
-          "$type": "color",
-          "$value": "{primitive.crew.light.sky}"
-        },
-        "clay": {
-          "$type": "color",
-          "$value": "{primitive.crew.light.clay}"
-        },
-        "graphite": {
-          "$type": "color",
-          "$value": "{primitive.crew.light.graphite}"
+          "$value": "#C9A3EA"
         }
       },
       "onCrew": {
         "$type": "color",
-        "$value": "{primitive.neutral.white}"
+        "$value": "#0B0D0C"
       },
       "scrim": {
         "$type": "color",
-        "$value": "#0F1A1666",
-        "$description": "Behind sheets and dialogs (#0F1A16 at 40 %) (DESIGN_SYSTEM §1.1)"
+        "$value": "#000000B3"
       },
       "skeleton": {
         "$type": "color",
-        "$value": "{primitive.neutral.sunken}",
-        "$description": "Loading placeholders (DESIGN_SYSTEM §1.1)"
+        "$value": "#1A1E1C"
       },
       "skeletonHighlight": {
         "$type": "color",
-        "$value": "#F6F5F0",
-        "$description": "Shimmer peak; off under Reduce Motion (DESIGN_SYSTEM §1.1)"
-      }
-    },
-    "dark": {
-      "bg": {
-        "$type": "color",
-        "$value": "{primitive.green.900}"
-      },
-      "surface": {
-        "$type": "color",
-        "$value": "{primitive.green.800}"
-      },
-      "surfaceRaised": {
-        "$type": "color",
-        "$value": "{primitive.green.750}"
-      },
-      "surfaceSunken": {
-        "$type": "color",
-        "$value": "{primitive.green.850}"
-      },
-      "ink": {
-        "primary": {
-          "$type": "color",
-          "$value": "{primitive.neutral.inkDark}"
-        },
-        "secondary": {
-          "$type": "color",
-          "$value": "{primitive.neutral.ink2Dark}"
-        },
-        "tertiary": {
-          "$type": "color",
-          "$value": "{primitive.neutral.ink3Dark}"
-        }
-      },
-      "line": {
-        "default": {
-          "$type": "color",
-          "$value": "{primitive.green.700}"
-        },
-        "strong": {
-          "$type": "color",
-          "$value": "{primitive.neutral.lineStrongDark}"
-        }
-      },
-      "brand": {
-        "primary": {
-          "$type": "color",
-          "$value": "{primitive.green.300}"
-        },
-        "onPrimary": {
-          "$type": "color",
-          "$value": "{primitive.green.900}"
-        },
-        "primaryContainer": {
-          "$type": "color",
-          "$value": "{primitive.green.600}"
-        },
-        "onPrimaryContainer": {
-          "$type": "color",
-          "$value": "{primitive.green.100}"
-        }
-      },
-      "accent": {
-        "par": {
-          "$type": "color",
-          "$value": "{primitive.amber.300}"
-        },
-        "parContainer": {
-          "$type": "color",
-          "$value": "{primitive.amber.900}"
-        },
-        "onParContainer": {
-          "$type": "color",
-          "$value": "{primitive.amber.100}"
-        }
-      },
-      "state": {
-        "onPar": {
-          "$type": "color",
-          "$value": "{primitive.green.300}"
-        },
-        "behind": {
-          "$type": "color",
-          "$value": "{primitive.neutral.ink2Dark}"
-        },
-        "hold": {
-          "$type": "color",
-          "$value": "{primitive.neutral.ink2Dark}"
-        },
-        "holdContainer": {
-          "$type": "color",
-          "$value": "{primitive.green.850}"
-        },
-        "error": {
-          "$type": "color",
-          "$value": "{primitive.red.300}"
-        },
-        "onError": {
-          "$type": "color",
-          "$value": "{primitive.red.950}"
-        },
-        "errorContainer": {
-          "$type": "color",
-          "$value": "{primitive.red.900}"
-        },
-        "onErrorContainer": {
-          "$type": "color",
-          "$value": "{primitive.red.100}"
-        }
-      },
-      "focus": {
-        "$type": "color",
-        "$value": "{primitive.blue.focusDark}"
-      },
-      "macro": {
-        "protein": {
-          "$type": "color",
-          "$value": "{primitive.macro.proteinDark}"
-        },
-        "carbs": {
-          "$type": "color",
-          "$value": "{primitive.macro.carbsDark}"
-        },
-        "fat": {
-          "$type": "color",
-          "$value": "{primitive.macro.fatDark}"
-        }
+        "$value": "#232825"
       },
       "crew": {
         "violet": {
@@ -574,28 +584,235 @@
           "$type": "color",
           "$value": "{primitive.crew.dark.graphite}"
         }
+      }
+    },
+    "light": {
+      "bg": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "surfaceRaised": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "surfaceSunken": {
+        "$type": "color",
+        "$value": "#F2F3F4"
+      },
+      "ink": {
+        "primary": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": "#5C5F66"
+        },
+        "tertiary": {
+          "$type": "color",
+          "$value": "#686C73"
+        }
+      },
+      "line": {
+        "default": {
+          "$type": "color",
+          "$value": "#E4E5E8"
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "#80868D"
+        }
+      },
+      "brand": {
+        "primary": {
+          "$type": "color",
+          "$value": "#0A0A0A",
+          "$description": "Ink. Volt appears in light only on ink surfaces (onPrimary, hero.fill)."
+        },
+        "onPrimary": {
+          "$type": "color",
+          "$value": "#C6F432"
+        },
+        "primaryContainer": {
+          "$type": "color",
+          "$value": "#F2F3F4"
+        },
+        "onPrimaryContainer": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        }
+      },
+      "action": {
+        "neutral": {
+          "$type": "color",
+          "$value": "#0A0A0A",
+          "$description": "Primary action colour inside Fuel (replaces brand.primary there)."
+        },
+        "onNeutral": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "tonal": {
+          "$type": "color",
+          "$value": "#F2F3F4"
+        },
+        "onTonal": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        }
+      },
+      "accent": {
+        "par": {
+          "$type": "color",
+          "$value": "#A87400",
+          "$description": "Par-only signature (D-036)."
+        },
+        "parContainer": {
+          "$type": "color",
+          "$value": "#FFF1CC"
+        },
+        "onParContainer": {
+          "$type": "color",
+          "$value": "#5C4000"
+        }
+      },
+      "hero": {
+        "surface": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "ink": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "inkMuted": {
+          "$type": "color",
+          "$value": "#B9BBC0"
+        },
+        "track": {
+          "$type": "color",
+          "$value": "#2A2A2A"
+        },
+        "fill": {
+          "$type": "color",
+          "$value": "#C6F432"
+        },
+        "par": {
+          "$type": "color",
+          "$value": "#FFC233"
+        }
+      },
+      "chart": {
+        "bar": {
+          "$type": "color",
+          "$value": "#8A9097"
+        },
+        "barToday": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "barEmpty": {
+          "$type": "color",
+          "$value": "#E4E5E8"
+        }
+      },
+      "state": {
+        "error": {
+          "$type": "color",
+          "$value": "#B3261E"
+        },
+        "onError": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "errorContainer": {
+          "$type": "color",
+          "$value": "#FBE3E1"
+        },
+        "onErrorContainer": {
+          "$type": "color",
+          "$value": "#7A1A14"
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "#2B5FD9"
+      },
+      "tab": {
+        "selected": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "selectedPill": {
+          "$type": "color",
+          "$value": "#F2F3F4"
+        },
+        "unselected": {
+          "$type": "color",
+          "$value": "#5C5F66"
+        }
+      },
+      "macro": {
+        "protein": {
+          "$type": "color",
+          "$value": "#3A6EA5"
+        },
+        "carbs": {
+          "$type": "color",
+          "$value": "#1F7F86"
+        },
+        "fat": {
+          "$type": "color",
+          "$value": "#7A4E9E"
+        }
       },
       "onCrew": {
         "$type": "color",
-        "$value": "{primitive.green.900}"
+        "$value": "#FFFFFF"
       },
       "scrim": {
         "$type": "color",
-        "$value": "#00000099",
-        "$description": "Behind sheets and dialogs (#000000 at 60 %) (DESIGN_SYSTEM §1.1)"
+        "$value": "#0A0A0A66"
       },
       "skeleton": {
         "$type": "color",
-        "$value": "{primitive.green.750}",
-        "$description": "Loading placeholders (DESIGN_SYSTEM §1.1)"
+        "$value": "#F2F3F4"
       },
       "skeletonHighlight": {
         "$type": "color",
-        "$value": "#1F342C",
-        "$description": "Shimmer peak; off under Reduce Motion (DESIGN_SYSTEM §1.1)"
+        "$value": "#F8F9FA"
+      },
+      "crew": {
+        "violet": {
+          "$type": "color",
+          "$value": "{primitive.crew.light.violet}"
+        },
+        "teal": {
+          "$type": "color",
+          "$value": "{primitive.crew.light.teal}"
+        },
+        "rose": {
+          "$type": "color",
+          "$value": "{primitive.crew.light.rose}"
+        },
+        "sky": {
+          "$type": "color",
+          "$value": "{primitive.crew.light.sky}"
+        },
+        "clay": {
+          "$type": "color",
+          "$value": "{primitive.crew.light.clay}"
+        },
+        "graphite": {
+          "$type": "color",
+          "$value": "{primitive.crew.light.graphite}"
+        }
       }
-    },
-    "$description": "Macro colours are deliberately independent of brand green and par amber (D-017; governance rejected DD-023)."
+    }
   },
   "typography": {
     "latin": {
@@ -687,6 +904,36 @@
           "fontSize": "12px",
           "lineHeight": 1.33,
           "letterSpacing": "0.01em"
+        }
+      },
+      "label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "IBM Plex Sans",
+          "fontWeight": 700,
+          "fontSize": "13px",
+          "lineHeight": 1.23,
+          "letterSpacing": "0.02em"
+        }
+      },
+      "screenTitle": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "IBM Plex Sans",
+          "fontWeight": 700,
+          "fontSize": "30px",
+          "lineHeight": 1.13,
+          "letterSpacing": "-0.015em"
+        }
+      },
+      "onboardingTitle": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "IBM Plex Sans",
+          "fontWeight": 700,
+          "fontSize": "36px",
+          "lineHeight": 1.1,
+          "letterSpacing": "-0.02em"
         }
       }
     },
@@ -783,33 +1030,90 @@
       }
     },
     "numeric": {
+      "mega": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "IBM Plex Sans",
+          "fontWeight": 700,
+          "fontSize": "88px",
+          "lineHeight": 0.95,
+          "letterSpacing": "-0.04em",
+          "fontFeatureSettings": "'tnum' 1"
+        }
+      },
+      "hero": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "IBM Plex Sans",
+          "fontWeight": 700,
+          "fontSize": "72px",
+          "lineHeight": 1.0,
+          "letterSpacing": "-0.035em",
+          "fontFeatureSettings": "'tnum' 1"
+        }
+      },
+      "display": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "IBM Plex Sans",
+          "fontWeight": 700,
+          "fontSize": "48px",
+          "lineHeight": 1.05,
+          "letterSpacing": "-0.02em",
+          "fontFeatureSettings": "'tnum' 1"
+        }
+      },
       "score": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "IBM Plex Mono",
-          "fontWeight": 600,
+          "fontFamily": "IBM Plex Sans",
+          "fontWeight": 700,
           "fontSize": "28px",
-          "lineHeight": 1.0,
-          "letterSpacing": "-0.02em"
+          "lineHeight": 1.1,
+          "letterSpacing": "-0.01em",
+          "fontFeatureSettings": "'tnum' 1"
         }
       },
       "row": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "IBM Plex Mono",
+          "fontFamily": "IBM Plex Sans",
           "fontWeight": 600,
-          "fontSize": "18px",
-          "lineHeight": 1.1,
-          "letterSpacing": "0em"
+          "fontSize": "17px",
+          "lineHeight": 1.3,
+          "letterSpacing": "0em",
+          "fontFeatureSettings": "'tnum' 1"
         }
       },
       "inline": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "IBM Plex Mono",
+          "fontFamily": "IBM Plex Sans",
           "fontWeight": 500,
           "fontSize": "15px",
-          "lineHeight": 1.3,
+          "lineHeight": 1.33,
+          "letterSpacing": "0em",
+          "fontFeatureSettings": "'tnum' 1"
+        }
+      },
+      "unit": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "IBM Plex Sans",
+          "fontWeight": 500,
+          "fontSize": "13px",
+          "lineHeight": 1.23,
+          "letterSpacing": "0em",
+          "fontFeatureSettings": "'tnum' 1"
+        }
+      },
+      "meta": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "IBM Plex Mono",
+          "fontWeight": 500,
+          "fontSize": "12px",
+          "lineHeight": 1.33,
           "letterSpacing": "0em"
         }
       }
@@ -878,13 +1182,17 @@
       "$type": "dimension",
       "$value": "4px"
     },
-    "md": {
+    "bar": {
       "$type": "dimension",
       "$value": "6px"
     },
-    "lg": {
+    "md": {
       "$type": "dimension",
       "$value": "10px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "20px"
     },
     "pill": {
       "$type": "dimension",
@@ -914,25 +1222,9 @@
       "$type": "shadow",
       "$value": "none"
     },
-    "1": {
-      "$type": "shadow",
-      "$value": {
-        "color": "#0F1A1614",
-        "offsetX": "0px",
-        "offsetY": "1px",
-        "blur": "2px",
-        "spread": "0px"
-      }
-    },
-    "2": {
-      "$type": "shadow",
-      "$value": {
-        "color": "#0F1A161F",
-        "offsetX": "0px",
-        "offsetY": "4px",
-        "blur": "12px",
-        "spread": "0px"
-      }
+    "note": {
+      "$type": "other",
+      "$value": "v1.2 uses no shadows. Depth comes from surface steps (bg → surfaceRaised) and the scrim."
     }
   },
   "motion": {
@@ -1018,6 +1310,22 @@
     "parBarLarge": {
       "$type": "dimension",
       "$value": "12px"
+    },
+    "buttonHeight": {
+      "$type": "dimension",
+      "$value": "52px"
+    },
+    "iconTile": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "avatarProfile": {
+      "$type": "dimension",
+      "$value": "72px"
+    },
+    "tabPill": {
+      "$type": "dimension",
+      "$value": "56x32px"
     }
   },
   "layout": {
@@ -1042,6 +1350,19 @@
         "$type": "dimension",
         "$value": "840px"
       }
+    }
+  },
+  "$extensions": {
+    "level": {
+      "version": "1.2",
+      "defaultMode": "dark",
+      "decisions": [
+        "D-036",
+        "D-063",
+        "D-064",
+        "D-017",
+        "D-049"
+      ]
     }
   }
 }

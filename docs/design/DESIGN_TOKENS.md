@@ -4,6 +4,7 @@
 - **Status:** `Proposed` · input for B4 (Flutter design system) and Engineering
 - **Date:** 2026-11-25
 - **Decisions:** D-036 (LEVEL; KIT colours only for Crews), D-037 (mode names), D-017, D-025, D-027, D-034, DD-014 (RTL), DD-020 (Fuel colour rule)
+- **⚠ Superseded for colour, surfaces and numerals by v1.2 "Night track" (D-064):** see [phase3/REDESIGN_V1_2.md](phase3/REDESIGN_V1_2.md). The tables below describe v1.0 and are kept as history; `level.tokens.json` now holds v1.2.
 - **Source of truth:** [tokens/level.tokens.json](tokens/level.tokens.json) (W3C Design Tokens / DTCG format). This document explains it.
 - **Component sketches:** [b2/components.html](b2/components.html) · **Design system (Phase 2):** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md); `scrim` and `skeleton` tokens added there (§1.1)
 - **Name-independent:** no logo, wordmark or brand-name token (D-032).
