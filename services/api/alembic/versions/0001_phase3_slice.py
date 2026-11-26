@@ -235,8 +235,8 @@ SCORING_V1 = {
     "challenge_xp_cap": 60,
     "active_day_min_minutes": 10,  # confirmed by C (RV-1)
     "active_day_min_steps": 2000,  # SCORING_SPEC §10.1 (RV-1)
-    "fuel_target_kcal_min": 1500,
-    "fuel_target_kcal_min_status": "UNSOURCED PLACEHOLDER (CD-041); feature flag off until RK-026 review",
+    "backdate_hours": 48,  # D-059, rolling from entry time
+    "fuel_target_kcal_min": None,  # D-059/D-060: no uncited value; refused while NULL
 }
 
 

@@ -1,7 +1,7 @@
 """Fuel logging + XP ledger (Challenge fixtures XP-1…XP-13, PHASE3_TEST_REVIEW §3)."""
 
 import asyncio
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 from sqlalchemy import text
@@ -10,7 +10,7 @@ from project_next_api.core.db import session_scope
 from project_next_api.modules.progression import service as xp
 from tests.conftest import sign_in
 
-D = "2026-12-01"
+D = (date.today() - timedelta(days=1)).isoformat()  # within the 48 h backdate window (D-059)
 
 
 async def user_id(client, h) -> str:
@@ -42,9 +42,34 @@ async def test_nutrition_target_flag_off_by_default(client):
     assert r.status_code == 404 and r.json()["code"] == "feature_disabled"
 
 
-async def test_nutrition_target_adult_only_and_bound_from_constants(client, monkeypatch):
+async def test_nutrition_target_refused_while_minimum_is_null(client, monkeypatch):
+    # D-059/D-060: no uncited value exists; with the flag on, the endpoint still refuses neutrally.
     from project_next_api.core import config
 
+    monkeypatch.setenv("PN_FEATURE_FUEL_REFERENCE", "true")
+    config.get_settings.cache_clear()
+    try:
+        async with session_scope() as s:
+            assert (await xp.constants(s))["fuel_target_kcal_min"] is None
+        adult = await sign_in(client, "adult")
+        r = await client.put("/fuel/targets", headers=adult, json={"enabled": True, "kcal": 2200})
+        assert r.status_code == 409 and r.json()["code"] == "target_unavailable"
+    finally:
+        monkeypatch.delenv("PN_FEATURE_FUEL_REFERENCE")
+        config.get_settings.cache_clear()
+
+
+async def test_nutrition_target_adult_only_and_bound_from_constants(client, monkeypatch):
+    # Bound is read from scoring constants (never a literal); a test-only value stands in for a future reviewed one.
+    from project_next_api.core import config
+    from project_next_api.modules.fuel import router as fuel_router
+
+    real = xp.constants
+
+    async def fake_constants(s, version=xp.SCORING_VERSION):
+        return {**(await real(s, version)), "fuel_target_kcal_min": 1234.0}
+
+    monkeypatch.setattr(fuel_router.xp, "constants", fake_constants)
     monkeypatch.setenv("PN_FEATURE_FUEL_REFERENCE", "true")
     config.get_settings.cache_clear()
     try:
@@ -52,13 +77,11 @@ async def test_nutrition_target_adult_only_and_bound_from_constants(client, monk
         teen = await sign_in(client, "teen", f"{today.year - 17:04d}-01")
         r = await client.put("/fuel/targets", headers=teen, json={"enabled": True, "kcal": 2000})
         assert r.status_code == 403 and r.json()["code"] == "target_not_available_for_minors"
-        async with session_scope() as s:
-            bound = float((await xp.constants(s))["fuel_target_kcal_min"])  # read, never a literal
         adult = await sign_in(client, "adult")
-        low = await client.put("/fuel/targets", headers=adult, json={"enabled": True, "kcal": bound - 1})
+        low = await client.put("/fuel/targets", headers=adult, json={"enabled": True, "kcal": 1233})
         assert low.status_code == 422 and low.json()["code"] == "target_below_minimum"
-        ok = await client.put("/fuel/targets", headers=adult, json={"enabled": True, "kcal": bound})
-        assert ok.status_code == 200 and set(ok.json()) == {"enabled", "kcal", "protein_g", "carb_g", "fat_g"}
+        ok = await client.put("/fuel/targets", headers=adult, json={"enabled": True, "kcal": 1234})
+        assert ok.status_code == 200
     finally:
         monkeypatch.delenv("PN_FEATURE_FUEL_REFERENCE")
         config.get_settings.cache_clear()

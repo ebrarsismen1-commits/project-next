@@ -1,10 +1,15 @@
 """Health, errors, dev-auth guard, age gate, /me, consents, deletion, export."""
 
 from datetime import UTC, date
+from datetime import UTC as _UTC
+from datetime import datetime as _dt
+from datetime import timedelta as _td
 
 import pytest
 
 from tests.conftest import sign_in
+
+Y = (_dt.now(_UTC) - _td(days=1)).date().isoformat()  # manual entries must be within 48 h (D-059)
 
 
 async def test_health_and_ready(client):
@@ -99,8 +104,8 @@ async def test_deletion_window_cancel_and_purge(client):
         headers=h,
         json={
             "activity_type": "running",
-            "started_at": "2026-12-01T07:00:00Z",
-            "ended_at": "2026-12-01T07:30:00Z",
+            "started_at": f"{Y}T07:00:00Z",
+            "ended_at": f"{Y}T07:30:00Z",
             "timezone": "Europe/Istanbul",
         },
     )
@@ -130,7 +135,7 @@ async def test_export_contains_own_data_only(client):
     await client.post(
         "/fuel/logs",
         headers=b,
-        json={"local_date": "2026-12-01", "meal": "LUNCH", "food_id": "lentil-soup", "quantity": 1},
+        json={"local_date": f"{Y}", "meal": "LUNCH", "food_id": "lentil-soup", "quantity": 1},
     )
     exp = (await client.post("/me/exports", headers=a)).json()
     assert exp["food_logs"] == [] and exp["profile"]["identities"] == ["DEV"]

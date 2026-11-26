@@ -243,7 +243,10 @@ async def set_target(body: TargetIn, u: CurrentUser = Depends(current_user), s: 
     if u.is_minor:
         raise ApiError(403, "target_not_available_for_minors", "Targets are not available for this account")
     c = await xp.constants(s)
-    if body.enabled and body.kcal is not None and body.kcal < float(c["fuel_target_kcal_min"]):
+    minimum = c.get("fuel_target_kcal_min")
+    if minimum is None:  # D-059/D-060: no reviewed value exists yet → refuse neutrally
+        raise ApiError(409, "target_unavailable", "Not available yet")
+    if body.enabled and body.kcal is not None and body.kcal < float(minimum):
         raise ApiError(422, "target_below_minimum", "This target is below the supported range")
     await s.execute(
         text(

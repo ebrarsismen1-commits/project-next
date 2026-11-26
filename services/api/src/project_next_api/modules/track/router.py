@@ -1,6 +1,6 @@
 """Track API (openapi-v1.draft.yaml §Track)."""
 
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Literal
 from zoneinfo import ZoneInfo
 
@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from project_next_api.core.db import get_session
 from project_next_api.core.errors import ApiError
 from project_next_api.core.security import CurrentUser, current_user
+from project_next_api.modules.progression.service import constants as xp_constants
 from project_next_api.modules.track import overlap
 from project_next_api.modules.track import service as svc
 
@@ -103,6 +104,12 @@ async def list_activities(
 async def create_manual(
     body: ActivityInput, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
 ):
+    now = datetime.now(UTC)
+    c = await xp_constants(s)
+    if body.started_at < now - timedelta(hours=int(c["backdate_hours"])):  # D-059: rolling 48 h
+        raise ApiError(422, "backdate_limit_exceeded", "This is too far in the past to add")
+    if body.started_at > now + timedelta(minutes=5):
+        raise ApiError(422, "activity_in_future", "This starts in the future")
     aid = svc.new_id()
     await s.execute(
         text(
