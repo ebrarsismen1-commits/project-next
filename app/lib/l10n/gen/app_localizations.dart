@@ -622,10 +622,10 @@ abstract class AppLocalizations {
   /// **'How par works'**
   String get parHowTitle;
 
-  /// [S-018] §3.2; 4 weeks [C2]
+  /// [S-018] 'recent weeks', not 'last 4 weeks': a longer-history floor applies (CD-043 / Challenge review)
   ///
   /// In en, this message translates to:
-  /// **'We work out your par from your last 4 weeks of activity. New here? Pick a starter par, and we\'ll learn your level as you go.'**
+  /// **'We work out your par from your recent weeks of activity. New here? Pick a starter par, and we\'ll learn your level as you go.'**
   String get parHowStep1;
 
   /// [S-018]
@@ -2302,6 +2302,12 @@ abstract class AppLocalizations {
   /// **'Connect Apple Health or log activity, and we\'ll set your par.'**
   String get homeHeroNotConnectedBody;
 
+  /// [units] Imperial distance (S-015). Added by Engineering, Brand-approved
+  ///
+  /// In en, this message translates to:
+  /// **'{value} mi'**
+  String unitMi(String value);
+
   /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
   ///
   /// In en, this message translates to:
@@ -2313,12 +2319,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue with DEV sign-in (local build only)'**
   String get devSignIn;
-
-  /// Engineering key (S-015 imperial units): distance in miles. Pending Brand copy review.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} mi'**
-  String unitMi(String value);
 }
 
 class _AppLocalizationsDelegate

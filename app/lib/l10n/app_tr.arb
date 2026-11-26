@@ -87,7 +87,7 @@
   "parIntroBody": "Par hedefin kendi son aktivitenden hesaplanır. Böylece yürüyen, ağırlık çalışan ve koşan biri aynı mücadeleyi paylaşabilir.",
   "parIntroHow": "Nasıl çalışır?",
   "parHowTitle": "Par nasıl çalışır?",
-  "parHowStep1": "Par hedefini son 4 haftalık aktivitenden hesaplarız. Yeni misin? Bir başlangıç hedefi seç; seviyeni zamanla öğreniriz.",
+  "parHowStep1": "Par hedefini son haftalarındaki aktivitenden hesaplarız. Yeni misin? Bir başlangıç hedefi seç; seviyeni zamanla öğreniriz.",
   "parHowStep2": "Mücadelenin kurallarına uyan antrenmanlar günlük bir sınıra kadar sayılır. Böylece tek bir dev gün mücadeleyi belirleyemez.",
   "parHowStep3": "Zirveyi paylaşmak için par hedefinin %100'üne ulaş. Sıralama, sporu ne olursa olsun herkesin kendi hedefine ne kadar yaklaştığına bakar.",
   "parHowWhyNotLow": "Neden düşük bir hedef seçemiyorum? Par hedefin gerçekten yaptıklarından gelir. Mücadele başlarken sabitlenir, yalnızca mücadeleler arasında güncellenir.",
@@ -367,7 +367,7 @@
   "fuelConsentAction": "İncele ve aç",
   "welcomeParIllustration": "Par çubuğu örneği: par hedefinin %70'i",
   "homeHeroNotConnectedBody": "Apple Health'i bağla ya da aktivite kaydet; par hedefin belirlensin.",
+  "unitMi": "{value} mil",
   "legalTextPending": "[Onaylı yasal metin bekleniyor]",
-  "devSignIn": "DEV girişiyle devam et (yalnızca yerel derleme)",
-  "unitMi": "{value} mil"
+  "devSignIn": "DEV girişiyle devam et (yalnızca yerel derleme)"
 }

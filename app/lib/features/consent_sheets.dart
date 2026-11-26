@@ -38,9 +38,17 @@ Future<bool> showHealthPrimer(BuildContext context) async {
 
 /// LvPermissionPrimer content (S-331 route, S-017 onboarding step). [header] shows the step header.
 class HealthPrimerView extends StatelessWidget {
-  const HealthPrimerView({required this.onDone, this.header, super.key});
+  const HealthPrimerView({
+    required this.onDone,
+    this.header,
+    this.onBack,
+    super.key,
+  });
   final ValueChanged<bool> onDone;
   final Widget? header;
+
+  /// Onboarding (S-017, R7-2): a back chevron instead of the close X; "Not now" is the skip.
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -64,13 +72,22 @@ class HealthPrimerView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
+        leading: onBack == null
+            ? null
+            : LvIconButton(
+                icon: Icons.chevron_left_rounded,
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                onPressed: onBack,
+              ),
         actions: [
-          LvIconButton(
-            icon: Icons.close_rounded,
-            tooltip: l.actionNotNow,
-            onPressed: () => onDone(false),
-          ),
-          const SizedBox(width: 8),
+          if (onBack == null) ...[
+            LvIconButton(
+              icon: Icons.close_rounded,
+              tooltip: l.actionNotNow,
+              onPressed: () => onDone(false),
+            ),
+            const SizedBox(width: 8),
+          ],
         ],
       ),
       body: SafeArea(

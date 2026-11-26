@@ -45,7 +45,11 @@ class _StepScaffold extends StatelessWidget {
     required this.children,
     required this.primary,
     this.body,
+    this.back,
   });
+
+  /// Previous step's route (R7-1). Null on S-015, where back stays blocked like S-014.
+  final String? back;
   final int step;
   final String title;
   final String? body;
@@ -56,48 +60,63 @@ class _StepScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
     final t = Theme.of(context).textTheme;
-    return Scaffold(
-      appBar: AppBar(),
-      body: SafeArea(
-        top: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: LevelSpace.gutter,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && back != null) context.go(back!);
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          leading: back == null
+              ? null
+              : LvIconButton(
+                  icon: Icons.chevron_left_rounded,
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  onPressed: () => context.go(back!),
                 ),
-                children: [
-                  LvStepHeader(step: step, total: onboardingSteps),
-                  const SizedBox(height: LevelSpace.s16),
-                  Semantics(
-                    header: true,
-                    child: Text(title, style: t.displayLarge),
+        ),
+        body: SafeArea(
+          top: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: LevelSpace.gutter,
                   ),
-                  if (body != null) ...[
-                    const SizedBox(height: LevelSpace.s8),
-                    Text(
-                      body!,
-                      style: t.bodyLarge!.copyWith(color: c.inkSecondary),
+                  children: [
+                    LvStepHeader(step: step, total: onboardingSteps),
+                    const SizedBox(height: LevelSpace.s16),
+                    Semantics(
+                      header: true,
+                      child: Text(title, style: t.displayLarge),
                     ),
+                    if (body != null) ...[
+                      const SizedBox(height: LevelSpace.s8),
+                      Text(
+                        body!,
+                        style: t.bodyLarge!.copyWith(color: c.inkSecondary),
+                      ),
+                    ],
+                    const SizedBox(height: LevelSpace.s24),
+                    ...children,
+                    const SizedBox(height: LevelSpace.s24),
                   ],
-                  const SizedBox(height: LevelSpace.s24),
-                  ...children,
-                  const SizedBox(height: LevelSpace.s24),
-                ],
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                LevelSpace.gutter,
-                LevelSpace.s12,
-                LevelSpace.gutter,
-                LevelSpace.s8,
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  LevelSpace.gutter,
+                  LevelSpace.s12,
+                  LevelSpace.gutter,
+                  LevelSpace.s8,
+                ),
+                child: primary,
               ),
-              child: primary,
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -300,6 +319,7 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
     final l = AppLocalizations.of(context);
     return _StepScaffold(
       step: 5,
+      back: '/about',
       title: l.activitiesTitle,
       body: l.activitiesBody,
       primary: LvButton.primary(
@@ -341,6 +361,7 @@ class HealthIntroScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return HealthPrimerView(
       header: const LvStepHeader(step: 6, total: onboardingSteps),
+      onBack: () => context.go('/activities'),
       onDone: (ok) async {
         if (ok) {
           await grantConsents(ref, [
@@ -418,6 +439,7 @@ class _ParIntroScreenState extends ConsumerState<ParIntroScreen> {
     );
     return _StepScaffold(
       step: 7,
+      back: '/health-intro',
       title: l.parIntroTitle,
       body: l.parIntroBody,
       primary: LvButton.primary(

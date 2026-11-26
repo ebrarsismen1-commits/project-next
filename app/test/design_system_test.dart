@@ -75,6 +75,9 @@ void main() {
     await t.pumpWidget(harness(const AgeGateScreen()));
     await t.pumpAndSettle();
     expect(find.text('Choose month and year'), findsOneWidget);
+    // P2-6: labels above the fields, not in the outline notch.
+    expect(t.widget<DropdownButtonFormField<int>>(find.byKey(const Key('month'))).decoration.labelText, isNull);
+    expect(find.text('Month'), findsOneWidget);
     final cont = find.descendant(of: find.byKey(const Key('ageContinue')), matching: find.byType(TextButton));
     expect(t.widget<TextButton>(cont).onPressed, isNull);
     expect(t.widget<DropdownButtonFormField<int>>(find.byKey(const Key('month'))).initialValue, isNull);
@@ -309,6 +312,7 @@ void main() {
     await t.pump();
     await t.pump(const Duration(seconds: 6));
     expect(find.text('Seni tanıyalım'), findsOneWidget);
+    expect(find.byIcon(Icons.chevron_left_rounded), findsNothing); // R7-1: back blocked on 4/7
     expect(find.text('Rakamlar'), findsNothing);
     expect(find.text('Metrik (km, kg)'), findsOneWidget);
     expect(find.textContaining(RegExp('Kilo|Boy|Weight|Height', caseSensitive: false)), findsNothing);
@@ -326,6 +330,7 @@ void main() {
     addTearDown(t.view.reset);
     await t.pumpWidget(harness(const ParIntroScreen(), b: Brightness.dark));
     expect(find.text('Step 7 of 7'), findsOneWidget);
+    expect(find.byIcon(Icons.chevron_left_rounded), findsOneWidget); // R7-1: back on 5/7–7/7
     for (final n in ['1', '2', '3']) {
       expect(find.text(n), findsOneWidget);
     }
@@ -350,9 +355,15 @@ void main() {
     const done = SessionState(token: 't', consentsDone: true);
     expect(routeGuard(done, '/home'), isNull);
     expect(routeGuard(done, '/welcome'), '/home');
+    // D-066: an account inside its deletion window only sees S-537 restore after a fresh sign-in.
+    final pending = SessionState(token: 't', consentsDone: true, pendingPurge: DateTime(2026, 12, 26));
+    expect(routeGuard(pending, '/home'), '/restore');
+    expect(routeGuard(pending, '/restore'), isNull);
+    expect(routeGuard(pending.copyWith(clearPendingPurge: true), '/restore'), isNull);
+    expect(routeGuard(pending.copyWith(clearPendingPurge: true), '/home'), isNull);
     // every redirect target is itself allowed (no ping-pong)
-    for (final s in [out, newAcct, consented, done]) {
-      for (final r in ['/home', '/welcome', '/consents', '/about', '/par-intro', '/delete']) {
+    for (final s in [out, newAcct, consented, done, pending]) {
+      for (final r in ['/home', '/welcome', '/consents', '/about', '/par-intro', '/delete', '/restore']) {
         final to = routeGuard(s, r);
         if (to != null) expect(routeGuard(s, to), isNull, reason: '$r → $to');
       }

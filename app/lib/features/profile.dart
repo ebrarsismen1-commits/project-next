@@ -461,3 +461,53 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     );
   }
 }
+
+/// S-537 Restore (D-066): an account inside its deletion window, after a fresh sign-in.
+class RestoreScreen extends ConsumerStatefulWidget {
+  const RestoreScreen({super.key});
+  @override
+  ConsumerState<RestoreScreen> createState() => _RestoreScreenState();
+}
+
+class _RestoreScreenState extends ConsumerState<RestoreScreen> {
+  bool busy = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final purge = ref.watch(sessionProvider).pendingPurge;
+    final date = purge == null
+        ? ''
+        : appDigits(
+            DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()),
+          ).format(purge);
+    return Scaffold(
+      body: LvNeutralNotice(
+        icon: Icons.restore_rounded,
+        title: l.restoreTitle,
+        body: l.restoreBody(date),
+        primary: LvButton.primary(
+          key: const Key('restoreConfirm'),
+          label: l.restoreConfirm,
+          fullWidth: true,
+          loading: busy,
+          onPressed: () async {
+            setState(() => busy = true);
+            await ref.read(apiProvider).delete('/me/deletion');
+            ref.read(sessionProvider.notifier).deletionCancelled();
+            if (context.mounted) context.go('/home');
+          },
+        ),
+        secondary: LvButton.text(
+          key: const Key('restoreContinueDeletion'),
+          label: l.restoreContinueDeletion,
+          fullWidth: true,
+          onPressed: () async {
+            await ref.read(sessionProvider.notifier).signOut();
+            if (context.mounted) context.go('/welcome');
+          },
+        ),
+      ),
+    );
+  }
+}

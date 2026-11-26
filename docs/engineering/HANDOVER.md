@@ -53,3 +53,9 @@ The previous Engineering session ran out of context. Check git for what is commi
 - R5-2 hero not-connected body; R5-1 empty-state button tonal (one volt pill). ARB synced (369 incl. Engineering keys).
 - Captures: S-015, S-016, S-017, S-018, S-100 new user (dark tr). flutter test 22 passed.
 - Open question for governance: tokens issued before a deletion request stay valid during the 30-day window (by design for cancel, per test_deletion_window_cancel_and_purge); S-531 copy says the session closes. Other devices keep access — needs a decision (e.g. revoke on deletion, restore only via fresh sign-in).
+
+## Engineering 2 — D-066 + round 7 P2s (2026-11-26, uncommitted)
+- D-066: migration `0003_token_version`; access tokens carry `tv`; `current_user` rejects a mismatch with 401 `session_revoked`; a deletion request bumps `token_version` (all devices signed out). Cancel/restore only after a fresh sign-in. `test_deletion_window_cancel_and_purge` now re-authenticates before cancelling; new `test_deletion_revokes_every_device_d066`. pytest 80 passed / 1 skipped.
+- App: `session_revoked` never triggers the DEV silent re-auth — it signs out. Signing in to an account inside its window routes to S-537 restore (`RestoreScreen`, restore* keys; `routeGuard` + test). Verified on device: old-device revocation → Welcome; fresh sign-in → S-537 → restored Home; restore of a revoked token at launch → Welcome.
+- R7-1 back chevrons on S-016..S-018 (S-015 blocked like S-014), R7-2 S-017 in onboarding has no close X, R7-3 ARB synced (370). Round-1 P2-6 (S-011 labels above fields) done; P2-7 kept (a sub-step follows the region choice, per Brand's own rule).
+- Captures added: S-537, S-011, S-015, S-016, S-017 (dark tr). flutter test 22 passed.

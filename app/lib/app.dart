@@ -23,6 +23,7 @@ const _onboarding = {'/welcome', '/sign-in', '/region', '/age', '/under16'};
 /// S-015..S-018 (quitting resumes there); otherwise the app. Pure, so it is unit-tested.
 String? routeGuard(SessionState s, String loc) {
   if (!s.signedIn) return _onboarding.contains(loc) ? null : '/welcome';
+  if (s.pendingPurge != null) return loc == '/restore' ? null : '/restore';
   if (!s.consentsDone) return loc == '/consents' ? null : '/consents';
   if (!s.onboardingDone) {
     return onboardingProfileRoutes.contains(loc) ? null : '/about';
@@ -46,6 +47,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/age', builder: (_, _) => const AgeGateScreen()),
       GoRoute(path: '/under16', builder: (_, _) => const Under16Screen()),
       GoRoute(path: '/consents', builder: (_, _) => const ConsentScreen()),
+      GoRoute(path: '/restore', builder: (_, _) => const RestoreScreen()),
       GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),
       GoRoute(path: '/activities', builder: (_, _) => const ActivitiesScreen()),
       GoRoute(

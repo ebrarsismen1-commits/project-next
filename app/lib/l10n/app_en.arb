@@ -371,9 +371,9 @@
   "@parHowTitle": {
     "description": "[S-018]"
   },
-  "parHowStep1": "We work out your par from your last 4 weeks of activity. New here? Pick a starter par, and we'll learn your level as you go.",
+  "parHowStep1": "We work out your par from your recent weeks of activity. New here? Pick a starter par, and we'll learn your level as you go.",
   "@parHowStep1": {
-    "description": "[S-018] §3.2; 4 weeks [C2]"
+    "description": "[S-018] 'recent weeks', not 'last 4 weeks': a longer-history floor applies (CD-043 / Challenge review)"
   },
   "parHowStep2": "Workouts that match the challenge's rules count, up to a daily limit. So one huge day can't decide the challenge.",
   "@parHowStep2": {
@@ -1730,6 +1730,15 @@
   "@homeHeroNotConnectedBody": {
     "description": "[S-100] Hero body when steps_par_week is null AND no step source is connected (replaces the calibrating body)"
   },
+  "unitMi": "{value} mi",
+  "@unitMi": {
+    "description": "[units] Imperial distance (S-015). Added by Engineering, Brand-approved",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "legalTextPending": "[Approved legal text pending]",
   "@legalTextPending": {
     "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
@@ -1737,14 +1746,5 @@
   "devSignIn": "Continue with DEV sign-in (local build only)",
   "@devSignIn": {
     "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
-  },
-  "unitMi": "{value} mi",
-  "@unitMi": {
-    "description": "Engineering key (S-015 imperial units): distance in miles. Pending Brand copy review.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
   }
 }

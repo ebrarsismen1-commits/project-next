@@ -39,7 +39,10 @@ async def dev_sign_in(body: DevSignIn, response: Response, s: AsyncSession = Dep
     existing = await svc.find_identity(s, "DEV", body.subject)
     if existing:
         response.status_code = 200
-        return {"access_token": issue_access_token(existing.id), "expires_in": 900, "created": False}
+        tv = (
+            await s.execute(text("select token_version from identity.users where id=:u"), {"u": existing.id})
+        ).scalar_one()
+        return {"access_token": issue_access_token(existing.id, tv), "expires_in": 900, "created": False}
     if not body.birth_year_month:
         raise ApiError(422, "age_gate_required", "Birth month and year are required to create an account")
     birth = svc.parse_birth_year_month(body.birth_year_month)
@@ -184,8 +187,8 @@ async def request_deletion(
     purge_after = datetime.now(UTC) + svc.DELETION_WINDOW
     await s.execute(
         text(
-            "update identity.users set status='PENDING_DELETION', deletion_requested_at=now(), purge_after=:p"
-            " where id=:u"
+            "update identity.users set status='PENDING_DELETION', deletion_requested_at=now(), purge_after=:p,"
+            " token_version = token_version + 1 where id=:u"
         ),
         {"p": purge_after, "u": u.id},
     )

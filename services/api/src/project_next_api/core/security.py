@@ -27,11 +27,17 @@ class CurrentUser:
     status: str
 
 
-def issue_access_token(user_id: uuid.UUID) -> str:
+def issue_access_token(user_id: uuid.UUID, token_version: int = 0) -> str:
+    """`tv` = the user's token_version at issue (D-066: a deletion request bumps it, revoking all tokens)."""
     s = get_settings()
     now = datetime.now(UTC)
     return jwt.encode(
-        {"sub": str(user_id), "iat": now, "exp": now + timedelta(minutes=s.access_token_minutes)},
+        {
+            "sub": str(user_id),
+            "tv": token_version,
+            "iat": now,
+            "exp": now + timedelta(minutes=s.access_token_minutes),
+        },
         s.jwt_secret,
         algorithm="HS256",
     )
@@ -53,10 +59,12 @@ async def current_user(request: Request, s: AsyncSession = Depends(get_session))
         raise ApiError(401, "unauthenticated", "Invalid or expired token") from e
     row = (
         await s.execute(
-            text("select id, birth_year_month, timezone, status from identity.users where id = :id"),
+            text("select id, birth_year_month, timezone, status, token_version from identity.users where id = :id"),
             {"id": claims["sub"]},
         )
     ).one_or_none()
     if row is None or row.status == "DELETED":
         raise ApiError(401, "unauthenticated", "Account not found")
+    if claims.get("tv", 0) != row.token_version:  # D-066: revoked by a deletion request
+        raise ApiError(401, "session_revoked", "Please sign in again")
     return CurrentUser(row.id, is_minor(row.birth_year_month), row.timezone, row.status)

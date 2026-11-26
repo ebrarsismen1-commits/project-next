@@ -292,7 +292,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parHowStep1 =>
-      'We work out your par from your last 4 weeks of activity. New here? Pick a starter par, and we\'ll learn your level as you go.';
+      'We work out your par from your recent weeks of activity. New here? Pick a starter par, and we\'ll learn your level as you go.';
 
   @override
   String get parHowStep2 =>
@@ -1320,13 +1320,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Connect Apple Health or log activity, and we\'ll set your par.';
 
   @override
+  String unitMi(String value) {
+    return '$value mi';
+  }
+
+  @override
   String get legalTextPending => '[Approved legal text pending]';
 
   @override
   String get devSignIn => 'Continue with DEV sign-in (local build only)';
-
-  @override
-  String unitMi(String value) {
-    return '$value mi';
-  }
 }

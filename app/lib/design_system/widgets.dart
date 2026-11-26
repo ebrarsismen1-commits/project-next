@@ -484,47 +484,58 @@ class _LvMonthYearPickerState extends State<LvMonthYearPicker> {
     final l = AppLocalizations.of(context);
     final now = DateTime.now();
     final years = [for (var y = now.year; y >= now.year - 120; y--) y];
-    InputDecoration deco(String label) => InputDecoration(
-      labelText: label,
-      border: const OutlineInputBorder(),
-      floatingLabelBehavior: FloatingLabelBehavior.always,
+    // P2-6 / v1.2 LvTextField: the label sits above the field (sentence-case `label`), not in the notch.
+    const deco = InputDecoration();
+    Widget labelled(String label, Widget field) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: LevelNumerics.of(context).label),
+        const SizedBox(height: LevelSpace.s8),
+        field,
+      ],
     );
     return Row(
       children: [
         Expanded(
-          child: DropdownButtonFormField<int>(
-            key: const Key('month'),
-            initialValue: month,
-            isExpanded: true,
-            decoration: deco(l.ageGateMonth),
-            items: [
-              for (var m = 1; m <= 12; m++)
-                DropdownMenuItem(
-                  value: m,
-                  child: Text(widget.monthNames[m - 1]),
-                ),
-            ],
-            onChanged: (v) => setState(() {
-              month = v;
-              _emit();
-            }),
+          child: labelled(
+            l.ageGateMonth,
+            DropdownButtonFormField<int>(
+              key: const Key('month'),
+              initialValue: month,
+              isExpanded: true,
+              decoration: deco,
+              items: [
+                for (var m = 1; m <= 12; m++)
+                  DropdownMenuItem(
+                    value: m,
+                    child: Text(widget.monthNames[m - 1]),
+                  ),
+              ],
+              onChanged: (v) => setState(() {
+                month = v;
+                _emit();
+              }),
+            ),
           ),
         ),
         const SizedBox(width: LevelSpace.s12),
         Expanded(
-          child: DropdownButtonFormField<int>(
-            key: const Key('year'),
-            initialValue: year,
-            isExpanded: true,
-            decoration: deco(l.ageGateYear),
-            items: [
-              for (final y in years)
-                DropdownMenuItem(value: y, child: Text('$y')),
-            ],
-            onChanged: (v) => setState(() {
-              year = v;
-              _emit();
-            }),
+          child: labelled(
+            l.ageGateYear,
+            DropdownButtonFormField<int>(
+              key: const Key('year'),
+              initialValue: year,
+              isExpanded: true,
+              decoration: deco,
+              items: [
+                for (final y in years)
+                  DropdownMenuItem(value: y, child: Text('$y')),
+              ],
+              onChanged: (v) => setState(() {
+                year = v;
+                _emit();
+              }),
+            ),
           ),
         ),
       ],

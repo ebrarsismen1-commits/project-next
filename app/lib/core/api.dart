@@ -34,6 +34,7 @@ class SessionState {
     this.region,
     this.consentsDone = false,
     this.onboardingDone = true,
+    this.pendingPurge,
   });
   final String? token;
   final String? region;
@@ -41,17 +42,25 @@ class SessionState {
 
   /// S-015 → S-018 finished (server `onboarding_done`). New accounts start false.
   final bool onboardingDone;
+
+  /// Set when the account is inside its 30-day deletion window (D-066): only S-537 restore is shown.
+  final DateTime? pendingPurge;
   bool get signedIn => token != null;
   SessionState copyWith({
     String? token,
     String? region,
     bool? consentsDone,
     bool? onboardingDone,
+    DateTime? pendingPurge,
+    bool clearPendingPurge = false,
   }) => SessionState(
     token: token ?? this.token,
     region: region ?? this.region,
     consentsDone: consentsDone ?? this.consentsDone,
     onboardingDone: onboardingDone ?? this.onboardingDone,
+    pendingPurge: clearPendingPurge
+        ? null
+        : (pendingPurge ?? this.pendingPurge),
   );
 }
 
@@ -85,11 +94,16 @@ class SessionController extends Notifier<SessionState> {
 
   Future<void> setToken(String token, {required bool newAccount}) async {
     var done = !newAccount;
+    DateTime? purge;
     if (!newAccount) {
-      // An existing account that quit mid-onboarding resumes at S-015.
+      // An existing account that quit mid-onboarding resumes at S-015; one inside its deletion
+      // window is offered S-537 restore (D-066).
       try {
         final me = await Api(token).get('/me') as Map;
         done = me['onboarding_done'] != false;
+        if (me['status'] == 'PENDING_DELETION' && me['purge_after'] != null) {
+          purge = DateTime.parse(me['purge_after'] as String).toLocal();
+        }
         applyPrefs(me);
       } catch (_) {}
     }
@@ -97,6 +111,8 @@ class SessionController extends Notifier<SessionState> {
       token: token,
       consentsDone: !newAccount,
       onboardingDone: done,
+      pendingPurge: purge,
+      clearPendingPurge: purge == null,
     );
     try {
       await _storage.write(key: 'access_token', value: token);
@@ -106,6 +122,7 @@ class SessionController extends Notifier<SessionState> {
   void setRegion(String region) => state = state.copyWith(region: region);
   void consentsCompleted() => state = state.copyWith(consentsDone: true);
   void onboardingCompleted() => state = state.copyWith(onboardingDone: true);
+  void deletionCancelled() => state = state.copyWith(clearPendingPurge: true);
 
   Future<void> signOut() async {
     state = const SessionState();
@@ -130,9 +147,9 @@ class Api {
   String? _token;
   final Dio _dio;
 
-  /// Called on a 401 for a signed-in session. Returns a fresh token to retry once, or null.
-  /// Access tokens live 15 min and there is no refresh endpoint until ADR-0006.
-  final Future<String?> Function()? onUnauthorized;
+  /// Called on a 401 for a signed-in session with the API error code. Returns a fresh token to
+  /// retry once, or null. Access tokens live 15 min and there is no refresh endpoint until ADR-0006.
+  final Future<String?> Function(String code)? onUnauthorized;
 
   Options get _opts =>
       Options(headers: {if (_token != null) 'Authorization': 'Bearer $_token'});
@@ -159,7 +176,11 @@ class Api {
           _token != null &&
           !retried &&
           onUnauthorized != null) {
-        final fresh = await onUnauthorized!();
+        final data = e.response?.data;
+        final code = data is Map && data['code'] is String
+            ? data['code'] as String
+            : 'unauthenticated';
+        final fresh = await onUnauthorized!(code);
         if (fresh != null) {
           _token = fresh;
           return _wrap(call, retried: true);
@@ -196,8 +217,16 @@ final apiProvider = Provider<Api>((ref) {
   return Api(
     ref.watch(sessionProvider).token,
     // Parallel 401s share one re-auth.
-    onUnauthorized: () =>
-        _reauthInFlight ??= reauth().whenComplete(() => _reauthInFlight = null),
+    onUnauthorized: (code) async {
+      // D-066: a deletion request revoked this session; only a fresh sign-in may restore it.
+      if (code == 'session_revoked') {
+        await session.signOut();
+        return null;
+      }
+      return _reauthInFlight ??= reauth().whenComplete(
+        () => _reauthInFlight = null,
+      );
+    },
   );
 });
 

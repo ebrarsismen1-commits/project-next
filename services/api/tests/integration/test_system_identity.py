@@ -117,6 +117,10 @@ async def test_deletion_window_cancel_and_purge(client):
     assert body["export"]["activities"], "export offered before deletion"
     purge_after = datetime.fromisoformat(body["purge_after"])
     assert timedelta(days=29, hours=23) < purge_after - datetime.now(UTC) <= timedelta(days=30)
+    # D-066: the deletion request revoked this token; cancelling needs a fresh sign-in.
+    revoked = await client.get("/me", headers=h)
+    assert revoked.status_code == 401 and revoked.json()["code"] == "session_revoked"
+    h = await sign_in(client, "del-me")
     assert (await client.get("/me", headers=h)).json()["status"] == "PENDING_DELETION"
     assert (await client.delete("/me/deletion", headers=h)).status_code == 204
     assert (await client.get("/me", headers=h)).json()["status"] == "ACTIVE"
@@ -170,3 +174,19 @@ async def test_profile_prefs_s015_s016(client):
         assert (await client.patch("/me", headers=h, json=bad)).status_code == 422
     export = (await client.post("/me/exports", headers=h)).json()
     assert '"digit_style"' in str(export).replace("'", '"')
+
+
+async def test_deletion_revokes_every_device_d066(client):
+    phone = await sign_in(client, "two-devices")
+    tablet = await sign_in(client, "two-devices")  # same account, second device
+    assert (await client.get("/me", headers=tablet)).status_code == 200
+    r = await client.post("/me/deletion", headers=phone, json={"reauth_subject": "two-devices"})
+    assert r.status_code == 202
+    for h in (phone, tablet):
+        res = await client.get("/home/summary", headers=h, params={"day": Y})
+        assert res.status_code == 401 and res.json()["code"] == "session_revoked"
+    fresh = await sign_in(client, "two-devices")  # fresh provider sign-in (DEV stub locally)
+    assert (await client.get("/me", headers=fresh)).json()["status"] == "PENDING_DELETION"
+    assert (await client.delete("/me/deletion", headers=fresh)).status_code == 204
+    assert (await client.get("/me", headers=fresh)).json()["status"] == "ACTIVE"  # cancel keeps the fresh token
+    assert (await client.get("/me", headers=tablet)).status_code == 401  # old devices stay signed out

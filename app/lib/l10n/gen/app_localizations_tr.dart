@@ -295,7 +295,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get parHowStep1 =>
-      'Par hedefini son 4 haftalık aktivitenden hesaplarız. Yeni misin? Bir başlangıç hedefi seç; seviyeni zamanla öğreniriz.';
+      'Par hedefini son haftalarındaki aktivitenden hesaplarız. Yeni misin? Bir başlangıç hedefi seç; seviyeni zamanla öğreniriz.';
 
   @override
   String get parHowStep2 =>
@@ -1308,13 +1308,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Apple Health\'i bağla ya da aktivite kaydet; par hedefin belirlensin.';
 
   @override
+  String unitMi(String value) {
+    return '$value mil';
+  }
+
+  @override
   String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
 
   @override
   String get devSignIn => 'DEV girişiyle devam et (yalnızca yerel derleme)';
-
-  @override
-  String unitMi(String value) {
-    return '$value mil';
-  }
 }
