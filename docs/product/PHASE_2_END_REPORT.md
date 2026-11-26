@@ -2,7 +2,7 @@
 
 - **Prepared by:** Governance session
 - **Date:** 2026-11-26
-- **Status:** `Proposed`. Awaiting Founder decision (D-010). Phase 3 is **not** opened by this document.
+- **Status:** Approved by Founder 2026-11-26, option A (D-056). Phase 2 closed; Phase 3 opened.
 
 ## 1. Summary
 

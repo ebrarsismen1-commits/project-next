@@ -5,6 +5,40 @@
 
 ## Current phase
 
+**Phase 3 — Core build** · Opened 2026-11-26 (D-056) · Gate status: `In progress`
+
+### Objective
+Build and test the v1 core that does not depend on challenge validation: accounts with age gate, Track (manual + HealthKit; Health Connect when testable), Fuel (calories/macros, optional adult target), Home, Profile (privacy, consents, deletion, export) and the personal XP ledger.
+
+### Rules for this phase
+- Code lives in this repo. Engineering writes code. Governance reviews and commits (D-016), with no branches or pushes by workstreams.
+- Test-first; reported test results must come from actual runs.
+- No external accounts, deployment or spend without the Founder. Provider sign-in uses local test doubles until ADR-0006 is approved and the Founder completes Apple/Google setup.
+- Schema follow-ups R-07, R-09…R-22 land before the first migration, and C re-checks them.
+
+### Deliverables and acceptance criteria
+
+| # | Deliverable | Owner | Acceptance criterion | Status |
+|---|---|---|---|---|
+| 1 | Backend skeleton (FastAPI modular monolith, local Postgres, migrations) | E | ADR-0001/0005; CI-style test run passes locally | Pending |
+| 2 | Accounts + age gate + deletion/export | E | R-018, R-023, AC-004; age gate before account creation | Pending |
+| 3 | Track: manual + HealthKit ingest, dedup/time-union | E + C | DATABASE_SCHEMA §4; ANTI_CHEAT O-1..O-6 tests | Pending |
+| 4 | Fuel: calories/macros, optional adult target | E + B | R-001/002/021; no deficit fields; D-049 split bar | Pending |
+| 5 | Progression: personal XP ledger | E + C | D-040/D-048 | Pending |
+| 6 | Flutter app shell + Home/Track/Fuel/Profile screens | E + B | DESIGN_SYSTEM components; RTL and accessibility goldens | Pending |
+| 7 | Phase 3 end report | Governance | D-010 | Pending |
+
+### Founder actions affecting Phase 3
+- Approve ADR-0006.
+- Complete the Apple Developer and Google Cloud OAuth setup.
+- Approve the Android emulator image download.
+- Decide hosting (ADR-0008) before the first deployment.
+
+### Phase 4 gate condition (D-056)
+E1 interview evidence, or an explicit Founder waiver.
+
+## Phase 2 record (closed 2026-11-26, D-056)
+
 **Phase 2 — Architecture and design foundations** · Opened 2026-11-26 (D-047) · Gate status: `In progress`
 
 ### Objective
@@ -24,7 +58,7 @@ Produce the approved architecture, data model (incl. health-source metadata, raw
 | 4 | Privacy design finalised (PRIVACY_BY_DEFAULT) | E1 | Data classes, retention, deletion, export mapped to tables | Proposed |
 | 5 | Hosting / analytics proposal | E1 | ADR with cost estimate; no spend without Founder | Proposed; decision deferred by Founder (D-052) |
 | 6 | Name-independent design system (LEVEL tokens, components, RTL) | B2 | Components cover SCREEN_INVENTORY v1; no logo/wordmark (D-032) | In progress (drafts) |
-| 7 | Phase 2 end report | Governance | D-010 protocol | Proposed: [PHASE_2_END_REPORT.md](PHASE_2_END_REPORT.md), awaiting Founder gate decision |
+| 7 | Phase 2 end report | Governance | D-010 protocol | Done: [PHASE_2_END_REPORT.md](PHASE_2_END_REPORT.md), option A approved (D-056) |
 
 ### Phase 2 gate conditions (D-047)
 The Phase 2 gate cannot close until:
@@ -85,4 +119,5 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 |---|---|---|---|
 | 0 | 2026-11-24 | 2026-11-24 | Closed — impact report approved (D-029) |
 | 1 | 2026-11-24 | 2026-11-26 | Closed conditionally (D-047); items 5 and 7 carried |
-| 2 | 2026-11-26 | — | In progress |
+| 2 | 2026-11-26 | 2026-11-26 | Closed (D-056); E1/E3 condition moved to Phase 4 gate |
+| 3 | 2026-11-26 | — | In progress |
