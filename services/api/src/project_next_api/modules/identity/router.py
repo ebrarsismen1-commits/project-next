@@ -61,9 +61,12 @@ async def dev_sign_in(body: DevSignIn, response: Response, s: AsyncSession = Dep
 @router.get("/me")
 async def get_me(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
     r = (await s.execute(text("select * from identity.users where id=:u"), {"u": u.id})).one()
+    name = (r.display_name or "").strip()
+    initials = "".join(w[0] for w in name.split()[:2]).upper() or None
     return {
         "id": str(r.id),
         "display_name": r.display_name,
+        "initials": initials,
         "locale": r.locale,
         "timezone": r.timezone,
         "data_region": r.data_region,

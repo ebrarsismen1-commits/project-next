@@ -1,8 +1,9 @@
 """Home summary: today's own activity, steps, fuel totals and XP (S-100)."""
 
-from datetime import date
+from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from project_next_api.core.db import get_session
@@ -19,10 +20,31 @@ async def home_summary(day: date, u: CurrentUser = Depends(current_user), s: Asy
     track = (await daily_summary(day, day, u, s))[0]
     fuel = (await fuel_summary(day, day, u, s))[0]
     xp = await get_xp(u, s)
+    # Personal reference line (Home redesign): median daily steps over the previous 28 days (best device key per day).
+    ref = (
+        await s.execute(
+            text(
+                "select percentile_cont(0.5) within group (order by d.steps) from (select local_date, max(steps_union) steps"
+                " from track.daily_steps where user_id=:u and local_date between :a and :b group by local_date) d"
+            ),
+            {"u": u.id, "a": day - timedelta(days=28), "b": day - timedelta(days=1)},
+        )
+    ).scalar_one_or_none()
+    active_days = (
+        await s.execute(
+            text(
+                "select count(distinct local_date) from progression.xp_ledger l where user_id=:u and source='ACTIVE_DAY'"
+                " and local_date between :a and :b and not exists (select 1 from progression.xp_ledger r where r.reverses_id=l.id)"
+            ),
+            {"u": u.id, "a": day - timedelta(days=6), "b": day},
+        )
+    ).scalar_one()
     return {
         "local_date": day.isoformat(),
         "track": track,
         "fuel": fuel,
         "xp": {"total": xp["total"], "level": xp["level"], "today_behaviour": xp["today_behaviour"]},
+        "typical_daily_steps": int(ref) if ref is not None else None,
+        "active_days_7d": int(active_days),
         "arena": {"available": False},
     }

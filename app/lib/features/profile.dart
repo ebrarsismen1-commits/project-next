@@ -60,6 +60,7 @@ class ProfileScreen extends ConsumerWidget {
                   const Divider(),
                   LvListRow(
                       title: l.accountSignOut,
+                      showChevron: false,
                       onTap: () async {
                         await ref.read(sessionProvider.notifier).signOut();
                         if (context.mounted) context.go('/welcome');

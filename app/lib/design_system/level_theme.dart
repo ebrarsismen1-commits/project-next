@@ -211,7 +211,7 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
   );
   TextStyle num(LevelTypeSpec s) {
     final st = _style(s, c.inkPrimary, tabular: true);
-    return ar ? st.copyWith(fontFamily: 'IBMPlexSansArabic') : st;
+    return st.copyWith(fontFamily: ar ? 'IBMPlexSansArabic' : 'IBMPlexSans', letterSpacing: 0);
   }
 
   final scheme = ColorScheme(

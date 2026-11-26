@@ -158,12 +158,13 @@ class LvSection extends StatelessWidget {
 
 class LvListRow extends StatelessWidget {
   const LvListRow(
-      {required this.title, this.subtitle, this.leading, this.trailing, this.onTap, this.destructiveText = false, super.key});
+      {required this.title, this.subtitle, this.leading, this.trailing, this.onTap, this.destructiveText = false,
+      this.showChevron = true, super.key});
   final String title;
   final String? subtitle;
   final Widget? leading, trailing;
   final VoidCallback? onTap;
-  final bool destructiveText;
+  final bool destructiveText, showChevron;
 
   @override
   Widget build(BuildContext context) {
@@ -184,7 +185,7 @@ class LvListRow extends StatelessWidget {
               ]),
             ),
             ?trailing,
-            if (onTap != null && trailing == null)
+            if (onTap != null && trailing == null && showChevron)
               Icon(Icons.chevron_right, color: c.inkTertiary, textDirection: Directionality.of(context)),
           ]),
         ),

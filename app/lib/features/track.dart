@@ -30,6 +30,17 @@ const _families = <String, String>{
   'other': 'sportOther',
 };
 
+IconData sportIcon(String type) => switch (type) {
+      'walking' || 'hiking' => Icons.directions_walk,
+      'running' || 'treadmill' => Icons.directions_run,
+      'cycling' || 'biking' => Icons.directions_bike,
+      'swimming' => Icons.pool,
+      'traditional_strength_training' || 'strength_training' => Icons.fitness_center,
+      'yoga' || 'pilates' => Icons.self_improvement,
+      'soccer' || 'basketball' => Icons.sports_soccer,
+      _ => Icons.bolt,
+    };
+
 String sportLabel(AppLocalizations l, String type) => switch (_families[type] ?? 'sportOther') {
       'sportWalking' => l.sportWalking,
       'sportRunning' => l.sportRunning,
@@ -171,7 +182,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                   child: Column(children: [
                     for (final a in acts)
                       LvListRow(
-                        leading: Icon(Icons.fitness_center, color: c.inkSecondary),
+                        leading: Icon(sportIcon(a['activity_type'] as String), color: c.inkSecondary),
                         title: sportLabel(l, a['activity_type'] as String),
                         subtitle: '${a['source'] == 'MANUAL' ? l.sourceManual : l.sourceAppleHealth} · '
                             '${DateFormat.MMMd(loc).add_Hm().format(DateTime.parse(a['started_at'] as String).toLocal())}',

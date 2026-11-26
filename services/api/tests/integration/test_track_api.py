@@ -186,3 +186,10 @@ async def test_backdate_limit_48h_rolling(client):
         "/track/activities", headers=h, json=act(future.isoformat(), (future + timedelta(minutes=30)).isoformat())
     )
     assert fut.status_code == 422 and fut.json()["code"] == "activity_in_future"
+
+
+async def test_home_summary_reference_fields(client):
+    h = await sign_in(client, display_name="Ana Yılmaz")
+    s = (await client.get(f"/home/summary?day={Y}", headers=h)).json()
+    assert {"typical_daily_steps", "active_days_7d"} <= set(s) and s["typical_daily_steps"] is None
+    assert (await client.get("/me", headers=h)).json()["initials"] == "AY"
