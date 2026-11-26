@@ -87,6 +87,30 @@ At join, a user may declare a **comeback**. The floor and the drop limit are the
 
 The floor and the drop limit must never punish a genuine break. This covers Brand's "Returners" persona and fasting months in D-025 regions.
 
+### 3.3 Personal steps par for Home (`steps_par_week`, CD-043)
+
+Read-only, personal, outside any challenge. It applies §3 with these fixed interpretations:
+
+| Item | Rule |
+|---|---|
+| Daily steps | Per local date in the **profile** time zone: the highest single `source_device_key` `steps_union` that day, never a sum across devices. Manual daily step totals count as one more key |
+| Weeks | Rolling 7-day blocks ending **yesterday**. Today is excluded because it is incomplete. `base` = median of the 4 blocks (days −28…−1); the median of 4 is the mean of the middle two |
+| Floor | Applies only if the first step data is ≥ 56 days before today. `floor = 0.8 × median` of the 12 blocks (days −84…−1), with missing days counted as 0. `par_raw = max(base, floor)` |
+| No change band, no D1/S-1, no comeback | These apply only when par is locked at challenge join. Home shows the user's current par without them |
+| Rounding and bounds | `round_half_up(par_raw, 100)`, then clamp to 7,000–140,000 steps/week (1,000–20,000/day × 7, §7.2). Minors: the upper bound × 0.75 (R-MIN-3) |
+| Not enough data | `null` (no amber line) if fewer than 28 days since the first step data, or fewer than 4 days with steps > 0 among days −14…−1. **No starter par** on Home, because a starter needs the user's chosen level |
+| Wording | Home must not call it the challenge par: a challenge's par can differ (band, D1) |
+
+Worked examples (synthetic; values from a script):
+
+| ID | Daily steps, oldest block first (days −28…−1) | Extra history | Expected `steps_par_week` |
+|---|---|---|---|
+| HP-1 | 7×5,500 · 7×5,900 · 7×5,100 · 7×5,700 (38,500 · 41,300 · 35,700 · 39,900) | First data exactly 28 days ago (no floor) | **39,200** |
+| HP-2 | As HP-1 | Days −84…−29: 8,000/day (8 blocks of 56,000) | **44,800** (floor 0.8 × 56,000 beats base 39,200) |
+| HP-3 | 7×5,500 · (6×5,700 + 1×5,800) · 7×5,100 · 7×5,900 | First data exactly 28 days ago | **39,300** (base 39,250, rounded half-up) |
+| HP-4 | Only 20 days of data | — | **null** |
+| HP-5 | Phone 6,000 and watch 5,000 every day (28 days) | — | **42,000** (highest key per day, not 77,000) |
+
 ## 4. Anomaly handling (C1 placeholders; trust model in C3)
 
 | Signal | Detection `[C3]` | Action (neutral) | User-facing |
