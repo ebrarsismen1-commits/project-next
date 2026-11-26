@@ -377,7 +377,7 @@ D-043: this screen stays a placeholder until counsel answers RK-022.
 
 ### 13.4 Consent layer (S-014, S-522)
 - Layered notice: a short summary card first, with "Read the full notice" opening the full document.
-- Then separate `LvToggle`s, **all off**: Health data, Crew sharing, Product analytics, Marketing (Marketing is not rendered for 16–17 accounts).
+- Then separate `LvToggle`s, **all off**, one per API consent purpose: Fuel/sensitive data, Health steps, Health workouts, Health distance, Analytics. **No marketing toggle in v1**, and Crew sharing is consented per challenge (S-244). Both changed by D-058.
 - Processing needed to run the account (sign-in, security) is described in text, not shown as a toggle that cannot be switched off.
 - Continue works with any combination. Declining optional consents never blocks core use.
 - S-522 lists each consent with its version and date, plus "Revoke". Revoking opens an `LvDialog` that offers to delete the affected data.

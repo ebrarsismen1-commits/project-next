@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | S-001 | Welcome | T8 | LvNeutralNotice layout, 3 × LvCard, LvButton primary/text | Text-only header `{app_name}` placeholder; no logo (D-032) |
 | S-002 | Sign-in method | T3 | LvButton outline ×3 (Apple / Google / email) | Apple button per Apple HIG (system asset, not a brand asset of ours) |
-| S-003 | Email code | T3 | LvTextField, LvCodeField, LvButton | Resend timer as text |
+| ~~S-003~~ | ~~Email code~~ | — | — | **Removed** (D-054, D-058) |
 | S-004 | Restore account | T7 | LvTimeline, LvButtonPair | §13.2 |
 | S-010 | Region | T3 | LvListRow radio list | Unlaunched → S-903 |
 | S-011 | Age gate | T3 | LvMonthYearPicker | No default value |
@@ -145,4 +145,4 @@
 | S-903 | Region not available | T8 | LvNeutralNotice | |
 | S-904 | Notification primer | T6 | §13.1 | After the first join, never at launch |
 
-**Count check:** 14 + 3 + 30 + 14 + 12 + 17 + 5 = **95**. This matches SCREEN_INVENTORY. No v1 screen needs a component outside DESIGN_SYSTEM.md.
+**Count check:** 14 + 3 + 30 + 14 + 12 + 17 + 5 = **95**. This matches SCREEN_INVENTORY. S-003 was later removed by D-058, so **94** screens remain in v1. No v1 screen needs a component outside DESIGN_SYSTEM.md.

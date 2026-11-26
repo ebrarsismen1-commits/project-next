@@ -15,14 +15,14 @@ Legend for states: **E** = empty, **L** = loading (skeleton), **O** = offline, *
 | ID | Screen | Purpose | E | L | O | X | Minor / notes |
 |---|---|---|---|---|---|---|---|
 | S-001 | Welcome | Positioning line + 3 cards; Create account / Sign in | — | — | ✓ | — | Name-free header until clearance (D-032) |
-| S-002 | Sign-in method | Apple / Google / email | — | ✓ | ✓ | ✓ | Sign in with Apple required if social login exists (AC-010) |
-| S-003 | Email code / password | Email auth | — | ✓ | ✓ | ✓ | |
+| S-002 | Sign-in method | Apple / Google (D-054, no email) | — | ✓ | ✓ | ✓ | Sign in with Apple required if social login exists (AC-010) |
+| ~~S-003~~ | ~~Email code / password~~ | **Removed by D-058** (D-054: Apple + Google only) | — | — | — | — | |
 | S-004 | Restore account | Shown if a deleted account signs in within 30 days | — | ✓ | ✓ | ✓ | |
 | S-010 | Region | Confirm data region | — | — | ✓ | ✓ | Region not launched → S-903 |
 | S-011 | Age gate | Month + year, no default | — | — | — | — | Before any health/nutrition data |
 | S-012 | Under 16 | Neutral refusal | — | — | — | — | Local flag only; nothing to server |
 | S-013 | Guardian consent required | Blocking, per region | — | ✓ | ✓ | ✓ | **[counsel]** placeholder (RK-022) |
-| S-014 | Privacy & consents | Layered notice + separate toggles | — | ✓ | ✓ | ✓ | Marketing toggle hidden for minors |
+| S-014 | Privacy & consents | Layered notice + separate toggles per API purpose | — | ✓ | ✓ | ✓ | No marketing toggle in v1 (D-058) |
 | S-015 | About you | Display name, units, digits | — | — | — | ✓ | No weight/height/body goal |
 | S-016 | Your activities | Sport families multi-select | — | — | — | — | |
 | S-017 | Connect Health | Entry to S-331 (optional) | — | — | — | — | Skip = equal weight |
@@ -140,10 +140,10 @@ Legend for states: **E** = empty, **L** = loading (skeleton), **O** = offline, *
 | S-903 | Region not available | From S-010 |
 | S-904 | Notification permission pre-prompt | In context, after first challenge join; never at launch |
 
-**Count:** 95 screens and sheets (14 onboarding · 3 Home · 30 Arena · 14 Track · 12 Fuel · 17 Profile · 5 global), excluding system dialogs. No paywall or subscription screen is in v1 (D-021).
+**Count:** 95 screens and sheets, 94 after S-003 was removed (D-058) (14 onboarding · 3 Home · 30 Arena · 14 Track · 12 Fuel · 17 Profile · 5 global), excluding system dialogs. No paywall or subscription screen is in v1 (D-021).
 
 ## 2. Screens that differ for 16–17-year-olds (summary)
-S-014 (no marketing toggle) · S-019/S-231/S-254 (invite-only, R-MIN-1/7) · S-100/S-400/S-430 (no Fuel targets) · S-431 (not available) · S-221/S-244/S-521 (sharing locked, R-MIN-2) · S-242 (clamped starter par, R-MIN-3) · S-110/S-524 (notification limits, R-MIN-6) · S-511 (no nutrition badges, R-MIN-4). None of these screens says "because you are under 18". Locked items say "Not available on your account".
+S-019/S-231/S-254 (invite-only, R-MIN-1/7) · S-100/S-400/S-430 (no Fuel targets) · S-431 (not available) · S-221/S-244/S-521 (sharing locked, R-MIN-2) · S-242 (clamped starter par, R-MIN-3) · S-110/S-524 (notification limits, R-MIN-6) · S-511 (no nutrition badges, R-MIN-4). None of these screens says "because you are under 18". Locked items say "Not available on your account".
 
 ## 3. Permission purpose strings — drafts (AC-014; B owns wording, E checks accuracy)
 
