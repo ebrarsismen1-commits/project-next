@@ -1,0 +1,136 @@
+"""Health, errors, dev-auth guard, age gate, /me, consents, deletion, export."""
+
+from datetime import UTC, date
+
+import pytest
+
+from tests.conftest import sign_in
+
+
+async def test_health_and_ready(client):
+    assert (await client.get("/health")).json() == {"status": "ok"}
+    r = await client.get("/health/ready")
+    assert r.status_code == 200 and r.json()["database"] == "ok"
+
+
+async def test_problem_json_and_request_id(client):
+    r = await client.get("/me", headers={"X-Request-ID": "req-123"})
+    assert r.status_code == 401
+    assert r.headers["content-type"].startswith("application/problem+json")
+    body = r.json()
+    assert body["code"] == "unauthenticated" and body["request_id"] == "req-123"
+    assert r.headers["x-request-id"] == "req-123"
+
+
+def test_dev_auth_refused_outside_local():
+    from project_next_api.core.config import Settings
+
+    with pytest.raises(ValueError, match="dev auth"):
+        Settings(environment="production", dev_auth_enabled=True, database_url="x", jwt_secret="y" * 40)
+
+
+async def test_dev_auth_route_absent_when_disabled(monkeypatch):
+    from httpx import ASGITransport, AsyncClient
+
+    from project_next_api.core import config
+    from project_next_api.main import create_app
+
+    monkeypatch.setenv("PN_DEV_AUTH_ENABLED", "false")
+    config.get_settings.cache_clear()
+    try:
+        app = create_app()
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t/api/v1") as c:
+            r = await c.post("/auth/dev", json={"subject": "x"})
+        assert r.status_code == 404
+    finally:
+        monkeypatch.setenv("PN_DEV_AUTH_ENABLED", "true")
+        config.get_settings.cache_clear()
+
+
+async def test_age_gate_required_for_new_account(client):
+    r = await client.post("/auth/dev", json={"subject": "new", "locale": "en", "timezone": "UTC", "region": "TR"})
+    assert r.status_code == 422 and r.json()["code"] == "age_gate_required"
+
+
+async def test_age_gate_under_16_creates_nothing(client):
+    today = date.today()
+    too_young = f"{today.year - 15:04d}-{today.month:02d}"
+    r = await client.post(
+        "/auth/dev",
+        json={"subject": "kid", "birth_year_month": too_young, "locale": "en", "timezone": "UTC", "region": "TR"},
+    )
+    assert r.status_code == 403 and r.json()["code"] == "age_gate_failed"
+    # A retry without a birth date must not find a stored account.
+    r2 = await client.post("/auth/dev", json={"subject": "kid", "locale": "en", "timezone": "UTC", "region": "TR"})
+    assert r2.status_code == 422
+
+
+async def test_me_minor_flag_and_existing_sign_in(client):
+    today = date.today()
+    h = await sign_in(client, "teen", f"{today.year - 17:04d}-01")
+    me = (await client.get("/me", headers=h)).json()
+    assert me["is_minor"] is True and me["status"] == "ACTIVE"
+    # A second sign-in without a birth date works for an existing subject.
+    r = await client.post("/auth/dev", json={"subject": "teen"})
+    assert r.status_code == 200
+
+
+async def test_consents_append_only(client):
+    h = await sign_in(client)
+    await client.post(
+        "/me/consents", headers=h, json={"purpose": "HEALTH_STEPS", "granted": True, "notice_version": "v0"}
+    )
+    await client.post(
+        "/me/consents", headers=h, json={"purpose": "HEALTH_STEPS", "granted": False, "notice_version": "v0"}
+    )
+    cur = {c["purpose"]: c["granted"] for c in (await client.get("/me/consents", headers=h)).json()}
+    assert cur["HEALTH_STEPS"] is False
+
+
+async def test_deletion_window_cancel_and_purge(client):
+    from datetime import datetime, timedelta
+
+    from project_next_api.core.db import session_scope
+    from project_next_api.modules.identity.service import purge_due
+
+    h = await sign_in(client, "del-me")
+    await client.post(
+        "/track/activities",
+        headers=h,
+        json={
+            "activity_type": "running",
+            "started_at": "2026-12-01T07:00:00Z",
+            "ended_at": "2026-12-01T07:30:00Z",
+            "timezone": "Europe/Istanbul",
+        },
+    )
+    bad = await client.post("/me/deletion", headers=h, json={"reauth_subject": "someone-else"})
+    assert bad.status_code == 401
+    r = await client.post("/me/deletion", headers=h, json={"reauth_subject": "del-me", "export_requested": True})
+    assert r.status_code == 202
+    body = r.json()
+    assert body["export"]["activities"], "export offered before deletion"
+    purge_after = datetime.fromisoformat(body["purge_after"])
+    assert timedelta(days=29, hours=23) < purge_after - datetime.now(UTC) <= timedelta(days=30)
+    assert (await client.get("/me", headers=h)).json()["status"] == "PENDING_DELETION"
+    assert (await client.delete("/me/deletion", headers=h)).status_code == 204
+    assert (await client.get("/me", headers=h)).json()["status"] == "ACTIVE"
+
+    await client.post("/me/deletion", headers=h, json={"reauth_subject": "del-me"})
+    async with session_scope() as s:
+        assert await purge_due(s, now=datetime.now(UTC) + timedelta(days=29)) == 0
+    async with session_scope() as s:
+        assert await purge_due(s, now=datetime.now(UTC) + timedelta(days=31)) == 1
+    assert (await client.get("/me", headers=h)).status_code == 401
+
+
+async def test_export_contains_own_data_only(client):
+    a = await sign_in(client, "a")
+    b = await sign_in(client, "b")
+    await client.post(
+        "/fuel/logs",
+        headers=b,
+        json={"local_date": "2026-12-01", "meal": "LUNCH", "food_id": "lentil-soup", "quantity": 1},
+    )
+    exp = (await client.post("/me/exports", headers=a)).json()
+    assert exp["food_logs"] == [] and exp["profile"]["identities"] == ["DEV"]

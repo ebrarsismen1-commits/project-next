@@ -1,0 +1,21 @@
+# Local development database (ADR-0005). Not for production.
+name: project-next-local
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${PN_DB_USER:-pn}
+      POSTGRES_PASSWORD: ${PN_DB_PASSWORD:-pn_local_only}
+      POSTGRES_DB: ${PN_DB_NAME:-project_next}
+    ports:
+      - "127.0.0.1:${PN_DB_PORT:-54329}:5432"
+    volumes:
+      - pn_pgdata:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "pn", "-d", "project_next"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  pn_pgdata:

@@ -1,0 +1,51 @@
+# Project Next — local development (ADR-0005). No paid services.
+API_DIR := services/api
+APP_DIR := app
+COMPOSE := docker compose -f infra/local/docker-compose.yml
+
+.PHONY: help setup db-up db-down db-reset migrate api dev test lint seed-demo app-get app-test app-run
+
+help:
+	@echo "make dev        # Postgres + migrations + API on http://127.0.0.1:8000"
+	@echo "make test       # backend tests (needs Docker)"
+	@echo "make seed-demo  # demo user + sample data via the running API"
+	@echo "make app-run    # Flutter app on the booted iOS simulator"
+
+setup:
+	@test -f $(API_DIR)/.env || cp $(API_DIR)/.env.example $(API_DIR)/.env
+	cd $(API_DIR) && uv sync
+
+db-up:
+	$(COMPOSE) up -d --wait
+
+db-down:
+	$(COMPOSE) down
+
+db-reset:
+	$(COMPOSE) down -v && $(COMPOSE) up -d --wait
+
+migrate: setup
+	cd $(API_DIR) && uv run alembic upgrade head
+
+api: setup
+	cd $(API_DIR) && uv run uvicorn --factory project_next_api.main:create_app --host 127.0.0.1 --port 8000 --reload
+
+dev: db-up migrate api
+
+test: setup db-up
+	cd $(API_DIR) && uv run pytest -q
+
+lint:
+	cd $(API_DIR) && uv run ruff check src tests && uv run ruff format --check src tests
+
+seed-demo:
+	cd $(API_DIR) && uv run python scripts/seed_demo.py
+
+app-get:
+	cd $(APP_DIR) && flutter pub get
+
+app-test:
+	cd $(APP_DIR) && flutter analyze && flutter test
+
+app-run:
+	cd $(APP_DIR) && flutter run -d "$${SIMULATOR:-iPhone 18 Pro}" --dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1 --dart-define=DEV_AUTH=true

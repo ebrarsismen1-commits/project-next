@@ -88,8 +88,8 @@ Dotted lines are ID references across schemas (no FK).
 One function, `step_union(user_id, source, source_device_key, tz, local_date)`, implements DATA_MODEL §3.2 (C, R-21; approved as CD-038, D-048):
 1. Clip each sample to `[day_start_tz, day_end_tz)`; a sample crossing midnight contributes **pro rata by time** to each day.
 2. Zero-duration samples have no rate: they add a point count at their start instant, de-duplicated only by `source_id`.
-3. Split the day at every sample boundary; in each segment take **max(rate)** over the covering samples, never the sum. `union = floor(Σ segment_length × max_rate)` + point counts.
-4. `overlap_share = (raw_sum − union) / raw_sum` (0 if `raw_sum = 0`). Above 0.10 `[C3]` → `overlap_corrected = true` (owner-only marker `STEPS_OVERLAP_CORRECTED`).
+3. Split the day at every sample boundary; in each segment take **max(rate)** over the covering samples, never the sum. `union_unrounded = Σ segment_length × max_rate + point counts`; stored `steps_union = floor(union_unrounded)`.
+4. `overlap_share = (raw_sum − union_unrounded) / raw_sum` (0 if `raw_sum = 0`), computed from the **unrounded** union; only the stored `steps_union` is floored (CD-039). Above 0.10 `[C3]` → `overlap_corrected = true` (owner-only marker `STEPS_OVERLAP_CORRECTED`).
 5. Deterministic: samples sorted by `(started_at, source_id)`; the result depends only on the sample set.
 
 The same function serves both callers: the `daily_steps` cache (profile timezone, recomputed when a sample of that day changes, keyed by `(user_id, source, source_device_key, local_date, algo_version)`) and the challenge scoring call `steps_by_day` (participant's locked PTZ, R-03).
@@ -193,3 +193,25 @@ C's review: docs/challenge/DATA_MODEL.md. Blocking R-01…R-06 are applied above
 2. Confirm that anonymised contributions after purge work for all three modes (OD-10 legal check pending).
 3. Minimum raw history needed (e.g. 13 weeks for the Consistency recompute, CD-034 S-5) to set `step_samples` and `activities` retention.
 4. Holds and flags: are `hold_reason` + `overlap_flags` on `track.activities` enough, or does C need a separate `arena.holds` table with lifecycle history?
+
+## 12. Revision 2 — C's R-07 and R-09…R-22 (2026-11-27, before the first migration)
+
+Applied as specified in docs/challenge/DATA_MODEL.md §1 unless noted. **First migration scope (Phase 3 slice):** `identity`, `track`, `fuel`, `progression`, `core`, plus `arena.scoring_versions`. The remaining `arena` tables below are specified now and created by the Phase 4 migration, so their shape is fixed before any arena code exists.
+
+| Item | Change |
+|---|---|
+| R-07 | `arena.participants` par trace: `par_kind` (`HISTORY`/`STARTER`/`COMEBACK`/`RESTORED_D1`), `starter_level`, `d1_flagged`, `band_applied`, `bound_clamped`, `target_total`, `cap_day`, `par_inputs` jsonb (owner-only), plus the remaining trace fields listed by C |
+| R-09 | `arena.participants`: `window_start_date`, `window_days`, `joined_on_day`, `rules_ack_version`, `consent_status`, `share_activity_list`, `share_crew_contribution`, `state_reason`; `CHECK (NOT is_minor_at_join OR (NOT share_activity_list AND NOT share_crew_contribution))` |
+| R-10 | Invitation state lives only in `social.invitations`; `arena.participants` rows are created on accept (no `INVITED`/`DECLINED`/`EXPIRED`/`REVOKED` in arena) |
+| R-11 | `arena.contributions`: `status` (`COUNTED`/`HELD`/`MERGED`/`PAUSED_DAY`/`OUT_OF_WINDOW`/`WRONG_FAMILY`/`REMOVED_IN_DISPUTE`), `markers` text[], `record_version`; recompute replaces a participant-day's rows (delete + insert, one transaction) until `frozen_at`; amounts copied |
+| R-12 | `arena.results`: `result_kind` (`PROVISIONAL`/`FINAL`), `revision`, `rankable`, `rank`, `markers`, `score_rank_value` (half-up, 4 dp), `reason_code`; new `arena.challenge_results` (Crew Goal `G`, progress, outcome, `reached_on_day`; `NO_RESULT`). FINAL rows insert-only |
+| R-13 | `arena.disputes`: `target_type` (`CONTRIBUTION`/`PAR`), `target_ref`, `note` (≤ 200), `hide_flagger_identity` |
+| R-14 | `arena.activity_holds(id, record_type, record_id, user_id, rule, state, opened_at, resolved_at, resolution, appealed)` (already in §6); arena writes track trust only via `set_trust` |
+| R-15 | `arena.user_integrity_state(user_id PK, attachment_required_until, starter_races_used, starter_first_used_at)` |
+| R-16 | `arena.scoring_versions(scoring_version PK, rules_version, constants jsonb, released_at)`; released rows immutable. **In the first migration** because the XP caps are read from it |
+| R-17 | `arena.engine_audit`: `actor_type`, `actor_ref` (HMAC), `object_type`, `object_id`, `rule_id`, `rule_version`, `decision`; insert-only; 12 months |
+| R-18 | `progression.xp_ledger.source` ∈ `ACTIVE_DAY`/`CHALLENGE_FINISHED`/`PAR_MET`/`CONSISTENCY_ON_TARGET`/`CREW_GOAL_REACHED`/`NUTRITION_LOG_DAY`/`REVERSAL`; `reverses_id` unique when not null; `scoring_version`; deterministic idempotency keys; no `NUTRITION_LOG_DAY` for minors |
+| R-19 | Behaviour-only daily cap via `xp_daily.behaviour_total` (D-048) |
+| R-20 | `progression.user_badges`: `challenge_id`, `revoked_at`, `revoke_reason CHECK (revoke_reason = 'CONFIRMED_FRAUD')`; unique `(user_id, badge_id, challenge_id)` |
+| R-21 | Time-union per DATA_MODEL §3.2 with CD-039 (§4.2 above) |
+| R-22 | `track.activities.activity_family` ∈ `WALK_RUN`/`CYCLE`/`SWIM`/`STRENGTH_MOBILITY`/`OTHER`; versioned type→family map in code; unknown → `OTHER` |

@@ -1,0 +1,327 @@
+"""Track API (openapi-v1.draft.yaml §Track)."""
+
+from datetime import date, datetime, timedelta
+from typing import Literal
+from zoneinfo import ZoneInfo
+
+from fastapi import APIRouter, Depends, Response
+from pydantic import BaseModel, Field, model_validator
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from project_next_api.core.db import get_session
+from project_next_api.core.errors import ApiError
+from project_next_api.core.security import CurrentUser, current_user
+from project_next_api.modules.track import overlap
+from project_next_api.modules.track import service as svc
+
+router = APIRouter(prefix="/track", tags=["Track"])
+
+
+class ActivityInput(BaseModel):
+    activity_type: str = Field(min_length=1, max_length=60)
+    started_at: datetime
+    ended_at: datetime
+    timezone: str
+    distance_m: float | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def _order(self):
+        if self.ended_at <= self.started_at:
+            raise ValueError("ended_at must be after started_at")
+        return self
+
+
+class DeviceActivityInput(ActivityInput):
+    source: Literal["DEVICE:healthkit", "DEVICE:health_connect"]
+    source_id: str
+    origin_app: str | None = None
+    has_workout_summary: bool = False
+
+
+class StepSampleInput(BaseModel):
+    source: Literal["DEVICE:healthkit", "DEVICE:health_connect"]
+    source_device_key: str | None = None
+    source_id: str
+    started_at: datetime
+    ended_at: datetime
+    steps: float = Field(ge=0)
+
+
+def _out(r) -> dict:
+    return {
+        "id": str(r.id),
+        "source": r.source,
+        "source_id": r.source_id,
+        "activity_type": r.activity_type,
+        "activity_family": r.activity_family,
+        "started_at": r.started_at.isoformat(),
+        "ended_at": r.ended_at.isoformat(),
+        "duration_s": r.duration_s,
+        "distance_m": float(r.distance_m) if r.distance_m is not None else None,
+        "trust": r.trust,
+        "merged_into_id": str(r.merged_into_id) if r.merged_into_id else None,
+        "overlap_flags": list(r.overlap_flags),
+        "hold_reason": r.hold_reason,
+        "version": r.version,
+    }
+
+
+async def _get(s, user_id, aid):
+    r = (
+        await s.execute(
+            text("select * from track.activities where id=:i and user_id=:u and deleted_at is null"),
+            {"i": aid, "u": user_id},
+        )
+    ).one_or_none()
+    if r is None:
+        raise ApiError(404, "not_found", "Activity not found")
+    return r
+
+
+@router.get("/activities")
+async def list_activities(
+    frm: datetime | None = None,
+    to: datetime | None = None,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session),
+):
+    rows = (
+        await s.execute(
+            text(
+                "select * from track.activities where user_id=:u and deleted_at is null"
+                " and (cast(:f as timestamptz) is null or started_at >= :f) and (cast(:t as timestamptz) is null or started_at < :t)"
+                " order by started_at desc limit 200"
+            ),
+            {"u": u.id, "f": frm, "t": to},
+        )
+    ).all()
+    return [_out(r) for r in rows]
+
+
+@router.post("/activities", status_code=201)
+async def create_manual(
+    body: ActivityInput, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+):
+    aid = svc.new_id()
+    await s.execute(
+        text(
+            "insert into track.activities (id, user_id, source, activity_type, activity_family, family_rule_version,"
+            " started_at, ended_at, timezone, duration_s, distance_m, trust)"
+            " values (:i,:u,'MANUAL',:t,:fam,:rv,:s,:e,:tz,:dur,:dist,'SELF_REPORTED')"
+        ),
+        {
+            "i": aid,
+            "u": u.id,
+            "t": body.activity_type,
+            "fam": overlap.family_of(body.activity_type),
+            "rv": overlap.RULE_VERSION,
+            "s": body.started_at,
+            "e": body.ended_at,
+            "tz": body.timezone,
+            "dur": int((body.ended_at - body.started_at).total_seconds()),
+            "dist": body.distance_m,
+        },
+    )
+    await svc.regroup(s, u.id, body.started_at, body.ended_at, u.timezone, u.is_minor)
+    return _out(await _get(s, u.id, aid))
+
+
+@router.delete("/activities/{aid}", status_code=204)
+async def delete_activity(aid: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+    r = await _get(s, u.id, aid)
+    await s.execute(text("update track.activities set deleted_at=now() where id=:i"), {"i": r.id})
+    await svc.regroup(s, u.id, r.started_at, r.ended_at, u.timezone, u.is_minor)
+    return Response(status_code=204)
+
+
+@router.post("/activities/{aid}/same-workout")
+async def answer_same_workout(
+    aid: str, body: dict, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+):
+    if not isinstance(body.get("same"), bool):
+        raise ApiError(422, "validation_failed", "`same` must be a boolean")
+    r = await _get(s, u.id, aid)
+    if r.source != "MANUAL":
+        raise ApiError(409, "invalid_state", "Only manual entries can be answered")
+    await s.execute(
+        text("update track.activities set same_workout_answer=:a where id=:i"), {"a": body["same"], "i": r.id}
+    )
+    await svc.regroup(s, u.id, r.started_at, r.ended_at, u.timezone, u.is_minor)
+    return _out(await _get(s, u.id, aid))
+
+
+@router.post("/device-activities/batch")
+async def import_device_activities(
+    body: dict, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+):
+    items = [DeviceActivityInput.model_validate(i) for i in body.get("items", [])][:500]
+    res = {"inserted": 0, "updated": 0, "unchanged": 0, "rejected": []}
+    if not items:
+        return res
+    for it in items:
+        prev = (
+            await s.execute(
+                text(
+                    "select id, started_at, ended_at, activity_type, distance_m, has_workout_summary from track.activities"
+                    " where user_id=:u and source=:src and source_id=:sid"
+                ),
+                {"u": u.id, "src": it.source, "sid": it.source_id},
+            )
+        ).one_or_none()
+        params = {
+            "u": u.id,
+            "src": it.source,
+            "sid": it.source_id,
+            "oa": it.origin_app,
+            "t": it.activity_type,
+            "fam": overlap.family_of(it.activity_type),
+            "rv": overlap.RULE_VERSION,
+            "s": it.started_at,
+            "e": it.ended_at,
+            "tz": it.timezone,
+            "dur": int((it.ended_at - it.started_at).total_seconds()),
+            "dist": it.distance_m,
+            "hs": it.has_workout_summary,
+        }
+        if prev is None:
+            await s.execute(
+                text(
+                    "insert into track.activities (id, user_id, source, source_id, origin_app, activity_type,"
+                    " activity_family, family_rule_version, started_at, ended_at, timezone, duration_s, distance_m,"
+                    " has_workout_summary, trust) values (:i,:u,:src,:sid,:oa,:t,:fam,:rv,:s,:e,:tz,:dur,:dist,:hs,"
+                    " 'DEVICE_SOURCED')"
+                ),
+                {**params, "i": svc.new_id()},
+            )
+            res["inserted"] += 1
+        elif (prev.started_at, prev.ended_at, prev.activity_type, prev.has_workout_summary) == (
+            it.started_at,
+            it.ended_at,
+            it.activity_type,
+            it.has_workout_summary,
+        ) and (float(prev.distance_m) if prev.distance_m is not None else None) == it.distance_m:
+            res["unchanged"] += 1
+            continue
+        else:
+            await s.execute(
+                text(
+                    "update track.activities set activity_type=:t, activity_family=:fam, started_at=:s, ended_at=:e,"
+                    " timezone=:tz, duration_s=:dur, distance_m=:dist, has_workout_summary=:hs, version=version+1,"
+                    " updated_at=now() where user_id=:u and source=:src and source_id=:sid"
+                ),
+                params,
+            )
+            res["updated"] += 1
+            await svc.regroup(s, u.id, prev.started_at, prev.ended_at, u.timezone, u.is_minor)
+    lo = min(i.started_at for i in items)
+    hi = max(i.ended_at for i in items)
+    await svc.regroup(s, u.id, lo, hi, u.timezone, u.is_minor)
+    return res
+
+
+@router.post("/step-samples/batch")
+async def import_step_samples(
+    body: dict, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+):
+    items = [StepSampleInput.model_validate(i) for i in body.get("items", [])][:5000]
+    res = {"inserted": 0, "updated": 0, "unchanged": 0, "rejected": []}
+    touched: dict[tuple[str, str], set[date]] = {}
+    tz = ZoneInfo(u.timezone)
+    for idx, it in enumerate(items):
+        if it.ended_at < it.started_at:
+            res["rejected"].append({"index": idx, "code": "invalid_range"})
+            continue
+        key = it.source_device_key or f"{it.source}:default"
+        prev = (
+            await s.execute(
+                text(
+                    "select started_at, ended_at, steps, source_device_key from track.step_samples"
+                    " where user_id=:u and source=:src and source_id=:sid"
+                ),
+                {"u": u.id, "src": it.source, "sid": it.source_id},
+            )
+        ).one_or_none()
+        if prev and (prev.started_at, prev.ended_at, float(prev.steps), prev.source_device_key) == (
+            it.started_at,
+            it.ended_at,
+            it.steps,
+            key,
+        ):
+            res["unchanged"] += 1
+            continue
+        await s.execute(
+            text(
+                "insert into track.step_samples (id, user_id, source, source_device_key, source_id, started_at, ended_at,"
+                " steps) values (:i,:u,:src,:k,:sid,:s,:e,:st) on conflict (user_id, source, source_id) do update set"
+                " started_at=excluded.started_at, ended_at=excluded.ended_at, steps=excluded.steps,"
+                " source_device_key=excluded.source_device_key, updated_at=now()"
+            ),
+            {
+                "i": svc.new_id(),
+                "u": u.id,
+                "src": it.source,
+                "k": key,
+                "sid": it.source_id,
+                "s": it.started_at,
+                "e": it.ended_at,
+                "st": it.steps,
+            },
+        )
+        res["updated" if prev else "inserted"] += 1
+        days = touched.setdefault((it.source, key), set())
+        d = it.started_at.astimezone(tz).date()
+        while d <= it.ended_at.astimezone(tz).date():
+            days.add(d)
+            d += timedelta(days=1)
+        if prev:
+            days.add(prev.started_at.astimezone(tz).date())
+    for (src, key), days in touched.items():
+        await svc.recompute_daily_steps(s, u.id, src, key, days, u.timezone)
+    return res
+
+
+@router.get("/daily-steps")
+async def daily_steps(
+    from_date: date, to_date: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+):
+    rows = (
+        await s.execute(
+            text(
+                "select source, source_device_key, local_date, steps_union, overlap_corrected from track.daily_steps"
+                " where user_id=:u and local_date between :a and :b order by local_date, source_device_key"
+            ),
+            {"u": u.id, "a": from_date, "b": to_date},
+        )
+    ).all()
+    return [
+        {
+            "source": r.source,
+            "source_device_key": r.source_device_key,
+            "local_date": r.local_date.isoformat(),
+            "steps": r.steps_union,
+            "overlap_corrected": r.overlap_corrected,
+        }
+        for r in rows
+    ]
+
+
+@router.get("/daily-summary")
+async def daily_summary(
+    from_date: date, to_date: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+):
+    if (to_date - from_date).days > 62:
+        raise ApiError(422, "range_too_large", "At most 62 days")
+    out = []
+    d = from_date
+    while d <= to_date:
+        stats = await svc.day_activity_stats(s, u.id, d, u.timezone)
+        steps = (
+            await s.execute(
+                text("select coalesce(max(steps_union), 0) from track.daily_steps where user_id=:u and local_date=:d"),
+                {"u": u.id, "d": d},
+            )
+        ).scalar_one()
+        out.append({"local_date": d.isoformat(), "steps": int(steps), **stats})
+        d += timedelta(days=1)
+    return out

@@ -1,0 +1,38 @@
+"""Settings from environment variables (prefix PN_). No secrets in code or git."""
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+Environment = Literal["local", "test", "staging", "production"]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="PN_", env_file=".env", extra="ignore")
+
+    environment: Environment = "local"
+    database_url: str = "postgresql+psycopg://pn:pn_local_only@127.0.0.1:54329/project_next"
+    db_app_role: str = "pn_app"  # sessions run as this least-privilege role (XP-13)
+    jwt_secret: str  # required; the local value comes from .env (see .env.example)
+    access_token_minutes: int = 15
+    # DEV-ONLY sign-in stub (ADR-0006 is pending; Apple/Google setup is a Founder action).
+    dev_auth_enabled: bool = False
+
+    @model_validator(mode="after")
+    def _guard_dev_auth(self) -> Settings:
+        if self.dev_auth_enabled and self.environment not in ("local", "test"):
+            raise ValueError("dev auth stub may only be enabled in local or test environments")
+        if len(self.jwt_secret) < 32:
+            raise ValueError("jwt_secret must be at least 32 characters")
+        return self
+
+    @property
+    def async_database_url(self) -> str:
+        return self.database_url
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()  # type: ignore[call-arg]

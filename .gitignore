@@ -1,0 +1,20 @@
+# Secrets and local env
+.env
+*.env
+!.env.example
+!**/.env.example
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/ios/Pods/
+**/ios/Flutter/ephemeral/
+# OS
+.DS_Store
