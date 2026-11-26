@@ -708,7 +708,7 @@ Spec: [REDESIGN_V1_1.md](REDESIGN_V1_1.md) §7.
 | `greetingMorning` | Good morning, {name} | Günaydın, {name} | 05:00–11:59 local |
 | `greetingAfternoon` | Good afternoon, {name} | İyi günler, {name} | 12:00–17:59 local |
 | `greetingEvening` | Good evening, {name} | İyi akşamlar, {name} | 18:00–04:59 local |
-| `homeHeroTitle` | Your weekly par | Haftalık par hedefin | LvParHero |
+| `homeHeroTitle` | Your personal weekly par | Kişisel haftalık par hedefin | LvParHero |
 | `homeHeroProgress` | {done} of {par} | {done} / {par} | Values pre-formatted with unit |
 | `homeHeroDaysLeft` | {count, plural, =0{Last day of the week} =1{1 day left} other{{count} days left}} | {count, plural, =0{Haftanın son günü} other{{count} gün kaldı}} |  |
 | `homeHeroOnPar` | You've reached your par this week. | Bu hafta par hedefine ulaştın. |  |
@@ -734,4 +734,12 @@ Spec: [REDESIGN_V1_1.md](REDESIGN_V1_1.md) §7.
 | `settingsSectionAccount` | Account & privacy | Hesap ve gizlilik |  |
 | `settingsSectionHelp` | Help | Yardım |  |
 
-**Total:** 359 strings (323 + 8 after review + 28 for v1.1). Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.
+### D-062 (personal Home par)
+
+| Key | EN | TR |
+|---|---|---|
+| `homeHeroInfo` | Based on your last 4 weeks and updated daily. When you join a challenge, it sets its own par for that challenge, so the two can differ. | Son 4 haftana dayanır ve her gün güncellenir. Bir mücadeleye katıldığında o mücadele kendi par hedefini belirler; bu yüzden ikisi farklı olabilir. |
+| `homeHeroCalibratingBodyGeneric` | Keep logging activity and we'll set it. | Aktivite kaydetmeye devam et, hedefini birlikte belirleyelim. |
+| `myParsUpdatesDaily` | Your personal par updates daily from your last 4 weeks. | Kişisel par hedefin son 4 haftana göre her gün güncellenir. |
+
+**Total:** 362 strings (323 + 8 after review + 28 for v1.1). Validated on generation: every key exists in both files; placeholders match the declared types; ICU braces balance; every TR plural has an `other` form.

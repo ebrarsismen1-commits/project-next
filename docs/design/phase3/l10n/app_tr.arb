@@ -334,7 +334,7 @@
   "greetingMorning": "Günaydın, {name}",
   "greetingAfternoon": "İyi günler, {name}",
   "greetingEvening": "İyi akşamlar, {name}",
-  "homeHeroTitle": "Haftalık par hedefin",
+  "homeHeroTitle": "Kişisel haftalık par hedefin",
   "homeHeroProgress": "{done} / {par}",
   "homeHeroDaysLeft": "{count, plural, =0{Haftanın son günü} other{{count} gün kaldı}}",
   "homeHeroOnPar": "Bu hafta par hedefine ulaştın.",
@@ -358,5 +358,8 @@
   "badgesEmpty": "Kazandığın rozetler burada görünecek.",
   "badgesSeeAll": "Tümü",
   "settingsSectionAccount": "Hesap ve gizlilik",
-  "settingsSectionHelp": "Yardım"
+  "settingsSectionHelp": "Yardım",
+  "homeHeroInfo": "Son 4 haftana dayanır ve her gün güncellenir. Bir mücadeleye katıldığında o mücadele kendi par hedefini belirler; bu yüzden ikisi farklı olabilir.",
+  "homeHeroCalibratingBodyGeneric": "Aktivite kaydetmeye devam et, hedefini birlikte belirleyelim.",
+  "myParsUpdatesDaily": "Kişisel par hedefin son 4 haftana göre her gün güncellenir."
 }

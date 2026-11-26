@@ -90,12 +90,12 @@ Order, top to bottom:
 
 | State | Content |
 |---|---|
-| Has a steps par | `label` `homeHeroTitle` ("Haftalık par hedefin"). `numeric.hero` percent (e.g. **%77**). `homeHeroProgress(done, par)` in `onHeroMuted` ("30.300 / 39.300 adım"). **`LvParBar` lg in hero colours** (track `heroTrack`, fill `heroFill`, par line `accent.parOnHero` 3 px). Footer row: `homeHeroDaysLeft(count)` at the start, `weekActiveDays(count)` at the end, both `onHeroMuted` 13/500. |
+| Has a steps par | `label` `homeHeroTitle` ("Kişisel haftalık par hedefin") with a 20 px `info` `LvIconButton` at the end (44 hit area) that opens a sheet with `homeHeroInfo`. `numeric.hero` percent (e.g. **%77**). `homeHeroProgress(done, par)` in `onHeroMuted` ("30.300 / 39.300 adım"). **`LvParBar` lg in hero colours** (track `heroTrack`, fill `heroFill`, par line `accent.parOnHero` 3 px). Footer row: `homeHeroDaysLeft(count)` at the start, `weekActiveDays(count)` at the end, both `onHeroMuted` 13/500. |
 | Reached par (≥ 100 %) | Same layout. The percent shows "%100". The progress line is replaced by `homeHeroOnPar`. The line brightens once over 300 ms (none under Reduce Motion). No confetti. |
 | Calibrating (no par yet) | `homeHeroCalibratingTitle`; body `homeHeroCalibratingBody(days)`. A neutral 4-segment progress in `heroFill` and `heroTrack` shows days logged out of 4 needed. **No amber line**: there is no par yet. |
 | No data / not connected | Same as calibrating, plus a `LvButton.tonal` on hero ("Bağla" → S-331 primer, P0-1) |
 
-   - **Semantics:** one node: "Haftalık par hedefin, yüzde 77, 39.300 adımın 30.300'ü, 3 gün kaldı".
+   - **Semantics:** one node: "Kişisel haftalık par hedefin, yüzde 77, 39.300 adımın 30.300'ü, 3 gün kaldı".
    - Par is personal here: no ranks and no other people (D-035).
 3. **Today strip:** 3 equal tiles in one card with hairline dividers, not 3 separate boxes.
    - Steps today (`todaySteps`), active minutes (`todayActiveMinutes`), workouts (`todayWorkouts`).
@@ -224,7 +224,10 @@ Empty Home (new user): greeting, then the hero in calibrating state, then the ex
 | `greetingMorning` | Good morning, {name} | Günaydın, {name} |
 | `greetingAfternoon` | Good afternoon, {name} | İyi günler, {name} |
 | `greetingEvening` | Good evening, {name} | İyi akşamlar, {name} |
-| `homeHeroTitle` | Your weekly par | Haftalık par hedefin |
+| `homeHeroTitle` | Your personal weekly par | Kişisel haftalık par hedefin |
+| `homeHeroInfo` | Based on your last 4 weeks and updated daily. When you join a challenge, it sets its own par for that challenge, so the two can differ. | Son 4 haftana dayanır ve her gün güncellenir. Bir mücadeleye katıldığında o mücadele kendi par hedefini belirler; bu yüzden ikisi farklı olabilir. |
+| `homeHeroCalibratingBodyGeneric` | Keep logging activity and we'll set it. | Aktivite kaydetmeye devam et, hedefini birlikte belirleyelim. |
+| `myParsUpdatesDaily` | Your personal par updates daily from your last 4 weeks. | Kişisel par hedefin son 4 haftana göre her gün güncellenir. |
 | `homeHeroProgress` | {done} of {par} | {done} / {par} |
 | `homeHeroDaysLeft` | {count, plural, =0{Last day of the week} =1{1 day left} other{{count} days left}} | {count, plural, =0{Haftanın son günü} other{{count} gün kaldı}} |
 | `homeHeroOnPar` | You've reached your par this week. | Bu hafta par hedefine ulaştın. |
@@ -251,6 +254,11 @@ Empty Home (new user): greeting, then the hero in calibrating state, then the ex
 | `settingsSectionHelp` | Help | Yardım |
 
 `{done}`, `{par}`, `{value}` and `{date}` arrive pre-formatted with their units through `NumberFormat` and `DateFormat`. TR keeps variables free of case suffixes (DD-036).
+
+**D-062 (personal Home par):**
+- The hero value is `steps_par_week`, the personal par. It is never called "challenge par", and the hero never shows a challenge's banded or locked par.
+- When `steps_par_week` is null, show the calibrating state. Use `homeHeroCalibratingBody(count)` only if the API returns the number of days still needed; otherwise use `homeHeroCalibratingBodyGeneric`.
+- On S-340, the steps row uses `myParsUpdatesDaily`.
 
 ## 8. Acceptance (Brand checks on the next capture)
 
