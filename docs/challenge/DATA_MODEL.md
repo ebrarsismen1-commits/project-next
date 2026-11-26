@@ -171,7 +171,17 @@ Consequences:
 - At the high end, raw retention dominates database cost. That is why the engine asks only for snapshot-bounded retention (§3.3) and copies amounts into arena.
 - If measured volume is high, E can compact samples older than the snapshot into per-source 15-minute union buckets without changing any challenge result.
 
-**To measure in the real-iPhone run** (asked of E):
+**First measurement (real iPhone 15, 2026-11; HEALTH_PLATFORM_INTEGRATION §6.2).** This is **one phone-only user, data on 31 days, not a population estimate**:
+- 1 step source.
+- Median 37 and max 53 samples per day.
+- 0 same-source overlapping pairs, so overlap share 0.0.
+- Platform total equal to the raw sum.
+
+At 60-day retention and about 200 B per row, that is 2,220 rows per user (median), about 0.44 MB, or about 0.4 GB per 1,000 users. At the max it is 3,180 rows, about 0.64 MB. This is below the lowest assumed scenario above (50/day).
+
+Not measured yet: Apple Watch, third-party apps, multi-source users, revision frequency. A watch user plausibly has a second source with its own samples, so the 2-source rows above remain the planning case until a watch run exists.
+
+Still to measure (the earlier request, partly answered) (asked of E):
 - samples per day per source, for phone only and for phone + watch;
 - the number of distinct `sourceId`s;
 - how often samples are revised or deleted;

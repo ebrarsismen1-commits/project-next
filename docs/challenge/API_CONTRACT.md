@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/API_CONTRACT.md` |
 | Phase | 2 (D-047). Documents only |
-| Status | **Proposed** by Challenge (C). YAML 0.2.0-draft checked 2026-11-26: A-01…A-17 applied and AC-Q1…Q4 answered (pauses split; `previewPar` is a GET; internal `/internal/*` router with audit; notification limits set by C and enforced by E, D-050). A-18 **closed** in 0.3.0-draft (Board `oneOf` IndividualBoard / CrewGoalBoard). Two small follow-ups: A-19, A-20 |
+| Status | **Proposed** by Challenge (C). YAML 0.2.0-draft checked 2026-11-26: A-01…A-17 applied and AC-Q1…Q4 answered (pauses split; `previewPar` is a GET; internal `/internal/*` router with audit; notification limits set by C and enforced by E, D-050). A-18 **closed** in 0.3.0-draft (Board `oneOf` IndividualBoard / CrewGoalBoard). A-19 and A-20 **closed** in 0.4.0-draft. **YAML confirmed against this contract** |
 | Scope | Behaviour, guards, visibility and error codes for `/arena/*`, `/progression/*` and the arena-relevant parts of `/track/*`. **Paths and schemas live only in** `docs/engineering/openapi/openapi-v1.draft.yaml` (E). This document refers to operations by `operationId` and does not keep its own path list |
 | Sources | `CHALLENGE_RULES.md` rules-1.1.0, `STATE_MACHINE.md`, `SCORING_SPEC.md`, `ANTI_CHEAT.md`, `DATA_MODEL.md`, ADR-0004 |
 
