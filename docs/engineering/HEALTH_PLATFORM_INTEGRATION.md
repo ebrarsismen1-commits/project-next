@@ -101,7 +101,23 @@ The device itself was detected (wireless, iOS 26.6.2). The Founder then signed i
 | Probe results after permission | **Not captured.** Wireless debugging lost the Dart VM service connection (flutter: "VM Service was not discovered after 75 seconds"; mDNS query failed), so no further PNFEAS lines reached the Mac |
 | Retry over USB | Deferred by the Founder (2026-11-26) |
 
-**Status:** signing and install on a real device are proven. Real-device data behaviour (Apple Watch sources, cross-source de-duplication, real volumes) is still **not observed**. Next step: re-run with the iPhone connected by USB. Permission is already granted, so `AUTORUN=true` runs the probe without a prompt.
+**Data run on 2026-11-26/27 (iPhone 15, iOS 26.6.2):** the Mac never saw the phone over USB (`system_profiler` listed no iPhone; `devicectl` transport `localNetwork`). So the probe ran as a **release build** (`AUTORUN=true`), installed and launched with `xcrun devicectl` over the network tunnel. Release builds don't forward `print` to the devicectl console, so the probe also wrote its value-free PNFEAS lines to the app's `tmp/` folder, which was copied back with `devicectl device copy from`. The first launch failed with "Unable to launch … because the device was not, or could not be, unlocked"; after the Founder unlocked the phone the run completed.
+
+| Check (30-day window unless noted) | Observed |
+|---|---|
+| Permission | Status before `unnecessary` (already answered); `requestAuthorization` returned in 3 ms with no sheet; `hasPermissions` `null` for all three types |
+| STEPS samples | **1,160** in 30 days, read in 38 ms; uuid/sourceId/sourceName/deviceModel filled 1,160/1,160; `metadata` 0; recordingMethod `automatic` 1,160 |
+| Step sources | **1 distinct source** (device class: phone). **No Apple Watch or third-party step source** on this phone |
+| Samples per day (phone) | median **37**, max **53**, data on 31 days |
+| Same-source overlap | 0 overlapping pairs; time-union overlap share **0.0** (`(raw − union)/raw`) |
+| Cross-source overlap | 0 (only one source) |
+| Raw sum vs HealthKit daily totals (7 days) | ratio **1.0**; without manual entries also 1.0 (no manual steps) |
+| DISTANCE_WALKING_RUNNING | 1,160 samples (same count as steps), 1 source, read in 23 ms |
+| WORKOUT | **0** workouts in 30 days |
+| Re-read stability | Same UUID set on a second read for all types |
+| Revision frequency | **Not measured** (needs repeated runs over time; a single run can't show revisions) |
+
+**Status:** a real-device data run is now recorded. It covers **one phone-only source** with no workouts. Still **not observed**: Apple Watch data, third-party apps writing to Apple Health, cross-source behaviour, workouts on a real device, revision frequency, and background sync. Sizing input for DATA_MODEL §3.4: ~37 samples/day for a phone-only user (one person, one month; not a population estimate).
 
 ### 6.3 Android / Health Connect — **not run**
 
@@ -120,7 +136,7 @@ Founder declined downloading an Android emulator image (2026-11-24). No Health C
 | 5 | Trust metadata | `recordingMethod` reflects what the writer claims (our writes read back as `automatic`); workout metadata written by us read back empty; `deviceModel` empty | Medium |
 | 6 | Distance | Workout distance does not appear as distance samples; must be read from workout summaries | Medium |
 | 7 | Latency | Reads of 28 / 2 samples took 35 / 9 ms; 14 daily-total calls took 43 ms. Small dataset only, not representative of real history | Low |
-| 8 | Real device | Signing with HealthKit, install and permission prompt work on an iPhone 15; data reads **not captured** (§6.2) | Low |
+| 8 | Real device | iPhone 15: signing, install, permission and reads work. One phone source, ~37 step samples/day (median), no overlaps, platform total = raw sum (§6.2) | Medium for a phone-only user; one person only |
 | 8b | Apple Watch, third-party sources, background sync | **Not observed** | — |
 | 9 | Android / Health Connect | **Not observed** (§6.3) | — |
 
@@ -130,5 +146,5 @@ Founder declined downloading an Android emulator image (2026-11-24). No Health C
 - Challenge distance comes from workout summaries, de-duplicated against distance samples.
 
 **Recommendation:** D-019 looks technically feasible on iOS, but the feasibility study (RK-012) is **not complete**. Before Phase 3 estimates:
-1. A real iPhone data run over USB, ideally with Apple Watch data and one third-party fitness app writing to Apple Health. Signing is no longer blocking; the run waits on the Founder connecting the phone by cable.
+1. Done for a phone-only user (§6.2). Still needed: a run with **Apple Watch** data and at least one **third-party fitness app** writing to Apple Health, plus a second run days later to measure revision frequency.
 2. A Health Connect run, at least on an emulator (blocked on image download approval) and on a real Android device before Phase 5 (RK-021).

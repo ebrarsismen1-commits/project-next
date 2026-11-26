@@ -52,10 +52,11 @@ Dotted lines are ID references across schemas (no FK).
 
 | Table | Class | Key columns | Constraints / notes |
 |---|---|---|---|
-| `users` | I | `id`, `email` (citext), `birth_year_month` (date, day = 1), `data_region`, `locale`, `timezone`, `status` (`ACTIVE`/`PENDING_DELETION`/`DELETED`), `deletion_requested_at`, `purge_after` | Unique `email` where `status <> 'DELETED'`. Age ≥ 16 is checked in the service at sign-up; `is_minor` is computed from `birth_year_month`, never stored |
-| `credentials` | I | `user_id` PK, `password_hash` (Argon2id), `password_changed_at` | Separate table so it is never selected by accident |
+| `users` | I | `id`, `email` (citext, **nullable**; may be an Apple private-relay address; never an identifier), `display_name_initial`, `birth_year_month` (date, day = 1), `data_region`, `locale`, `timezone`, `status` (`ACTIVE`/`PENDING_DELETION`/`DELETED`), `deletion_requested_at`, `purge_after` | No unique constraint on email (D-054: identity is the provider `sub`). Age ≥ 16 is checked at first sign-in from the in-app age gate (ADR-0006 §3); `is_minor` is computed from `birth_year_month`, never stored |
+| `user_identities` | I | `id`, `user_id`, `provider` (`APPLE`/`GOOGLE`), `provider_subject`, `email`, `email_verified`, `is_private_relay`, `apple_refresh_token_enc` (Apple only, encrypted, for revocation), `linked_at`, `last_auth_at`, `revoked_at` | `UNIQUE (provider, provider_subject)`; `UNIQUE (user_id, provider)`. **No passwords are stored anywhere** (D-054). Unlink allowed only while another identity remains (service check). Linking is explicit only, never by email match (ADR-0006 §4) |
 | `sessions` | I | `id`, `user_id`, `refresh_token_hash`, `family_id`, `expires_at`, `revoked_at`, `device_label`, `last_ip` (short retention) | Index `(user_id) WHERE revoked_at IS NULL`. Reuse of a rotated token revokes the whole `family_id` (ADR-0006) |
-| `one_time_tokens` | I | `id`, `user_id`, `purpose` (`EMAIL_VERIFY`/`PASSWORD_RESET`/`DELETE_CONFIRM`), `token_hash`, `expires_at`, `used_at` | Single use; short expiry |
+| `auth_nonces` | I | `nonce_hash`, `purpose` (`SIGN_IN`/`LINK`/`REAUTH`), `expires_at`, `used_at` | Single use, ~10 min; also used for the Android SIWA handoff code (ADR-0006 §2) |
+| `apple_notifications` | I | `id`, `event_type`, `provider_subject_hash`, `received_at`, `processed_at` | Log of Apple server-to-server events (consent-revoked, account-delete, email changes); 90-day retention |
 | `consents` | I | `id`, `user_id`, `purpose`, `notice_version`, `region`, `granted_at`, `revoked_at` | Append-only; current state = latest row per purpose |
 | `data_exports` | I | `id`, `user_id`, `status`, `requested_at`, `ready_at`, `expires_at`, `object_key` | Export file stored encrypted and auto-deleted on expiry |
 

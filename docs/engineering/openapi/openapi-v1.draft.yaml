@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Project Next API (draft)
-  version: 0.3.0-draft
+  version: 0.4.0-draft
   summary: Proposed v1 contract for Profile, Social, Track, Fuel, Arena and Progression.
   description: |
     Status: Proposed (Phase 2 deliverable 2, 2026-11-26). Not implemented.
@@ -59,44 +59,112 @@ paths:
         '503': {$ref: '#/components/responses/Problem'}
 
   # ---------------- Auth (ADR-0006) ----------------
-  /auth/register:
+  /auth/{provider}:
     post:
       tags: [Auth]
       security: []
-      operationId: register
-      summary: Create an account (age gate 16+ enforced server-side)
-      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      operationId: signInWithProvider
+      summary: 'Sign in or sign up with Apple or Google (D-054). No passwords exist.'
+      description: |
+        Server verifies the provider ID token (JWKS, iss, aud, exp, nonce). For an unknown provider subject
+        a new account is created only if `birth_year_month` passes the 16+ age gate (ADR-0006 §3).
+        Errors: 422 `age_gate_required`, 403 `age_gate_failed` (nothing stored), 409 `account_exists_link_required`
+        (verified email matches an existing account; never merged automatically), 401 `invalid_provider_token`.
+      parameters:
+        - {name: provider, in: path, required: true, schema: {type: string, enum: [apple, google]}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
       requestBody:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/RegisterRequest'}
+            schema: {$ref: '#/components/schemas/ProviderSignIn'}
       responses:
-        '201':
-          description: Account created; email verification sent
+        '200':
+          description: Existing account signed in
           content:
             application/json:
               schema: {$ref: '#/components/schemas/TokenPair'}
-        '409': {$ref: '#/components/responses/Problem'}
-        '422': {$ref: '#/components/responses/Problem'}
-  /auth/login:
-    post:
-      tags: [Auth]
-      security: []
-      operationId: login
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: {$ref: '#/components/schemas/LoginRequest'}
-      responses:
-        '200':
-          description: Tokens issued
+        '201':
+          description: New account created
           content:
             application/json:
               schema: {$ref: '#/components/schemas/TokenPair'}
         '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
         '429': {$ref: '#/components/responses/Problem'}
+  /auth/apple/callback:
+    post:
+      tags: [Auth]
+      security: []
+      operationId: appleWebCallback
+      summary: 'Sign in with Apple web flow return URL (Android); redirects to the app with a one-time handoff code'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [state]
+              properties:
+                code: {type: string}
+                id_token: {type: string}
+                state: {type: string}
+                user: {type: string, description: 'JSON with name, first authorization only'}
+      responses:
+        '303': {description: 'Redirect to the app link with a handoff code (exchanged at /auth/apple/handoff)'}
+        '400': {$ref: '#/components/responses/Problem'}
+  /auth/apple/handoff:
+    post:
+      tags: [Auth]
+      security: []
+      operationId: exchangeAppleHandoff
+      summary: Exchange the one-time handoff code from the Android web flow for a session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [handoff_code]
+              properties:
+                handoff_code: {type: string}
+                birth_year_month: {type: string, pattern: '^[0-9]{4}-[0-9]{2}$'}
+                locale: {type: string}
+                timezone: {type: string}
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/TokenPair'}
+        '201':
+          description: New account created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/TokenPair'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '410': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /auth/apple/notifications:
+    post:
+      tags: [Auth]
+      security: []
+      operationId: receiveAppleNotification
+      summary: 'Apple server-to-server events (consent-revoked, account-delete, email changes); payload is a signed JWT verified against Apple JWKS'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payload]
+              properties:
+                payload: {type: string}
+      responses:
+        '200': {description: Accepted}
+        '400': {$ref: '#/components/responses/Problem'}
   /auth/refresh:
     post:
       tags: [Auth]
@@ -125,41 +193,6 @@ paths:
       operationId: logout
       responses:
         '204': {description: Session revoked}
-  /auth/password-reset:
-    post:
-      tags: [Auth]
-      security: []
-      operationId: requestPasswordReset
-      summary: Always returns 202 (no account enumeration)
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [email]
-              properties:
-                email: {type: string, format: email}
-      responses:
-        '202': {description: 'If the account exists, an email was sent'}
-  /auth/password-reset/confirm:
-    post:
-      tags: [Auth]
-      security: []
-      operationId: confirmPasswordReset
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [token, new_password]
-              properties:
-                token: {type: string}
-                new_password: {type: string, minLength: 10, maxLength: 128}
-      responses:
-        '204': {description: Password changed; all sessions revoked}
-        '400': {$ref: '#/components/responses/Problem'}
 
   # ---------------- Profile / account ----------------
   /me:
@@ -187,6 +220,43 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Me'}
+  /me/identities:
+    get:
+      tags: [Profile]
+      operationId: listIdentities
+      responses:
+        '200':
+          description: Linked sign-in providers (no tokens)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/LinkedIdentity'}
+  /me/identities/{provider}:
+    post:
+      tags: [Profile]
+      operationId: linkIdentity
+      summary: Explicitly link the other provider (never automatic by email)
+      parameters:
+        - {name: provider, in: path, required: true, schema: {type: string, enum: [apple, google]}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ProviderToken'}
+      responses:
+        '201': {description: Linked}
+        '409': {$ref: '#/components/responses/Problem'}
+    delete:
+      tags: [Profile]
+      operationId: unlinkIdentity
+      summary: Allowed only while another identity remains
+      parameters:
+        - {name: provider, in: path, required: true, schema: {type: string, enum: [apple, google]}}
+      responses:
+        '204': {description: Unlinked; provider grant revoked}
+        '409': {$ref: '#/components/responses/Problem'}
   /me/consents:
     get:
       tags: [Profile]
@@ -238,7 +308,7 @@ paths:
     post:
       tags: [Profile]
       operationId: requestAccountDeletion
-      summary: Start deletion (re-auth required; 30-day recovery window, R-023)
+      summary: 'Start deletion: fresh provider sign-in as re-auth, Apple/Google grant revoked, 30-day recovery window (R-023, AC-004)'
       parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
       requestBody:
         required: true
@@ -246,9 +316,9 @@ paths:
           application/json:
             schema:
               type: object
-              required: [password]
+              required: [reauth]
               properties:
-                password: {type: string, description: Re-authentication}
+                reauth: {$ref: '#/components/schemas/ProviderToken'}
                 export_requested: {type: boolean, default: false}
       responses:
         '202':
@@ -1166,21 +1236,30 @@ components:
             properties:
               field: {type: string}
               code: {type: string}
-    RegisterRequest:
+    ProviderToken:
       type: object
-      required: [email, password, birth_year_month, locale, timezone]
+      required: [provider, id_token, nonce]
       properties:
-        email: {type: string, format: email}
-        password: {type: string, minLength: 10, maxLength: 128}
-        birth_year_month: {type: string, pattern: '^[0-9]{4}-[0-9]{2}$', description: Age gate 16+ (D-027)}
-        locale: {type: string}
-        timezone: {type: string, description: IANA zone}
-    LoginRequest:
+        provider: {type: string, enum: [apple, google]}
+        id_token: {type: string}
+        nonce: {type: string, description: 'Raw nonce; server checks the hash in the token'}
+        authorization_code: {type: [string, 'null'], description: 'Apple only; exchanged once for the refresh token used for revocation'}
+    ProviderSignIn:
+      allOf:
+        - $ref: '#/components/schemas/ProviderToken'
+        - type: object
+          properties:
+            birth_year_month: {type: [string, 'null'], pattern: '^[0-9]{4}-[0-9]{2}$', description: 'Required to create a new account; age gate 16+ (D-027)'}
+            display_name: {type: [string, 'null'], maxLength: 30, description: 'Apple first authorization only'}
+            locale: {type: string}
+            timezone: {type: string, description: IANA zone}
+    LinkedIdentity:
       type: object
-      required: [email, password]
       properties:
-        email: {type: string, format: email}
-        password: {type: string}
+        provider: {type: string, enum: [apple, google]}
+        email: {type: [string, 'null']}
+        is_private_relay: {type: boolean}
+        linked_at: {type: string, format: date-time}
     TokenPair:
       type: object
       required: [access_token, refresh_token, expires_in]
@@ -1192,7 +1271,7 @@ components:
       type: object
       properties:
         id: {type: string, format: uuid}
-        email: {type: string, format: email}
+        email: {type: [string, 'null']}
         display_name: {type: string}
         locale: {type: string}
         timezone: {type: string}
@@ -1504,7 +1583,7 @@ components:
         state: {type: string}
         updated_at: {type: string, format: date-time}
         unit: {type: string}
-        crew_progress: {type: number, minimum: 0}
+        crew_progress: {type: number, minimum: 0, maximum: 1, description: 'min(1, …) per R-CREW-3'}
         crew_target_g: {type: number, minimum: 0}
         reached_on_day: {type: [integer, 'null']}
         outcome: {type: [string, 'null'], enum: [REACHED, NOT_REACHED, NO_RESULT, null], description: 'Set from PROVISIONAL on'}
@@ -1518,6 +1597,7 @@ components:
               participant_id: {type: string, format: uuid}
               display_name: {type: string}
               status: {type: string, enum: [PARTICIPATING, PAUSED, STEPPED_BACK, LEFT]}
+              contribution_share: {type: number, minimum: 0, maximum: 1, description: 'Share of the member''s own cap. Present only for an opted-in adult member (updateMySharing); omitted otherwise (A-20)'}
     XpSummary:
       type: object
       properties:

@@ -8,6 +8,7 @@
 //   SEED=true     simulator only: request write access and write sample data
 //   AUTORUN=true  run the probe right after launch
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -55,6 +56,12 @@ class _ProbePageState extends State<ProbePage> {
   void log(String key, Object? value) {
     final line = 'PNFEAS ${jsonEncode({key: value})}';
     debugPrint(line);
+    // Release builds don't forward print() to the devicectl console, so the
+    // same (value-free) lines also go to the app's tmp/ folder for pickup.
+    try {
+      File('${Directory.systemTemp.path}/pnfeas.log')
+          .writeAsStringSync('$line\n', mode: FileMode.append, flush: true);
+    } catch (_) {}
     setState(() => lines.add(line));
   }
 
@@ -206,6 +213,46 @@ class _ProbePageState extends State<ProbePage> {
       log('reread.${t.name}', {'sameUuidSet': a.length == b.length && a.containsAll(b)});
     }
 
+    // Sample-volume metrics per step source (requested by Challenge for
+    // DATA_MODEL §3.4). Sources are anonymised as S1, S2… with only a coarse
+    // device class; no names, step counts or timestamps are printed.
+    final steps30 = await health.getHealthDataFromTypes(
+        types: [HealthDataType.STEPS], startTime: from, endTime: now);
+    final bySource = <String, List<HealthDataPoint>>{};
+    for (final p in steps30) {
+      bySource.putIfAbsent(p.sourceId, () => []).add(p);
+    }
+    var idx = 0;
+    for (final entry in bySource.entries) {
+      idx++;
+      final pts = entry.value;
+      final hint = '${pts.first.sourceName} ${pts.first.deviceModel ?? ''}'.toLowerCase();
+      final deviceClass = hint.contains('watch')
+          ? 'watch'
+          : (hint.contains('iphone') || hint.contains('phone')) ? 'phone' : 'other';
+      final perDay = <String, List<HealthDataPoint>>{};
+      for (final p in pts) {
+        final d = p.dateFrom.toLocal();
+        perDay.putIfAbsent('${d.year}-${d.month}-${d.day}', () => []).add(p);
+      }
+      final counts = perDay.values.map((l) => l.length).toList()..sort();
+      num raw = 0, union = 0;
+      for (final day in perDay.values) {
+        raw += day.fold<num>(0, (s, p) => s + _numeric(p));
+        union += _timeUnion(day);
+      }
+      log('stepSource.S$idx', {
+        'deviceClass': deviceClass,
+        'daysWithData': perDay.length,
+        'samplesPerDayMedian': counts.isEmpty ? 0 : counts[counts.length ~/ 2],
+        'samplesPerDayMax': counts.isEmpty ? 0 : counts.last,
+        'deviceModelFilled': pts.where((p) => (p.deviceModel ?? '').isNotEmpty).length,
+        'samples': pts.length,
+        'overlapShare': raw == 0 ? 0 : double.parse(((raw - union) / raw).toStringAsFixed(4)),
+      });
+    }
+    log('stepSources.distinct', bySource.length);
+
     // Naive sum of raw step samples vs HealthKit's de-duplicated statistics.
     // Ratio > 1 means summing raw samples would double count.
     final stepPts = await health.getHealthDataFromTypes(
@@ -239,6 +286,38 @@ class _ProbePageState extends State<ProbePage> {
       'aggregateWithoutManualOverAll': ratio(aggNoManual, aggSum),
     });
     log('done', true);
+  }
+
+  num _numeric(HealthDataPoint p) {
+    final v = p.value;
+    return v is NumericHealthValue ? v.numericValue : 0;
+  }
+
+  // Same-source time-union (DATABASE_SCHEMA §4.2): max rate per segment.
+  num _timeUnion(List<HealthDataPoint> pts) {
+    final bounds = <int>{};
+    for (final p in pts) {
+      bounds
+        ..add(p.dateFrom.millisecondsSinceEpoch)
+        ..add(p.dateTo.millisecondsSinceEpoch);
+    }
+    final b = bounds.toList()..sort();
+    num total = 0;
+    for (final p in pts.where((p) => !p.dateTo.isAfter(p.dateFrom))) {
+      total += _numeric(p); // zero-duration samples count as points
+    }
+    for (var i = 0; i + 1 < b.length; i++) {
+      final s = b[i], e = b[i + 1];
+      double maxRate = 0;
+      for (final p in pts) {
+        final ps = p.dateFrom.millisecondsSinceEpoch, pe = p.dateTo.millisecondsSinceEpoch;
+        if (pe <= ps || ps > s || pe < e) continue;
+        final r = _numeric(p) / (pe - ps);
+        if (r > maxRate) maxRate = r.toDouble();
+      }
+      total += maxRate * (e - s);
+    }
+    return total;
   }
 
   @override

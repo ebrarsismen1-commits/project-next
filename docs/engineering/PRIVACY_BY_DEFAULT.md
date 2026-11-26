@@ -14,7 +14,7 @@
 | **S — Sensitive** | Nutrition logs, calorie/macro targets, body weight, height, health-platform imports, heart rate | **Owner only** — never shown to friends or crews, never used in rankings | Separate `fuel` / `track` sensitive tables; field-level encryption for body metrics (§4); excluded from analytics |
 | **A — Activity** | Workout type, duration, distance, challenge progress | Owner only by default; shared with crews/friends when the user joins a challenge or opts in (DD-006) | Normal tables; challenge views expose derived progress (e.g. % of personal goal), not raw values |
 | **P — Profile** | Display name, avatar, XP level, badges | Friends/crews by default (DD-006); never public by default | Normal tables |
-| **I — Identity** | Email, password hash, sessions, IP addresses | Owner only | `identity` schema; IP addresses kept only for a short, fixed security retention window |
+| **I — Identity** | Email (optional, may be an Apple relay address), Apple/Google identities, sessions, IP addresses | Owner only | `identity` schema; IP addresses kept only for a short, fixed security retention window |
 
 ## 2. Rules
 
@@ -106,9 +106,10 @@ Tables are from DATABASE_SCHEMA.md. Retention periods are **proposals** pending 
 | Table | Class | Visible to | Retention while account active | In export | On account purge |
 |---|---|---|---|---|---|
 | `identity.users` | I | Owner | Account lifetime | Yes (minus internal flags) | Delete |
-| `identity.credentials` | I | Nobody (hash only) | Account lifetime | No | Delete |
+| `identity.user_identities` | I | Owner (linked providers list) | Account lifetime; Apple refresh token until revoked at deletion | Provider names + linked dates (no tokens) | Revoke Apple/Google grant, then delete |
 | `identity.sessions` | I | Owner (device list) | Expiry + 30 days; `last_ip` 30 days | Device labels only | Delete |
-| `identity.one_time_tokens` | I | Nobody | Until used or expired + 7 days | No | Delete |
+| `identity.auth_nonces` | I | Nobody | ~10 min, then deleted | No | Expires |
+| `identity.apple_notifications` | I | Nobody | 90 days | No | Delete rows for the user |
 | `identity.consents` | I | Owner | Account lifetime + legally required proof period (TBD with counsel) | Yes | Keep minimal proof record only if counsel requires; else delete |
 | `identity.data_exports` | I | Owner | File 7 days, row 30 days | — | Delete |
 | `social.profiles` | P | Friends / Crew | Account lifetime | Yes | Delete |
