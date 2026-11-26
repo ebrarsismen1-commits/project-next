@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     access_token_minutes: int = 15
     # DEV-ONLY sign-in stub (ADR-0006 is pending; Apple/Google setup is a Founder action).
     dev_auth_enabled: bool = False
+    # S-431 optional adult nutrition reference: OFF until the RK-026 review sets the minimum (D-059, RV-2).
+    feature_fuel_reference: bool = False
 
     @model_validator(mode="after")
     def _guard_dev_auth(self) -> Settings:

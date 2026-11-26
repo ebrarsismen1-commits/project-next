@@ -35,16 +35,92 @@ async def test_food_search_and_log_snapshot(client):
     assert sum(s["energy_split"].values()) == pytest.approx(1.0, abs=1e-6)
 
 
-async def test_nutrition_target_adult_only_and_bound(client):
-    today = date.today()
-    teen = await sign_in(client, "teen", f"{today.year - 17:04d}-01")
-    r = await client.put("/fuel/targets", headers=teen, json={"enabled": True, "kcal": 2000})
-    assert r.status_code == 403 and r.json()["code"] == "target_not_available_for_minors"
+async def test_nutrition_target_flag_off_by_default(client):
+    # RV-2 / D-059: S-431 stays behind a flag that is OFF until the RK-026 review.
     adult = await sign_in(client, "adult")
-    low = await client.put("/fuel/targets", headers=adult, json={"enabled": True, "kcal": 500})
-    assert low.status_code == 422 and low.json()["code"] == "target_below_safe_minimum"
-    ok = await client.put("/fuel/targets", headers=adult, json={"enabled": True, "kcal": 2200})
-    assert ok.status_code == 200 and set(ok.json()) == {"enabled", "kcal", "protein_g", "carb_g", "fat_g"}
+    r = await client.put("/fuel/targets", headers=adult, json={"enabled": True, "kcal": 2200})
+    assert r.status_code == 404 and r.json()["code"] == "feature_disabled"
+
+
+async def test_nutrition_target_adult_only_and_bound_from_constants(client, monkeypatch):
+    from project_next_api.core import config
+
+    monkeypatch.setenv("PN_FEATURE_FUEL_REFERENCE", "true")
+    config.get_settings.cache_clear()
+    try:
+        today = date.today()
+        teen = await sign_in(client, "teen", f"{today.year - 17:04d}-01")
+        r = await client.put("/fuel/targets", headers=teen, json={"enabled": True, "kcal": 2000})
+        assert r.status_code == 403 and r.json()["code"] == "target_not_available_for_minors"
+        async with session_scope() as s:
+            bound = float((await xp.constants(s))["fuel_target_kcal_min"])  # read, never a literal
+        adult = await sign_in(client, "adult")
+        low = await client.put("/fuel/targets", headers=adult, json={"enabled": True, "kcal": bound - 1})
+        assert low.status_code == 422 and low.json()["code"] == "target_below_minimum"
+        ok = await client.put("/fuel/targets", headers=adult, json={"enabled": True, "kcal": bound})
+        assert ok.status_code == 200 and set(ok.json()) == {"enabled", "kcal", "protein_g", "carb_g", "fat_g"}
+    finally:
+        monkeypatch.delenv("PN_FEATURE_FUEL_REFERENCE")
+        config.get_settings.cache_clear()
+
+
+async def test_rv1_two_short_activities_do_not_make_an_active_day(client):
+    h = await sign_in(client)
+    for hh in ("07", "08"):
+        await client.post(
+            "/track/activities",
+            headers=h,
+            json={
+                "activity_type": "yoga",
+                "started_at": f"{D}T{hh}:00:00Z",
+                "ended_at": f"{D}T{hh}:05:00Z",
+                "timezone": "UTC",
+            },
+        )
+    assert (await client.get("/progression/xp", headers=h)).json()["total"] == 0
+
+
+async def test_rv1_steps_only_day_is_active(client):
+    h = await sign_in(client)
+    await client.post(
+        "/track/step-samples/batch",
+        headers=h,
+        json={
+            "items": [
+                {
+                    "source": "DEVICE:healthkit",
+                    "source_device_key": "healthkit:phone",
+                    "source_id": "w1",
+                    "started_at": f"{D}T09:00:00Z",
+                    "ended_at": f"{D}T10:00:00Z",
+                    "steps": 2000,
+                }
+            ]
+        },
+    )
+    xpj = (await client.get("/progression/xp", headers=h)).json()
+    assert [e["source"] for e in xpj["ledger"]] == ["ACTIVE_DAY"] and xpj["total"] == 10
+
+
+async def test_rv1_steps_below_threshold_not_active(client):
+    h = await sign_in(client)
+    await client.post(
+        "/track/step-samples/batch",
+        headers=h,
+        json={
+            "items": [
+                {
+                    "source": "DEVICE:healthkit",
+                    "source_device_key": "healthkit:phone",
+                    "source_id": "w1",
+                    "started_at": f"{D}T09:00:00Z",
+                    "ended_at": f"{D}T10:00:00Z",
+                    "steps": 1999,
+                }
+            ]
+        },
+    )
+    assert (await client.get("/progression/xp", headers=h)).json()["total"] == 0
 
 
 async def _award(uid, source, *, challenge_id=None, key_suffix="", minor=False, cap_override=None):

@@ -94,3 +94,14 @@ C read every assertion: each one asserts the exact expected value from §1–§3
 | RV-3 | Spec issue (C's own fixture) | OV-10 asserts **transitive** grouping. A–B and B–C overlap, A–C don't, and all three merge into A, so only 40 min count when the records cover 80 min. If B is a duplicate of A and C is a separate workout, C is lost | Proposed CD-042: group around the canonical record (star grouping). A record merges only if it overlaps a **canonical** record by O-1, so C stays its own group and 80 min count. Needs governance; OV-10 changes only after approval |
 
 Minor: TU-5 calls `step_union` per key directly. Please add an integration case that uploads phone and watch samples together and checks that `daily-steps` returns two rows.
+
+### 5.1 Re-check after D-060 fixes (2026-11-27)
+
+**Run by C:** `cd services/api && uv run pytest -q` → **58 passed, 1 skipped in 2.22s** (XP-12 skipped until Phase 4).
+- RV-1 is closed. Three new tests: two 5-min entries → no active day; 2,000 steps only → 10 XP; 1,999 steps → none. `active_day_min_steps = 2000` is in `scoring_versions`.
+- RV-2 is closed. `PN_FEATURE_FUEL_REFERENCE` defaults to off (`404 feature_disabled`). The error code is now `target_below_minimum`. The test reads the bound from constants, with no literal. The constant is labelled "UNSOURCED PLACEHOLDER (CD-041)".
+- RV-3 / CD-042 is closed. `group()` builds star groups (best by O-3, merge only records that overlap the canonical, repeat). `test_ov10_star_grouping_cd042` asserts a canonical, b → a, c canonical, 80 min.
+- The minor item is closed: `test_tu5_phone_and_watch_two_rows`.
+- C confirms E's choice for the personal `ACTIVE_DAY` outside challenges: use the **highest** single `source_device_key` total that day, never the sum (phone + watch would double count). Inside challenges, only the declared key counts (R-MET-4).
+
+**Verdict: Phase 3 slice approved by C for TU/OV/XP.** No open findings.

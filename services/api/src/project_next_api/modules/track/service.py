@@ -81,7 +81,9 @@ async def day_activity_stats(s: AsyncSession, user_id, day: date, user_tz: str) 
         )
         for r in rows
     }
+    counted = [r for r in recs if dec[r.id].merged_into is None and dec[r.id].hold is None]
     return {
+        "longest_counted_minutes": max((r.minutes for r in counted), default=0.0),
         "active_minutes": round(overlap.active_minutes(recs, dec), 1),
         "sessions": overlap.sessions(recs, dec),
         "distance_m": overlap.counted_distance_m(recs, dec),
@@ -92,7 +94,15 @@ async def day_activity_stats(s: AsyncSession, user_id, day: date, user_tz: str) 
 async def refresh_active_day_xp(s: AsyncSession, user_id, day: date, user_tz: str, is_minor: bool) -> None:
     c = await xp.constants(s)
     stats = await day_activity_stats(s, user_id, day, user_tz)
-    qualifies = stats["active_minutes"] >= c["active_day_min_minutes"]
+    steps = (
+        await s.execute(
+            text("select coalesce(max(steps_union), 0) from track.daily_steps where user_id=:u and local_date=:d"),
+            {"u": user_id, "d": day},
+        )
+    ).scalar_one()
+    # RV-1 (SCORING_SPEC §10.1): one counted activity ≥ min minutes, OR a steps day ≥ min steps.
+    # Outside a challenge there is no declared source, so the personal view uses the best device key.
+    qualifies = stats["longest_counted_minutes"] >= c["active_day_min_minutes"] or steps >= c["active_day_min_steps"]
     current = await xp.active_award_for(s, user_id, "ACTIVE_DAY", day)
     if qualifies and current is None:
         # Re-award after a reversal uses a new key suffix so the ledger stays append-only.

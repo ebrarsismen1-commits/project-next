@@ -85,7 +85,6 @@ def group(recs: list[Rec], answers: dict[str, bool] | None = None) -> dict[str, 
     """answers: manual record id → user's answer to "is this the same workout?" (O-5)."""
     answers = answers or {}
     out = {r.id: Decision() for r in recs}
-    by_id = {r.id: r for r in recs}
 
     # O-5: a manual record overlapping a device record is held unless answered.
     excluded: set[str] = set()
@@ -99,29 +98,18 @@ def group(recs: list[Rec], answers: dict[str, bool] | None = None) -> dict[str, 
         elif answers[m.id] is False:
             excluded.add(m.id)  # user said different workout: counts on its own
 
-    # O-1/O-2: union-find over same-family overlaps.
-    parent = {r.id: r.id for r in recs}
-
-    def find(x: str) -> str:
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    active = [r for r in recs if r.id not in excluded]
-    for i, a in enumerate(active):
-        for b in active[i + 1 :]:
-            if _same_workout(a, b):
-                parent[find(a.id)] = find(b.id)
-
-    groups: dict[str, list[Rec]] = {}
-    for r in active:
-        groups.setdefault(find(r.id), []).append(r)
-    for members in groups.values():
-        canon = min(members, key=canonical_key)
-        for m in members:
-            if m.id != canon.id:
-                out[m.id].merged_into = canon.id
+    # O-1/O-2 with star grouping (CD-042, D-060): take the best remaining record by O-3,
+    # merge only the records that overlap it by O-1, repeat with the rest.
+    remaining = sorted((r for r in recs if r.id not in excluded), key=canonical_key)
+    while remaining:
+        canon = remaining.pop(0)
+        rest = []
+        for r in remaining:
+            if _same_workout(canon, r):
+                out[r.id].merged_into = canon.id
+            else:
+                rest.append(r)
+        remaining = rest
 
     # O-6: different-family overlaps are both kept and flagged.
     counted = [r for r in recs if out[r.id].merged_into is None and out[r.id].hold is None]
@@ -130,7 +118,6 @@ def group(recs: list[Rec], answers: dict[str, bool] | None = None) -> dict[str, 
             if a.family != b.family and _overlap_min(a, b) > 0:
                 out[a.id].flags.add(OVERLAP_DIFFERENT_TYPE)
                 out[b.id].flags.add(OVERLAP_DIFFERENT_TYPE)
-    _ = by_id
     return out
 
 

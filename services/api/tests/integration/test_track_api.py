@@ -138,6 +138,32 @@ async def test_ov11_edit_moves_record_out_of_group(client):
     assert day["active_minutes"] == 90
 
 
+async def test_tu5_phone_and_watch_two_rows(client):
+    h = await sign_in(client)
+    same = {
+        "source": "DEVICE:healthkit",
+        "started_at": "2026-12-01T09:00:00Z",
+        "ended_at": "2026-12-01T09:10:00Z",
+        "steps": 600,
+    }
+    await client.post(
+        "/track/step-samples/batch",
+        headers=h,
+        json={
+            "items": [
+                {**same, "source_device_key": "healthkit:phone", "source_id": "p1"},
+                {**same, "source_device_key": "healthkit:watch", "source_id": "w1"},
+            ]
+        },
+    )
+    rows = (await client.get("/track/daily-steps?from_date=2026-12-01&to_date=2026-12-01", headers=h)).json()
+    assert sorted((r["source_device_key"], r["steps"]) for r in rows) == [
+        ("healthkit:phone", 600),
+        ("healthkit:watch", 600),
+    ]
+    assert all(r["overlap_corrected"] is False for r in rows)
+
+
 async def test_other_users_data_not_visible(client):
     a = await sign_in(client, "a")
     b = await sign_in(client, "b")

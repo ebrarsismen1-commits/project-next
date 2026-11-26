@@ -101,12 +101,12 @@ def test_ov9_different_families():
     assert sessions(recs, r) == 2  # each has 20 min non-overlapping ≥ 10
 
 
-def test_ov10_transitive_group():
+def test_ov10_star_grouping_cd042():
+    # D-060 / CD-042: merge only records overlapping the canonical; a merged record doesn't link groups.
     recs = [dev("a", t(10, 0), t(10, 40)), dev("b", t(10, 20), t(11, 0)), dev("c", t(10, 40), t(11, 20))]
     r = group(recs)
-    canon = [k for k, v in r.items() if v.merged_into is None]
-    assert canon == ["a"]
-    assert r["b"].merged_into == "a" and r["c"].merged_into == "a"
+    assert r["a"].merged_into is None and r["b"].merged_into == "a" and r["c"].merged_into is None
+    assert active_minutes(recs, r) == 80
 
 
 def test_ov12_walk_and_run_same_family():

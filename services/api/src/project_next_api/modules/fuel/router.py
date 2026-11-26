@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from project_next_api.core.config import get_settings
 from project_next_api.core.db import get_session
 from project_next_api.core.errors import ApiError
 from project_next_api.core.security import CurrentUser, current_user
@@ -237,11 +238,13 @@ async def get_target(u: CurrentUser = Depends(current_user), s: AsyncSession = D
 
 @router.put("/targets")
 async def set_target(body: TargetIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+    if not get_settings().feature_fuel_reference:
+        raise ApiError(404, "feature_disabled", "Not available yet")
     if u.is_minor:
         raise ApiError(403, "target_not_available_for_minors", "Targets are not available for this account")
     c = await xp.constants(s)
     if body.enabled and body.kcal is not None and body.kcal < float(c["fuel_target_kcal_min"]):
-        raise ApiError(422, "target_below_safe_minimum", "This target is below the supported range")
+        raise ApiError(422, "target_below_minimum", "This target is below the supported range")
     await s.execute(
         text(
             "insert into fuel.nutrition_targets (user_id, enabled, kcal, protein_g, carb_g, fat_g, bound_version)"

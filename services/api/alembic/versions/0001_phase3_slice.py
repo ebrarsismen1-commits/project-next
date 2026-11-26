@@ -233,9 +233,10 @@ SCORING_V1 = {
     "behaviour_sources": ["ACTIVE_DAY", "NUTRITION_LOG_DAY"],
     "behaviour_daily_cap": 50,
     "challenge_xp_cap": 60,
-    "active_day_min_minutes": 10,
+    "active_day_min_minutes": 10,  # confirmed by C (RV-1)
+    "active_day_min_steps": 2000,  # SCORING_SPEC §10.1 (RV-1)
     "fuel_target_kcal_min": 1500,
-    "fuel_target_kcal_min_status": "PLACEHOLDER pending RK-026 health-safety review",
+    "fuel_target_kcal_min_status": "UNSOURCED PLACEHOLDER (CD-041); feature flag off until RK-026 review",
 }
 
 

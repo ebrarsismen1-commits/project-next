@@ -276,8 +276,12 @@ async def import_step_samples(
             d += timedelta(days=1)
         if prev:
             days.add(prev.started_at.astimezone(tz).date())
+    all_days: set[date] = set()
     for (src, key), days in touched.items():
         await svc.recompute_daily_steps(s, u.id, src, key, days, u.timezone)
+        all_days |= days
+    for d in all_days:
+        await svc.refresh_active_day_xp(s, u.id, d, u.timezone, u.is_minor)
     return res
 
 
