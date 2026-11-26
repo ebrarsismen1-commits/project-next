@@ -41,17 +41,48 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _TabShell(shell: shell),
         branches: [
-          StatefulShellBranch(routes: [GoRoute(path: '/home', builder: (_, _) => const HomeScreen())]),
-          StatefulShellBranch(routes: [GoRoute(path: '/arena', builder: (_, _) => const ArenaScreen())]),
-          StatefulShellBranch(routes: [GoRoute(path: '/track', builder: (_, _) => const TrackScreen())]),
-          StatefulShellBranch(routes: [GoRoute(path: '/fuel', builder: (_, _) => const FuelScreen())]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen(), routes: [
-              GoRoute(path: 'consents', builder: (_, _) => const ConsentsSettingsScreen()),
-              GoRoute(path: 'export', builder: (_, _) => const ExportScreen()),
-              GoRoute(path: 'delete', builder: (_, _) => const DeleteAccountScreen()),
-            ]),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/home', builder: (_, _) => const HomeScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/arena', builder: (_, _) => const ArenaScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/track', builder: (_, _) => const TrackScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/fuel', builder: (_, _) => const FuelScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/profile',
+                builder: (_, _) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'consents',
+                    builder: (_, _) => const ConsentsSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'export',
+                    builder: (_, _) => const ExportScreen(),
+                  ),
+                  GoRoute(
+                    path: 'delete',
+                    builder: (_, _) => const DeleteAccountScreen(),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
     ],
@@ -79,10 +110,15 @@ class _TabShell extends StatelessWidget {
         maxScaleFactor: 1.3,
         child: NavigationBar(
           selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          onDestinationSelected: (i) =>
+              shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: [
             for (final (outline, filled, label) in tabs)
-              NavigationDestination(icon: Icon(outline), selectedIcon: Icon(filled), label: label),
+              NavigationDestination(
+                icon: Icon(outline),
+                selectedIcon: Icon(filled),
+                label: label,
+              ),
           ],
         ),
       ),

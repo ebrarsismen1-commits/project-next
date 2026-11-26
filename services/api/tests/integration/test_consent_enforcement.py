@@ -84,3 +84,26 @@ async def test_manual_activity_needs_no_health_consent(client):
         },
     )
     assert r.status_code == 201
+
+
+async def test_reads_refuse_or_hide_without_consent(client):
+    h = await sign_in(client, consents=False)
+    d = NOW.date().isoformat()
+    for path in (
+        f"/track/daily-steps?from_date={d}&to_date={d}",
+        f"/fuel/logs?date={d}",
+        f"/fuel/summary?from_date={d}&to_date={d}",
+    ):
+        r = await client.get(path, headers=h)
+        assert r.status_code == 403 and r.json()["code"] == "consent_required", path
+    day = (await client.get(f"/track/daily-summary?from_date={d}&to_date={d}", headers=h)).json()[0]
+    assert day["steps"] is None  # manual activity stats stay; steps hidden without HEALTH_STEPS
+    home = (await client.get(f"/home/summary?day={d}", headers=h)).json()
+    assert home["fuel"] is None and home["typical_daily_steps"] is None
+
+
+async def test_reads_allowed_with_consent(client):
+    h = await sign_in(client)
+    d = NOW.date().isoformat()
+    assert (await client.get(f"/fuel/logs?date={d}", headers=h)).status_code == 200
+    assert (await client.get(f"/track/daily-steps?from_date={d}&to_date={d}", headers=h)).status_code == 200

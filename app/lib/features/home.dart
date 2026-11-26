@@ -8,12 +8,18 @@ import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 
-final homeProvider = FutureProvider.autoDispose<Map<String, dynamic>>((ref) async {
+final homeProvider = FutureProvider.autoDispose<Map<String, dynamic>>((
+  ref,
+) async {
   final api = ref.watch(apiProvider);
   final today = DateTime.now();
-  final summary = await api.get('/home/summary', {'day': isoDate(today)}) as Map<String, dynamic>;
-  final week = await api.get('/track/daily-summary',
-      {'from_date': isoDate(today.subtract(const Duration(days: 6))), 'to_date': isoDate(today)}) as List;
+  final summary = await api.get('/home/summary', {
+    'day': isoDate(today),
+  }) as Map<String, dynamic>;
+  final week = await api.get('/track/daily-summary', {
+    'from_date': isoDate(today.subtract(const Duration(days: 6))),
+    'to_date': isoDate(today),
+  }) as List;
   return {...summary, 'week': week};
 });
 
@@ -26,8 +32,8 @@ List<DayValue> weekSteps(BuildContext context, List week) {
       DayValue(
         DateFormat.E(loc).format(DateTime.parse(d['local_date'] as String)),
         '${DateFormat.EEEE(loc).format(DateTime.parse(d['local_date'] as String))}, '
-            '${l.unitSteps((d['steps'] as num).toInt()).replaceAll('${(d['steps'] as num).toInt()}', nf.format(d['steps']))}',
-        (d['steps'] as num).toDouble(),
+        '${l.unitSteps(((d['steps'] as num?) ?? 0).toInt()).replaceAll('${((d['steps'] as num?) ?? 0).toInt()}', nf.format(d['steps']))}',
+        ((d['steps'] as num?) ?? 0).toDouble(),
       ),
   ];
 }
@@ -41,53 +47,112 @@ class HomeScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final data = ref.watch(homeProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.homeTitle, style: Theme.of(context).textTheme.headlineMedium)),
+      appBar: AppBar(
+        title: Text(
+          l.homeTitle,
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+      ),
       body: data.when(
-        loading: () => Center(child: Semantics(label: l.loading, child: const CircularProgressIndicator())),
+        loading: () => Center(
+          child: Semantics(
+            label: l.loading,
+            child: const CircularProgressIndicator(),
+          ),
+        ),
         error: (e, _) => Padding(
-            padding: const EdgeInsetsDirectional.all(LevelSpace.s16),
-            child: LvBanner.error(message: l.errorBody, actionLabel: l.actionRetry, onAction: () => ref.invalidate(homeProvider))),
+          padding: const EdgeInsetsDirectional.all(LevelSpace.s16),
+          child: LvBanner.error(
+            message: l.errorBody,
+            actionLabel: l.actionRetry,
+            onAction: () => ref.invalidate(homeProvider),
+          ),
+        ),
         data: (d) {
           final week = d['week'] as List;
-          final empty = week.every((x) => (x['steps'] as num) == 0 && (x['active_minutes'] as num) == 0) &&
-              (d['fuel']['entries'] as num) == 0;
-          final nf = NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag());
-          final total = week.fold<num>(0, (s, x) => s + (x['steps'] as num));
-          final fuel = d['fuel'] as Map<String, dynamic>;
+          final empty =
+              week.every(
+                (x) =>
+                    ((x['steps'] as num?) ?? 0) == 0 &&
+                    (x['active_minutes'] as num) == 0,
+              ) &&
+              (d['fuel'] == null || (d['fuel']['entries'] as num) == 0);
+          final nf = NumberFormat.decimalPattern(
+            Localizations.localeOf(context).toLanguageTag(),
+          );
+          final total = week.fold<num>(
+            0,
+            (s, x) => s + ((x['steps'] as num?) ?? 0),
+          );
+          final fuel = d['fuel'] as Map<String, dynamic>?;
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(homeProvider),
-            child: ListView(padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 24), children: [
-              if (empty)
-                LvEmptyState(
+            child: ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 24),
+              children: [
+                if (empty)
+                  LvEmptyState(
                     icon: Icons.directions_walk,
                     title: l.homeEmptyTitle,
                     body: l.homeEmptyBody,
                     actionLabel: l.homeEmptyAction,
-                    onAction: () => context.go('/track')),
-              LvSection(title: l.homeSectionWeek, children: [
-                LvCard(
-                    onTap: () => context.go('/track'),
-                    child: LvWeekSummary(
+                    onAction: () => context.go('/track'),
+                  ),
+                LvSection(
+                  title: l.homeSectionWeek,
+                  children: [
+                    LvCard(
+                      onTap: () => context.go('/track'),
+                      child: LvWeekSummary(
                         compact: true,
                         days: weekSteps(context, week),
-                        totalLabel: l.weekTotal(l.unitSteps(total.toInt()).replaceAll('${total.toInt()}', nf.format(total))))),
-              ]),
-              LvSection(title: l.homeSectionFuel, children: [
-                LvCard(
-                  onTap: () => context.go('/fuel'),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const LvPrivacyLine(),
-                    const SizedBox(height: LevelSpace.s12),
-                    Text(l.unitKcal(nf.format((fuel['kcal'] as num).round())), style: LevelNumerics.of(context).row),
-                    const SizedBox(height: LevelSpace.s8),
-                    LvMacroLegend(
-                        protein: (fuel['protein'] as num).toDouble(),
-                        carbs: (fuel['carb'] as num).toDouble(),
-                        fat: (fuel['fat'] as num).toDouble()),
-                  ]),
+                        totalLabel: l.weekTotal(
+                          l
+                              .unitSteps(total.toInt())
+                              .replaceAll('${total.toInt()}', nf.format(total)),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ]),
-            ]),
+                LvSection(
+                  title: l.homeSectionFuel,
+                  children: [
+                    if (fuel == null)
+                      LvCard(
+                        onTap: () => context.go('/fuel'),
+                        child: Text(
+                          l.consentPurposeSensitive,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      )
+                    else
+                      LvCard(
+                        onTap: () => context.go('/fuel'),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const LvPrivacyLine(),
+                            const SizedBox(height: LevelSpace.s12),
+                            Text(
+                              l.unitKcal(
+                                nf.format((fuel['kcal'] as num).round()),
+                              ),
+                              style: LevelNumerics.of(context).row,
+                            ),
+                            const SizedBox(height: LevelSpace.s8),
+                            LvMacroLegend(
+                              protein: (fuel['protein'] as num).toDouble(),
+                              carbs: (fuel['carb'] as num).toDouble(),
+                              fat: (fuel['fat'] as num).toDouble(),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
           );
         },
       ),
@@ -102,8 +167,19 @@ class ArenaScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.tabArena, style: Theme.of(context).textTheme.headlineMedium)),
-      body: Center(child: LvEmptyState(icon: Icons.flag_outlined, title: l.arenaComingTitle, body: l.arenaComingBody)),
+      appBar: AppBar(
+        title: Text(
+          l.tabArena,
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+      ),
+      body: Center(
+        child: LvEmptyState(
+          icon: Icons.flag_outlined,
+          title: l.arenaComingTitle,
+          body: l.arenaComingBody,
+        ),
+      ),
     );
   }
 }

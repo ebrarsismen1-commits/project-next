@@ -21,3 +21,15 @@ async def require_consent(s: AsyncSession, user_id, *purposes: str) -> None:
         ).scalar_one_or_none()
         if not granted:
             raise ApiError(403, "consent_required", "Turn this on in your privacy choices first")
+
+
+async def has_consent(s: AsyncSession, user_id, purpose: str) -> bool:
+    granted = (
+        await s.execute(
+            text(
+                "select granted from identity.consents where user_id=:u and purpose=:p order by created_at desc, id desc limit 1"
+            ),
+            {"u": user_id, "p": purpose},
+        )
+    ).scalar_one_or_none()
+    return bool(granted)

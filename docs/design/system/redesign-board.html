@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVEL Redesign v1.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
+<style>
+  :root { --page:#E2E0D8; --pageInk:#16181C; --muted:#585C63; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page:#0B0C0E; --pageInk:#EDEDED; --muted:#A0A3AA; } }
+  :root[data-theme="dark"] { --page:#0B0C0E; --pageInk:#EDEDED; --muted:#A0A3AA; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--pageInk); font:15px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+  .wrap { max-width:1320px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
+  .intro { color:var(--muted); max-width:860px; margin:0; }
+  h2 { font-size:17px; margin:32px 0 12px; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:20px; }
+  .ms { font-family:'Material Symbols Outlined'; font-weight:normal; font-style:normal; font-size:22px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-feature-settings:'liga'; font-feature-settings:'liga'; font-variation-settings:'FILL' 0; display:inline-block; }
+  .ms.f { font-variation-settings:'FILL' 1; }
+
+  /* LEVEL v1.1 roles */
+  .lv { --bg:#F3F1EA; --surface:#FFFFFF; --sunken:#ECEAE2; --ink:#0F1A16; --ink2:#4B5A54; --ink3:#5F6C66; --line:#D6D9D2;
+    --pri:#0F6B4F; --onPri:#FFFFFF; --priC:#DCEFE6; --onPriC:#0B4A37; --par:#A87400; --parC:#FFF1CC; --onParC:#5C4000; --err:#B3261E;
+    --mP:#3A6EA5; --mC:#1F7F86; --mF:#7A4E9E;
+    --hero:#0F6B4F; --onHero:#FFFFFF; --onHeroM:#CADED8; --heroTrack:rgba(255,255,255,.22); --heroFill:#FFFFFF; --parHero:#FFC233;
+    --tile:#EEF0EB; --bar:#7E9A8C; --barToday:#0F6B4F; --cardBorder:transparent;
+    --shadow:0 1px 2px rgba(15,26,22,.05),0 4px 14px rgba(15,26,22,.06); }
+  .dark .lv { --bg:#0A1310; --surface:#12201B; --sunken:#0D1814; --ink:#EEF2EE; --ink2:#9DB0A8; --ink3:#82948C; --line:#24352E;
+    --pri:#3FCF98; --onPri:#0A1310; --priC:#134A38; --onPriC:#BFF3DD; --par:#FFC233; --parC:#3A2E0A; --onParC:#FFE299; --err:#FF8A80;
+    --mP:#7FB2E8; --mC:#5CC9CF; --mF:#C9A3EA;
+    --hero:#134A38; --onHero:#EEF2EE; --onHeroM:#BECDC6; --heroTrack:rgba(255,255,255,.14); --heroFill:#3FCF98; --parHero:#FFC233;
+    --tile:#1B2C25; --bar:#557A6A; --barToday:#3FCF98; --cardBorder:rgba(238,242,238,.06); --shadow:none; }
+
+  .phone { background:var(--bg); color:var(--ink); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; height:844px; border:1px solid rgba(0,0,0,.08); min-width:0; font-variant-numeric:tabular-nums; }
+  .cap { font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--muted); margin:0 0 6px; }
+  .scroll { flex:1; overflow:auto; padding:20px 16px 24px; display:flex; flex-direction:column; }
+  .hdr { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:16px; }
+  .hdr h3 { font-size:28px; line-height:1.15; margin:0; font-weight:700; letter-spacing:-.01em; }
+  .hdr .date { font-size:13px; font-weight:600; color:var(--ink2); margin-top:2px; }
+  .ib { width:44px; height:44px; display:grid; place-items:center; border-radius:6px; color:var(--ink); flex:none; }
+  .sech { font-size:17px; font-weight:600; margin:32px 0 12px; display:flex; justify-content:space-between; align-items:baseline; }
+  .sech a { font-size:14px; color:var(--pri); text-decoration:none; font-weight:600; }
+  .card { background:var(--surface); border-radius:10px; box-shadow:var(--shadow); border:1px solid var(--cardBorder); padding:16px; }
+  .gap12 > * + * { margin-top:12px; }
+  .label { font-size:13px; font-weight:600; color:var(--ink2); }
+  .n-hero { font-size:48px; line-height:52px; font-weight:700; letter-spacing:-.02em; }
+  .n-score { font-size:32px; line-height:36px; font-weight:700; letter-spacing:-.01em; }
+  .n-row { font-size:17px; line-height:22px; font-weight:600; }
+  .unit { font-size:13px; font-weight:500; color:var(--ink2); margin-inline-start:3px; }
+
+  .hero { background:var(--hero); color:var(--onHero); border-radius:10px; padding:24px; }
+  .hero .label { color:var(--onHeroM); }
+  .hero .muted { color:var(--onHeroM); font-size:13px; font-weight:500; }
+  .hbar { position:relative; height:12px; border-radius:2px; background:var(--heroTrack); margin:16px 0 12px; }
+  .hbar b { position:absolute; inset-block:0; inset-inline-start:0; background:var(--heroFill); border-radius:2px; }
+  .hbar::after { content:""; position:absolute; inset-block:-6px; inset-inline-end:0; width:3px; border-radius:1px; background:var(--parHero); }
+  .hfoot { display:flex; justify-content:space-between; gap:8px; }
+
+  .strip { display:grid; grid-template-columns:repeat(3,1fr); padding:16px 0; }
+  .strip > div { padding:0 16px; min-width:0; }
+  .strip > div + div { border-inline-start:1px solid var(--line); }
+  .strip .n-score { font-size:26px; line-height:30px; }
+
+  .wk { position:relative; height:168px; display:grid; grid-template-columns:repeat(7,1fr); align-items:end; padding-top:22px; }
+  .wk.c { height:132px; }
+  .col { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; position:relative; }
+  .bar { width:min(28px, calc(100% - 12px)); background:var(--bar); border-radius:6px 6px 0 0; }
+  .bar.today { background:var(--barToday); }
+  .stub { width:min(28px, calc(100% - 12px)); height:2px; background:var(--line); }
+  .val { font-size:13px; font-weight:600; color:var(--ink); margin-bottom:4px; white-space:nowrap; }
+  .rest { position:absolute; bottom:6px; font-size:11px; font-weight:500; color:var(--ink3); }
+  .days { display:grid; grid-template-columns:repeat(7,1fr); margin-top:10px; text-align:center; font-size:12px; font-weight:500; color:var(--ink2); }
+  .days span.t { color:var(--ink); font-weight:600; position:relative; }
+  .days span.t::before { content:""; position:absolute; top:-7px; left:50%; width:4px; height:4px; margin-left:-2px; border-radius:50%; background:var(--pri); }
+  .ref { position:absolute; inset-inline:0; height:2px; background:var(--par); z-index:1; }
+  .refchip { position:absolute; inset-inline-end:0; transform:translateY(-100%); margin-top:-3px; background:var(--parC); color:var(--onParC); font-size:11px; font-weight:600; padding:1px 6px; border-radius:4px; z-index:2; }
+  .wkh { display:flex; justify-content:space-between; align-items:baseline; }
+
+  .priv { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink2); margin:-8px 0 16px; }
+  .priv .ms { font-size:16px; }
+  .split { display:flex; gap:2px; height:10px; margin:16px 0 8px; }
+  .split.s { height:6px; margin:12px 0 8px; }
+  .split i { display:block; }
+  .split i:first-child { border-start-start-radius:4px; border-end-start-radius:4px; }
+  .split i:last-child { border-start-end-radius:4px; border-end-end-radius:4px; }
+  .leg { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+  .leg .k { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--ink2); }
+  .sq { width:8px; height:8px; border-radius:2px; display:inline-block; flex:none; }
+  .legline { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--ink2); }
+  .legline span { display:inline-flex; align-items:center; gap:6px; }
+  .dsw { display:flex; align-items:center; justify-content:space-between; margin:-8px -8px 4px; }
+  .dsw b { font-size:15px; }
+  .meal-h { display:flex; align-items:center; gap:8px; }
+  .meal-h b { font-size:17px; font-weight:600; }
+  .meal-h .tot { color:var(--ink2); font-size:15px; font-weight:500; flex:1; }
+  .add { color:var(--pri); font-weight:600; font-size:15px; display:inline-flex; align-items:center; gap:2px; min-height:44px; }
+  .add .ms { font-size:20px; }
+  .entry { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
+  .entry .nm { font-size:16px; font-weight:500; }
+  .entry .mc { font-size:12px; color:var(--ink2); display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; margin-top:2px; }
+  .entry .mc .sq { width:6px; height:6px; }
+  .empty-line { padding-top:8px; color:var(--ink3); font-size:14px; }
+
+  .li { display:flex; align-items:center; gap:12px; min-height:56px; padding:12px 0; }
+  .li + .li { border-top:1px solid var(--line); }
+  .tile { width:40px; height:40px; border-radius:6px; background:var(--tile); display:grid; place-items:center; flex:none; color:var(--ink); }
+  .li .t { flex:1; min-width:0; }
+  .li .t b { display:block; font-size:16px; font-weight:600; }
+  .li .t small { display:block; font-size:13px; color:var(--ink2); }
+  .btn { min-height:36px; padding:8px 14px; border-radius:6px; font-weight:600; font-size:14px; display:inline-flex; align-items:center; gap:6px; }
+  .btn.ton { background:var(--priC); color:var(--onPriC); }
+  .chev { color:var(--ink2); }
+
+  .idh { display:flex; align-items:center; gap:16px; margin-bottom:24px; }
+  .avatar { width:64px; height:64px; border-radius:999px; background:var(--priC); color:var(--onPriC); display:grid; place-items:center; font-size:24px; font-weight:700; flex:none; }
+  .idh .nm { font-size:22px; font-weight:600; line-height:1.27; }
+  .badges { display:flex; gap:12px; }
+  .badge { display:flex; flex-direction:column; align-items:center; gap:6px; width:64px; text-align:center; font-size:11px; font-weight:500; color:var(--ink2); }
+  .badge .tile { width:48px; height:48px; border-radius:10px; }
+  .badge.off .tile { background:transparent; border:1.5px dashed var(--line); color:var(--ink3); }
+  .rowlist .li { padding:8px 0; min-height:52px; }
+  .signout { text-align:center; color:var(--pri); font-weight:600; margin-top:24px; min-height:44px; display:grid; place-items:center; }
+  .delete { color:var(--err); font-weight:500; margin-top:8px; min-height:44px; display:flex; align-items:center; justify-content:center; font-size:15px; }
+
+  .tabbar { display:grid; grid-template-columns:repeat(5,1fr); background:var(--surface); border-top:1px solid var(--line); padding:8px 4px 22px; }
+  .tabbar span { display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:500; color:var(--ink2); min-width:0; }
+  .tabbar span .pill { width:56px; height:30px; border-radius:15px; display:grid; place-items:center; }
+  .tabbar span.on { color:var(--pri); font-weight:600; }
+  .tabbar span.on .pill { background:var(--priC); color:var(--onPriC); }
+  .dark .tabbar span.on .pill { color:var(--pri); }
+  .note { color:var(--muted); font-size:12px; margin-top:12px; max-width:900px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Redesign v1.1 · Ana sayfa, Takip, Beslenme, Profil</h1>
+  <p class="intro">Board for <a href="../phase3/REDESIGN_V1_1.md" style="color:inherit">REDESIGN_V1_1.md</a>. Turkish copy, light and dark, using LEVEL tokens. Numbers are Plex Sans with tabular figures. The amber line appears only on par (the Home hero and the Track chart). Fuel has no amber, no data green, no rings and no goal. There is no logo. Synthetic data: week Pzt 9.100 · Sal 8.900 · Çar 0 · Per 7.300 (today), par 39.300 steps/week.</p>
+
+  <h2>Light</h2>
+  <div class="row" id="light"></div>
+  <h2>Dark</h2>
+  <div class="row dark" id="dark"></div>
+  <p class="note">Notes: the week starts on Monday for TR. Today is Thursday 26 Nov. Future days are stubs; Wednesday is a rest day. The Track chart shows the par/day line (39.300 ÷ 7 ≈ 5.600) because the user has a steps par; without a par, it would be a grey dashed 4-week average. Icons are Material Symbols (Apache 2.0).</p>
+</div>
+<script>
+const ms=(n,f)=>`<span class="ms${f?' f':''}" aria-hidden="true">${n}</span>`;
+const tab=on=>`<div class="tabbar">${[['home','Ana sayfa'],['flag','Arena'],['directions_run','Takip'],['restaurant','Beslenme'],['person','Profil']].map(([i,l],k)=>`<span class="${k===on?'on':''}"><span class="pill">${ms(i,k===on)}</span>${l}</span>`).join('')}</div>`;
+const week=[['Pzt',9100],['Sal',8900],['Çar',0],['Per',7300,'t'],['Cum',null],['Cmt',null],['Paz',null]];
+function chart(compact){
+  const H=compact?110:146, max=10000, par=5600, total=compact?132:168;
+  const cols=week.map(([d,v,t])=>{
+    if(v===null) return `<div class="col"><div class="stub"></div></div>`;
+    if(v===0) return `<div class="col"><div class="stub"></div><span class="rest">Dinlenme</span></div>`;
+    const h=Math.round(v/max*H);
+    return `<div class="col">${t?`<span class="val">7,3 B</span>`:''}<div class="bar${t?' today':''}" style="height:${h}px"></div></div>`;
+  }).join('');
+  const refTop=total-Math.round(par/max*H);
+  const ref=compact?'':`<div class="ref" style="top:${refTop}px"></div><span class="refchip" style="top:${refTop}px">Günlük par 5.600</span>`;
+  return `<div class="wk${compact?' c':''}">${ref}${cols}</div><div class="days">${week.map(([d,,t])=>`<span class="${t?'t':''}">${d}</span>`).join('')}</div>`;
+}
+const home=()=>`<p class="cap">S-100 · ANA SAYFA</p><div class="phone lv"><div class="scroll">
+  <div class="hdr"><div><h3>Günaydın, Ana</h3><div class="date">26 Kasım Perşembe</div></div><span class="ib">${ms('add')}</span></div>
+  <div class="hero" role="group" aria-label="Haftalık par hedefin, yüzde 64, 39.300 adımın 25.300'ü, 3 gün kaldı">
+    <div class="label">Haftalık par hedefin</div>
+    <div class="n-hero">%64</div>
+    <div class="muted">25.300 / 39.300 adım</div>
+    <div class="hbar"><b style="width:64%"></b></div>
+    <div class="hfoot"><span class="muted">3 gün kaldı</span><span class="muted">3 aktif gün</span></div>
+  </div>
+  <div class="card strip" style="margin-top:12px">
+    <div><div class="n-score">7.300</div><div class="label">Bugünkü adım</div></div>
+    <div><div class="n-score">42<span class="unit">dk</span></div><div class="label">Aktif dakika</div></div>
+    <div><div class="n-score">1</div><div class="label">Antrenman</div></div>
+  </div>
+  <div class="sech">Bu hafta <a href="#">Takip</a></div>
+  <div class="card">${chart(true)}</div>
+  <div class="sech">Beslenme</div>
+  <div class="card"><div class="priv" style="margin:0 0 8px">${ms('lock')} Beslenme bilgilerini yalnızca sen görürsün</div>
+    <div><span class="n-score">1.260</span><span class="unit">kcal</span></div>
+    <div class="split s"><i style="flex:84;background:var(--mP)"></i><i style="flex:160;background:var(--mC)"></i><i style="flex:34;background:var(--mF)"></i></div>
+    <div class="legline"><span><i class="sq" style="background:var(--mP)"></i>Protein 84 g</span><span><i class="sq" style="background:var(--mC)"></i>Karbonhidrat 160 g</span><span><i class="sq" style="background:var(--mF)"></i>Yağ 34 g</span></div>
+  </div>
+  <div class="sech">Bu ay</div>
+  <div class="card li" style="padding:12px 16px"><div class="tile">${ms('military_tech')}</div><div class="t"><b>+55 XP</b><small>5 aktif gün</small></div><span class="chev">${ms('chevron_right')}</span></div>
+</div>${tab(0)}</div>`;
+const track=()=>`<p class="cap">S-300 · TAKİP</p><div class="phone lv"><div class="scroll">
+  <div class="hdr"><h3>Takip</h3><span class="ib">${ms('add')}</span></div>
+  <div class="card"><div class="wkh"><span class="label">Bu hafta</span><span><span class="n-row">25.300</span><span class="unit">adım</span></span></div>${chart(false)}</div>
+  <div class="sech">Kaynaklar</div>
+  <div class="card" style="padding:4px 16px"><div class="li"><div class="tile">${ms('favorite')}</div><div class="t"><b>Apple Health</b><small>Bağlı değil</small></div><span class="btn ton">Bağla</span></div></div>
+  <div class="sech">Son aktiviteler</div>
+  <div class="card" style="padding:4px 16px">
+    <div class="li"><div class="tile">${ms('directions_run')}</div><div class="t"><b>Koşu</b><small>Senin eklediğin · 26 Kas 09:30</small></div><span><span class="n-row">30</span><span class="unit">dk</span></span></div>
+    <div class="li"><div class="tile">${ms('self_improvement')}</div><div class="t"><b>Pilates ve yoga</b><small>Senin eklediğin · 25 Kas 09:30</small></div><span><span class="n-row">35</span><span class="unit">dk</span></span></div>
+    <div class="li"><div class="tile">${ms('directions_walk')}</div><div class="t"><b>Yürüyüş</b><small>Apple Health · 24 Kas 18:10</small></div><span><span class="n-row">48</span><span class="unit">dk</span></span></div>
+  </div>
+  <div class="sech">Par hedeflerim</div>
+  <div class="card li" style="padding:12px 16px"><div class="tile">${ms('flag')}</div><div class="t"><b>Adım</b><small>39.300 adım / hafta</small></div><span class="chev">${ms('chevron_right')}</span></div>
+</div>${tab(2)}</div>`;
+const entry=(n,p,k,P,C,F)=>`<div class="entry"><div><div class="nm">${n}</div><div class="mc">${p} · <span><i class="sq" style="background:var(--mP)"></i> P ${P}</span><span><i class="sq" style="background:var(--mC)"></i> K ${C}</span><span><i class="sq" style="background:var(--mF)"></i> Y ${F}</span></div></div><span style="white-space:nowrap"><span class="n-row">${k}</span><span class="unit">kcal</span></span></div>`;
+const fuel=()=>`<p class="cap">S-400 · BESLENME</p><div class="phone lv"><div class="scroll">
+  <div class="hdr" style="margin-bottom:12px"><h3>Beslenme</h3><span class="ib">${ms('add')}</span></div>
+  <div class="priv">${ms('lock')} Beslenme bilgilerini yalnızca sen görürsün</div>
+  <div class="card">
+    <div class="dsw"><span class="ib">${ms('chevron_left')}</span><b>Bugün</b><span class="ib">${ms('chevron_right')}</span></div>
+    <div><span class="n-hero">1.260</span><span class="unit" style="font-size:15px">kcal</span></div>
+    <div class="split"><i style="flex:84;background:var(--mP)"></i><i style="flex:160;background:var(--mC)"></i><i style="flex:34;background:var(--mF)"></i></div>
+    <div class="label">Bugünün gram bazında dağılımı</div>
+    <div class="leg">
+      <div><div class="k"><i class="sq" style="background:var(--mP)"></i>Protein</div><span class="n-row">84</span><span class="unit">g</span></div>
+      <div><div class="k"><i class="sq" style="background:var(--mC)"></i>Karbonhidrat</div><span class="n-row">160</span><span class="unit">g</span></div>
+      <div><div class="k"><i class="sq" style="background:var(--mF)"></i>Yağ</div><span class="n-row">34</span><span class="unit">g</span></div>
+    </div>
+  </div>
+  <div class="gap12" style="margin-top:12px">
+    <div class="card" style="padding:8px 16px 4px"><div class="meal-h"><b>Kahvaltı</b><span class="tot">456 kcal</span><span class="add">${ms('add')}Ekle</span></div>
+      ${entry('Simit','100 g',300,9,58,3)}${entry('Beyaz peynir','60 g',156,10,1,13)}</div>
+    <div class="card" style="padding:8px 16px 4px"><div class="meal-h"><b>Öğle yemeği</b><span class="tot">450 kcal</span><span class="add">${ms('add')}Ekle</span></div>
+      ${entry('Mercimek çorbası','250 g',150,9,24,2)}${entry('Bulgur pilavı','200 g',300,8,62,4)}</div>
+    <div class="card" style="padding:8px 16px 12px"><div class="meal-h"><b>Akşam yemeği</b><span class="tot"></span><span class="add">${ms('add')}Ekle</span></div><div class="empty-line">Henüz bir şey yok</div></div>
+  </div>
+</div>${tab(3)}</div>`;
+const row=(i,t)=>`<div class="li"><div class="tile" style="width:36px;height:36px">${ms(i)}</div><div class="t"><b style="font-weight:500">${t}</b></div><span class="chev">${ms('chevron_right')}</span></div>`;
+const profile=()=>`<p class="cap">S-500 · PROFİL</p><div class="phone lv"><div class="scroll">
+  <div class="hdr" style="margin-bottom:20px"><h3>Profil</h3></div>
+  <div class="idh"><div class="avatar">AN</div><div style="flex:1"><div class="nm">Ana</div><div class="label">Üyelik: Kasım 2026</div></div><span class="ib">${ms('edit')}</span></div>
+  <div class="label" style="margin-bottom:8px">Bu ay</div>
+  <div class="card strip">
+    <div><div class="n-score">5</div><div class="label">Aktif gün</div></div>
+    <div><div class="n-score">5</div><div class="label">Antrenman</div></div>
+    <div><div class="n-score">55</div><div class="label">XP</div></div>
+  </div>
+  <div class="sech">Rozetler <a href="#">Tümü</a></div>
+  <div class="badges"><div class="badge"><div class="tile">${ms('directions_walk')}</div>İlk adım</div><div class="badge"><div class="tile">${ms('event_repeat')}</div>5 aktif gün</div><div class="badge off"><div class="tile">${ms('lock')}</div>Henüz yok</div></div>
+  <div class="sech">Hesap ve gizlilik</div>
+  <div class="card rowlist" style="padding:4px 16px">${row('verified_user','Onayların')}${row('notifications','Bildirimler')}${row('language','Dil ve bölge')}${row('download','Verilerimi indir')}</div>
+  <div class="sech">Yardım</div>
+  <div class="card rowlist" style="padding:4px 16px">${row('help','Yardım ve yasal')}</div>
+  <div class="signout">Çıkış yap</div>
+  <div class="delete">Hesabı sil</div>
+</div>${tab(4)}</div>`;
+for(const id of ['light','dark']){
+  document.getElementById(id).innerHTML=[home,track,fuel,profile].map(f=>`<div>${f()}</div>`).join('');
+}
+</script>
+</body>
+</html>

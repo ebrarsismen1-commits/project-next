@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:project_next/core/api.dart' show devAuthEnabled;
 import 'package:project_next/design_system/level_theme.dart';
 import 'package:project_next/design_system/tokens.g.dart';
 import 'package:project_next/design_system/widgets.dart';
@@ -132,4 +133,18 @@ void main() {
       await expectLater(find.byType(LvCard), matchesGoldenFile('goldens/fuel_summary__$name.png'));
     });
   }
+
+  // Brand P1-7: the DEV sign-in stub is compile-time only. Release builds are made without
+  // --dart-define=DEV_AUTH=true, so the constant is false and the button is never built.
+  test('DEV sign-in is off unless explicitly compiled in', () {
+    expect(devAuthEnabled, isFalse);
+  });
+
+  testWidgets('sign-in screen has no DEV button in a default (release-like) build', (t) async {
+    await t.pumpWidget(harness(const SignInScreen()));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('devSignIn')), findsNothing);
+    expect(find.text('Continue with Apple'), findsOneWidget);
+  });
+
 }

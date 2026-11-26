@@ -18,7 +18,11 @@ router = APIRouter(prefix="/home", tags=["Home"])
 @router.get("/summary")
 async def home_summary(day: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
     track = (await daily_summary(day, day, u, s))[0]
-    fuel = (await fuel_summary(day, day, u, s))[0]
+    from project_next_api.core.consent import has_consent
+
+    fuel_ok = await has_consent(s, u.id, "SENSITIVE_DATA_PROCESSING")
+    steps_ok = await has_consent(s, u.id, "HEALTH_STEPS")
+    fuel = (await fuel_summary(day, day, u, s))[0] if fuel_ok else None
     xp = await get_xp(u, s)
     # Personal reference line (Home redesign): median daily steps over the previous 28 days (best device key per day).
     ref = (
@@ -44,7 +48,7 @@ async def home_summary(day: date, u: CurrentUser = Depends(current_user), s: Asy
         "track": track,
         "fuel": fuel,
         "xp": {"total": xp["total"], "level": xp["level"], "today_behaviour": xp["today_behaviour"]},
-        "typical_daily_steps": int(ref) if ref is not None else None,
+        "typical_daily_steps": int(ref) if (ref is not None and steps_ok) else None,
         "active_days_7d": int(active_days),
         "arena": {"available": False},
     }

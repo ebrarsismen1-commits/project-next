@@ -140,6 +140,7 @@ async def create_log(
 
 @router.get("/logs")
 async def list_logs(date: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+    await require_consent(s, u.id, "SENSITIVE_DATA_PROCESSING")
     rows = (
         await s.execute(
             text("select * from fuel.food_logs where user_id=:u and local_date=:d order by created_at"),
@@ -178,6 +179,7 @@ async def delete_log(log_id: str, u: CurrentUser = Depends(current_user), s: Asy
 async def summary(
     from_date: date, to_date: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
 ):
+    await require_consent(s, u.id, "SENSITIVE_DATA_PROCESSING")
     rows = {
         r.local_date: r
         for r in (

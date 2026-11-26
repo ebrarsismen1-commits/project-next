@@ -30,7 +30,14 @@ abstract final class LevelTokensLight {
   static const scrim = Color(0x660F1A16);
   static const skeleton = Color(0xFFECEAE2);
   static const skeletonHighlight = Color(0xFFF6F5F0);
-  static const crew = <Color>[Color(0xFF5B3DF5), Color(0xFF00806C), Color(0xFFC42A5E), Color(0xFF1E6FC2), Color(0xFF9C4F2E), Color(0xFF3D3D45)];
+  static const crew = <Color>[
+    Color(0xFF5B3DF5),
+    Color(0xFF00806C),
+    Color(0xFFC42A5E),
+    Color(0xFF1E6FC2),
+    Color(0xFF9C4F2E),
+    Color(0xFF3D3D45),
+  ];
 }
 
 abstract final class LevelTokensDark {
@@ -62,11 +69,24 @@ abstract final class LevelTokensDark {
   static const scrim = Color(0x99000000);
   static const skeleton = Color(0xFF182A23);
   static const skeletonHighlight = Color(0xFF1F342C);
-  static const crew = <Color>[Color(0xFFA08FFF), Color(0xFF2FD6B8), Color(0xFFFF7096), Color(0xFF6BB5FF), Color(0xFFE0957A), Color(0xFFC9C9D1)];
+  static const crew = <Color>[
+    Color(0xFFA08FFF),
+    Color(0xFF2FD6B8),
+    Color(0xFFFF7096),
+    Color(0xFF6BB5FF),
+    Color(0xFFE0957A),
+    Color(0xFFC9C9D1),
+  ];
 }
 
 class LevelTypeSpec {
-  const LevelTypeSpec(this.family, this.weight, this.size, this.height, this.letterSpacingEm);
+  const LevelTypeSpec(
+    this.family,
+    this.weight,
+    this.size,
+    this.height,
+    this.letterSpacingEm,
+  );
   final String family;
   final int weight;
   final double size;
@@ -87,15 +107,63 @@ abstract final class LevelTypeLatin {
 }
 
 abstract final class LevelTypeArabic {
-  static const display = LevelTypeSpec('IBMPlexSansArabic', 700, 34.0, 1.37, 0.0);
-  static const title1 = LevelTypeSpec('IBMPlexSansArabic', 700, 28.0, 1.43, 0.0);
-  static const title2 = LevelTypeSpec('IBMPlexSansArabic', 600, 22.0, 1.52, 0.0);
-  static const headline = LevelTypeSpec('IBMPlexSansArabic', 600, 18.0, 1.55, 0.0);
+  static const display = LevelTypeSpec(
+    'IBMPlexSansArabic',
+    700,
+    34.0,
+    1.37,
+    0.0,
+  );
+  static const title1 = LevelTypeSpec(
+    'IBMPlexSansArabic',
+    700,
+    28.0,
+    1.43,
+    0.0,
+  );
+  static const title2 = LevelTypeSpec(
+    'IBMPlexSansArabic',
+    600,
+    22.0,
+    1.52,
+    0.0,
+  );
+  static const headline = LevelTypeSpec(
+    'IBMPlexSansArabic',
+    600,
+    18.0,
+    1.55,
+    0.0,
+  );
   static const body = LevelTypeSpec('IBMPlexSansArabic', 400, 18.0, 1.67, 0.0);
-  static const callout = LevelTypeSpec('IBMPlexSansArabic', 400, 17.0, 1.63, 0.0);
-  static const subhead = LevelTypeSpec('IBMPlexSansArabic', 400, 16.0, 1.58, 0.0);
-  static const footnote = LevelTypeSpec('IBMPlexSansArabic', 400, 14.0, 1.63, 0.0);
-  static const caption = LevelTypeSpec('IBMPlexSansArabic', 500, 13.0, 1.58, 0.0);
+  static const callout = LevelTypeSpec(
+    'IBMPlexSansArabic',
+    400,
+    17.0,
+    1.63,
+    0.0,
+  );
+  static const subhead = LevelTypeSpec(
+    'IBMPlexSansArabic',
+    400,
+    16.0,
+    1.58,
+    0.0,
+  );
+  static const footnote = LevelTypeSpec(
+    'IBMPlexSansArabic',
+    400,
+    14.0,
+    1.63,
+    0.0,
+  );
+  static const caption = LevelTypeSpec(
+    'IBMPlexSansArabic',
+    500,
+    13.0,
+    1.58,
+    0.0,
+  );
 }
 
 abstract final class LevelTypeNumeric {

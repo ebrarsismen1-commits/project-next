@@ -37,10 +37,34 @@ class LevelColors extends ThemeExtension<LevelColors> {
     required this.crew,
   });
 
-  final Color bg, surface, surfaceRaised, surfaceSunken, inkPrimary, inkSecondary, inkTertiary;
-  final Color lineDefault, lineStrong, brandPrimary, onBrandPrimary, primaryContainer, onPrimaryContainer;
-  final Color par, parContainer, onParContainer, error, onError, errorContainer, onErrorContainer, focus;
-  final Color macroProtein, macroCarbs, macroFat, onCrew, scrim, skeleton, skeletonHighlight;
+  final Color bg,
+      surface,
+      surfaceRaised,
+      surfaceSunken,
+      inkPrimary,
+      inkSecondary,
+      inkTertiary;
+  final Color lineDefault,
+      lineStrong,
+      brandPrimary,
+      onBrandPrimary,
+      primaryContainer,
+      onPrimaryContainer;
+  final Color par,
+      parContainer,
+      onParContainer,
+      error,
+      onError,
+      errorContainer,
+      onErrorContainer,
+      focus;
+  final Color macroProtein,
+      macroCarbs,
+      macroFat,
+      onCrew,
+      scrim,
+      skeleton,
+      skeletonHighlight;
   final List<Color> crew;
 
   static const light = LevelColors(
@@ -107,7 +131,8 @@ class LevelColors extends ThemeExtension<LevelColors> {
     crew: LevelTokensDark.crew,
   );
 
-  static LevelColors of(BuildContext context) => Theme.of(context).extension<LevelColors>()!;
+  static LevelColors of(BuildContext context) =>
+      Theme.of(context).extension<LevelColors>()!;
 
   @override
   LevelColors copyWith() => this;
@@ -153,10 +178,15 @@ class LevelColors extends ThemeExtension<LevelColors> {
 /// Tabular numeric styles (Plex Mono in Latin locales, Plex Sans Arabic in `ar`).
 @immutable
 class LevelNumerics extends ThemeExtension<LevelNumerics> {
-  const LevelNumerics({required this.score, required this.row, required this.inline});
+  const LevelNumerics({
+    required this.score,
+    required this.row,
+    required this.inline,
+  });
   final TextStyle score, row, inline;
 
-  static LevelNumerics of(BuildContext context) => Theme.of(context).extension<LevelNumerics>()!;
+  static LevelNumerics of(BuildContext context) =>
+      Theme.of(context).extension<LevelNumerics>()!;
 
   @override
   LevelNumerics copyWith() => this;
@@ -166,7 +196,14 @@ class LevelNumerics extends ThemeExtension<LevelNumerics> {
 }
 
 abstract final class LevelSpace {
-  static const s2 = 2.0, s4 = 4.0, s8 = 8.0, s12 = 12.0, s16 = 16.0, s20 = 20.0, s24 = 24.0, s32 = 32.0;
+  static const s2 = 2.0,
+      s4 = 4.0,
+      s8 = 8.0,
+      s12 = 12.0,
+      s16 = 16.0,
+      s20 = 20.0,
+      s24 = 24.0,
+      s32 = 32.0;
   static const s40 = 40.0, s48 = 48.0, s64 = 64.0;
 }
 
@@ -183,7 +220,8 @@ abstract final class LevelMotion {
 
 FontWeight _w(int w) => FontWeight.values[(w ~/ 100) - 1];
 
-TextStyle _style(LevelTypeSpec s, Color ink, {bool tabular = false}) => TextStyle(
+TextStyle _style(LevelTypeSpec s, Color ink, {bool tabular = false}) =>
+    TextStyle(
       fontFamily: s.family,
       fontWeight: _w(s.weight),
       fontSize: s.size,
@@ -194,24 +232,56 @@ TextStyle _style(LevelTypeSpec s, Color ink, {bool tabular = false}) => TextStyl
     );
 
 ThemeData levelTheme(Brightness brightness, Locale locale) {
-  final c = brightness == Brightness.dark ? LevelColors.dark : LevelColors.light;
+  final c = brightness == Brightness.dark
+      ? LevelColors.dark
+      : LevelColors.light;
   final ar = locale.languageCode == 'ar';
-  LevelTypeSpec pick(LevelTypeSpec latin, LevelTypeSpec arabic) => ar ? arabic : latin;
+  LevelTypeSpec pick(LevelTypeSpec latin, LevelTypeSpec arabic) =>
+      ar ? arabic : latin;
   final text = TextTheme(
-    displayLarge: _style(pick(LevelTypeLatin.display, LevelTypeArabic.display), c.inkPrimary),
-    headlineMedium: _style(pick(LevelTypeLatin.title1, LevelTypeArabic.title1), c.inkPrimary),
-    titleLarge: _style(pick(LevelTypeLatin.title2, LevelTypeArabic.title2), c.inkPrimary),
-    titleMedium: _style(pick(LevelTypeLatin.headline, LevelTypeArabic.headline), c.inkPrimary),
-    bodyLarge: _style(pick(LevelTypeLatin.body, LevelTypeArabic.body), c.inkPrimary),
-    bodyMedium: _style(pick(LevelTypeLatin.callout, LevelTypeArabic.callout), c.inkPrimary),
-    labelLarge:
-        _style(pick(LevelTypeLatin.subhead, LevelTypeArabic.subhead), c.inkPrimary).copyWith(fontWeight: FontWeight.w600),
-    bodySmall: _style(pick(LevelTypeLatin.footnote, LevelTypeArabic.footnote), c.inkSecondary),
-    labelMedium: _style(pick(LevelTypeLatin.caption, LevelTypeArabic.caption), c.inkSecondary),
+    displayLarge: _style(
+      pick(LevelTypeLatin.display, LevelTypeArabic.display),
+      c.inkPrimary,
+    ),
+    headlineMedium: _style(
+      pick(LevelTypeLatin.title1, LevelTypeArabic.title1),
+      c.inkPrimary,
+    ),
+    titleLarge: _style(
+      pick(LevelTypeLatin.title2, LevelTypeArabic.title2),
+      c.inkPrimary,
+    ),
+    titleMedium: _style(
+      pick(LevelTypeLatin.headline, LevelTypeArabic.headline),
+      c.inkPrimary,
+    ),
+    bodyLarge: _style(
+      pick(LevelTypeLatin.body, LevelTypeArabic.body),
+      c.inkPrimary,
+    ),
+    bodyMedium: _style(
+      pick(LevelTypeLatin.callout, LevelTypeArabic.callout),
+      c.inkPrimary,
+    ),
+    labelLarge: _style(
+      pick(LevelTypeLatin.subhead, LevelTypeArabic.subhead),
+      c.inkPrimary,
+    ).copyWith(fontWeight: FontWeight.w600),
+    bodySmall: _style(
+      pick(LevelTypeLatin.footnote, LevelTypeArabic.footnote),
+      c.inkSecondary,
+    ),
+    labelMedium: _style(
+      pick(LevelTypeLatin.caption, LevelTypeArabic.caption),
+      c.inkSecondary,
+    ),
   );
   TextStyle num(LevelTypeSpec s) {
     final st = _style(s, c.inkPrimary, tabular: true);
-    return st.copyWith(fontFamily: ar ? 'IBMPlexSansArabic' : 'IBMPlexSans', letterSpacing: 0);
+    return st.copyWith(
+      fontFamily: ar ? 'IBMPlexSansArabic' : 'IBMPlexSans',
+      letterSpacing: 0,
+    );
   }
 
   final scheme = ColorScheme(
@@ -241,23 +311,47 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
     textTheme: text,
     extensions: [
       c,
-      LevelNumerics(score: num(LevelTypeNumeric.score), row: num(LevelTypeNumeric.row), inline: num(LevelTypeNumeric.inline)),
+      LevelNumerics(
+        score: num(LevelTypeNumeric.score),
+        row: num(LevelTypeNumeric.row),
+        inline: num(LevelTypeNumeric.inline),
+      ),
     ],
     appBarTheme: AppBarTheme(
-        backgroundColor: c.bg, foregroundColor: c.inkPrimary, elevation: 0, scrolledUnderElevation: 0, centerTitle: false),
+      backgroundColor: c.bg,
+      foregroundColor: c.inkPrimary,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: false,
+    ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: c.surface,
       indicatorColor: c.primaryContainer,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       iconTheme: WidgetStateProperty.resolveWith(
-          (s) => IconThemeData(color: s.contains(WidgetState.selected) ? c.brandPrimary : c.inkSecondary)),
+        (s) => IconThemeData(
+          color: s.contains(WidgetState.selected)
+              ? c.brandPrimary
+              : c.inkSecondary,
+        ),
+      ),
       labelTextStyle: WidgetStateProperty.resolveWith(
-          (s) => text.labelMedium!.copyWith(color: s.contains(WidgetState.selected) ? c.brandPrimary : c.inkSecondary)),
+        (s) => text.labelMedium!.copyWith(
+          color: s.contains(WidgetState.selected)
+              ? c.brandPrimary
+              : c.inkSecondary,
+        ),
+      ),
     ),
-    dividerTheme: DividerThemeData(color: c.lineDefault, space: 1, thickness: 1),
+    dividerTheme: DividerThemeData(
+      color: c.lineDefault,
+      space: 1,
+      thickness: 1,
+    ),
     switchTheme: SwitchThemeData(
-      trackColor:
-          WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.brandPrimary : c.lineStrong),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? c.brandPrimary : c.lineStrong,
+      ),
       thumbColor: WidgetStatePropertyAll(c.surface),
       trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
     ),
@@ -265,7 +359,10 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
       backgroundColor: c.surfaceRaised,
       modalBarrierColor: c.scrim,
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadiusDirectional.vertical(top: Radius.circular(LevelRadius.lg))),
+        borderRadius: BorderRadiusDirectional.vertical(
+          top: Radius.circular(LevelRadius.lg),
+        ),
+      ),
     ),
   );
 }

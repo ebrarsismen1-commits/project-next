@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from project_next_api.core.consent import require_consent
+from project_next_api.core.consent import has_consent, require_consent
 from project_next_api.core.db import get_session
 from project_next_api.core.errors import ApiError
 from project_next_api.core.security import CurrentUser, current_user
@@ -303,6 +303,7 @@ async def import_step_samples(
 async def daily_steps(
     from_date: date, to_date: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
 ):
+    await require_consent(s, u.id, "HEALTH_STEPS")
     rows = (
         await s.execute(
             text(
@@ -330,6 +331,7 @@ async def daily_summary(
 ):
     if (to_date - from_date).days > 62:
         raise ApiError(422, "range_too_large", "At most 62 days")
+    steps_ok = await has_consent(s, u.id, "HEALTH_STEPS")
     out = []
     d = from_date
     while d <= to_date:
@@ -340,6 +342,6 @@ async def daily_summary(
                 {"u": u.id, "d": d},
             )
         ).scalar_one()
-        out.append({"local_date": d.isoformat(), "steps": int(steps), **stats})
+        out.append({"local_date": d.isoformat(), "steps": int(steps) if steps_ok else None, **stats})
         d += timedelta(days=1)
     return out

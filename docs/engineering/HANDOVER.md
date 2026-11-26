@@ -12,8 +12,8 @@ The previous Engineering session ran out of context. Check git for what is commi
 
 ## Next, in order
 1. Reset demo data (it predates consent enforcement): `make db-reset && make migrate && make seed-demo`.
-2. Consent on READ endpoints (`/track/daily-steps`, `/fuel/logs`, `/fuel/summary`, fuel part of `/home/summary`) + tests (granted / missing / revoked). Fuel: neutral "turn on to log" state linking to S-014.
-3. Test that DEV sign-in is absent from release builds (`DEV_AUTH` dart-define defaults to false).
+2. ~~Consent on READ endpoints~~ DONE (2026-11-27): `/track/daily-steps`, `/fuel/logs`, `/fuel/summary` → 403; `/track/daily-summary` steps and `/home/summary` fuel + typical steps → null without consent. App: Fuel shows a neutral state linking to consent settings. Backend 69 passed, 1 skipped.
+3. ~~DEV sign-in release test~~ DONE: app tests 10 passed (devAuthEnabled false by default; no DEV button).
 4. Implement Brand's REDESIGN_V1_1 on Home, Track, Fuel, Profile (use the new Home fields for the reference line and the Profile identity header).
 5. Brand P1s from `docs/design/phase3/SCREEN_REVIEW.md`.
 6. Round-2 screenshots → `docs/engineering/screenshots/v1_1/` (light + dark TR; primer + consent-off states).
