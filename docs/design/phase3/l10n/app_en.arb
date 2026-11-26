@@ -1583,9 +1583,9 @@
   "@homeHeroCalibratingTitle": {
     "description": "[S-100] v1.1 redesign. No amber line in this state"
   },
-  "homeHeroCalibratingBody": "{count, plural, =1{1 more day of steps and we'll set it.} other{{count} more days of steps and we'll set it.}}",
+  "homeHeroCalibratingBody": "{count, plural, =1{As your steps sync, your par will be set in about 1 day.} other{As your steps sync, your par will be set in about {count} days.}}",
   "@homeHeroCalibratingBody": {
-    "description": "[S-100] v1.1 redesign.",
+    "description": "[S-100] count = par_days_left (calendar days of history, CD-043). Worded as calendar time, so it stays true if syncing pauses",
     "placeholders": {
       "count": {
         "type": "int"

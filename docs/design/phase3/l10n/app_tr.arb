@@ -339,7 +339,7 @@
   "homeHeroDaysLeft": "{count, plural, =0{Haftanın son günü} other{{count} gün kaldı}}",
   "homeHeroOnPar": "Bu hafta par hedefine ulaştın.",
   "homeHeroCalibratingTitle": "Par hedefin hazırlanıyor",
-  "homeHeroCalibratingBody": "{count, plural, other{{count} gün daha adım verisi gelince hedefin belirlenecek.}}",
+  "homeHeroCalibratingBody": "{count, plural, other{Adımların eşitlendikçe hedefin yaklaşık {count} gün içinde belirlenecek.}}",
   "weekActiveDays": "{count, plural, =0{Henüz aktif gün yok} other{{count} aktif gün}}",
   "todaySteps": "Bugünkü adım",
   "todayActiveMinutes": "Aktif dakika",

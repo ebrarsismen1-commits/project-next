@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVEL Directions v1.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --page:#E9E9EB; --pageInk:#111; --muted:#55585E; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page:#141517; --pageInk:#EEE; --muted:#A3A6AC; } }
+  :root[data-theme="dark"] { --page:#141517; --pageInk:#EEE; --muted:#A3A6AC; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--pageInk); font:15px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+  .wrap { max-width:1360px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
+  .intro { color:var(--muted); max-width:900px; margin:0 0 8px; }
+  .dir { margin-top:40px; }
+  .dir h2 { font-size:22px; margin:0; letter-spacing:-.01em; }
+  .dir .tok { color:var(--muted); font-size:13px; max-width:1000px; margin:4px 0 14px; }
+  .dir .tok code { font-size:12px; }
+  .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),390px)); gap:24px; }
+  .cap { font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--muted); margin:0 0 6px; }
+
+  .phone { width:100%; max-width:390px; height:844px; border-radius:32px; overflow:hidden; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font-variant-numeric:tabular-nums; box-shadow:0 0 0 1px rgba(0,0,0,.12); }
+  .sc { flex:1; overflow:auto; padding:22px 20px 28px; }
+  svg.i { width:22px; height:22px; fill:currentColor; flex:none; display:block; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; }
+  .hi { font-size:28px; font-weight:700; line-height:1.15; letter-spacing:-.01em; }
+  .date { font-size:13px; font-weight:600; color:var(--ink2); margin-top:3px; }
+  .ib { width:44px; height:44px; display:grid; place-items:center; border-radius:999px; color:var(--ink); flex:none; margin:-6px -8px 0 0; }
+  .lbl { font-size:13px; font-weight:600; color:var(--ink2); }
+  .u { font-size:13px; font-weight:500; color:var(--ink2); margin-inline-start:3px; }
+  .sec { font-size:13px; font-weight:700; letter-spacing:.02em; color:var(--ink2); margin:32px 0 12px; display:flex; justify-content:space-between; }
+  .sec a { color:var(--accText); text-decoration:none; font-weight:600; letter-spacing:0; }
+  .hr { height:1px; background:var(--line); margin:0; }
+
+  .pbar { position:relative; height:12px; border-radius:3px; background:var(--track); }
+  .pbar b { position:absolute; inset-block:0; inset-inline-start:0; background:var(--fill); border-radius:3px; }
+  .pbar::after { content:""; position:absolute; inset-block:-7px; inset-inline-end:0; width:3px; border-radius:2px; background:var(--parLine); box-shadow:var(--parGlow); }
+
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); }
+  .stats > div + div { border-inline-start:1px solid var(--line); padding-inline-start:14px; }
+  .stats .v { font-size:28px; font-weight:700; line-height:1.1; letter-spacing:-.01em; }
+
+  .ch { position:relative; display:grid; grid-template-columns:repeat(7,1fr); align-items:end; height:150px; }
+  .ch .c { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; position:relative; }
+  .ch .b { width:30px; border-radius:var(--barR); background:var(--bar); }
+  .ch .b.t { background:var(--today); }
+  .ch .s { width:30px; height:3px; border-radius:2px; background:var(--line); }
+  .ch .v { font-size:13px; font-weight:700; margin-bottom:5px; color:var(--ink); }
+  .ch .r { position:absolute; bottom:8px; font-size:11px; color:var(--ink3); font-weight:500; }
+  .ch .ref { position:absolute; inset-inline:0; height:2px; background:var(--parChart); z-index:1; box-shadow:var(--parGlow); }
+  .ch .chip { position:absolute; inset-inline-end:0; transform:translateY(-130%); font-size:11px; font-weight:700; color:var(--parChipInk); background:var(--parChipBg); padding:1px 6px; border-radius:4px; z-index:2; }
+  .days { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; font-size:12px; font-weight:500; color:var(--ink2); margin-top:8px; }
+  .days .t { color:var(--ink); font-weight:700; }
+
+  .priv { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink2); }
+  .priv svg.i { width:16px; height:16px; }
+  .split { display:flex; gap:3px; height:12px; }
+  .split i { display:block; }
+  .split i:first-child { border-start-start-radius:4px; border-end-start-radius:4px; }
+  .split i:last-child { border-start-end-radius:4px; border-end-end-radius:4px; }
+  .leg { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .leg .k { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--ink2); }
+  .sq { width:9px; height:9px; border-radius:2px; display:inline-block; flex:none; }
+  .leg .v { font-size:22px; font-weight:700; }
+  .mh { display:flex; align-items:center; gap:8px; padding:20px 0 6px; }
+  .mh b { font-size:18px; font-weight:700; }
+  .mh .tot { color:var(--ink2); font-weight:500; flex:1; }
+  .add { color:var(--accText); font-weight:700; display:inline-flex; align-items:center; gap:2px; min-height:44px; font-size:15px; }
+  .add svg.i { width:20px; height:20px; }
+  .en { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
+  .en .n { font-size:16px; font-weight:500; }
+  .en .m { font-size:12px; color:var(--ink2); margin-top:2px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .en .m .sq { width:6px; height:6px; }
+  .en .kc { font-size:17px; font-weight:600; white-space:nowrap; }
+  .empty { color:var(--ink3); font-size:14px; padding:4px 0 8px; }
+
+  .tabs { display:grid; grid-template-columns:repeat(5,1fr); padding:10px 6px 24px; background:var(--tabBg); border-top:1px solid var(--tabLine); }
+  .tabs span { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; font-weight:500; color:var(--ink2); min-width:0; }
+  .tabs span.on { color:var(--tabOn); font-weight:700; }
+  .tabs span.on svg.i { color:var(--tabOnIcon); }
+
+  .A { --bg:#0B0D0C; --ink:#F4F5F2; --ink2:#A3A9A4; --ink3:#8A918C; --line:#232825; --acc:#C6F432; --accText:#C6F432;
+       --track:#232825; --fill:#C6F432; --parLine:#FFC233; --parChart:#FFC233; --parGlow:0 0 10px rgba(255,194,51,.55);
+       --parChipBg:rgba(255,194,51,.14); --parChipInk:#FFC233; --bar:#5B625D; --today:#C6F432; --barR:6px;
+       --mP:#7FB2E8; --mC:#5CC9CF; --mF:#C9A3EA; --tabBg:#0B0D0C; --tabLine:#1A1E1C; --tabOn:#F4F5F2; --tabOnIcon:#C6F432; }
+  .A .heroA .k { font-size:13px; font-weight:600; color:var(--ink2); }
+  .A .heroA .big { font-size:88px; line-height:.95; font-weight:700; letter-spacing:-.04em; margin:6px 0 2px; }
+  .A .heroA .big small { font-size:40px; color:var(--acc); font-weight:700; letter-spacing:-.02em; }
+  .A .heroA .sub { font-size:15px; color:var(--ink2); margin-bottom:18px; }
+  .A .heroA .foot { display:flex; justify-content:space-between; font-size:13px; color:var(--ink2); margin-top:12px; }
+  .A .kcal { font-size:72px; line-height:1; font-weight:700; letter-spacing:-.035em; }
+
+  .B { --bg:#FFFFFF; --ink:#0D1411; --ink2:#5A6560; --ink3:#5A6560; --line:#E6EAE8; --acc:#00875A; --accText:#00875A;
+       --track:#E6ECE9; --fill:#00875A; --parLine:#A87400; --parChart:#A87400; --parGlow:none;
+       --parChipBg:#FFF1CC; --parChipInk:#5C4000; --bar:#7C978B; --today:#00875A; --barR:4px;
+       --mP:#3A6EA5; --mC:#1F7F86; --mF:#7A4E9E; --tabBg:#FFFFFF; --tabLine:#E6EAE8; --tabOn:#0D1411; --tabOnIcon:#00875A; }
+  .B .band { background:#F3F6F4; margin:0 -20px; padding:16px 20px; }
+  .B .kcalblk { background:#F3F6F4; margin:0 -20px; padding:20px 20px 22px; }
+  .B .kcal { font-size:64px; line-height:1; font-weight:700; letter-spacing:-.035em; }
+  .B .hdrB { margin:0 -20px; padding:0 20px 22px; background:#00875A; color:#fff; }
+  .B .hdrB .date { color:#E3F3EC; }
+  .B .hdrB .ib { color:#fff; }
+
+  .C { --bg:#FFFFFF; --ink:#0A0A0A; --ink2:#5C5F66; --ink3:#5C5F66; --line:#E4E5E8; --acc:#0A0A0A; --accText:#0A0A0A;
+       --track:#E4E5E8; --fill:#0A0A0A; --parLine:#A87400; --parChart:#A87400; --parGlow:none;
+       --parChipBg:#FFF1CC; --parChipInk:#5C4000; --bar:#8A9097; --today:#0A0A0A; --barR:0px;
+       --mP:#3A6EA5; --mC:#1F7F86; --mF:#7A4E9E; --tabBg:#FFFFFF; --tabLine:#0A0A0A; --tabOn:#0A0A0A; --tabOnIcon:#0A0A0A; }
+  .C .hi { font-size:34px; letter-spacing:-.02em; }
+  .C .heroC { background:#0A0A0A; color:#fff; margin:0 -20px; padding:24px 20px 24px; --track:#2A2A2A; --fill:#FFFFFF; --parLine:#FFC233; }
+  .C .heroC .k { font-size:13px; font-weight:600; color:#B9BBC0; }
+  .C .heroC .big { font-size:96px; line-height:.9; font-weight:700; letter-spacing:-.05em; margin:8px 0 4px; }
+  .C .heroC .sub { color:#B9BBC0; font-size:15px; margin-bottom:18px; }
+  .C .heroC .foot { display:flex; justify-content:space-between; color:#B9BBC0; font-size:13px; margin-top:12px; }
+  .C .sec { color:var(--ink); border-top:2px solid var(--ink); padding-top:8px; margin-top:28px; }
+  .C .kcal { font-size:84px; line-height:.95; font-weight:700; letter-spacing:-.05em; }
+  .C .stats .v { font-size:32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Three directions · v1.2 (D-063)</h1>
+  <p class="intro">The real Home and Fuel screens at 390×844 with v1.1 copy and data. Everything kept from before: IBM Plex, amber as the par-only signature, the Fuel rules (D-017/D-049: no amber, no brand colour as data, no rings or goals), no logo, the v1.1 information architecture and copy. Fewer containers: sections are grouped by space, dividers and type scale. Icons are inline SVG (Material Symbols paths, Apache 2.0), so they always render. Contrast is measured: text ≥ 4.5:1, graphics ≥ 3:1.</p>
+  <div id="out"></div>
+</div>
+<script>
+const P={
+ add:'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
+ lock:'M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z',
+ home:'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+ flag:'M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z',
+ run:'M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z',
+ food:'M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z',
+ person:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+ left:'M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z',
+ right:'M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z',
+ bolt:'M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const tabs=on=>`<div class="tabs">${[['home','Ana sayfa'],['flag','Arena'],['run','Takip'],['food','Beslenme'],['person','Profil']].map(([i,l],k)=>`<span class="${k===on?'on':''}">${ic(i)}${l}</span>`).join('')}</div>`;
+const W=[['Pzt',9100],['Sal',8900],['Çar',0],['Per',7300,1],['Cum',null],['Cmt',null],['Paz',null]];
+function chart(withPar){
+  const H=124,max=10000,par=5600,top=150-Math.round(par/max*H);
+  return `<div class="ch">${withPar?`<div class="ref" style="top:${top}px"></div><span class="chip" style="top:${top}px">Günlük par 5.600</span>`:''}${W.map(([d,v,t])=>v===null?`<div class="c"><div class="s"></div></div>`:v===0?`<div class="c"><div class="s"></div><span class="r">Dinlenme</span></div>`:`<div class="c">${t?'<span class="v">7,3 B</span>':''}<div class="b${t?' t':''}" style="height:${Math.round(v/max*H)}px"></div></div>`).join('')}</div><div class="days">${W.map(([d,,t])=>`<span class="${t?'t':''}">${d}</span>`).join('')}</div>`;
+}
+const stats=`<div class="stats"><div><div class="v">7.300</div><div class="lbl">Bugünkü adım</div></div><div><div class="v">42<span class="u">dk</span></div><div class="lbl">Aktif dakika</div></div><div><div class="v">1</div><div class="lbl">Antrenman</div></div></div>`;
+const legend=`<div class="leg"><div><div class="k"><i class="sq" style="background:var(--mP)"></i>Protein</div><span class="v">84</span><span class="u">g</span></div><div><div class="k"><i class="sq" style="background:var(--mC)"></i>Karbonhidrat</div><span class="v">160</span><span class="u">g</span></div><div><div class="k"><i class="sq" style="background:var(--mF)"></i>Yağ</div><span class="v">34</span><span class="u">g</span></div></div>`;
+const split=`<div class="split"><i style="flex:84;background:var(--mP)"></i><i style="flex:160;background:var(--mC)"></i><i style="flex:34;background:var(--mF)"></i></div>`;
+const en=(n,p,k,a,b,c)=>`<div class="en"><div><div class="n">${n}</div><div class="m">${p} · <span><i class="sq" style="background:var(--mP)"></i> P ${a}</span><span><i class="sq" style="background:var(--mC)"></i> K ${b}</span><span><i class="sq" style="background:var(--mF)"></i> Y ${c}</span></div></div><div class="kc">${k}<span class="u">kcal</span></div></div>`;
+const meals=`<div class="mh"><b>Kahvaltı</b><span class="tot">456 kcal</span><span class="add">${ic('add')}Ekle</span></div>${en('Simit','100 g',300,9,58,3)}${en('Beyaz peynir','60 g',156,10,1,13)}
+<div class="mh"><b>Öğle yemeği</b><span class="tot">450 kcal</span><span class="add">${ic('add')}Ekle</span></div>${en('Mercimek çorbası','250 g',150,9,24,2)}${en('Bulgur pilavı','200 g',300,8,62,4)}
+<div class="mh"><b>Akşam yemeği</b><span class="tot"></span><span class="add">${ic('add')}Ekle</span></div><div class="empty">Henüz bir şey yok</div>`;
+const fuelLine=`<div class="priv">${ic('lock')} Beslenme bilgilerini yalnızca sen görürsün</div>`;
+const month=`<div class="sec">BU AY</div><div style="display:flex;align-items:center;gap:12px">${ic('bolt')}<div style="flex:1"><b style="font-size:17px">+55 XP</b> <span class="lbl" style="font-weight:500">· 5 aktif gün</span></div>${ic('right')}</div>`;
+
+const D={
+A:{name:'A · Night track',tok:`Dark-first. <code>bg #0B0D0C</code> · <code>ink #F4F5F2</code> (17.8:1) · <code>ink2 #A3A9A4</code> (8.1:1) · <b>one accent: volt <code>#C6F432</code></b> (15.2:1 on bg; text on it #0B0D0C) · par <code>#FFC233</code> with a soft glow (12.1:1) · past bars <code>#5B625D</code> (3.1:1), today volt · dividers <code>#232825</code> · no cards: the hero is a giant 88 px number. Fuel uses the dark macro palette (8.8–9.9:1) and never volt. Light mode would follow later, derived from the same roles.`,
+ home:()=>`<div class="sc"><div class="top"><div><div class="hi">Günaydın, Ana</div><div class="date">26 Kasım Perşembe</div></div><span class="ib">${ic('add')}</span></div>
+  <div class="heroA" style="margin-top:28px"><div class="k">Kişisel haftalık par hedefin</div><div class="big"><small>%</small>64</div><div class="sub">25.300 / 39.300 adım</div><div class="pbar"><b style="width:64%"></b></div><div class="foot"><span>3 gün kaldı</span><span>3 aktif gün</span></div></div>
+  <div style="margin-top:28px" class="hr"></div><div style="padding-top:16px">${stats}</div><div class="hr" style="margin-top:16px"></div>
+  <div class="sec">BU HAFTA <a href="#">Takip</a></div>${chart(true)}
+  <div class="sec">BESLENME</div>${fuelLine}<div style="margin:8px 0 10px"><span style="font-size:32px;font-weight:700">1.260</span><span class="u">kcal</span></div>${split}
+  ${month}</div>${tabs(0)}`,
+ fuel:()=>`<div class="sc"><div class="top"><div class="hi">Beslenme</div><span class="ib">${ic('add')}</span></div><div style="margin-top:8px">${fuelLine}</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin:20px -10px 0"><span class="ib" style="margin:0">${ic('left')}</span><b>Bugün</b><span class="ib" style="margin:0">${ic('right')}</span></div>
+  <div class="kcal" style="margin-top:6px">1.260<span class="u" style="font-size:17px">kcal</span></div><div style="margin:18px 0 8px">${split}</div><div class="lbl" style="margin-bottom:14px">Bugünün gram bazında dağılımı</div>${legend}
+  <div class="hr" style="margin-top:20px"></div>${meals}</div>${tabs(3)}`},
+B:{name:'B · Bright court',tok:`Light and crisp. <code>bg #FFFFFF</code> · band <code>#F3F6F4</code> · <code>ink #0D1411</code> · <code>ink2 #5A6560</code> (6.1:1) · <b>one saturated primary: green <code>#00875A</code></b> (4.55:1, white text on it 4.55:1), used as a <b>full-bleed colour block</b> for the header and hero · flat, no shadows, radius 4 · par line <code>#A87400</code> (4.07:1), on white only, because amber on the green block fails (2.8:1) · past bars <code>#7C978B</code> (3.15:1), today green. Fuel: no green block (the brand colour must not frame food data), light macro palette, white and band only.`,
+ home:()=>`<div class="sc" style="padding-top:0"><div class="hdrB"><div class="top" style="padding-top:22px"><div><div class="hi">Günaydın, Ana</div><div class="date">26 Kasım Perşembe</div></div><span class="ib">${ic('add')}</span></div>
+  <div style="margin-top:18px"><div style="font-size:13px;font-weight:600;color:#E3F3EC">Kişisel haftalık par hedefin</div><div style="font-size:80px;line-height:.95;font-weight:700;letter-spacing:-.04em;margin-top:6px">%64</div><div style="font-size:15px;color:#E3F3EC;margin-top:4px">25.300 / 39.300 adım · 3 gün kaldı</div></div></div>
+  <div style="padding:18px 0 4px"><div class="pbar"><b style="width:64%"></b></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:10px"><span>3 aktif gün</span><span style="color:#5C4000;font-weight:700">Par</span></div></div>
+  <div style="padding-top:18px">${stats}</div>
+  <div class="sec">BU HAFTA <a href="#">Takip</a></div>${chart(true)}
+  <div class="sec">BESLENME</div><div class="band">${fuelLine}<div style="margin:6px 0 10px"><span style="font-size:32px;font-weight:700">1.260</span><span class="u">kcal</span></div>${split}</div>
+  ${month}</div>${tabs(0)}`,
+ fuel:()=>`<div class="sc"><div class="top"><div class="hi">Beslenme</div><span class="ib">${ic('add')}</span></div><div style="margin-top:8px">${fuelLine}</div>
+  <div class="kcalblk" style="margin-top:18px"><div style="display:flex;align-items:center;justify-content:space-between;margin:-8px -10px 4px"><span class="ib" style="margin:0">${ic('left')}</span><b>Bugün</b><span class="ib" style="margin:0">${ic('right')}</span></div>
+  <div class="kcal">1.260<span class="u" style="font-size:17px">kcal</span></div><div style="margin:16px 0 8px">${split}</div><div class="lbl" style="margin-bottom:14px">Bugünün gram bazında dağılımı</div>${legend}</div>
+  ${meals}</div>${tabs(3)}`},
+C:{name:'C · Editorial mono',tok:`Swiss / editorial. <code>bg #FFFFFF</code> · <b>ink <code>#0A0A0A</code> is the brand</b> (buttons, today bar, rules) · <code>ink2 #5C5F66</code> (6.4:1) · a <b>black hero block</b> with a white 96 px number and the amber par line (<code>#FFC233</code> on black, 12.3:1) · sections opened by a 2 px black rule and caps labels, with no cards · square bars (radius 0), past <code>#8A9097</code> (3.2:1), today black · amber is the only colour on Home apart from the Fuel macros. Bold, sporty and timeless (track-meet programme, race bib).`,
+ home:()=>`<div class="sc"><div class="top"><div><div class="hi">Günaydın, Ana</div><div class="date">26 Kasım Perşembe</div></div><span class="ib">${ic('add')}</span></div>
+  <div class="heroC" style="margin-top:20px"><div class="k">Kişisel haftalık par hedefin</div><div class="big">%64</div><div class="sub">25.300 / 39.300 adım</div><div class="pbar"><b style="width:64%"></b></div><div class="foot"><span>3 gün kaldı</span><span>3 aktif gün</span></div></div>
+  <div style="padding-top:20px">${stats}</div>
+  <div class="sec">BU HAFTA <a href="#">Takip →</a></div>${chart(true)}
+  <div class="sec">BESLENME</div>${fuelLine}<div style="margin:6px 0 10px"><span style="font-size:32px;font-weight:700">1.260</span><span class="u">kcal</span></div>${split}
+  ${month}</div>${tabs(0)}`,
+ fuel:()=>`<div class="sc"><div class="top"><div class="hi">Beslenme</div><span class="ib">${ic('add')}</span></div><div style="margin-top:6px">${fuelLine}</div>
+  <div class="sec" style="margin-top:20px"><span>BUGÜN</span><span style="display:flex;gap:4px;margin:-12px -10px 0"><span class="ib" style="margin:0">${ic('left')}</span><span class="ib" style="margin:0">${ic('right')}</span></span></div>
+  <div class="kcal">1.260<span class="u" style="font-size:17px">kcal</span></div><div style="margin:18px 0 8px">${split}</div><div class="lbl" style="margin-bottom:14px">Bugünün gram bazında dağılımı</div>${legend}
+  <div class="sec" style="margin-bottom:0">ÖĞÜNLER</div>${meals}</div>${tabs(3)}`}
+};
+document.getElementById('out').innerHTML=Object.entries(D).map(([k,d])=>`<section class="dir"><h2>${d.name}</h2><p class="tok">${d.tok}</p><div class="pair"><div><p class="cap">ANA SAYFA</p><div class="phone ${k}">${d.home()}</div></div><div><p class="cap">BESLENME</p><div class="phone ${k}">${d.fuel()}</div></div></div></section>`).join('');
+</script>
+</body>
+</html>

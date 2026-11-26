@@ -232,7 +232,7 @@ Empty Home (new user): greeting, then the hero in calibrating state, then the ex
 | `homeHeroDaysLeft` | {count, plural, =0{Last day of the week} =1{1 day left} other{{count} days left}} | {count, plural, =0{Haftanın son günü} other{{count} gün kaldı}} |
 | `homeHeroOnPar` | You've reached your par this week. | Bu hafta par hedefine ulaştın. |
 | `homeHeroCalibratingTitle` | Your par is on its way | Par hedefin hazırlanıyor |
-| `homeHeroCalibratingBody` | {count, plural, =1{1 more day of steps and we'll set it.} other{{count} more days of steps and we'll set it.}} | {count} gün daha adım verisi gelince hedefin belirlenecek. |
+| `homeHeroCalibratingBody` | {count, plural, =1{As your steps sync, your par will be set in about 1 day.} other{As your steps sync, your par will be set in about {count} days.}} | Adımların eşitlendikçe hedefin yaklaşık {count} gün içinde belirlenecek. |
 | `weekActiveDays` | {count, plural, =0{No active days yet} =1{1 active day} other{{count} active days}} | {count, plural, =0{Henüz aktif gün yok} other{{count} aktif gün}} |
 | `todaySteps` | Steps today | Bugünkü adım |
 | `todayActiveMinutes` | Active minutes | Aktif dakika |
