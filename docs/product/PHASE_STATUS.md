@@ -20,9 +20,9 @@ Produce the approved architecture, data model (incl. health-source metadata, raw
 |---|---|---|---|---|
 | 1 | Data model v1 (accounts, track samples + daily totals, dedup, fuel, XP ledger, challenges, Crews) | E1 + C | Schema doc covers ANTI_CHEAT O-1..O-6, time-union, R-021/022/023; reviewed by C | Pending |
 | 2 | API contract (OpenAPI draft) for Track, Fuel, Arena, Progression, Profile | E1 + C | No nutrition field reaches Arena (D-017); no chat endpoint (R-022) | Pending |
-| 3 | Auth decision (ADR-0006) | E1 → Founder | ADR Approved at Phase 2 gate | Proposed |
+| 3 | Auth decision (ADR-0006) | E1 → Founder | ADR Approved at Phase 2 gate | Revision required (D-051: social sign-in incl. Sign in with Apple) |
 | 4 | Privacy design finalised (PRIVACY_BY_DEFAULT) | E1 | Data classes, retention, deletion, export mapped to tables | Proposed |
-| 5 | Hosting / analytics proposal | E1 | ADR with cost estimate; no spend without Founder | Pending |
+| 5 | Hosting / analytics proposal | E1 | ADR with cost estimate; no spend without Founder | Proposed; decision deferred by Founder (D-052) |
 | 6 | Name-independent design system (LEVEL tokens, components, RTL) | B2 | Components cover SCREEN_INVENTORY v1; no logo/wordmark (D-032) | In progress (drafts) |
 | 7 | Phase 2 end report | Governance | D-010 protocol | Pending |
 
@@ -35,8 +35,8 @@ The Phase 2 gate cannot close until:
 
 | Phase 1 # | Item | Waiting on |
 |---|---|---|
-| 5 | Interview programme with legally reviewed consent | Founder: legal review |
-| 7 | HealthKit real-device data run; Health Connect run | Founder: USB connection; emulator image approval |
+| 5 | Interview programme with legally reviewed consent | Legal review reported done (D-053); Founder to confirm scope and approve recruiting/outreach (D-022) |
+| 7 | HealthKit real-device data run; Health Connect run | Founder will connect iPhone by USB (2026-11-26); emulator image approval |
 | 2 | Trademark search | Founder: spend |
 
 ## Phase 1 record (closed conditionally 2026-11-26, D-047)
