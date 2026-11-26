@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'core/api.dart';
+import 'design_system/level_theme.dart';
+import 'features/fuel.dart';
+import 'features/home.dart';
+import 'features/onboarding.dart';
+import 'features/profile.dart';
+import 'features/track.dart';
+import 'l10n/gen/app_localizations.dart';
+
+/// Optional locale override for screenshots (e.g. --dart-define=LOCALE=tr).
+const _forcedLocale = String.fromEnvironment('LOCALE');
+
+const _onboarding = {'/welcome', '/sign-in', '/region', '/age', '/under16'};
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier(0);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
+  return GoRouter(
+    initialLocation: '/home',
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final s = ref.read(sessionProvider);
+      final loc = state.matchedLocation;
+      if (!s.signedIn) return _onboarding.contains(loc) ? null : '/welcome';
+      if (!s.consentsDone && loc != '/consents') return '/consents';
+      if (_onboarding.contains(loc)) return '/home';
+      return null;
+    },
+    routes: [
+      GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
+      GoRoute(path: '/sign-in', builder: (_, _) => const SignInScreen()),
+      GoRoute(path: '/region', builder: (_, _) => const RegionScreen()),
+      GoRoute(path: '/age', builder: (_, _) => const AgeGateScreen()),
+      GoRoute(path: '/under16', builder: (_, _) => const Under16Screen()),
+      GoRoute(path: '/consents', builder: (_, _) => const ConsentScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => _TabShell(shell: shell),
+        branches: [
+          StatefulShellBranch(routes: [GoRoute(path: '/home', builder: (_, _) => const HomeScreen())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/arena', builder: (_, _) => const ArenaScreen())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/track', builder: (_, _) => const TrackScreen())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/fuel', builder: (_, _) => const FuelScreen())]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen(), routes: [
+              GoRoute(path: 'consents', builder: (_, _) => const ConsentsSettingsScreen()),
+              GoRoute(path: 'export', builder: (_, _) => const ExportScreen()),
+              GoRoute(path: 'delete', builder: (_, _) => const DeleteAccountScreen()),
+            ]),
+          ]),
+        ],
+      ),
+    ],
+  );
+});
+
+/// LvTabScaffold: 5 tabs, labels always shown, bar text clamped to 1.3×.
+class _TabShell extends StatelessWidget {
+  const _TabShell({required this.shell});
+  final StatefulNavigationShell shell;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final tabs = [
+      (Icons.home_outlined, Icons.home, l.tabHome),
+      (Icons.flag_outlined, Icons.flag, l.tabArena),
+      (Icons.directions_run_outlined, Icons.directions_run, l.tabTrack),
+      (Icons.restaurant_outlined, Icons.restaurant, l.tabFuel),
+      (Icons.person_outline, Icons.person, l.tabProfile),
+    ];
+    return Scaffold(
+      body: shell,
+      bottomNavigationBar: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.3,
+        child: NavigationBar(
+          selectedIndex: shell.currentIndex,
+          onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          destinations: [
+            for (final (outline, filled, label) in tabs)
+              NavigationDestination(icon: Icon(outline), selectedIcon: Icon(filled), label: label),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class ProjectNextApp extends ConsumerWidget {
+  const ProjectNextApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
+    final forced = _forcedLocale.isEmpty ? null : Locale(_forcedLocale);
+    return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      onGenerateTitle: (c) => AppLocalizations.of(c).homeTitle,
+      routerConfig: router,
+      locale: forced,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      builder: (context, child) {
+        final locale = Localizations.localeOf(context);
+        final b = MediaQuery.platformBrightnessOf(context);
+        return Theme(data: levelTheme(b, locale), child: child!);
+      },
+    );
+  }
+}
