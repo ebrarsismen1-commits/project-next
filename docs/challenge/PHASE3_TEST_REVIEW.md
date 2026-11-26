@@ -46,7 +46,7 @@ Accepted side effect: flooring each day separately can lose up to 1 step per sam
 | OV-7 | Canonical 5.0 km; merged duplicate 5.6 km | Counted **5.0** (O-4: no max, no sum) |
 | OV-8 | Manual 45 min overlapping a 40 min device run | Manual **held** (O-5). `answerSameWorkout(true)` → merged into the device record; `false` → both count |
 | OV-9 | Run 10:00–10:40; strength 10:20–11:00 (different families) | Both kept, `OVERLAP_DIFFERENT_TYPE`. `ACTIVE_MINUTES`: only the longer counts (a 40/40 tie → canonical order O-3). `SESSIONS`: each has 20 min of non-overlapping time ≥ 10 → **both count** |
-| OV-10 | A–B overlap, B–C overlap, A–C don't | One transitive group; canonical per O-3 across all three |
+| OV-10 | A 10:00–10:40, B 10:20–11:00, C 10:40–11:20 (all device, no summary, same `first_seen_at`): A–B and B–C overlap, A–C don't | **Star grouping (CD-042, D-060):** A canonical (lowest id); B `merged_into` A; **C stays canonical** (it doesn't overlap A). `ACTIVE_MINUTES` = **80** (A 40 + C 40). *Superseded expectation: one transitive group, 40 min* |
 | OV-11 | An edit moves B out of the overlap | Group recomputed in the same transaction; B counts again; no reader sees a half-merged state |
 | OV-12 | Walking (phone) vs running (watch) for the same outing | Same family `WALK_RUN` → merged (DATA_MODEL §3.1) |
 
