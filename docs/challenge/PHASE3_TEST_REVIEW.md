@@ -75,3 +75,22 @@ Accepted side effect: flooring each day separately can lose up to 1 step per sam
 - Time-union and overlap tests run against real Postgres (ARCHITECTURE §8), not a mock of the range index.
 - Determinism: TU-8 and OV-10/11 run with shuffled insertion order.
 - Constants come from the versioned registry (R-16), never inline numbers in service code.
+
+## 5. Review result — vertical slice (2026-11-27)
+
+**Run by C on the local Postgres container:** `.venv/bin/python -m pytest -q` → **53 passed, 1 skipped**, the same as E's report. Per test:
+- TU-1…TU-9: pass (`tests/unit/test_time_union.py`).
+- OV-1…OV-10 and OV-12: pass (`tests/unit/test_overlap.py`). OV-8 and OV-11 also pass via the API (`tests/integration/test_track_api.py`).
+- XP-1…XP-11 and XP-13: pass (`tests/integration/test_fuel_xp.py`). XP-12 is skipped until the Phase 4 arena endpoints.
+
+C read every assertion: each one asserts the exact expected value from §1–§3.
+
+**Verdict: fixtures covered and passing.** Three findings:
+
+| ID | Severity | Finding | Requested change |
+|---|---|---|---|
+| RV-1 | **Rule mismatch** | `refresh_active_day_xp` awards `ACTIVE_DAY` when the day's **summed** active minutes reach `active_day_min_minutes` (10). SCORING_SPEC §10.1 says "≥ 1 valid activity of ≥ 10 min, **or a steps day ≥ 2,000**". (a) Two 5-minute entries now earn the day. (b) The steps branch is missing, so a walker who logs only steps never earns active-day XP. That works against the walker persona and inclusion | Implement the spec: one non-merged, non-held activity of at least 10 min, **or** a declared-source `steps_union ≥ 2,000`. Add constant `active_day_min_steps = 2000` to `scoring_versions`. Add tests: two 5-min entries → no award; 2,000 steps only → award. `active_day_min_minutes = 10` is **confirmed** (matches SESSIONS ≥ 10 min, CHALLENGE_RULES §4.1) |
+| RV-2 | **Governance** | `fuel_target_kcal_min = 1500` is enforced and tested as a working rule. It is labelled PLACEHOLDER, but it has no cited source (CD-041), and the error code `target_below_safe_minimum` implies a validated safety value | S-431 stays behind a feature flag that defaults to off until the RK-026 review. Rename the code to `target_below_minimum`. The test should check that the bound is read from constants, not the number 1500 |
+| RV-3 | Spec issue (C's own fixture) | OV-10 asserts **transitive** grouping. A–B and B–C overlap, A–C don't, and all three merge into A, so only 40 min count when the records cover 80 min. If B is a duplicate of A and C is a separate workout, C is lost | Proposed CD-042: group around the canonical record (star grouping). A record merges only if it overlaps a **canonical** record by O-1, so C stays its own group and 80 min count. Needs governance; OV-10 changes only after approval |
+
+Minor: TU-5 calls `step_union` per key directly. Please add an integration case that uploads phone and watch samples together and checks that `daily-steps` returns two rows.
