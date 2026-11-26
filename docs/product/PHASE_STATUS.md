@@ -13,7 +13,7 @@ Build and test the v1 core that does not depend on challenge validation: account
 ### Rules for this phase
 - Code lives in this repo. Engineering writes code. Governance reviews and commits (D-016), with no branches or pushes by workstreams.
 - Test-first; reported test results must come from actual runs.
-- No external accounts, deployment or spend without the Founder. Provider sign-in uses local test doubles until ADR-0006 is approved and the Founder completes Apple/Google setup.
+- No external accounts, deployment or spend without the Founder. Provider sign-in uses local test doubles until the Founder completes Apple/Google setup (ADR-0006 approved, D-057).
 - Schema follow-ups R-07, R-09…R-22 land before the first migration, and C re-checks them.
 
 ### Deliverables and acceptance criteria
@@ -29,7 +29,6 @@ Build and test the v1 core that does not depend on challenge validation: account
 | 7 | Phase 3 end report | Governance | D-010 | Pending |
 
 ### Founder actions affecting Phase 3
-- Approve ADR-0006.
 - Complete the Apple Developer and Google Cloud OAuth setup.
 - Approve the Android emulator image download.
 - Decide hosting (ADR-0008) before the first deployment.

@@ -1,6 +1,6 @@
 # ADR-0006: Authentication — Sign in with Apple + Google (v1)
 
-- **Status:** Proposed — revised for **D-051 / D-054** (Founder: v1 auth is Sign in with Apple + Google only, no email/password). Final approval at the Phase 2 gate.
+- **Status:** **Approved by Founder 2026-11-26 (D-057)**. Revised for D-051 / D-054: v1 auth is Sign in with Apple + Google only, no email/password.
 - **Date:** 2026-11-24; revised 2026-11-26 (first-party password proposal); revised 2026-11-27 (this version, supersedes the password design)
 - **Related:** D-020 (no Firebase backend), D-025 (global regions), D-027 (16+), R-023 / AC-004 (deletion), AC-010 (4.8 login services), RK-025, PRIVACY_BY_DEFAULT §5/§7, DATABASE_SCHEMA §2, openapi-v1.draft.yaml (`/auth/*`, `/me/identities`)
 
