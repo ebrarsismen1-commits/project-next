@@ -6,6 +6,7 @@ G-10 no public Crew, challenge or profile search or listing (route inventory)
 G-11 no accusatory words in the Arena copy (ANTI_CHEAT S-6)
 G-15 challenge participants must be Crew members (R-MIN-7 by construction)
 G-16 no birth-date column in arena, social or moderation
+G-1  dispute limits, minor routing, provisional removal, and F-2: flagger display_name to the flagged adult only
 """
 
 import json
@@ -206,8 +207,23 @@ async def test_g1_dispute_api_limits_minor_routing_and_provisional_removal(clien
 
     seen_by_minor = (await client.get(url, headers=m)).json()
     assert len(seen_by_minor) == 3 and all(d["is_mine_as_owner"] for d in seen_by_minor)
-    assert not any("flagger" in k and k != "is_mine_as_flagger" for d in seen_by_minor for k in d)
+    assert all(d["flagger_display_name"] is None for d in seen_by_minor)  # R-MIN-5: never to a minor owner
+    assert not any(
+        "flagger" in k and k not in ("is_mine_as_flagger", "flagger_display_name") for d in seen_by_minor for k in d
+    )
     assert not [d for d in (await client.get(url, headers=b)).json() if d["owner_participant_id"] == pm]
+
+    # F-2 (R-DISP-2 + D-033): the flagged adult owner sees the flagger's display_name, never a user id.
+    ua = await _uid(client, a)
+    a_name = "Ayla G1"
+    async with session_scope() as s:
+        await s.execute(text("update identity.users set display_name=:n where id=:u"), {"n": a_name, "u": ua})
+    seen_by_b = [d for d in (await client.get(url, headers=b)).json() if d["owner_participant_id"] == pb]
+    assert len(seen_by_b) == 2 and all(d["flagger_display_name"] == a_name for d in seen_by_b)
+    assert not any(str(ua) in json.dumps(d) for d in seen_by_b)
+    # The flagger (here also the creator) sees its own flags with no name; nobody else sees one.
+    seen_by_a = (await client.get(url, headers=a)).json()
+    assert seen_by_a and all(d["flagger_display_name"] is None for d in seen_by_a)
 
     # PROVISIONAL: m flags b's counted entry; b removes it → C-T12, provisional_revision 0 → 1.
     t_end = datetime.combine(start + timedelta(days=7), time(0, 5), ZoneInfo(TZ))

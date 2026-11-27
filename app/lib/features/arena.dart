@@ -14,6 +14,7 @@ import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'onboarding.dart' show LvStepHeader;
+import 'profile.dart' show ConsentsSettingsScreen;
 
 // ------------------------------------------------------------------ data
 
@@ -1121,6 +1122,10 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
   bool isMinor = false;
   bool busy = false;
   String? error;
+
+  /// Set with [error] when joining needs a data permission: the banner offers to open privacy choices.
+  bool consentNeeded = false;
+  final _scroll = ScrollController();
   String? stepSource;
 
   bool get crewMinutes =>
@@ -1135,6 +1140,24 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _reviewConsents() async {
+    await Navigator.of(context, rootNavigator: true).push(
+      MaterialPageRoute<void>(builder: (_) => const ConsentsSettingsScreen()),
+    );
+    if (mounted) {
+      setState(() {
+        error = null;
+        consentNeeded = false;
+      });
+    }
   }
 
   Future<void> _load() async {
@@ -1233,6 +1256,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
           children: [
             Expanded(
               child: ListView(
+                controller: _scroll,
                 padding: const EdgeInsetsDirectional.symmetric(
                   horizontal: LevelSpace.gutter,
                 ),
@@ -1241,11 +1265,22 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
                     LvStepHeader(step: step, total: total),
                     const SizedBox(height: LevelSpace.s16),
                   ],
-                  ..._stepBody(context),
+                  // Brand S-245: the error sits at the top of the step and is scrolled to, so at AX5 it
+                  // never lands below the fold (LvBanner is a live region, so VoiceOver reads it).
                   if (error != null) ...[
-                    const SizedBox(height: LevelSpace.s12),
                     LvBanner.info(message: error!),
+                    if (consentNeeded) ...[
+                      const SizedBox(height: LevelSpace.s8),
+                      LvButton.outline(
+                        key: const Key('joinReviewConsents'),
+                        label: l.joinErrorConsentAction,
+                        fullWidth: true,
+                        onPressed: _reviewConsents,
+                      ),
+                    ],
+                    const SizedBox(height: LevelSpace.s16),
                   ],
+                  ..._stepBody(context),
                 ],
               ),
             ),
@@ -1291,6 +1326,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
     setState(() {
       busy = true;
       error = null;
+      consentNeeded = false;
     });
     try {
       switch (_kind) {
@@ -1335,13 +1371,27 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
       if (mounted) setState(() => step++);
     } on ApiError catch (e) {
       if (mounted) {
-        setState(
-          () => error = switch (e.code) {
-            'concurrent_challenge_limit' => l.arenaLimitUser,
-            'not_joinable' || 'challenge_full' => l.crewCodeExpired,
-            _ => l.errorBody,
-          },
-        );
+        // not_eligible has one cause today: the SENSITIVE_DATA_PROCESSING consent (arena router).
+        final consent =
+            e.code == 'not_eligible' || e.code == 'consent_required';
+        setState(() {
+          consentNeeded = consent;
+          error = consent
+              ? l.joinErrorConsentRequired
+              : switch (e.code) {
+                  'concurrent_challenge_limit' => l.arenaLimitUser,
+                  'challenge_full' => l.joinErrorFull,
+                  'not_joinable' => l.crewCodeExpired,
+                  _ => l.errorBody,
+                };
+        });
+        if (_scroll.hasClients) {
+          _scroll.animateTo(
+            0,
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeOut,
+          );
+        }
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -1489,7 +1539,8 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
             children: [
               for (final m in metrics)
                 ChoiceChip(
-                  avatar: Icon(_unitIcon(m), size: 18),
+                  // The check replaces the unit icon when selected; both at once overlapped (Brand sweep).
+                  avatar: metric == m ? null : Icon(_unitIcon(m), size: 18),
                   label: Text(_unitLabel(l, m)),
                   selected: metric == m,
                   onSelected: (_) => setState(() => metric = m),
@@ -1643,7 +1694,10 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
             ],
           ),
           const SizedBox(height: LevelSpace.s16),
-          Text(l.rulesVersion(c['rule_version'] as String), style: t.bodySmall),
+          Text(
+            l.rulesVersion(ruleVersionLabel(c['rule_version'])),
+            style: t.bodySmall,
+          ),
         ];
     }
   }

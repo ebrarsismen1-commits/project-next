@@ -204,8 +204,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get consentPurposeSensitive => 'Food logging (Fuel)';
 
   @override
-  String get consentPurposeHealthSteps =>
-      'Steps from Apple Health or Health Connect';
+  String consentPurposeHealthSteps(String platform) {
+    return 'Steps from $platform';
+  }
 
   @override
   String get consentPurposeHealthWorkouts => 'Workouts and active time';
@@ -414,8 +415,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeEmptyTitle => 'Your week starts here';
 
   @override
-  String get homeEmptyBody =>
-      'Log an activity or connect Apple Health or Health Connect.';
+  String homeEmptyBody(String platform) {
+    return 'Log an activity or connect $platform.';
+  }
 
   @override
   String get homeEmptyAction => 'Log your first activity';
@@ -1069,8 +1071,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'Your data is permanently deleted. Your rows in past challenges become anonymous.';
 
   @override
-  String get deleteWhatHealthNote =>
-      'Apple Health and Health Connect data stays on your phone. Remove our access there too.';
+  String deleteWhatHealthNote(String platform) {
+    return '$platform data stays on your phone. Remove our access there too.';
+  }
 
   @override
   String get deleteWhatExportFirst => 'Download my data first';
@@ -1316,8 +1319,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeParIllustration => 'Par bar example: 70% of your par';
 
   @override
-  String get homeHeroNotConnectedBody =>
-      'Connect Apple Health or log activity, and we\'ll set your par.';
+  String homeHeroNotConnectedBody(String platform) {
+    return 'Connect $platform or log activity, and we\'ll set your par.';
+  }
 
   @override
   String unitMi(String value) {

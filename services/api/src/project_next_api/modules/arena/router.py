@@ -1424,20 +1424,32 @@ async def list_disputes(
     me = await _me(s, challenge_id, u)
     rows = await s.execute(
         text(
-            "select d.*, o.is_minor_at_join owner_minor from arena.disputes d"
-            " join arena.participants o on o.id=d.owner_participant_id where d.challenge_id=:c order by d.created_at"
+            "select d.*, o.is_minor_at_join owner_minor, f.user_id flagger_user_id from arena.disputes d"
+            " join arena.participants o on o.id=d.owner_participant_id"
+            " join arena.participants f on f.id=d.flagger_participant_id"
+            " where d.challenge_id=:c order by d.created_at"
         ),
         {"c": str(challenge_id)},
     )
+    ds = rows.all()
+    # R-DISP-2 + D-033 (Challenge F-2): the flagged adult owner sees who flagged them, by display name only
+    # (never a user id). A minor owner never does (R-MIN-5); the creator and other members never do.
+    named = [d.flagger_user_id for d in ds if d.owner_participant_id == me.id and not d.owner_minor]
+    names = await _names(s, named)
+    hidden = await social.hidden_ids_for(s, u.id) if named else set()
     out = []
-    for d in rows.all():
+    for d in ds:
         mine_f, mine_o = d.flagger_participant_id == me.id, d.owner_participant_id == me.id
         is_creator = row.created_by == u.id
         if not (mine_f or mine_o or (is_creator and not d.owner_minor)):
             continue  # R-MIN-5: a minor's flags are shown only to them
+        flagger_name = None
+        if mine_o and not d.owner_minor and d.flagger_user_id not in hidden:
+            flagger_name = names.get(d.flagger_user_id) or None
         out.append(
             {
                 "id": str(d.id),
+                "flagger_display_name": flagger_name,
                 "target_type": d.target_type,
                 "target_ref": d.target_ref,
                 "state": d.state,

@@ -1,6 +1,10 @@
 // Shared locale formatting (Brand round 2: R2-3, R2-4, R2-5; DD-032).
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+
+import '../l10n/gen/app_localizations.dart';
 
 enum DigitStyle { western, eastern }
 
@@ -50,3 +54,16 @@ void applyPrefs(Map me) {
     for (final s in (me['sport_shortcuts'] as List?) ?? const []) s as String,
   ];
 }
+
+/// Rules version for display: "rules-1.1.0" → "1.1.0" (Brand sweep: the internal id prefix stays hidden).
+String ruleVersionLabel(Object? v) {
+  final s = '$v';
+  return s.startsWith('rules-') ? s.substring('rules-'.length) : s;
+}
+
+/// The platform's health source for `{platform}` copy (D-071): Apple Health on iOS, Health Connect only on
+/// Android. Brand words the strings so the name takes no case suffix (DD-036); never add one here.
+String healthPlatformName(AppLocalizations l) =>
+    defaultTargetPlatform == TargetPlatform.android
+    ? l.sourceHealthConnect
+    : l.sourceAppleHealth;

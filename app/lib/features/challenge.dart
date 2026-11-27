@@ -232,7 +232,10 @@ class _Body extends ConsumerWidget {
         ],
         if (closed) ...[
           const SizedBox(height: LevelSpace.s16),
-          Text(l.rulesVersion(c['rule_version'] as String), style: t.bodySmall),
+          Text(
+            l.rulesVersion(ruleVersionLabel(c['rule_version'])),
+            style: t.bodySmall,
+          ),
         ],
       ],
     );
@@ -661,7 +664,7 @@ class BoardRow extends ConsumerWidget {
             ],
             const SizedBox(height: LevelSpace.s12),
             Text(
-              l.rulesVersion(c['rule_version'] as String),
+              l.rulesVersion(ruleVersionLabel(c['rule_version'])),
               style: t.bodySmall,
             ),
           ],
@@ -991,7 +994,10 @@ void showRules(BuildContext context, Map c) {
               ),
             ),
           const SizedBox(height: LevelSpace.s8),
-          Text(l.rulesVersion(c['rule_version'] as String), style: t.bodySmall),
+          Text(
+            l.rulesVersion(ruleVersionLabel(c['rule_version'])),
+            style: t.bodySmall,
+          ),
           Text(l.rulesPinned, style: t.bodySmall),
         ],
       ),

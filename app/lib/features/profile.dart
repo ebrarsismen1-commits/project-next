@@ -405,7 +405,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
               ),
             ],
           ),
-          LvBanner.info(message: l.deleteWhatHealthNote),
+          LvBanner.info(message: l.deleteWhatHealthNote(healthPlatformName(l))),
           const SizedBox(height: LevelSpace.s8),
           LvButton.text(
             label: l.deleteWhatExportFirst,

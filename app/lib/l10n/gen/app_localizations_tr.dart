@@ -205,8 +205,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get consentPurposeSensitive => 'Beslenme kaydı';
 
   @override
-  String get consentPurposeHealthSteps =>
-      'Apple Health veya Health Connect\'ten adımlar';
+  String consentPurposeHealthSteps(String platform) {
+    return '$platform kaynaklı adımlar';
+  }
 
   @override
   String get consentPurposeHealthWorkouts => 'Antrenmanlar ve aktif süre';
@@ -420,8 +421,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeEmptyTitle => 'Haftan burada başlıyor';
 
   @override
-  String get homeEmptyBody =>
-      'Bir aktivite kaydet ya da Apple Health veya Health Connect\'i bağla.';
+  String homeEmptyBody(String platform) {
+    return 'Bir aktivite kaydet ya da $platform ile bağlan.';
+  }
 
   @override
   String get homeEmptyAction => 'İlk aktiviteni kaydet';
@@ -1059,8 +1061,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Verilerin kalıcı olarak silinir. Geçmiş mücadelelerdeki satırların anonim hale gelir.';
 
   @override
-  String get deleteWhatHealthNote =>
-      'Apple Health ve Health Connect verileri telefonunda kalır. Oradan da erişimimizi kaldır.';
+  String deleteWhatHealthNote(String platform) {
+    return '$platform verileri telefonunda kalır. Oradan da erişimimizi kaldır.';
+  }
 
   @override
   String get deleteWhatExportFirst => 'Önce verilerimi indir';
@@ -1304,8 +1307,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Par çubuğu örneği: par hedefinin %70\'i';
 
   @override
-  String get homeHeroNotConnectedBody =>
-      'Apple Health\'i bağla ya da aktivite kaydet; par hedefin belirlensin.';
+  String homeHeroNotConnectedBody(String platform) {
+    return '$platform ile bağlan ya da aktivite kaydet; par hedefin belirlensin.';
+  }
 
   @override
   String unitMi(String value) {

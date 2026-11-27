@@ -305,7 +305,7 @@ class _HomeBody extends ConsumerWidget {
                 LvEmptyState(
                   icon: Icons.directions_walk_rounded,
                   title: l.homeEmptyTitle,
-                  body: l.homeEmptyBody,
+                  body: l.homeEmptyBody(healthPlatformName(l)),
                   actionLabel: l.homeEmptyAction,
                   tonalAction: true,
                   onAction: () => context.go('/track'),

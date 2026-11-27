@@ -454,11 +454,11 @@ abstract class AppLocalizations {
   /// **'Food logging (Fuel)'**
   String get consentPurposeSensitive;
 
-  /// [S-014] Purpose HEALTH_STEPS; counsel to confirm
+  /// [S-014] Purpose HEALTH_STEPS; counsel to confirm; D-071: only the platform name is parametrised, flag for counsel
   ///
   /// In en, this message translates to:
-  /// **'Steps from Apple Health or Health Connect'**
-  String get consentPurposeHealthSteps;
+  /// **'Steps from {platform}'**
+  String consentPurposeHealthSteps(String platform);
 
   /// [S-014] Purpose HEALTH_WORKOUTS; counsel to confirm
   ///
@@ -853,8 +853,8 @@ abstract class AppLocalizations {
   /// [S-100]
   ///
   /// In en, this message translates to:
-  /// **'Log an activity or connect Apple Health or Health Connect.'**
-  String get homeEmptyBody;
+  /// **'Log an activity or connect {platform}.'**
+  String homeEmptyBody(String platform);
 
   /// [S-100]
   ///
@@ -1933,8 +1933,8 @@ abstract class AppLocalizations {
   /// [S-531]
   ///
   /// In en, this message translates to:
-  /// **'Apple Health and Health Connect data stays on your phone. Remove our access there too.'**
-  String get deleteWhatHealthNote;
+  /// **'{platform} data stays on your phone. Remove our access there too.'**
+  String deleteWhatHealthNote(String platform);
 
   /// [S-531]
   ///
@@ -2299,8 +2299,8 @@ abstract class AppLocalizations {
   /// [S-100] Hero body when steps_par_week is null AND no step source is connected (replaces the calibrating body)
   ///
   /// In en, this message translates to:
-  /// **'Connect Apple Health or log activity, and we\'ll set your par.'**
-  String get homeHeroNotConnectedBody;
+  /// **'Connect {platform} or log activity, and we\'ll set your par.'**
+  String homeHeroNotConnectedBody(String platform);
 
   /// [units] Imperial distance (S-015). Added by Engineering, Brand-approved
   ///

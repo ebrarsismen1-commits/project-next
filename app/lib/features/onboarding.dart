@@ -436,7 +436,7 @@ const consentPurposes = [
 
 String consentLabel(AppLocalizations l, String p) => switch (p) {
   'SENSITIVE_DATA_PROCESSING' => l.consentPurposeSensitive,
-  'HEALTH_STEPS' => l.consentPurposeHealthSteps,
+  'HEALTH_STEPS' => l.consentPurposeHealthSteps(healthPlatformName(l)),
   'HEALTH_WORKOUTS' => l.consentPurposeHealthWorkouts,
   'HEALTH_DISTANCE' => l.consentPurposeHealthDistance,
   _ => l.consentPurposeAnalytics,

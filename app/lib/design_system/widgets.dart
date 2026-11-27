@@ -865,10 +865,14 @@ class LvNeutralNotice extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: LevelSpace.s8),
-                        Text(
-                          body,
-                          style: Theme.of(context).textTheme.bodyLarge!
-                              .copyWith(color: c.inkSecondary),
+                        // Body clamps at the title's 1.6× cap so the title is never smaller (Brand sweep, AX5).
+                        MediaQuery.withClampedTextScaling(
+                          maxScaleFactor: 1.6,
+                          child: Text(
+                            body,
+                            style: Theme.of(context).textTheme.bodyLarge!
+                                .copyWith(color: c.inkSecondary),
+                          ),
                         ),
                       ],
                     ),

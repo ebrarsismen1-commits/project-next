@@ -259,9 +259,16 @@
   "@consentPurposeSensitive": {
     "description": "[S-014] Purpose SENSITIVE_DATA_PROCESSING. Must match the approved notice; counsel to confirm"
   },
-  "consentPurposeHealthSteps": "Steps from Apple Health or Health Connect",
+  "consentPurposeHealthSteps": "Steps from {platform}",
   "@consentPurposeHealthSteps": {
-    "description": "[S-014] Purpose HEALTH_STEPS; counsel to confirm"
+    "description": "[S-014] Purpose HEALTH_STEPS; counsel to confirm; D-071: only the platform name is parametrised, flag for counsel",
+    "placeholders": {
+      "platform": {
+        "type": "String",
+        "example": "Apple Health",
+        "description": "Platform health source name: sourceAppleHealth on iOS, sourceHealthConnect on Android (later, D-071). Never add a case suffix (DD-036)."
+      }
+    }
   },
   "consentPurposeHealthWorkouts": "Workouts and active time",
   "@consentPurposeHealthWorkouts": {
@@ -523,9 +530,16 @@
   "@homeEmptyTitle": {
     "description": "[S-100]"
   },
-  "homeEmptyBody": "Log an activity or connect Apple Health or Health Connect.",
+  "homeEmptyBody": "Log an activity or connect {platform}.",
   "@homeEmptyBody": {
-    "description": "[S-100]"
+    "description": "[S-100]",
+    "placeholders": {
+      "platform": {
+        "type": "String",
+        "example": "Apple Health",
+        "description": "Platform health source name: sourceAppleHealth on iOS, sourceHealthConnect on Android (later, D-071). Never add a case suffix (DD-036)."
+      }
+    }
   },
   "homeEmptyAction": "Log your first activity",
   "@homeEmptyAction": {
@@ -1404,9 +1418,16 @@
   "@deleteWhatPurgeBody": {
     "description": "[S-531]"
   },
-  "deleteWhatHealthNote": "Apple Health and Health Connect data stays on your phone. Remove our access there too.",
+  "deleteWhatHealthNote": "{platform} data stays on your phone. Remove our access there too.",
   "@deleteWhatHealthNote": {
-    "description": "[S-531]"
+    "description": "[S-531]",
+    "placeholders": {
+      "platform": {
+        "type": "String",
+        "example": "Apple Health",
+        "description": "Platform health source name: sourceAppleHealth on iOS, sourceHealthConnect on Android (later, D-071). Never add a case suffix (DD-036)."
+      }
+    }
   },
   "deleteWhatExportFirst": "Download my data first",
   "@deleteWhatExportFirst": {
@@ -1726,9 +1747,16 @@
   "@welcomeParIllustration": {
     "description": "[S-001] Semantics label for the Welcome par illustration (R3-1). TR follows DD-036"
   },
-  "homeHeroNotConnectedBody": "Connect Apple Health or log activity, and we'll set your par.",
+  "homeHeroNotConnectedBody": "Connect {platform} or log activity, and we'll set your par.",
   "@homeHeroNotConnectedBody": {
-    "description": "[S-100] Hero body when steps_par_week is null AND no step source is connected (replaces the calibrating body)"
+    "description": "[S-100] Hero body when steps_par_week is null AND no step source is connected (replaces the calibrating body)",
+    "placeholders": {
+      "platform": {
+        "type": "String",
+        "example": "Apple Health",
+        "description": "Platform health source name: sourceAppleHealth on iOS, sourceHealthConnect on Android (later, D-071). Never add a case suffix (DD-036)."
+      }
+    }
   },
   "unitMi": "{value} mi",
   "@unitMi": {
