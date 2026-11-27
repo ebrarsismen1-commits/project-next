@@ -399,3 +399,52 @@ async def test_minor_row_projection_for_other_members(client):
     me = next(e for e in own["entries"] if e["is_me"])
     assert me["par_week"] is not None and me["unit"] == "min"
     assert "paused_days_count" in me  # the minor's own row keeps it
+
+
+async def test_minor_row_projection_on_results(client):
+    """D-069 on /results: another participant sees a minor's row as the board allowlist + outcome; a Crew
+    member outside the challenge sees only the final-outcome set; the minor's own row stays complete."""
+    a = await sign_in(client, "minres-a", timezone=TZ)
+    year = datetime.now(UTC).year - 17
+    m = await sign_in(client, "minres-m", birth=f"{year}-01", timezone=TZ)
+    x = await sign_in(client, "minres-x", timezone=TZ)
+    crew = await _crew_of(client, a, [m, x])
+    start = datetime.now(ZoneInfo(TZ)).date() + timedelta(days=1)
+    body = {"template_id": "pgr.minutes_only", "name": "Results", "start_date": start.isoformat(), "duration_days": 7}
+    ch = (await client.post(f"/crews/{crew['id']}/challenges", headers=a, json=body)).json()
+    await client.post(f"/arena/challenges/{ch['id']}/publish", headers=a)
+    await client.post(f"/arena/challenges/{ch['id']}/invitation/accept", headers=m)  # x stays out
+    for h in (a, m):
+        await _setup(client, h, ch["id"])
+    await _tick(_at(start))
+    _activity(await _uid(client, m), start, 9, 30)
+
+    t_end = datetime.combine(start + timedelta(days=7), time(0, 5), ZoneInfo(TZ))
+    await _tick(t_end)
+    t_grace = t_end + timedelta(hours=49)
+    await _tick(t_grace)
+    in_challenge = {
+        "participant_id", "display_name", "initials", "is_me", "completion", "markers", "rank_group", "state", "outcome",
+    }  # fmt: skip
+    outside = {"participant_id", "display_name", "initials", "completion", "rank_group", "outcome"}
+
+    async def minor_row(h):
+        res = (await client.get(f"/arena/challenges/{ch['id']}/results", headers=h)).json()
+        return res["status"], next(e for e in res["entries"] if e["participant_id"] == mid)
+
+    own = (await client.get(f"/arena/challenges/{ch['id']}/results", headers=m)).json()
+    me = next(e for e in own["entries"] if e["is_me"])
+    mid = me["participant_id"]
+    assert {"par_week", "unit", "metric", "paused_days_count", "outcome"} <= set(me)  # own row complete
+
+    for status in ("PROVISIONAL", "FINAL"):
+        if status == "FINAL":
+            await _tick(t_grace + timedelta(hours=73))
+        st, row = await minor_row(a)
+        assert st == status and set(row) == in_challenge, (status, sorted(row))
+        if status == "PROVISIONAL":  # OD-12: Crew members outside the challenge see the final outcome only
+            r = await client.get(f"/arena/challenges/{ch['id']}/results", headers=x)
+            assert r.status_code == 404
+            continue
+        st, row = await minor_row(x)
+        assert st == status and set(row) == outside, (status, sorted(row))
