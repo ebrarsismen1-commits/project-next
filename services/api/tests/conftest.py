@@ -41,7 +41,10 @@ TRUNCATE = """
 TRUNCATE identity.users, identity.user_identities, identity.consents, identity.sessions,
  track.activities, track.step_samples, track.daily_steps,
  fuel.food_logs, fuel.nutrition_log_days, fuel.nutrition_targets,
- progression.xp_ledger, progression.xp_daily CASCADE
+ progression.xp_ledger, progression.xp_daily,
+ social.crews, social.crew_members, social.invitations, social.reactions, social.blocks,
+ moderation.reports, moderation.moderation_actions,
+ arena.challenges, arena.engine_audit, arena.user_integrity_state, arena.activity_holds, arena.appeals CASCADE
 """
 
 
