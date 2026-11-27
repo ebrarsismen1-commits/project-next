@@ -5,7 +5,29 @@
 
 ## Current phase
 
-**Phase 4 — Challenge Engine and Crews** · Opened 2026-11-26 (D-067) · Gate status: `In progress` (deliverables 1–6 done for the demo; gate needs E1 evidence or a Founder waiver, D-056)
+**Phase 5 — Compliance and quality hardening** · Opened 2026-11-27 (D-070) · Gate status: `In progress`
+
+### Objective
+Make the built app review-ready: verify Apple App Store and Google Play compliance against the running app, check HealthKit/Health Connect review readiness, re-check privacy (deletion, export, minors) across Arena and Crews data, and harden quality (accessibility, RTL, anti-cheat audit, test coverage). Everything stays local; no store submission, account creation or spend without the Founder.
+
+### Deliverables and acceptance criteria
+
+| # | Deliverable | Owner | Acceptance criterion | Status |
+|---|---|---|---|---|
+| 1 | Apple compliance verification | E + B | APPLE compliance matrix rows checked against the running app; privacy manifest and HealthKit strings present | Pending |
+| 2 | Google Play compliance verification | E | GP-001…015 checked; Data safety and Health apps declaration drafts | Pending (Android run needs Founder emulator approval) |
+| 3 | Privacy re-check across all modules | E + C | Deletion/export cover Arena, Crews, moderation; minor rules R-MIN-* tested | Pending |
+| 4 | Anti-cheat and fairness audit | C + E | Full TEST_MATRIX mapped to tests; gaps closed or recorded | Pending |
+| 5 | Accessibility and RTL sweep | B + E | AX5 and RTL captures for all v1 screens; no P0/P1 | Pending |
+| 6 | Store listing text drafts | G + B | Text only, unpublished (D-022) | Pending |
+| 7 | Phase 5 end report | Governance | D-010 | Pending |
+
+### Carried items
+See [PHASE_4_END_REPORT.md](PHASE_4_END_REPORT.md) §4. E1 evidence is required before Phase 6 (D-070).
+
+## Phase 4 record (closed 2026-11-27, D-070)
+
+**Phase 4 — Challenge Engine and Crews** · Opened 2026-11-26 (D-067) · Closed 2026-11-27 (D-070, E1 condition waived) · End report: [PHASE_4_END_REPORT.md](PHASE_4_END_REPORT.md)
 
 ### Objective
 Build Arena: Par Challenge, Consistency Challenge and Crew Goal per CHALLENGE_RULES rules-1.1.0. Also Crews (create, invite, join, leave; no chat), scoring per SCORING_SPEC, trust/anti-cheat per ANTI_CHEAT, and the Arena UI in v1.2 Night track. All of it runs locally on the simulator.
@@ -20,7 +42,7 @@ Build Arena: Par Challenge, Consistency Challenge and Crew Goal per CHALLENGE_RU
 | 4 | Crews: create/invite/join/leave, roles, report/block; no chat | E + C | R-022, AC-002/GP-013, minors rules | Done: no chat; minors see/show %, rank, markers only (R-MIN-2) |
 | 5 | Arena API per API_CONTRACT / OpenAPI | E | Contract tests; no nutrition field reachable (D-017) | Done: ADV-23 scan; OpenAPI A-20 revised (contribution/share/capped) |
 | 6 | Arena app screens (v1.2) | B + E | Brand review with no P0/P1; RTL/AX goldens | Done for the demo: Brand Round 3, no P0/P1. Before beta: starter-path join, minor's own view, AX5 result captures; share_plus; Arabic copy |
-| 7 | Phase 4 end report | Governance | D-010; gate needs E1 evidence or waiver (D-056) | Pending |
+| 7 | Phase 4 end report | Governance | D-010; gate needs E1 evidence or waiver (D-056) | Done: [PHASE_4_END_REPORT.md](PHASE_4_END_REPORT.md); E1 condition waived (D-070) |
 
 ### Carried Phase 3 items
 See [PHASE_3_END_REPORT.md](PHASE_3_END_REPORT.md) §3. All are waiting on Founder actions.
@@ -142,4 +164,5 @@ Fix what the product is and for whom (brand positioning and name), approve the c
 | 1 | 2026-11-24 | 2026-11-26 | Closed conditionally (D-047); items 5 and 7 carried |
 | 2 | 2026-11-26 | 2026-11-26 | Closed (D-056); E1/E3 condition moved to Phase 4 gate |
 | 3 | 2026-11-26 | 2026-11-26 | Closed conditionally (D-067); partial items carried |
-| 4 | 2026-11-26 | — | In progress |
+| 4 | 2026-11-26 | 2026-11-27 | Closed (D-070); E1 condition waived for this gate |
+| 5 | 2026-11-27 | — | In progress |

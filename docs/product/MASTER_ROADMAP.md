@@ -18,8 +18,8 @@ Each phase ends with: summary → files created/modified → actual test results
 | 1 | Product definition and validation | Brand positioning and name (OQ-008/009); challenge OD decisions (OQ-010); G+C joint validation experiments (D-018, D-022); HealthKit/Health Connect feasibility study (D-019) | Founder, B1, C1, G1, E1 | Closed conditionally 2026-11-26 (D-047); items 5, 7 carried |
 | 2 | Architecture and design foundations | Approved architecture, data model incl. health-source metadata and dedup, privacy design, brand identity and design system (B2) | E1, B1–B2 | Closed 2026-11-26 (D-056) |
 | 3 | Core build | Accounts, Track (manual + HealthKit/Health Connect), Fuel (calories/macros), Home, Profile, personal XP ledger | E1–E4, B2–B4 | Closed conditionally 2026-11-26 (D-067) |
-| 4 | Challenge Engine and Crews | Arena, Cross-Sport Challenges, Crews, scoring per validated C2 model, trust/anti-cheat (C3) | C1–C4, E | In progress (opened 2026-11-26, D-067) |
-| 5 | Compliance and quality hardening | Apple + Google Play compliance verification, HealthKit/Health Connect review readiness, privacy/legal review, testing | All | Proposed |
+| 4 | Challenge Engine and Crews | Arena, Cross-Sport Challenges, Crews, scoring per validated C2 model, trust/anti-cheat (C3) | C1–C4, E | Closed 2026-11-27 (D-070); E1 condition waived for this gate |
+| 5 | Compliance and quality hardening | Apple + Google Play compliance verification, HealthKit/Health Connect review readiness, privacy/legal review, testing | All | In progress (opened 2026-11-27, D-070) |
 | 6 | Free Private Beta and launch | Free Private Beta (D-021), price experiments, store listings, launch plan | G1–G4 | Proposed |
 
 ## Dependencies (recalculated 2026-11-24)
