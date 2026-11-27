@@ -2011,4 +2011,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get devSignIn => 'DEV girişiyle devam et (yalnızca yerel derleme)';
+
+  @override
+  String get joinCrewSeesListMinor =>
+      'İlerleme yüzdesi, sıralama, sonuç, mola günü sayısı, işaretler';
 }

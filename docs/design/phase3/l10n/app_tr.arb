@@ -558,5 +558,6 @@
   "rulesCrew3": "Biri mola verir ya da ayrılırsa hedef buna göre küçülür. Kendine iyi bakan kimse cezalandırılmaz.",
   "rulesCrew4": "Kendi katkın, paylaşmayı seçmedikçe yalnızca sende kalır.",
   "crewLinkCopied": "Davet bağlantısı kopyalandı",
-  "inviteFromCrew": "{crew} ekibinden davet"
+  "inviteFromCrew": "{crew} ekibinden davet",
+  "joinCrewSeesListMinor": "İlerleme yüzdesi, sıralama, sonuç, mola günü sayısı, işaretler"
 }

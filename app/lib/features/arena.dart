@@ -468,11 +468,12 @@ class ChallengeRow extends StatelessWidget {
       }
     } else if (_finished.contains(state)) {
       meta = modeName(l, c['mode'] as String);
+      // Stacked (large text): full width, start-aligned, so words never break mid-word.
       trailing = ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 150),
+        constraints: BoxConstraints(maxWidth: stacked ? double.infinity : 150),
         child: Text(
           outcomeText(l, loc, c, board),
-          textAlign: TextAlign.end,
+          textAlign: stacked ? TextAlign.start : TextAlign.end,
           style: t.bodySmall!.copyWith(color: cl.inkPrimary),
         ),
       );
@@ -1586,7 +1587,10 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
           title(l.joinSharingTitle),
           Text(l.joinCrewSees, style: n.label),
           const SizedBox(height: LevelSpace.s4),
-          Text(l.joinCrewSeesList, style: t.bodyMedium),
+          Text(
+            isMinor ? l.joinCrewSeesListMinor : l.joinCrewSeesList,
+            style: t.bodyMedium,
+          ),
           const SizedBox(height: LevelSpace.s16),
           Text(l.joinOnlyYou, style: n.label),
           const SizedBox(height: LevelSpace.s4),

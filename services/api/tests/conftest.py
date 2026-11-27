@@ -1,12 +1,46 @@
-"""Test setup: real Postgres (project_next_test), migrations applied once, tables
-truncated between tests. No SQLite substitute (ARCHITECTURE §8)."""
+"""Test setup: real Postgres, migrations applied once, tables truncated between tests.
+No SQLite substitute (ARCHITECTURE §8).
+
+Isolation: unless PN_DATABASE_URL is set explicitly, every pytest process gets its own
+database `project_next_test_<pid>` (created here, dropped at the end), so parallel runs from
+different sessions can't TRUNCATE each other. Databases left by crashed runs are dropped
+on the next run once their process is gone."""
 
 import os
 
+import psycopg
+
 os.environ.setdefault("PN_ENVIRONMENT", "test")
 os.environ.setdefault("PN_DEV_AUTH_ENABLED", "true")
-os.environ.setdefault("PN_DATABASE_URL", "postgresql+psycopg://pn:pn_local_only@127.0.0.1:54329/project_next_test")
 os.environ.setdefault("PN_JWT_SECRET", "test-only-secret-not-used-anywhere-else-0123456789")
+
+_ADMIN = os.environ.get("PN_TEST_ADMIN_URL", "postgresql://pn:pn_local_only@127.0.0.1:54329/postgres")
+_PREFIX = "project_next_test_"
+_RUN_DB = None
+
+
+def _alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+if "PN_DATABASE_URL" not in os.environ:
+    _RUN_DB = f"{_PREFIX}{os.getpid()}"
+    with psycopg.connect(_ADMIN, autocommit=True) as _c:
+        for (_name,) in _c.execute("SELECT datname FROM pg_database WHERE datname LIKE %s", (_PREFIX + "%",)):
+            _tail = _name[len(_PREFIX) :]
+            if _tail.isdigit() and int(_tail) != os.getpid() and not _alive(int(_tail)):
+                _c.execute(f'DROP DATABASE IF EXISTS "{_name}" WITH (FORCE)')
+        _c.execute(f'DROP DATABASE IF EXISTS "{_RUN_DB}" WITH (FORCE)')
+        _c.execute(f'CREATE DATABASE "{_RUN_DB}"')
+    os.environ["PN_DATABASE_URL"] = (
+        _ADMIN.replace("postgresql://", "postgresql+psycopg://").rsplit("/", 1)[0] + "/" + _RUN_DB
+    )
 
 import pytest  # noqa: E402
 from alembic.config import Config  # noqa: E402
@@ -35,6 +69,9 @@ def migrated_db():
     command.upgrade(cfg, "head")
     yield
     eng.dispose()
+    if _RUN_DB:
+        with psycopg.connect(_ADMIN, autocommit=True) as c:
+            c.execute(f'DROP DATABASE IF EXISTS "{_RUN_DB}" WITH (FORCE)')
 
 
 TRUNCATE = """

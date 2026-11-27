@@ -384,7 +384,11 @@ class _Result extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(outcomeText(l, loc, c, board), style: t.headlineSmall),
+        // Display-size headline: clamped like the screen title (1.6×) so AX5 keeps it on a few lines.
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.6,
+          child: Text(outcomeText(l, loc, c, board), style: t.headlineSmall),
+        ),
         const SizedBox(height: LevelSpace.s12),
         TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: frac),
@@ -738,7 +742,10 @@ class _CrewGoal extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (closed) ...[
-          Text(outcomeText(l, loc, c, board), style: t.headlineSmall),
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.6,
+            child: Text(outcomeText(l, loc, c, board), style: t.headlineSmall),
+          ),
           const SizedBox(height: LevelSpace.s12),
         ],
         Text(

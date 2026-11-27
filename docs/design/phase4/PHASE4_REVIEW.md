@@ -54,3 +54,8 @@ These don't block the demo; capture them before beta.
 - **R2-3 ✅** Isolates kept.
 
 **Brand sign-off: Arena and Crews (Phase 4 UI) for the Founder demo.** No P0 or P1 is open. Before beta (in HANDOVER): starter-par join captures, the minor's own locked-row capture, the AX5 result, `share_plus`, the Arabic copy, and the counsel-approved legal texts.
+
+## Round 4 (2026-11-27): before-beta captures
+- Starter-path join (Hafif 60 / Orta 120 / Yoğun 180 dk → days step), the minor's own locked sharing step, the AX5 result (headline clamp, no mid-word break) and the share_plus system sheet: accepted as reported by Engineering 2.
+- New key `joinCrewSeesListMinor` for the minor's S-245 ("İlerleme yüzdesi, sıralama, sonuç, mola günü sayısı, işaretler"): par and unit are omitted for others (R-MIN-2).
+- All before-beta design items are closed except the Arabic copy and the legal texts (Founder).

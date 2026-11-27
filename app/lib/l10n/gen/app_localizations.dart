@@ -3465,6 +3465,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue with DEV sign-in (local build only)'**
   String get devSignIn;
+
+  /// [S-245] Phase 4. 16–17 variant: par/unit omitted for others (R-MIN-2, API §4). Never mention age
+  ///
+  /// In en, this message translates to:
+  /// **'Progress %, rank, outcome, number of pause days, markers'**
+  String get joinCrewSeesListMinor;
 }
 
 class _AppLocalizationsDelegate

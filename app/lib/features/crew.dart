@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:share_plus/share_plus.dart';
 
 import '../core/api.dart';
 import '../core/format.dart';
@@ -617,24 +618,36 @@ Future<void> showInviteSheet(
             style: Theme.of(ctx).textTheme.bodySmall,
           ),
           const SizedBox(height: LevelSpace.s24),
-          LvButton.primary(
-            label: l.crewShareLink,
-            fullWidth: true,
-            // System share sheet needs a share plugin (not added without approval); copy the message instead.
-            onPressed: () async {
-              await Clipboard.setData(
-                ClipboardData(
-                  text: l.crewShareMessage(
-                    crew['name'] as String,
-                    inv['url'] as String,
-                  ),
-                ),
-              );
-              if (ctx.mounted) {
-                ScaffoldMessenger.of(ctx)
-                    .showSnackBar(SnackBar(content: Text(l.crewLinkCopied)));
-              }
-            },
+          Builder(
+            builder: (bctx) => LvButton.primary(
+              label: l.crewShareLink,
+              fullWidth: true,
+              // System share sheet (share_plus, BSD-3); the clipboard copy is the fallback.
+              onPressed: () async {
+                final message = l.crewShareMessage(
+                  crew['name'] as String,
+                  inv['url'] as String,
+                );
+                final box = bctx.findRenderObject() as RenderBox?;
+                try {
+                  await SharePlus.instance.share(
+                    ShareParams(
+                      text: message,
+                      sharePositionOrigin: box == null
+                          ? null
+                          : box.localToGlobal(Offset.zero) & box.size,
+                    ),
+                  );
+                } catch (_) {
+                  await Clipboard.setData(ClipboardData(text: message));
+                  if (ctx.mounted) {
+                    ScaffoldMessenger.of(
+                      ctx,
+                    ).showSnackBar(SnackBar(content: Text(l.crewLinkCopied)));
+                  }
+                }
+              },
+            ),
           ),
           const SizedBox(height: LevelSpace.s8),
           LvButton.text(

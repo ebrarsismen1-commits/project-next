@@ -21,7 +21,7 @@ make app-run      # Flutter app on the booted simulator (default "iPhone 18 Pro"
 ## Tests
 
 ```bash
-make test         # backend: pytest against a real Postgres (project_next_test)
+make test         # backend: pytest against a real Postgres (own DB per run: project_next_test_<pid>)
 make lint         # ruff
 make app-test     # flutter analyze + widget/golden tests
 ```

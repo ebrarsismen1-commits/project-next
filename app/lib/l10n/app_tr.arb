@@ -560,5 +560,6 @@
   "crewLinkCopied": "Davet bağlantısı kopyalandı",
   "inviteFromCrew": "{crew} ekibinden davet",
   "legalTextPending": "[Onaylı yasal metin bekleniyor]",
-  "devSignIn": "DEV girişiyle devam et (yalnızca yerel derleme)"
+  "devSignIn": "DEV girişiyle devam et (yalnızca yerel derleme)",
+  "joinCrewSeesListMinor": "İlerleme yüzdesi, sıralama, sonuç, mola günü sayısı, işaretler"
 }
