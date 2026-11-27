@@ -1081,10 +1081,23 @@ async def _entry(s, row, p, viewer_pid, completion, rank, markers, names) -> dic
         "rank_group": rank,
     }
     if p.is_minor_at_join and not self_view:
-        # R-MIN-2 / Brand §8: others see a 16–17-year-old's %, rank, outcome and markers only
-        for k in ("metric", "par_week", "unit", "weekly_target_days"):
-            e.pop(k, None)
+        # R-MIN-2 / D-069: others see a 16–17-year-old's %, rank, outcome and markers only. An allowlist,
+        # so a field added to BoardEntry later stays hidden by default (no pause count, no late-join day).
+        e = {k: e[k] for k in MINOR_ROW_KEYS_FOR_OTHERS}
     return e
+
+
+# What another viewer may receive on a minor's board row; callers add `state` and `outcome` (R-MIN-2, D-069).
+MINOR_ROW_KEYS_FOR_OTHERS = (
+    "participant_id",
+    "display_name",
+    "initials",
+    "is_me",
+    "completion",
+    "markers",
+    "rank_group",
+    "state",
+)
 
 
 async def _live_individual(s, row, parts, c):

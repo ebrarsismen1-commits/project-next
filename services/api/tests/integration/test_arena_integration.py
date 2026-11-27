@@ -384,8 +384,18 @@ async def test_minor_row_projection_for_other_members(client):
     await _tick(_at(start))
     other = (await client.get(f"/arena/challenges/{ch['id']}/board", headers=a)).json()
     row = next(e for e in other["entries"] if not e["is_me"])
-    assert {"completion", "markers", "rank_group"} <= set(row)
-    assert not {"par_week", "unit", "metric", "weekly_target_days"} & set(row)
+    # D-069: the exact key set; no par, unit, metric, pause count or late-join day for others
+    assert set(row) == {
+        "participant_id",
+        "display_name",
+        "initials",
+        "is_me",
+        "completion",
+        "markers",
+        "rank_group",
+        "state",
+    }
     own = (await client.get(f"/arena/challenges/{ch['id']}/board", headers=m)).json()
     me = next(e for e in own["entries"] if e["is_me"])
     assert me["par_week"] is not None and me["unit"] == "min"
+    assert "paused_days_count" in me  # the minor's own row keeps it

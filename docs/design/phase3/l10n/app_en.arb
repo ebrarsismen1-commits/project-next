@@ -2670,8 +2670,12 @@
       }
     }
   },
-  "joinCrewSeesListMinor": "Progress %, rank, outcome, number of pause days, markers",
+  "joinCrewSeesListMinor": "Progress %, rank, outcome, markers",
   "@joinCrewSeesListMinor": {
-    "description": "[S-245] Phase 4. 16–17 variant; must match the server projection (par/unit/metric/weekly target omitted, pause count shown). Never mention age"
+    "description": "[S-245] Phase 4. 16–17 variant per R-MIN-2 / D-069: others see only progress %, rank, outcome, markers. Never mention age"
+  },
+  "markerLateJoinNoDay": "Joined later",
+  "@markerLateJoinNoDay": {
+    "description": "[S-221] Phase 4. LATE_JOIN marker without a day number (minor's row seen by others, D-069). Help text: markerLateJoinHelp"
   }
 }

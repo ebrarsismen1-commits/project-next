@@ -60,8 +60,11 @@ List<Widget> markerChips(AppLocalizations l, Map e) {
     out.add(switch (m) {
       'STARTER' => LvMarkerChip(label: l.markerStarter, tone: MarkerTone.par),
       'COMEBACK' => LvMarkerChip(label: l.markerComeback, tone: MarkerTone.par),
+      // D-069: a minor's row for others has no late-join day; never a placeholder number.
       'LATE_JOIN' => LvMarkerChip(
-        label: l.markerLateJoin((e['late_join_day'] ?? 1) as int),
+        label: e['late_join_day'] == null
+            ? l.markerLateJoinNoDay
+            : l.markerLateJoin(e['late_join_day'] as int),
       ),
       'DISPUTED' => LvMarkerChip(label: l.markerDisputed),
       'STEPPED_BACK' => LvMarkerChip(label: l.markerSteppedBack),

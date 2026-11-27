@@ -3469,8 +3469,14 @@ abstract class AppLocalizations {
   /// [S-245] Phase 4. 16–17 variant: par/unit omitted for others (R-MIN-2, API §4). Never mention age
   ///
   /// In en, this message translates to:
-  /// **'Progress %, rank, outcome, number of pause days, markers'**
+  /// **'Progress %, rank, outcome, markers'**
   String get joinCrewSeesListMinor;
+
+  /// [S-221] Phase 4. LATE_JOIN marker without a day number (minor's row seen by others, D-069). Help text: markerLateJoinHelp
+  ///
+  /// In en, this message translates to:
+  /// **'Joined later'**
+  String get markerLateJoinNoDay;
 }
 
 class _AppLocalizationsDelegate

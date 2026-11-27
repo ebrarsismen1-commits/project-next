@@ -2038,6 +2038,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devSignIn => 'Continue with DEV sign-in (local build only)';
 
   @override
-  String get joinCrewSeesListMinor =>
-      'Progress %, rank, outcome, number of pause days, markers';
+  String get joinCrewSeesListMinor => 'Progress %, rank, outcome, markers';
+
+  @override
+  String get markerLateJoinNoDay => 'Joined later';
 }

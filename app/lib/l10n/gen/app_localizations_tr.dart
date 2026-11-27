@@ -2014,5 +2014,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get joinCrewSeesListMinor =>
-      'İlerleme yüzdesi, sıralama, sonuç, mola günü sayısı, işaretler';
+      'İlerleme yüzdesi, sıralama, sonuç, işaretler';
+
+  @override
+  String get markerLateJoinNoDay => 'Sonradan katıldı';
 }

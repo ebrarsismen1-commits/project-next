@@ -559,5 +559,6 @@
   "rulesCrew4": "Kendi katkın, paylaşmayı seçmedikçe yalnızca sende kalır.",
   "crewLinkCopied": "Davet bağlantısı kopyalandı",
   "inviteFromCrew": "{crew} ekibinden davet",
-  "joinCrewSeesListMinor": "İlerleme yüzdesi, sıralama, sonuç, mola günü sayısı, işaretler"
+  "joinCrewSeesListMinor": "İlerleme yüzdesi, sıralama, sonuç, işaretler",
+  "markerLateJoinNoDay": "Sonradan katıldı"
 }

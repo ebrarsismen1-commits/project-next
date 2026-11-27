@@ -1532,11 +1532,14 @@ components:
         target_locked_at: {type: [string, 'null'], format: date-time}
     BoardEntry:
       type: object
-      description: Goal-relative only. Deliberately has no nutrition, body or raw health fields (D-017, P6).
+      description: 'Goal-relative only. Deliberately has no nutrition, body or raw health fields (D-017, P6). On a 16–17-year-old''s row seen by anyone else, only participant_id, display_name, initials, is_me, completion, markers, rank_group, state (and outcome once results exist) are sent; metric, par_week, unit, weekly_target_days, paused_days_count and late_join_day are omitted (R-MIN-2, D-069). The minor''s own row is complete.'
       additionalProperties: false
       properties:
         participant_id: {type: string, format: uuid}
         display_name: {type: string}
+        initials: {type: string}
+        is_me: {type: boolean}
+        outcome: {type: string, description: 'Results only: GOAL_MET / GOAL_PARTIAL / NO_ACTIVITY (Personal Goal Race) or ON_TARGET / PARTIAL / NO_ACTIVITY (Consistency)'}
         metric: {$ref: '#/components/schemas/Metric'}
         completion: {type: number, minimum: 0, maximum: 1, description: 'Share of personal par, capped at 100 % (D-034)'}
         par_week: {type: number}
@@ -1596,6 +1599,8 @@ components:
             properties:
               participant_id: {type: string, format: uuid}
               display_name: {type: string}
+              initials: {type: string}
+              is_me: {type: boolean}
               status: {type: string, enum: [PARTICIPATING, PAUSED, STEPPED_BACK, LEFT]}
               contribution: {type: number, minimum: 0, description: 'Counted amount in the goal''s unit. Present on the viewer''s own row, and on another member''s row only when that member opted in (updateMySharing) and is not a minor; omitted otherwise (A-20, revised 2026-11-27, Brand R2-1)'}
               share: {type: number, minimum: 0, description: 'Viewer''s own row only: the viewer''s share of the goal, in the goal''s unit (A-20)'}

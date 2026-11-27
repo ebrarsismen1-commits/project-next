@@ -204,14 +204,16 @@ The server builds every response for the specific viewer; nothing is filtered on
 | Field | Self | Same-challenge Crew member | Crew member not in the challenge |
 |---|---|---|---|
 | `completion`, `rank_group`, outcome | ✅ | ✅ | Final outcome only |
-| `metric`, `par_week`, `unit`, `weekly_target_days` | ✅ | ✅ | ❌ |
-| `paused_days_count` | ✅ | ✅ | ❌ |
+| `metric`, `par_week`, `unit`, `weekly_target_days` | ✅ | ✅, except on a minor's record (R-MIN-2) | ❌ |
+| `paused_days_count`, `late_join_day` | ✅ | ✅, except on a minor's record (R-MIN-2, D-069) | ❌ |
 | Markers `STARTER`, `COMEBACK`, `LATE_JOIN`, `DISPUTED`, `STEPPED_BACK` | ✅ | ✅ | ❌ |
 | Marker `SELF_CONFIRMED` | ✅ | ✅, except on a minor's record | ❌ |
 | Activity list | ✅ | Only if opted in; never for minors | ❌ |
 | Crew Goal own contribution | ✅ | Only if opted in; never for minors | ❌ |
 | Counted vs uncounted, holds, `LATE_SYNC`, `STEPS_OVERLAP_CORRECTED`, par trace | ✅ | ❌ | ❌ |
 | Anything about nutrition; XP; level | ❌ in arena | ❌ | ❌ |
+
+**Minor's record, seen by others (R-MIN-2, D-069):** only `completion`, `rank_group`, outcome, participation `state` and the markers in the table (never `SELF_CONFIRMED`). Every other field is omitted. The `LATE_JOIN` marker stays; the day number does not.
 
 Crew Goal board: `rank_group` is always omitted. The board shows `crew_progress`, `G`, each member's status and `reached_on_day`.
 
