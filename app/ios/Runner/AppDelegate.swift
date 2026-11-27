@@ -12,5 +12,16 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    // The phone's IANA timezone for logs and sign-in (lib/core/device_timezone.dart); no plugin needed.
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ProjectNextDevice") {
+      let channel = FlutterMethodChannel(name: "project_next/device", binaryMessenger: registrar.messenger())
+      channel.setMethodCallHandler { call, result in
+        if call.method == "timezone" {
+          result(TimeZone.current.identifier)
+        } else {
+          result(FlutterMethodNotImplemented)
+        }
+      }
+    }
   }
 }

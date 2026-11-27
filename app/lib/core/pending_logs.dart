@@ -15,6 +15,8 @@ class PendingLog {
     required this.key,
     required this.body,
     required this.rejectedOn,
+    this.expiresAt,
+    this.serverTooOld = false,
   });
   final String key;
   final Map<String, dynamic> body;
@@ -22,15 +24,39 @@ class PendingLog {
   /// Local date (yyyy-MM-dd) of the last rejection; a retry is due once the local date is later.
   final String rejectedOn;
 
+  /// start + backdate_hours (GET /track/config, D-059). Past it the server can never accept the entry.
+  final DateTime? expiresAt;
+
+  /// The server answered `backdate_limit_exceeded` (covers an unknown [expiresAt]).
+  final bool serverTooOld;
+
+  /// "Too old to add" (governance + Brand): no more retries, delete is the only action, never auto-deleted.
+  bool isTooOld(DateTime now) =>
+      serverTooOld || (expiresAt != null && !now.isBefore(expiresAt!));
+
+  PendingLog copyWith({String? rejectedOn, bool? serverTooOld}) => PendingLog(
+    key: key,
+    body: body,
+    rejectedOn: rejectedOn ?? this.rejectedOn,
+    expiresAt: expiresAt,
+    serverTooOld: serverTooOld ?? this.serverTooOld,
+  );
+
   Map<String, dynamic> toJson() => {
     'key': key,
     'body': body,
     'rejected_on': rejectedOn,
+    if (expiresAt != null) 'expires_at': expiresAt!.toUtc().toIso8601String(),
+    if (serverTooOld) 'server_too_old': true,
   };
   factory PendingLog.fromJson(Map<String, dynamic> j) => PendingLog(
     key: j['key'] as String,
     body: Map<String, dynamic>.from(j['body'] as Map),
     rejectedOn: j['rejected_on'] as String,
+    expiresAt: j['expires_at'] == null
+        ? null
+        : DateTime.parse(j['expires_at'] as String),
+    serverTooOld: j['server_too_old'] == true,
   );
 }
 
@@ -90,10 +116,22 @@ class PendingLogs extends AsyncNotifier<List<PendingLog>> {
   }
 
   /// Adds or refreshes the entry for [key] (saving the same sheet twice keeps one entry).
-  Future<void> keep(String key, Map<String, dynamic> body, DateTime now) async {
+  Future<void> keep(
+    String key,
+    Map<String, dynamic> body,
+    DateTime now, {
+    DateTime? expiresAt,
+  }) async {
     final logs = [...await future];
     logs.removeWhere((p) => p.key == key);
-    logs.add(PendingLog(key: key, body: body, rejectedOn: isoDate(now)));
+    logs.add(
+      PendingLog(
+        key: key,
+        body: body,
+        rejectedOn: isoDate(now),
+        expiresAt: expiresAt,
+      ),
+    );
     await _save(logs);
   }
 
@@ -103,21 +141,24 @@ class PendingLogs extends AsyncNotifier<List<PendingLog>> {
 
   /// After local midnight, sends each pending log again with its own key. Accepted ones leave the list;
   /// another `daily_limit_reached` moves the retry to the next day. Any other error keeps the entry as it
-  /// is (never a silent drop). Returns how many were accepted.
+  /// is (never a silent drop); `backdate_limit_exceeded` marks it too old. Too-old entries are not sent.
+  /// Returns how many were accepted.
   Future<int> retryDue(Api api, DateTime now) async {
     final today = isoDate(now);
     final logs = [...await future];
     var accepted = 0;
     for (var i = 0; i < logs.length; i++) {
       final p = logs[i];
-      if (p.rejectedOn.compareTo(today) >= 0) continue;
+      if (p.isTooOld(now) || p.rejectedOn.compareTo(today) >= 0) continue;
       try {
         await api.post('/track/activities', p.body, {'Idempotency-Key': p.key});
         logs.removeAt(i--);
         accepted++;
       } on ApiError catch (e) {
         if (e.code == 'daily_limit_reached') {
-          logs[i] = PendingLog(key: p.key, body: p.body, rejectedOn: today);
+          logs[i] = p.copyWith(rejectedOn: today);
+        } else if (e.code == 'backdate_limit_exceeded') {
+          logs[i] = p.copyWith(serverTooOld: true);
         }
       }
     }

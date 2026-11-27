@@ -947,6 +947,7 @@ class LvActivityRow extends StatelessWidget {
     required this.valueNumber,
     this.merged = false,
     this.notSynced = false,
+    this.tooOld = false,
     this.onTap,
     super.key,
   });
@@ -956,6 +957,9 @@ class LvActivityRow extends StatelessWidget {
 
   /// D-073: a manual log kept on the phone after the server's daily limit (LvNotSyncedBadge under the subtitle).
   final bool notSynced;
+
+  /// With [notSynced]: the entry is past the backdate window ("Couldn't add").
+  final bool tooOld;
   final VoidCallback? onTap;
 
   @override
@@ -997,7 +1001,7 @@ class LvActivityRow extends StatelessWidget {
                         ],
                       ],
                     ),
-                    if (notSynced) const LvNotSyncedBadge(),
+                    if (notSynced) LvNotSyncedBadge(tooOld: tooOld),
                   ],
                 ),
               ),
@@ -1089,7 +1093,10 @@ class LvProfileHeader extends StatelessWidget {
 /// "Not synced" (D-073, Brand): neutral text.secondary with a small sync-off icon. Never error red, never
 /// amber (amber is par-only).
 class LvNotSyncedBadge extends StatelessWidget {
-  const LvNotSyncedBadge({super.key});
+  const LvNotSyncedBadge({this.tooOld = false, super.key});
+
+  /// "Couldn't add" (logTooOldBadge, error_outline) for an entry past the backdate window; same neutral style.
+  final bool tooOld;
 
   @override
   Widget build(BuildContext context) {
@@ -1099,11 +1106,17 @@ class LvNotSyncedBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.sync_disabled_rounded, size: 14, color: c.inkSecondary),
+          Icon(
+            tooOld ? Icons.error_outline_rounded : Icons.sync_disabled_rounded,
+            size: 14,
+            color: c.inkSecondary,
+          ),
           const SizedBox(width: 4),
           Flexible(
             child: Text(
-              AppLocalizations.of(context).logNotSyncedBadge,
+              tooOld
+                  ? AppLocalizations.of(context).logTooOldBadge
+                  : AppLocalizations.of(context).logNotSyncedBadge,
               style: Theme.of(context).textTheme.bodySmall!
                   .copyWith(color: c.inkSecondary),
             ),

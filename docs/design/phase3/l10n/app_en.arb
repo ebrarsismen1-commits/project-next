@@ -2747,18 +2747,11 @@
     "description": "[S-310 detail] D-073: secondary action. Deletes don't count toward the limit."
   },
   "logTooOldBadge": "Couldn't add",
-  "logTooOldBody": "This activity is more than {hours} hours old, so it can't be added anymore. It doesn't count toward your par. You can delete it.",
+  "logTooOldBody": "This activity is too old to be added now. You can delete it.",
   "@logTooOldBadge": {
-    "description": "[S-300 row / S-310] D-073 follow-up: unsynced manual entry past the backdate limit; never retried. text.secondary, no red/amber. Pending governance rule."
+    "description": "[S-300 row / S-310] D-073 follow-up: unsynced manual entry past the backdate limit; never retried. text.secondary, no red/amber."
   },
   "@logTooOldBody": {
-    "description": "[S-310 detail] Pair with logNotSyncedDelete. Pending governance rule.",
-    "placeholders": {
-      "hours": {
-        "type": "int",
-        "example": "48",
-        "description": "Server backdate limit in hours."
-      }
-    }
+    "description": "[S-310 detail] D-059 backdate: unsynced entry can no longer be added; no retry, never auto-deleted. Pair with logNotSyncedDelete. No number."
   }
 }

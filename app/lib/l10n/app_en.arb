@@ -2753,5 +2753,13 @@
   "logNotSyncedDelete": "Delete this entry",
   "@logNotSyncedDelete": {
     "description": "[S-310 detail] D-073: secondary action. Deletes don't count toward the limit."
+  },
+  "logTooOldBadge": "Couldn't add",
+  "logTooOldBody": "This activity is too old to be added now. You can delete it.",
+  "@logTooOldBadge": {
+    "description": "[S-300 row / S-310] D-073 follow-up: unsynced manual entry past the backdate limit; never retried. text.secondary, no red/amber."
+  },
+  "@logTooOldBody": {
+    "description": "[S-310 detail] D-059 backdate: unsynced entry can no longer be added; no retry, never auto-deleted. Pair with logNotSyncedDelete. No number."
   }
 }

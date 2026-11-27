@@ -122,6 +122,13 @@ async def _get(s, user_id, aid):
     return r
 
 
+@router.get("/config")
+async def track_config(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+    """Values the app needs for manual entries; read from the scoring constants, never duplicated in the app."""
+    c = await xp_constants(s)
+    return {"backdate_hours": int(c["backdate_hours"])}
+
+
 @router.get("/activities")
 async def list_activities(
     frm: datetime | None = None,

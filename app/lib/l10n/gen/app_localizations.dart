@@ -3525,6 +3525,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete this entry'**
   String get logNotSyncedDelete;
+
+  /// [S-300 row / S-310] D-073 follow-up: unsynced manual entry past the backdate limit; never retried. text.secondary, no red/amber.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add'**
+  String get logTooOldBadge;
+
+  /// [S-310 detail] D-059 backdate: unsynced entry can no longer be added; no retry, never auto-deleted. Pair with logNotSyncedDelete. No number.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity is too old to be added now. You can delete it.'**
+  String get logTooOldBody;
 }
 
 class _AppLocalizationsDelegate

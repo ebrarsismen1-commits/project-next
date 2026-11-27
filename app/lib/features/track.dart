@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../core/format.dart';
 
 import '../core/api.dart';
+import '../core/device_timezone.dart';
 import '../core/pending_logs.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
@@ -140,6 +141,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
         });
       }
       if (workouts.isNotEmpty) {
+        final tz = await deviceTimezone();
         await api.post('/track/device-activities/batch', {
           'items': [
             for (final w in workouts)
@@ -150,7 +152,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                     .toLowerCase(),
                 'started_at': w.dateFrom.toUtc().toIso8601String(),
                 'ended_at': w.dateTo.toUtc().toIso8601String(),
-                'timezone': 'Europe/Istanbul',
+                'timezone': tz,
                 'has_workout_summary': w.workoutSummary != null,
                 'distance_m': w.workoutSummary?.totalDistance.toDouble(),
               },
@@ -330,6 +332,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                                 valueText: l.unitMinutes(_pendingMinutes(p)),
                                 valueNumber: '${_pendingMinutes(p)}',
                                 notSynced: true,
+                                tooOld: p.isTooOld(DateTime.now()),
                                 onTap: () => _showPending(context, p),
                               ),
                             for (final a in acts)
@@ -449,11 +452,12 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
     setState(() => busy = true);
     final end = DateTime.now().toUtc();
     final start = end.subtract(Duration(minutes: minutes));
+    final tz = await deviceTimezone();
     final body = {
       'activity_type': type,
       'started_at': start.toIso8601String(),
       'ended_at': end.toIso8601String(),
-      'timezone': 'Europe/Istanbul',
+      'timezone': tz,
       if (km > 0) 'distance_m': unitsImperial ? km * metresPerMile : km * 1000,
     };
     try {
@@ -462,9 +466,17 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
       });
     } on ApiError catch (e) {
       if (e.code != 'daily_limit_reached') rethrow;
+      // Past start + backdate_hours the entry can never be added: it turns "too old" (D-059 window).
+      DateTime? expiresAt;
+      try {
+        final cfg = await ref.read(apiProvider).get('/track/config') as Map;
+        expiresAt = start.add(
+          Duration(hours: (cfg['backdate_hours'] as num).toInt()),
+        );
+      } catch (_) {}
       await ref
           .read(pendingLogsProvider.notifier)
-          .keep(_key, body, DateTime.now());
+          .keep(_key, body, DateTime.now(), expiresAt: expiresAt);
       if (!mounted) return;
       setState(() {
         busy = false;
@@ -624,6 +636,7 @@ Future<void> _showPending(BuildContext context, PendingLog p) {
     builder: (ctx) => Consumer(
       builder: (ctx, ref, _) {
         final l = AppLocalizations.of(ctx);
+        final tooOld = p.isTooOld(DateTime.now());
         return Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(24, 16, 24, 24),
           child: SingleChildScrollView(
@@ -635,9 +648,9 @@ Future<void> _showPending(BuildContext context, PendingLog p) {
                   sportLabel(l, p.body['activity_type'] as String),
                   style: Theme.of(ctx).textTheme.titleLarge,
                 ),
-                const LvNotSyncedBadge(),
+                LvNotSyncedBadge(tooOld: tooOld),
                 const SizedBox(height: LevelSpace.s12),
-                Text(l.logNotSyncedLimitBody),
+                Text(tooOld ? l.logTooOldBody : l.logNotSyncedLimitBody),
                 const SizedBox(height: LevelSpace.s16),
                 LvButton.text(
                   key: const Key('deletePendingLog'),

@@ -570,5 +570,5 @@
   "logNotSyncedLimitBody": "Bu aktivite telefonuna kaydedildi ama bugünkü kayıt sınırını aştı. Yarın yeniden deneyeceğiz. O zamana kadar par hedefine sayılmaz.",
   "logNotSyncedDelete": "Bu kaydı sil",
   "logTooOldBadge": "Eklenemedi",
-  "logTooOldBody": "Bu aktivite {hours} saatten eski olduğu için artık eklenemiyor. Par hedefine sayılmaz. İstersen silebilirsin."
+  "logTooOldBody": "Bu aktivite artık eklenemeyecek kadar eski. İstersen silebilirsin."
 }

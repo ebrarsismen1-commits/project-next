@@ -310,3 +310,55 @@ async def test_deleting_an_activity_closes_its_open_holds(client, monkeypatch):
     assert await holds() == [("P-1", "DELETED", True)]
     await _tick(t0 + timedelta(hours=3))
     assert await holds() == [("P-1", "DELETED", True)]  # a deleted record is never held again
+
+
+async def test_track_config_exposes_the_backdate_window(client):
+    """The app needs the D-059 backdate window to show a kept log as "too old to add" (never a literal)."""
+    h = await sign_in(client, "cfg-1", timezone=TZ)
+    r = await client.get("/track/config", headers=h)
+    assert r.status_code == 200 and r.json() == {"backdate_hours": 48}
+    assert (await client.get("/track/config")).status_code == 401
+
+
+async def test_a_retry_after_grace_end_leaves_the_challenge_credits_unchanged(client, monkeypatch):
+    """Challenge §8 / R-GRACE-2: a kept manual log counts for a challenge only if it syncs before grace end,
+    and never gets a late-sync marker. Grace ends window end + grace_hours, which equals the backdate window,
+    so a retry of an in-window entry after grace end is turned away as too old. Even an in-window device
+    record arriving then leaves the frozen credits as they were."""
+    a = await sign_in(client, "grace-a", timezone=TZ)
+    b = await sign_in(client, "grace-b", timezone=TZ)
+    _, ch, start = await _par_challenge(client, a, [b])
+    for h in (a, b):
+        await _setup(client, h, ch["id"])
+    await _tick(_at(start))
+    last_day = start + timedelta(days=6)
+    t_end = datetime.combine(start + timedelta(days=7), time(0, 5), ZoneInfo(TZ))
+    await _tick(t_end)
+    after_grace = t_end + timedelta(hours=49)
+    await _tick(after_grace)
+    assert (await client.get(f"/arena/challenges/{ch['id']}", headers=b)).json()["state"] == "PROVISIONAL"
+    board = (await client.get(f"/arena/challenges/{ch['id']}/board", headers=b)).json()
+    pb = next(e for e in board["entries"] if e["is_me"])["participant_id"]
+
+    async def credits():
+        async with session_scope() as s:
+            rows = await s.execute(
+                text("select local_date, raw_amount from arena.daily_credits where participant_id=:p order by 1"),
+                {"p": pb},
+            )
+            return [tuple(r) for r in rows]
+
+    before = await credits()
+    assert len(before) == 7  # one frozen row per window day
+    monkeypatch.setattr(track_router, "_now", lambda: after_grace + timedelta(minutes=5))
+    kept = _manual(datetime.combine(last_day, time(22), ZoneInfo(TZ)), 45)
+    retry = await client.post("/track/activities", headers={**b, "Idempotency-Key": "kept-1"}, json=kept)
+    assert retry.status_code == 422 and retry.json()["code"] == "backdate_limit_exceeded"  # app: "too old"
+    dev = {"source": "DEVICE:healthkit", "source_id": "grace-dev", **kept}
+    assert (await client.post("/track/device-activities/batch", headers=b, json={"items": [dev]})).status_code == 200
+    await _tick(after_grace + timedelta(hours=1))
+    assert await credits() == before
+
+    manual_late = trust.ActivityFacts("m", "STRENGTH_MOBILITY", "MANUAL", t_end - timedelta(days=5), t_end, 0.0, t_end)
+    async with session_scope() as s:
+        assert trust.late_sync(manual_late, await arena_svc.consts(s, "sv-1.1.0")) is False

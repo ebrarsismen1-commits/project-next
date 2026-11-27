@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../core/format.dart';
 
 import '../core/api.dart';
+import '../core/device_timezone.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -325,13 +326,14 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
     setState(() => busy = true);
     final region = ref.read(sessionProvider).region ?? 'TR';
     final locale = Localizations.localeOf(context).languageCode;
+    final tz = await deviceTimezone();
     try {
       final r = await ref.read(apiProvider).post('/auth/dev', {
         'subject': devSubject,
         'birth_year_month': value!.iso,
         'region': region,
         'locale': locale,
-        'timezone': 'Europe/Istanbul',
+        'timezone': tz,
       });
       await ref
           .read(sessionProvider.notifier)

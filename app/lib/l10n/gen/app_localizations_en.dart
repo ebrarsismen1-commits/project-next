@@ -2081,4 +2081,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logNotSyncedDelete => 'Delete this entry';
+
+  @override
+  String get logTooOldBadge => 'Couldn\'t add';
+
+  @override
+  String get logTooOldBody =>
+      'This activity is too old to be added now. You can delete it.';
 }

@@ -2057,4 +2057,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get logNotSyncedDelete => 'Bu kaydı sil';
+
+  @override
+  String get logTooOldBadge => 'Eklenemedi';
+
+  @override
+  String get logTooOldBody =>
+      'Bu aktivite artık eklenemeyecek kadar eski. İstersen silebilirsin.';
 }

@@ -4,11 +4,15 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:project_next/core/api.dart';
+import 'package:project_next/core/device_timezone.dart';
 import 'package:project_next/core/pending_logs.dart';
+import 'package:project_next/design_system/level_components.dart'
+    show LvNotSyncedBadge;
 import 'package:project_next/design_system/level_theme.dart';
 import 'package:project_next/features/track.dart' show LogActivitySheet;
 import 'package:project_next/l10n/gen/app_localizations.dart';
@@ -19,6 +23,12 @@ class FakeApi extends Api {
   /// Returns null to accept, or an error code to throw as an ApiError.
   String? Function(Object? body) answer;
   final calls = <(Object?, Map<String, String>?)>[];
+
+  @override
+  Future<dynamic> get(String path, [Map<String, dynamic>? q]) async =>
+      path == '/track/config'
+      ? {'backdate_hours': 48}
+      : throw ApiError(404, 'not_found');
 
   @override
   Future<dynamic> post(
@@ -65,6 +75,14 @@ void main() {
       t.view.physicalSize = const Size(390 * 3, 1600 * 3);
       t.view.devicePixelRatio = 3;
       addTearDown(t.view.reset);
+      const device = MethodChannel('project_next/device');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(device, (_) async => 'Asia/Tokyo');
+      addTearDown(() {
+        messenger.setMockMethodCallHandler(device, null);
+        resetDeviceTimezoneForTest();
+      });
       final api = FakeApi((_) => 'daily_limit_reached');
       final store = MemoryPendingLogStore();
       await t.pumpWidget(_app(const LogActivitySheet(), api, store));
@@ -87,7 +105,20 @@ void main() {
         findsOneWidget,
       ); // the sheet is still open
       expect(_stored(store), hasLength(1));
+      // Expiry = start + backdate_hours from /track/config, so the entry can turn "too old" on time.
+      final kept = _stored(store).single as Map;
+      final start = DateTime.parse(
+        (kept['body'] as Map)['started_at'] as String,
+      );
+      expect(
+        DateTime.parse(kept['expires_at'] as String),
+        start.add(const Duration(hours: 48)),
+      );
       final key = api.calls.single.$2!['Idempotency-Key'];
+      expect(
+        (api.calls.single.$1 as Map)['timezone'],
+        'Asia/Tokyo',
+      ); // the phone's zone, not a literal
       expect(key, isNotEmpty);
 
       // Saving again keeps one entry and reuses the same key (no duplicate later).
@@ -138,4 +169,71 @@ void main() {
     expect(await logs.retryDue(api, tomorrow.add(const Duration(days: 1))), 0);
     expect(await c.read(pendingLogsProvider.future), hasLength(1));
   });
+
+  test('an entry past the backdate window becomes "too old": never retried, never deleted', () async {
+    final store = MemoryPendingLogStore();
+    final api = FakeApi((_) => null);
+    final c = ProviderContainer(
+      overrides: [pendingLogStoreProvider.overrideWithValue(store)],
+    );
+    addTearDown(c.dispose);
+    final logs = c.read(pendingLogsProvider.notifier);
+    final rejected = DateTime(2026, 11, 27, 22);
+    final body = {
+      'activity_type': 'running',
+      'started_at': 's',
+      'ended_at': 'e',
+    };
+    // Expires 23:30 the same evening (start + backdate_hours from /track/config).
+    await logs.keep(
+      'old',
+      body,
+      rejected,
+      expiresAt: DateTime(2026, 11, 27, 23, 30),
+    );
+    final p = (await c.read(pendingLogsProvider.future)).single;
+    expect(p.isTooOld(DateTime(2026, 11, 27, 23)), isFalse);
+    expect(
+      p.isTooOld(DateTime(2026, 11, 27, 23, 30)),
+      isTrue,
+    ); // switches before the midnight retry
+
+    expect(await logs.retryDue(api, DateTime(2026, 11, 28, 0, 5)), 0);
+    expect(api.calls, isEmpty); // no more retries
+    expect(
+      await c.read(pendingLogsProvider.future),
+      hasLength(1),
+    ); // kept until the user deletes it
+
+    // Without a known expiry, the server's backdate answer flips it the same way.
+    await logs.keep('unknown', body, rejected);
+    api.answer = (_) => 'backdate_limit_exceeded';
+    await logs.retryDue(api, DateTime(2026, 11, 28, 0, 5));
+    final unknown = (await c.read(pendingLogsProvider.future))
+        .firstWhere((p) => p.key == 'unknown');
+    expect(unknown.isTooOld(DateTime(2026, 11, 28, 0, 5)), isTrue);
+    await logs.retryDue(api, DateTime(2026, 11, 29, 0, 5));
+    expect(api.calls, hasLength(1)); // not sent again
+    await logs.remove('old');
+    await logs.remove('unknown');
+    expect(await c.read(pendingLogsProvider.future), isEmpty);
+  });
+
+  testWidgets(
+    'a too-old entry shows "Eklenemedi", the too-old body and delete',
+    (t) async {
+      final l = lookupAppLocalizations(const Locale('tr'));
+      await t.pumpWidget(
+        _app(
+          const LvNotSyncedBadge(tooOld: true),
+          FakeApi((_) => null),
+          MemoryPendingLogStore(),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.text(l.logTooOldBadge), findsOneWidget);
+      expect(find.text(l.logNotSyncedBadge), findsNothing);
+      expect(find.byIcon(Icons.error_outline_rounded), findsOneWidget);
+    },
+  );
 }
