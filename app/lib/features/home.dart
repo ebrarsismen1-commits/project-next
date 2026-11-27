@@ -477,27 +477,3 @@ class _HomeFuelSummary extends StatelessWidget {
     );
   }
 }
-
-/// Arena tab until Phase 4 (flag `arena` off).
-class ArenaScreen extends StatelessWidget {
-  const ArenaScreen({super.key});
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l.tabArena,
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
-      ),
-      body: Center(
-        child: LvEmptyState(
-          icon: Icons.flag_rounded,
-          title: l.arenaComingTitle,
-          body: l.arenaComingBody,
-        ),
-      ),
-    );
-  }
-}

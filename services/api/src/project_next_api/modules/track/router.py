@@ -4,7 +4,7 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Literal
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Header, Response
 from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -32,6 +32,12 @@ class ActivityInput(BaseModel):
         if self.ended_at <= self.started_at:
             raise ValueError("ended_at must be after started_at")
         return self
+
+
+class ManualActivityInput(ActivityInput):
+    # ANTI_CHEAT Part 4: required while the 2-confirmed-holds rule is active. Storage is EQ-5 (pending),
+    # so this is an opaque client reference for now.
+    attachment_ref: str | None = Field(default=None, max_length=200)
 
 
 class DeviceActivityInput(ActivityInput):
@@ -103,9 +109,38 @@ async def list_activities(
 
 @router.post("/activities", status_code=201)
 async def create_manual(
-    body: ActivityInput, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    body: ManualActivityInput,
+    response: Response,
+    idempotency_key: str | None = Header(default=None, max_length=100),
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session),
 ):
     now = datetime.now(UTC)
+    if idempotency_key:  # ADV-24: a replay returns the original entry; one activity, one XP transaction
+        source_id = f"idem:{idempotency_key}"
+        prev = (
+            await s.execute(
+                text("select * from track.activities where user_id=:u and source='MANUAL' and source_id=:k"),
+                {"u": u.id, "k": source_id},
+            )
+        ).one_or_none()
+        if prev is not None:
+            if (prev.activity_type, prev.started_at, prev.ended_at) != (
+                body.activity_type,
+                body.started_at,
+                body.ended_at,
+            ):
+                raise ApiError(422, "idempotency_key_reused", "This key was used for a different entry")
+            return _out(prev)
+    else:
+        source_id = None
+    required_until = (
+        await s.execute(
+            text("select attachment_required_until from arena.user_integrity_state where user_id=:u"), {"u": u.id}
+        )
+    ).scalar()
+    if required_until is not None and required_until > now and not body.attachment_ref:
+        raise ApiError(422, "attachment_required", "Add a photo or screenshot for this entry")
     c = await xp_constants(s)
     if body.started_at < now - timedelta(hours=int(c["backdate_hours"])):  # D-059: rolling 48 h
         raise ApiError(422, "backdate_limit_exceeded", "This is too far in the past to add")
@@ -114,13 +149,14 @@ async def create_manual(
     aid = svc.new_id()
     await s.execute(
         text(
-            "insert into track.activities (id, user_id, source, activity_type, activity_family, family_rule_version,"
-            " started_at, ended_at, timezone, duration_s, distance_m, trust)"
-            " values (:i,:u,'MANUAL',:t,:fam,:rv,:s,:e,:tz,:dur,:dist,'SELF_REPORTED')"
+            "insert into track.activities (id, user_id, source, source_id, activity_type, activity_family,"
+            " family_rule_version, started_at, ended_at, timezone, duration_s, distance_m, trust)"
+            " values (:i,:u,'MANUAL',:sid,:t,:fam,:rv,:s,:e,:tz,:dur,:dist,'SELF_REPORTED')"
         ),
         {
             "i": aid,
             "u": u.id,
+            "sid": source_id,
             "t": body.activity_type,
             "fam": overlap.family_of(body.activity_type),
             "rv": overlap.RULE_VERSION,

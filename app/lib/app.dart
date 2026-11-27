@@ -6,6 +6,9 @@ import 'package:go_router/go_router.dart';
 
 import 'core/api.dart';
 import 'design_system/level_theme.dart';
+import 'features/arena.dart';
+import 'features/challenge.dart';
+import 'features/crew.dart';
 import 'features/fuel.dart';
 import 'features/home.dart';
 import 'features/onboarding.dart';
@@ -57,6 +60,24 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/par-intro', builder: (_, _) => const ParIntroScreen()),
       // Deletion (S-531 → S-536) is a focused task outside the tab shell (Brand P1-6).
       GoRoute(path: '/delete', builder: (_, _) => const DeleteAccountScreen()),
+      // Arena focused flows: full screen, no tab bar (Brand §3, §4, §6).
+      GoRoute(
+        path: '/arena/create',
+        builder: (_, s) =>
+            CreateChallengeScreen(crewId: s.uri.queryParameters['crew']),
+      ),
+      GoRoute(
+        path: '/arena/join/:id',
+        builder: (_, s) => JoinChallengeScreen(id: s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/crew/create',
+        builder: (_, _) => const CrewCreateScreen(),
+      ),
+      GoRoute(
+        path: '/crew/join',
+        builder: (_, s) => CrewJoinScreen(code: s.uri.queryParameters['code']),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _TabShell(shell: shell),
         branches: [
@@ -67,7 +88,22 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/arena', builder: (_, _) => const ArenaScreen()),
+              GoRoute(
+                path: '/arena',
+                builder: (_, _) => const ArenaScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'challenge/:id',
+                    builder: (_, s) =>
+                        ChallengeDetailScreen(id: s.pathParameters['id']!),
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: '/crew/:id',
+                builder: (_, s) =>
+                    CrewDetailScreen(id: s.pathParameters['id']!),
+              ),
             ],
           ),
           StatefulShellBranch(

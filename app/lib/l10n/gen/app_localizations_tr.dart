@@ -1313,6 +1313,700 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get arenaTabChallenges => 'Mücadeleler';
+
+  @override
+  String get arenaTabCrews => 'Ekipler';
+
+  @override
+  String get arenaInvitations => 'Davetler';
+
+  @override
+  String get arenaActive => 'Devam edenler';
+
+  @override
+  String get arenaUpcoming => 'Yaklaşanlar';
+
+  @override
+  String get arenaFinished => 'Bitenler';
+
+  @override
+  String get arenaSeeAll => 'Tümü';
+
+  @override
+  String arenaStartsOn(String date) {
+    return 'Başlangıç: $date';
+  }
+
+  @override
+  String get arenaSetupNeeded => 'Kurulumu tamamla';
+
+  @override
+  String arenaRank(int rank, int total) {
+    return '$rank/$total';
+  }
+
+  @override
+  String get arenaEmptyNoCrewTitle => 'Bir ekiple başla';
+
+  @override
+  String get arenaEmptyNoCrewBody =>
+      'Mücadeleler ekiplerin içinde yapılır. Bir ekip oluştur ya da arkadaşından aldığın kodla katıl.';
+
+  @override
+  String get arenaEmptyTitle => 'Henüz mücadele yok';
+
+  @override
+  String get arenaEmptyBody =>
+      'Ekibin için bir tane kur. Herkes kendi par hedefine odaklanır.';
+
+  @override
+  String get arenaLimitUser => 'Aynı anda en fazla 3 mücadelede olabilirsin.';
+
+  @override
+  String get arenaLimitCrew =>
+      'Bu ekipte zaten 3 devam eden ya da planlanmış mücadele var.';
+
+  @override
+  String get modeParDesc => 'Herkes kendi par hedefinin %100\'üne odaklanır.';
+
+  @override
+  String get modeConsistencyDesc => 'Her hafta kendi aktif gün sayını yakala.';
+
+  @override
+  String get modeCrewGoalDesc =>
+      'Tek bir ortak hedef. Herkes aynı katkıyı üstlenir.';
+
+  @override
+  String get modeHowItWorks => 'Nasıl çalışır?';
+
+  @override
+  String get createChallenge => 'Yeni mücadele';
+
+  @override
+  String get createModeTitle => 'Nasıl bir mücadele?';
+
+  @override
+  String get createLimitsNote =>
+      'En fazla 10 kişi. Aynı anda en fazla 3 mücadelede olabilirsin.';
+
+  @override
+  String get createCrewTitle => 'Hangi ekip?';
+
+  @override
+  String get createTemplate => 'Ne sayılır';
+
+  @override
+  String get tplMoveYourWay => 'Hareket et';
+
+  @override
+  String get tplMinutesOnly => 'Sadece aktif dakika';
+
+  @override
+  String get tplActiveDays => 'Aktif günler';
+
+  @override
+  String get tplMinutesTogether => 'Birlikte dakikalar';
+
+  @override
+  String get createPledge => 'Kişi başı, haftalık';
+
+  @override
+  String createPledgeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aktif gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get createName => 'Ad';
+
+  @override
+  String get createNameHelp => '3–40 karakter. Ekibin görür.';
+
+  @override
+  String get createNameError => '3–40 karakter kullan, bağlantı ekleme.';
+
+  @override
+  String get createNameModeration => 'Lütfen başka bir ad seç.';
+
+  @override
+  String get createScheduleTitle => 'Ne zaman?';
+
+  @override
+  String get createDuration => 'Süre';
+
+  @override
+  String createDays(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String get createStart => 'Başlangıç';
+
+  @override
+  String get createStartHelp => 'En erken yarın, en geç 30 gün sonra.';
+
+  @override
+  String get createLateJoin => 'Geç katılıma izin ver';
+
+  @override
+  String createLateJoinHelp(int day) {
+    return '$day. günün sonuna kadar katılabilirler.';
+  }
+
+  @override
+  String get createReviewTitle => 'Kontrol et ve yayınla';
+
+  @override
+  String get createInviteNote => 'Ekipteki herkes davet edilir.';
+
+  @override
+  String get createPublish => 'Mücadeleyi yayınla';
+
+  @override
+  String get createPublished => 'Mücadele yayınlandı. Ekibin davet edildi.';
+
+  @override
+  String get createGoToChallenge => 'Mücadeleye git';
+
+  @override
+  String get createBlockedMinor => 'Bu ekipte mücadele oluşturamazsın.';
+
+  @override
+  String get joinLateBanner => 'Geç katılıyorsun: sayım yarından başlar.';
+
+  @override
+  String get joinTzTitle => 'Saat dilimin';
+
+  @override
+  String get joinTzHelp => 'Bu mücadele boyunca sabit kalır.';
+
+  @override
+  String get joinUnitTitle => 'Neyi sayacaksın?';
+
+  @override
+  String get joinUnitHelp =>
+      'Nasıl hareket ettiğine uyanı seç. Par hedefin bu birimle belirlenir.';
+
+  @override
+  String get joinParTitle => 'Par hedefin';
+
+  @override
+  String joinParValue(String value) {
+    return 'Haftada $value';
+  }
+
+  @override
+  String get joinParLocked => 'Mücadele senin için başlayınca sabitlenir.';
+
+  @override
+  String get joinComeback => 'Aradan sonra dönüyorum';
+
+  @override
+  String get joinComebackHelp =>
+      'Par hedefin o zaman yalnızca en son haftalarını kullanır.';
+
+  @override
+  String joinComebackUsed(String date) {
+    return '$date tarihinden itibaren yeniden kullanılabilir.';
+  }
+
+  @override
+  String get joinStarterTitle => 'Bir başlangıç hedefi seç';
+
+  @override
+  String get joinStarterLight => 'Hafif';
+
+  @override
+  String get joinStarterMedium => 'Orta';
+
+  @override
+  String get joinStarterStrong => 'Yoğun';
+
+  @override
+  String get joinDaysParHelp =>
+      'Bunu son haftalarından belirliyoruz. Dinlenme de planın parçası.';
+
+  @override
+  String get joinPlanTitle => 'Haftada kaç aktif gün?';
+
+  @override
+  String get joinPlanHelp => 'Normal haftana uyanı seç.';
+
+  @override
+  String get joinSharingTitle => 'Ekibin neyi görür';
+
+  @override
+  String get joinCrewSees => 'Ekibin görür';
+
+  @override
+  String get joinCrewSeesList =>
+      'İlerleme yüzdesi, sıralama, par hedefi ve birim, mola günü sayısı, işaretler';
+
+  @override
+  String get joinOnlyYou => 'Yalnızca sen görürsün';
+
+  @override
+  String get joinOnlyYouList => 'Her gün nelerin sayıldığı, mola nedenleri';
+
+  @override
+  String get joinShareActivities => 'Aktivite listemi göster';
+
+  @override
+  String get joinShareContribution => 'Katkımı göster';
+
+  @override
+  String get joinConfirm => 'Kuralları kabul et ve katıl';
+
+  @override
+  String rulesVersion(String version) {
+    return 'Kurallar $version';
+  }
+
+  @override
+  String challengeTodayCap(String value) {
+    return 'Bugün $value kadarı sayılır';
+  }
+
+  @override
+  String get boardHowScored => 'Nasıl hesaplanıyor?';
+
+  @override
+  String get boardTitle => 'Sıralama';
+
+  @override
+  String get boardYou => 'Sen';
+
+  @override
+  String get boardShared => 'Ortak';
+
+  @override
+  String get boardOnPar => 'Par hedefinde';
+
+  @override
+  String get boardNotRanked => 'Henüz aktivite yok';
+
+  @override
+  String get markerStarter => 'Başlangıç hedefi';
+
+  @override
+  String get markerComeback => 'Dönüş hedefi';
+
+  @override
+  String markerLateJoin(int day) {
+    return '$day. gün katıldı';
+  }
+
+  @override
+  String markerPaused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün mola',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get markerDisputed => 'İncelemede';
+
+  @override
+  String get markerSteppedBack => 'Ara verdi';
+
+  @override
+  String get markerStarterHelp =>
+      'Yeterli geçmiş olmadığı için başlangıç hedefiyle başladı.';
+
+  @override
+  String get markerComebackHelp => 'Aradan sonra dönüş hedefini seçti.';
+
+  @override
+  String get markerLateJoinHelp =>
+      'Daha sonra katıldı; hedefi daha kısa süreye göre ayarlandı.';
+
+  @override
+  String get markerPausedHelp =>
+      'Bazı günler mola verdi; hedefi buna göre küçüldü.';
+
+  @override
+  String get markerDisputedHelp => 'Bir aktivite inceleniyor.';
+
+  @override
+  String get breakdownTitle => 'Nasıl hesaplanıyor?';
+
+  @override
+  String get breakdownPar => 'Haftalık par hedefi';
+
+  @override
+  String get breakdownTarget => 'Bu mücadeledeki hedef';
+
+  @override
+  String get breakdownCounted => 'Şimdiye kadar sayılan';
+
+  @override
+  String get breakdownDailyCap => 'Günde en fazla sayılan';
+
+  @override
+  String crewGoalProgress(String done, String goal) {
+    return '$done / $goal';
+  }
+
+  @override
+  String crewGoalPledge(String value) {
+    return 'Kişi başı haftada $value';
+  }
+
+  @override
+  String crewGoalReached(int day) {
+    return 'Hedefe $day. günde ulaşıldı';
+  }
+
+  @override
+  String get crewGoalReopened => 'Yeni biri katıldı; hedef biraz büyüdü.';
+
+  @override
+  String crewGoalYours(String mine, String share) {
+    return 'Senin katkın: $mine · payın $share';
+  }
+
+  @override
+  String get crewGoalCapNote => 'Herkesin payının 1,5 katına kadarı sayılır.';
+
+  @override
+  String get memberParticipating => 'Katılıyor';
+
+  @override
+  String memberPaused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün mola',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberSteppedBack => 'Ara verdi';
+
+  @override
+  String get memberLeft => 'Ayrıldı';
+
+  @override
+  String get crewGoalReachedShort => 'Ekip hedefine ulaşıldı';
+
+  @override
+  String crewGoalNotReached(String percent) {
+    return 'Ulaşılamadı · hedefin $percent kadarı';
+  }
+
+  @override
+  String get pauseTitle => 'Mola günleri';
+
+  @override
+  String pauseLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mola günü hakkın var',
+      zero: 'Mola günü hakkın kalmadı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pauseHelp => 'Hedefin buna göre küçülür. Nedenini sormuyoruz.';
+
+  @override
+  String get pauseConfirm => 'Bu günlerde mola ver';
+
+  @override
+  String get leaveTitle => 'Bu mücadeleden ayrılmak istiyor musun?';
+
+  @override
+  String get leaveBody =>
+      'Bu mücadeleye yeniden katılamazsın. Ekip hedefine kattıkların kalır.';
+
+  @override
+  String get leaveConfirm => 'Ayrıl';
+
+  @override
+  String get stepBackOption => 'Sağlık nedeniyle ara ver';
+
+  @override
+  String get stepBackBody =>
+      '\"Ara verdi\" olarak görünürsün. Bir şeyler yolunda gitmiyorsa bir uzmanla konuşmak iyi olabilir.';
+
+  @override
+  String get resultOnPar => 'Par hedefine ulaştın';
+
+  @override
+  String resultPercent(String percent) {
+    return 'Par hedefinin $percent kadarına ulaştın';
+  }
+
+  @override
+  String resultCoWinners(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kişi par hedefine ulaştı ve zirveyi paylaşıyor.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultNoResult => 'Bu mücadelede sıralama oluşmadı.';
+
+  @override
+  String get crewCreate => 'Ekip oluştur';
+
+  @override
+  String get crewJoinWithCode => 'Kodla katıl';
+
+  @override
+  String crewMembers(int count) {
+    return '$count/10 üye';
+  }
+
+  @override
+  String get crewFounder => 'Kurucu';
+
+  @override
+  String get crewInvite => 'Davet et';
+
+  @override
+  String crewInviteTitle(String crew) {
+    return '$crew ekibine davet et';
+  }
+
+  @override
+  String crewInviteExpires(String date) {
+    return '$date tarihine kadar geçerli';
+  }
+
+  @override
+  String get crewShareLink => 'Davet bağlantısını paylaş';
+
+  @override
+  String crewShareMessage(String crew, String link) {
+    return '$crew ekibime katıl: $link';
+  }
+
+  @override
+  String get crewCopyCode => 'Kodu kopyala';
+
+  @override
+  String get crewCodeCopied => 'Kod kopyalandı';
+
+  @override
+  String get crewInviteNote => 'Yalnızca davet ettiğin kişiler katılabilir.';
+
+  @override
+  String get crewFull => 'Bu ekip dolu (10 üye).';
+
+  @override
+  String get crewJoinTitle => 'Davet kodunu gir';
+
+  @override
+  String get crewJoinConfirm => 'Ekibe katıl';
+
+  @override
+  String get crewCodeInvalid => 'Bu kod çalışmıyor. Kontrol edip tekrar dene.';
+
+  @override
+  String get crewCodeExpired =>
+      'Bu davetin süresi dolmuş. Yeni bir davet iste.';
+
+  @override
+  String get crewNameLabel => 'Ekip adı';
+
+  @override
+  String get crewColorLabel => 'Arma rengi';
+
+  @override
+  String get crewFeed => 'Ekipte neler oldu';
+
+  @override
+  String feedJoined(String name) {
+    return '$name ekibe katıldı';
+  }
+
+  @override
+  String feedChallengeStarted(String name) {
+    return '$name başladı';
+  }
+
+  @override
+  String feedChallengeEnded(String name) {
+    return '$name bitti';
+  }
+
+  @override
+  String feedReachedPar(String name) {
+    return '$name par hedefine ulaştı';
+  }
+
+  @override
+  String get feedCrewGoalReached => 'Ekip hedefine ulaştı';
+
+  @override
+  String get crewLeave => 'Ekipten ayrıl';
+
+  @override
+  String get crewLeaveBody =>
+      'Bu ekipteki devam eden mücadelelerden de ayrılırsın.';
+
+  @override
+  String get crewEmptyTitle => 'Şimdilik yalnızca sen varsın';
+
+  @override
+  String get reactionsLabel => 'Tepki ver';
+
+  @override
+  String get reportAction => 'Bildir';
+
+  @override
+  String get blockAction => 'Engelle';
+
+  @override
+  String get removeAction => 'Ekipten çıkar';
+
+  @override
+  String get removeNotDuringChallenge =>
+      'Mücadele sürerken kimseyi çıkaramazsın.';
+
+  @override
+  String get reportTitle => 'Sorun ne?';
+
+  @override
+  String get reportReasonHarassment => 'Taciz ya da zorbalık';
+
+  @override
+  String get reportReasonSpam => 'Spam';
+
+  @override
+  String get reportReasonInappropriate => 'Uygunsuz ad ya da görsel';
+
+  @override
+  String get reportReasonCheating => 'Hile şüphesi';
+
+  @override
+  String get reportReasonOther => 'Başka bir şey';
+
+  @override
+  String get reportNoteHelp =>
+      'İsteğe bağlı. Yalnızca inceleme ekibimiz görür.';
+
+  @override
+  String get reportAnonymous => 'Kimin bildirdiğini görmez.';
+
+  @override
+  String get reportSend => 'Bildirimi gönder';
+
+  @override
+  String get reportSentTitle => 'Bildirdiğin için teşekkürler';
+
+  @override
+  String get reportSentBody =>
+      'İnceleyeceğiz. Bildirimlerini Ayarlar → Güvenlik\'te görebilirsin.';
+
+  @override
+  String blockTitle(String name) {
+    return '$name engellensin mi?';
+  }
+
+  @override
+  String get blockBody =>
+      'Birbirinizin aktivitelerini ve sıralama satırlarını görmezsiniz. Kendisine haber verilmez.';
+
+  @override
+  String get blockConfirm => 'Engelle';
+
+  @override
+  String get blockAlsoLeave => 'Bu ekipten de ayrıl';
+
+  @override
+  String get disputeFlag => 'Bu aktiviteyi sorgula';
+
+  @override
+  String rulesTitle(String mode) {
+    return '$mode nasıl işler?';
+  }
+
+  @override
+  String get rulesPinned => 'Bu kurallar bu mücadele için sabittir.';
+
+  @override
+  String get rulesPar1 =>
+      'Neyi sayacağını seç. Bu mücadeledeki par hedefin kendi son aktivitenden gelir.';
+
+  @override
+  String get rulesPar2 => 'Hedefin mücadele senin için başlayınca sabitlenir.';
+
+  @override
+  String get rulesPar3 =>
+      'Herkes kendi hedefinin ne kadarını tamamladığına göre sıralanır. %100 zirvedir; fazlası seni yukarı taşımaz.';
+
+  @override
+  String get rulesPar4 =>
+      'Her gün yalnızca bir sınıra kadar sayılır; aktiviteyi yaymak tek bir dev günden daha iyi işler.';
+
+  @override
+  String get rulesPar5 =>
+      'Kendini iyi hissetmiyor musun ya da sakatlandın mı? Mola ver; hedefin buna göre küçülür.';
+
+  @override
+  String get rulesPar6 => '%100\'e ulaşan herkes birinciliği paylaşır.';
+
+  @override
+  String get rulesCons1 =>
+      'Neyi sayacağını seç. Senin için aktif günün ne demek olduğunu ve haftada kaç tane hedeflediğini son haftalarından belirleriz.';
+
+  @override
+  String get rulesCons2 =>
+      'Haftalık sayın hiçbir zaman 6\'dan fazla değildir. Dinlenme de planın parçası.';
+
+  @override
+  String get rulesCons3 =>
+      'Sayına ulaştığın her hafta hedeftesin. Fazla günler sana iyi gelir ama puan eklemez.';
+
+  @override
+  String get rulesCons4 =>
+      'Mola günleri haftandan düşülür ve haftalık sayın buna göre küçülür.';
+
+  @override
+  String get rulesCons5 =>
+      'Puanın, gereken aktif günlerinden ne kadarını yakaladığındır.';
+
+  @override
+  String get rulesCrew1 =>
+      'Ekip tek bir hedefi paylaşır. Herkes haftada aynı sayıda aktif gün ya da dakika üstlenir.';
+
+  @override
+  String get rulesCrew2 =>
+      'Herkesin payının 1,5 katına kadarı sayılır; hedefe tüm ekip birlikte ulaşır ve kimsenin abartmasına gerek kalmaz.';
+
+  @override
+  String get rulesCrew3 =>
+      'Biri mola verir ya da ayrılırsa hedef buna göre küçülür. Kendine iyi bakan kimse cezalandırılmaz.';
+
+  @override
+  String get rulesCrew4 =>
+      'Kendi katkın, paylaşmayı seçmedikçe yalnızca sende kalır.';
+
+  @override
+  String get crewLinkCopied => 'Davet bağlantısı kopyalandı';
+
+  @override
+  String inviteFromCrew(String crew) {
+    return '$crew ekibinden davet';
+  }
+
+  @override
   String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
 
   @override

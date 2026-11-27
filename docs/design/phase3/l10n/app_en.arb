@@ -1738,5 +1738,936 @@
         "type": "String"
       }
     }
+  },
+  "arenaTabChallenges": "Challenges",
+  "@arenaTabChallenges": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaTabCrews": "Crews",
+  "@arenaTabCrews": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaInvitations": "Invitations",
+  "@arenaInvitations": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaActive": "Active",
+  "@arenaActive": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaUpcoming": "Upcoming",
+  "@arenaUpcoming": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaFinished": "Finished",
+  "@arenaFinished": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaSeeAll": "See all",
+  "@arenaSeeAll": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaStartsOn": "Starts {date}",
+  "@arenaStartsOn": {
+    "description": "[S-200] Phase 4.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "arenaSetupNeeded": "Finish setup",
+  "@arenaSetupNeeded": {
+    "description": "[S-200] Phase 4. R-JOIN-3"
+  },
+  "arenaRank": "{rank}/{total}",
+  "@arenaRank": {
+    "description": "[S-200] Phase 4. Your rank of rankable participants",
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "arenaEmptyNoCrewTitle": "Start with a crew",
+  "@arenaEmptyNoCrewTitle": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaEmptyNoCrewBody": "Challenges happen inside crews. Create one or join with a code from a friend.",
+  "@arenaEmptyNoCrewBody": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaEmptyTitle": "No challenges yet",
+  "@arenaEmptyTitle": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaEmptyBody": "Set one up for your crew. Everyone aims for their own par.",
+  "@arenaEmptyBody": {
+    "description": "[S-200] Phase 4."
+  },
+  "arenaLimitUser": "You can be in 3 challenges at a time.",
+  "@arenaLimitUser": {
+    "description": "[S-200] Phase 4. R-CRE-4"
+  },
+  "arenaLimitCrew": "This crew already has 3 challenges running or scheduled.",
+  "@arenaLimitCrew": {
+    "description": "[S-200] Phase 4. R-CRE-4"
+  },
+  "modeParDesc": "Everyone aims for 100 % of their own par.",
+  "@modeParDesc": {
+    "description": "[S-230] Phase 4. MODE_NAMING descriptor"
+  },
+  "modeConsistencyDesc": "Hit your own number of active days each week.",
+  "@modeConsistencyDesc": {
+    "description": "[S-230] Phase 4."
+  },
+  "modeCrewGoalDesc": "One shared goal. Everyone pledges the same.",
+  "@modeCrewGoalDesc": {
+    "description": "[S-230] Phase 4."
+  },
+  "modeHowItWorks": "How it works",
+  "@modeHowItWorks": {
+    "description": "[S-230] Phase 4."
+  },
+  "createChallenge": "New challenge",
+  "@createChallenge": {
+    "description": "[S-230] Phase 4."
+  },
+  "createModeTitle": "What kind of challenge?",
+  "@createModeTitle": {
+    "description": "[S-230] Phase 4."
+  },
+  "createLimitsNote": "Up to 10 people. You can be in 3 challenges at a time.",
+  "@createLimitsNote": {
+    "description": "[S-230] Phase 4."
+  },
+  "createCrewTitle": "Which crew?",
+  "@createCrewTitle": {
+    "description": "[S-231] Phase 4."
+  },
+  "createTemplate": "What counts",
+  "@createTemplate": {
+    "description": "[S-231] Phase 4."
+  },
+  "tplMoveYourWay": "Move your way",
+  "@tplMoveYourWay": {
+    "description": "[S-231] Phase 4. pgr.move_your_way"
+  },
+  "tplMinutesOnly": "Active minutes only",
+  "@tplMinutesOnly": {
+    "description": "[S-231] Phase 4. pgr.minutes_only"
+  },
+  "tplActiveDays": "Active days",
+  "@tplActiveDays": {
+    "description": "[S-231] Phase 4. crew/cons active days"
+  },
+  "tplMinutesTogether": "Minutes together",
+  "@tplMinutesTogether": {
+    "description": "[S-231] Phase 4. crew.minutes_together"
+  },
+  "createPledge": "Each person, per week",
+  "@createPledge": {
+    "description": "[S-231] Phase 4. Crew Goal pledge"
+  },
+  "createPledgeDays": "{count, plural, =1{1 active day} other{{count} active days}}",
+  "@createPledgeDays": {
+    "description": "[S-231] Phase 4.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createName": "Name",
+  "@createName": {
+    "description": "[S-231] Phase 4."
+  },
+  "createNameHelp": "3–40 characters. Your crew sees it.",
+  "@createNameHelp": {
+    "description": "[S-231] Phase 4."
+  },
+  "createNameError": "Use 3–40 characters, without links.",
+  "@createNameError": {
+    "description": "[S-231] Phase 4."
+  },
+  "createNameModeration": "Please choose a different name.",
+  "@createNameModeration": {
+    "description": "[S-231] Phase 4. Moderation reject; neutral"
+  },
+  "createScheduleTitle": "When?",
+  "@createScheduleTitle": {
+    "description": "[S-232] Phase 4."
+  },
+  "createDuration": "Length",
+  "@createDuration": {
+    "description": "[S-232] Phase 4."
+  },
+  "createDays": "{count, plural, other{{count} days}}",
+  "@createDays": {
+    "description": "[S-232] Phase 4.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createStart": "Starts",
+  "@createStart": {
+    "description": "[S-232] Phase 4."
+  },
+  "createStartHelp": "Earliest tomorrow, at most 30 days ahead.",
+  "@createStartHelp": {
+    "description": "[S-232] Phase 4."
+  },
+  "createLateJoin": "Allow late joining",
+  "@createLateJoin": {
+    "description": "[S-232] Phase 4."
+  },
+  "createLateJoinHelp": "People can join until the end of day {day}.",
+  "@createLateJoinHelp": {
+    "description": "[S-232] Phase 4. R-LATE-1 cutoff",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "createReviewTitle": "Check and publish",
+  "@createReviewTitle": {
+    "description": "[S-234] Phase 4."
+  },
+  "createInviteNote": "Everyone in the crew gets an invitation.",
+  "@createInviteNote": {
+    "description": "[S-234] Phase 4."
+  },
+  "createPublish": "Publish challenge",
+  "@createPublish": {
+    "description": "[S-234] Phase 4."
+  },
+  "createPublished": "Challenge published. Your crew has been invited.",
+  "@createPublished": {
+    "description": "[S-234] Phase 4."
+  },
+  "createGoToChallenge": "Go to challenge",
+  "@createGoToChallenge": {
+    "description": "[S-234] Phase 4."
+  },
+  "createBlockedMinor": "You can't create a challenge in this crew.",
+  "@createBlockedMinor": {
+    "description": "[S-230] Phase 4. R-MIN-7; never mention age"
+  },
+  "joinLateBanner": "You're joining late: counting starts tomorrow.",
+  "@joinLateBanner": {
+    "description": "[S-210] Phase 4. R-LATE-2"
+  },
+  "joinTzTitle": "Your time zone",
+  "@joinTzTitle": {
+    "description": "[S-240] Phase 4."
+  },
+  "joinTzHelp": "It stays fixed for this challenge.",
+  "@joinTzHelp": {
+    "description": "[S-240] Phase 4."
+  },
+  "joinUnitTitle": "What will you count?",
+  "@joinUnitTitle": {
+    "description": "[S-241] Phase 4."
+  },
+  "joinUnitHelp": "Pick what fits how you move. Your par is set in this unit.",
+  "@joinUnitHelp": {
+    "description": "[S-241] Phase 4."
+  },
+  "joinParTitle": "Your par",
+  "@joinParTitle": {
+    "description": "[S-242] Phase 4."
+  },
+  "joinParValue": "{value} a week",
+  "@joinParValue": {
+    "description": "[S-242] Phase 4. value pre-formatted with unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "joinParLocked": "It locks when the challenge starts for you.",
+  "@joinParLocked": {
+    "description": "[S-242] Phase 4."
+  },
+  "joinComeback": "I'm coming back after a break",
+  "@joinComeback": {
+    "description": "[S-242] Phase 4. No reason asked"
+  },
+  "joinComebackHelp": "Your par then uses only your most recent weeks.",
+  "@joinComebackHelp": {
+    "description": "[S-242] Phase 4."
+  },
+  "joinComebackUsed": "Available again from {date}.",
+  "@joinComebackUsed": {
+    "description": "[S-242] Phase 4. Once per 90 days",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "joinStarterTitle": "Pick a starter par",
+  "@joinStarterTitle": {
+    "description": "[S-242] Phase 4. No history yet"
+  },
+  "joinStarterLight": "Easy",
+  "@joinStarterLight": {
+    "description": "[S-242] Phase 4."
+  },
+  "joinStarterMedium": "Moderate",
+  "@joinStarterMedium": {
+    "description": "[S-242] Phase 4."
+  },
+  "joinStarterStrong": "Strong",
+  "@joinStarterStrong": {
+    "description": "[S-242] Phase 4."
+  },
+  "joinDaysParHelp": "We set this from your recent weeks. Rest is part of the plan.",
+  "@joinDaysParHelp": {
+    "description": "[S-242] Phase 4."
+  },
+  "joinPlanTitle": "Active days per week",
+  "@joinPlanTitle": {
+    "description": "[S-243] Phase 4."
+  },
+  "joinPlanHelp": "Pick what fits your normal week.",
+  "@joinPlanHelp": {
+    "description": "[S-243] Phase 4. Must not suggest gaming the cap"
+  },
+  "joinSharingTitle": "What your crew sees",
+  "@joinSharingTitle": {
+    "description": "[S-245] Phase 4."
+  },
+  "joinCrewSees": "Your crew sees",
+  "@joinCrewSees": {
+    "description": "[S-245] Phase 4."
+  },
+  "joinCrewSeesList": "Progress %, rank, par and unit, number of pause days, markers",
+  "@joinCrewSeesList": {
+    "description": "[S-245] Phase 4."
+  },
+  "joinOnlyYou": "Only you see",
+  "@joinOnlyYou": {
+    "description": "[S-245] Phase 4."
+  },
+  "joinOnlyYouList": "What counted each day, pause reasons",
+  "@joinOnlyYouList": {
+    "description": "[S-245] Phase 4."
+  },
+  "joinShareActivities": "Show my activity list",
+  "@joinShareActivities": {
+    "description": "[S-245] Phase 4. Default off; locked for minors"
+  },
+  "joinShareContribution": "Show my contribution",
+  "@joinShareContribution": {
+    "description": "[S-245] Phase 4. Crew Goal; default off; locked for minors"
+  },
+  "joinConfirm": "Accept rules and join",
+  "@joinConfirm": {
+    "description": "[S-245] Phase 4."
+  },
+  "rulesVersion": "Rules {version}",
+  "@rulesVersion": {
+    "description": "[S-245] Phase 4.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeTodayCap": "Today counts up to {value}",
+  "@challengeTodayCap": {
+    "description": "[S-220] Phase 4. value pre-formatted with unit",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "boardHowScored": "How is this scored?",
+  "@boardHowScored": {
+    "description": "[S-220] Phase 4. R-VER-4"
+  },
+  "boardTitle": "Board",
+  "@boardTitle": {
+    "description": "[S-221] Phase 4."
+  },
+  "boardYou": "You",
+  "@boardYou": {
+    "description": "[S-221] Phase 4."
+  },
+  "boardShared": "Shared",
+  "@boardShared": {
+    "description": "[S-221] Phase 4. Tie chip (R-PGR-5)"
+  },
+  "boardOnPar": "On par",
+  "@boardOnPar": {
+    "description": "[S-221] Phase 4."
+  },
+  "boardNotRanked": "No activity yet",
+  "@boardNotRanked": {
+    "description": "[S-221] Phase 4. R-PGR-7"
+  },
+  "markerStarter": "Starter par",
+  "@markerStarter": {
+    "description": "[S-221] Phase 4."
+  },
+  "markerComeback": "Comeback par",
+  "@markerComeback": {
+    "description": "[S-221] Phase 4."
+  },
+  "markerLateJoin": "Joined day {day}",
+  "@markerLateJoin": {
+    "description": "[S-221] Phase 4.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "markerPaused": "{count, plural, =1{1 pause day} other{{count} pause days}}",
+  "@markerPaused": {
+    "description": "[S-221] Phase 4. Count only, never reason",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "markerDisputed": "Under review",
+  "@markerDisputed": {
+    "description": "[S-221] Phase 4."
+  },
+  "markerSteppedBack": "Stepped back",
+  "@markerSteppedBack": {
+    "description": "[S-221] Phase 4. Neutral (R-HW-2)"
+  },
+  "markerStarterHelp": "Started with a starter par because there wasn't enough history yet.",
+  "@markerStarterHelp": {
+    "description": "[S-222] Phase 4."
+  },
+  "markerComebackHelp": "Chose a comeback par after a break.",
+  "@markerComebackHelp": {
+    "description": "[S-222] Phase 4."
+  },
+  "markerLateJoinHelp": "Joined later, so their goal fits a shorter window.",
+  "@markerLateJoinHelp": {
+    "description": "[S-222] Phase 4."
+  },
+  "markerPausedHelp": "Paused some days. Their goal shrank to match.",
+  "@markerPausedHelp": {
+    "description": "[S-222] Phase 4."
+  },
+  "markerDisputedHelp": "An activity is being checked.",
+  "@markerDisputedHelp": {
+    "description": "[S-222] Phase 4."
+  },
+  "breakdownTitle": "How this is calculated",
+  "@breakdownTitle": {
+    "description": "[S-222] Phase 4."
+  },
+  "breakdownPar": "Par per week",
+  "@breakdownPar": {
+    "description": "[S-222] Phase 4."
+  },
+  "breakdownTarget": "Goal for this challenge",
+  "@breakdownTarget": {
+    "description": "[S-222] Phase 4."
+  },
+  "breakdownCounted": "Counted so far",
+  "@breakdownCounted": {
+    "description": "[S-222] Phase 4."
+  },
+  "breakdownDailyCap": "Counts up to per day",
+  "@breakdownDailyCap": {
+    "description": "[S-222] Phase 4."
+  },
+  "crewGoalProgress": "{done} of {goal}",
+  "@crewGoalProgress": {
+    "description": "[S-220] Phase 4. values pre-formatted with unit",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "crewGoalPledge": "Each person {value} a week",
+  "@crewGoalPledge": {
+    "description": "[S-220] Phase 4.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "crewGoalReached": "Goal reached on day {day}",
+  "@crewGoalReached": {
+    "description": "[S-220] Phase 4.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "crewGoalReopened": "A new member joined, so the goal grew a little.",
+  "@crewGoalReopened": {
+    "description": "[S-220] Phase 4. No blame (E-CREW-4)"
+  },
+  "crewGoalYours": "Your contribution: {mine} · your share {share}",
+  "@crewGoalYours": {
+    "description": "[S-220] Phase 4. Visible to you only",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "crewGoalCapNote": "Each person counts up to 1.5× their share.",
+  "@crewGoalCapNote": {
+    "description": "[S-220] Phase 4. Shown to you only when capped"
+  },
+  "memberParticipating": "Taking part",
+  "@memberParticipating": {
+    "description": "[S-220] Phase 4."
+  },
+  "memberPaused": "{count, plural, =1{1 pause day} other{{count} pause days}}",
+  "@memberPaused": {
+    "description": "[S-220] Phase 4.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memberSteppedBack": "Stepped back",
+  "@memberSteppedBack": {
+    "description": "[S-220] Phase 4."
+  },
+  "memberLeft": "Left",
+  "@memberLeft": {
+    "description": "[S-220] Phase 4."
+  },
+  "crewGoalReachedShort": "Crew goal reached",
+  "@crewGoalReachedShort": {
+    "description": "[S-225] Phase 4."
+  },
+  "crewGoalNotReached": "Not reached · {percent} of the goal",
+  "@crewGoalNotReached": {
+    "description": "[S-225] Phase 4. Neutral",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseTitle": "Pause days",
+  "@pauseTitle": {
+    "description": "[S-224] Phase 4."
+  },
+  "pauseLeft": "{count, plural, =0{No pause days left} =1{1 pause day left} other{{count} pause days left}}",
+  "@pauseLeft": {
+    "description": "[S-224] Phase 4.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseHelp": "Your goal shrinks to match. We don't ask why.",
+  "@pauseHelp": {
+    "description": "[S-224] Phase 4."
+  },
+  "pauseConfirm": "Pause these days",
+  "@pauseConfirm": {
+    "description": "[S-224] Phase 4."
+  },
+  "leaveTitle": "Leave this challenge?",
+  "@leaveTitle": {
+    "description": "[S-226] Phase 4."
+  },
+  "leaveBody": "You can't rejoin this one. Anything you added to a crew goal stays.",
+  "@leaveBody": {
+    "description": "[S-226] Phase 4."
+  },
+  "leaveConfirm": "Leave",
+  "@leaveConfirm": {
+    "description": "[S-226] Phase 4."
+  },
+  "stepBackOption": "Step back for health reasons",
+  "@stepBackOption": {
+    "description": "[S-226] Phase 4."
+  },
+  "stepBackBody": "You'll be shown as \"stepped back\". If something feels wrong, it's worth talking to a professional.",
+  "@stepBackBody": {
+    "description": "[S-226] Phase 4. R-HW-3; no medical claims"
+  },
+  "resultOnPar": "You reached your par",
+  "@resultOnPar": {
+    "description": "[S-225] Phase 4."
+  },
+  "resultPercent": "You reached {percent} of your par",
+  "@resultPercent": {
+    "description": "[S-225] Phase 4.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "resultCoWinners": "{count, plural, =1{1 person reached their par and takes the top spot.} other{{count} people reached their par and share the top spot.}}",
+  "@resultCoWinners": {
+    "description": "[S-225] Phase 4.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resultNoResult": "No ranking this time.",
+  "@resultNoResult": {
+    "description": "[S-225] Phase 4."
+  },
+  "crewCreate": "Create a crew",
+  "@crewCreate": {
+    "description": "[S-252] Phase 4."
+  },
+  "crewJoinWithCode": "Join with a code",
+  "@crewJoinWithCode": {
+    "description": "[S-254] Phase 4."
+  },
+  "crewMembers": "{count}/10 members",
+  "@crewMembers": {
+    "description": "[S-250] Phase 4.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crewFounder": "Founder",
+  "@crewFounder": {
+    "description": "[S-251] Phase 4."
+  },
+  "crewInvite": "Invite",
+  "@crewInvite": {
+    "description": "[S-253] Phase 4."
+  },
+  "crewInviteTitle": "Invite to {crew}",
+  "@crewInviteTitle": {
+    "description": "[S-253] Phase 4.",
+    "placeholders": {
+      "crew": {
+        "type": "String"
+      }
+    }
+  },
+  "crewInviteExpires": "Valid until {date}",
+  "@crewInviteExpires": {
+    "description": "[S-253] Phase 4.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "crewShareLink": "Share invite link",
+  "@crewShareLink": {
+    "description": "[S-253] Phase 4."
+  },
+  "crewShareMessage": "Join my crew {crew}: {link}",
+  "@crewShareMessage": {
+    "description": "[S-253] Phase 4. System share text",
+    "placeholders": {
+      "crew": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "crewCopyCode": "Copy code",
+  "@crewCopyCode": {
+    "description": "[S-253] Phase 4."
+  },
+  "crewCodeCopied": "Code copied",
+  "@crewCodeCopied": {
+    "description": "[S-253] Phase 4."
+  },
+  "crewInviteNote": "Only people you invite can join.",
+  "@crewInviteNote": {
+    "description": "[S-253] Phase 4."
+  },
+  "crewFull": "This crew is full (10 members).",
+  "@crewFull": {
+    "description": "[S-253] Phase 4."
+  },
+  "crewJoinTitle": "Enter invite code",
+  "@crewJoinTitle": {
+    "description": "[S-254] Phase 4."
+  },
+  "crewJoinConfirm": "Join crew",
+  "@crewJoinConfirm": {
+    "description": "[S-254] Phase 4."
+  },
+  "crewCodeInvalid": "This code doesn't work. Check it and try again.",
+  "@crewCodeInvalid": {
+    "description": "[S-254] Phase 4."
+  },
+  "crewCodeExpired": "This invite has expired. Ask for a new one.",
+  "@crewCodeExpired": {
+    "description": "[S-254] Phase 4."
+  },
+  "crewNameLabel": "Crew name",
+  "@crewNameLabel": {
+    "description": "[S-252] Phase 4."
+  },
+  "crewColorLabel": "Crest colour",
+  "@crewColorLabel": {
+    "description": "[S-252] Phase 4."
+  },
+  "crewFeed": "Crew activity",
+  "@crewFeed": {
+    "description": "[S-251] Phase 4."
+  },
+  "feedJoined": "{name} joined the crew",
+  "@feedJoined": {
+    "description": "[S-251] Phase 4.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feedChallengeStarted": "{name} started",
+  "@feedChallengeStarted": {
+    "description": "[S-251] Phase 4. Challenge name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feedChallengeEnded": "{name} ended",
+  "@feedChallengeEnded": {
+    "description": "[S-251] Phase 4.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feedReachedPar": "{name} reached their par",
+  "@feedReachedPar": {
+    "description": "[S-251] Phase 4.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feedCrewGoalReached": "The crew reached its goal",
+  "@feedCrewGoalReached": {
+    "description": "[S-251] Phase 4."
+  },
+  "crewLeave": "Leave crew",
+  "@crewLeave": {
+    "description": "[S-251] Phase 4."
+  },
+  "crewLeaveBody": "You'll also leave this crew's ongoing challenges.",
+  "@crewLeaveBody": {
+    "description": "[S-251] Phase 4."
+  },
+  "crewEmptyTitle": "It's just you so far",
+  "@crewEmptyTitle": {
+    "description": "[S-251] Phase 4."
+  },
+  "reactionsLabel": "React",
+  "@reactionsLabel": {
+    "description": "[S-221] Phase 4. Fixed set CHEER/FIRE/CLAP/STRONG; no free text"
+  },
+  "reportAction": "Report",
+  "@reportAction": {
+    "description": "[S-260] Phase 4."
+  },
+  "blockAction": "Block",
+  "@blockAction": {
+    "description": "[S-260] Phase 4."
+  },
+  "removeAction": "Remove from crew",
+  "@removeAction": {
+    "description": "[S-260] Phase 4. Admin only"
+  },
+  "removeNotDuringChallenge": "You can't remove someone while a challenge is running.",
+  "@removeNotDuringChallenge": {
+    "description": "[S-260] Phase 4. R-REM-2"
+  },
+  "reportTitle": "What's wrong?",
+  "@reportTitle": {
+    "description": "[S-261] Phase 4."
+  },
+  "reportReasonHarassment": "Harassment or bullying",
+  "@reportReasonHarassment": {
+    "description": "[S-261] Phase 4."
+  },
+  "reportReasonSpam": "Spam",
+  "@reportReasonSpam": {
+    "description": "[S-261] Phase 4."
+  },
+  "reportReasonInappropriate": "Inappropriate name or image",
+  "@reportReasonInappropriate": {
+    "description": "[S-261] Phase 4."
+  },
+  "reportReasonCheating": "Suspected cheating",
+  "@reportReasonCheating": {
+    "description": "[S-261] Phase 4."
+  },
+  "reportReasonOther": "Something else",
+  "@reportReasonOther": {
+    "description": "[S-261] Phase 4."
+  },
+  "reportNoteHelp": "Optional. Only our review team sees this.",
+  "@reportNoteHelp": {
+    "description": "[S-261] Phase 4."
+  },
+  "reportAnonymous": "They won't see who reported them.",
+  "@reportAnonymous": {
+    "description": "[S-261] Phase 4."
+  },
+  "reportSend": "Send report",
+  "@reportSend": {
+    "description": "[S-261] Phase 4."
+  },
+  "reportSentTitle": "Thanks for letting us know",
+  "@reportSentTitle": {
+    "description": "[S-263] Phase 4."
+  },
+  "reportSentBody": "We'll review it. You can see your reports in Settings → Safety.",
+  "@reportSentBody": {
+    "description": "[S-263] Phase 4."
+  },
+  "blockTitle": "Block {name}?",
+  "@blockTitle": {
+    "description": "[S-262] Phase 4.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockBody": "You won't see each other's activity or board rows. They won't be told.",
+  "@blockBody": {
+    "description": "[S-262] Phase 4."
+  },
+  "blockConfirm": "Block",
+  "@blockConfirm": {
+    "description": "[S-262] Phase 4."
+  },
+  "blockAlsoLeave": "Also leave this crew",
+  "@blockAlsoLeave": {
+    "description": "[S-262] Phase 4."
+  },
+  "disputeFlag": "Question this activity",
+  "@disputeFlag": {
+    "description": "[S-221] Phase 4. ANTI_CHEAT"
+  },
+  "rulesTitle": "How {mode} works",
+  "@rulesTitle": {
+    "description": "[S-223] Phase 4. mode = localized mode name",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesPinned": "These rules are fixed for this challenge.",
+  "@rulesPinned": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesPar1": "Pick what you'll count. Your par for this challenge comes from your own recent activity.",
+  "@rulesPar1": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesPar2": "Your goal locks when the challenge starts for you.",
+  "@rulesPar2": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesPar3": "Everyone is ranked by how much of their own goal they've completed. 100 % is the top; going over doesn't move you up.",
+  "@rulesPar3": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesPar4": "Each day counts only up to a limit, so spreading activity out works better than one huge day.",
+  "@rulesPar4": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesPar5": "Feeling unwell or injured? Pause days. Your goal shrinks to match.",
+  "@rulesPar5": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesPar6": "Everyone who reaches 100 % shares first place.",
+  "@rulesPar6": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesCons1": "Pick what you'll count. We set what an active day means for you, and how many you aim for each week, from your recent weeks.",
+  "@rulesCons1": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesCons2": "Your weekly number is never more than 6. Rest is part of the plan.",
+  "@rulesCons2": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesCons3": "Each week you hit your number, you're on target. Extra days are good for you but don't add points.",
+  "@rulesCons3": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesCons4": "Pausing removes days from your week, and your weekly number shrinks to match.",
+  "@rulesCons4": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesCons5": "Your score is the share of your required active days that you hit.",
+  "@rulesCons5": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesCrew1": "The crew shares one goal. Everyone pledges the same number of active days or minutes per week.",
+  "@rulesCrew1": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesCrew2": "Each person counts up to 1.5× their share, so reaching the goal takes the whole crew and nobody has to overdo it.",
+  "@rulesCrew2": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesCrew3": "If someone pauses or leaves, the goal shrinks to match. Nobody is penalised for taking care of themselves.",
+  "@rulesCrew3": {
+    "description": "[S-223] Phase 4."
+  },
+  "rulesCrew4": "Your individual contribution is private unless you choose to share it.",
+  "@rulesCrew4": {
+    "description": "[S-223] Phase 4."
+  },
+  "crewLinkCopied": "Invite link copied",
+  "@crewLinkCopied": {
+    "description": "[S-253] Phase 4. Snackbar when share falls back to clipboard"
+  },
+  "inviteFromCrew": "Invite from {crew}",
+  "@inviteFromCrew": {
+    "description": "[S-210] Phase 4. Fallback when the creator's name is unavailable",
+    "placeholders": {
+      "crew": {
+        "type": "String"
+      }
+    }
   }
 }

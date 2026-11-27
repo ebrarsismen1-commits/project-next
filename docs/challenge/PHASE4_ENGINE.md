@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/PHASE4_ENGINE.md` |
 | Phase | 4 (D-067). C writes the engine rules as pure, tested Python; E2 owns persistence, API, scheduler and app |
-| Status | Engine and migration 0004 committed (41d2848, D-068). M-1…M-4 open with E2. Rules version `rules-1.1.0`; constants are `[C2]`/`[C3]` placeholders |
+| Status | Engine and migration 0004 committed (41d2848, D-068). M-1…M-6 fixed in E2's `0005_arena_fixes.py` and re-checked by C (§5.1; uncommitted). Rules version `rules-1.1.0`; constants are `[C2]`/`[C3]` placeholders |
 | Code | `services/api/src/project_next_api/modules/arena/engine/` |
 | Tests | `services/api/tests/unit/test_arena_par_caps.py`, `test_arena_scoring.py`, `test_arena_state_trust.py` |
 | Data | All fixtures are **synthetic**. No user data was used or invented |
@@ -54,6 +54,23 @@ No engine type has a nutrition, calorie or weight field; a test checks this (D-0
 |---|---|
 | AC-PGR-03 (current m/h), 04, 05, 06, 07, 08, 10 · AC-CON-02, 03, 04, 05, 07, 08 · AC-CREW-01, 02, 03, E-CREW-3, E-CREW-7 · AC-SM-01…10 · ADV-01, 02, 03, 05, 08, 09, 14, 15, 16, 17, 18, 19, 20, 21, 28, 30 · PROP-01, 02, 03, 04, 05, 06, 09, 10 · CON-03 (via keys) | ADV-04, 06, 07, 10–13 (track, already covered by OV/TU), 22, 23 (**XP-12**), 24, 25 (XP-tests), 26, 27, 29 · AC-CREW-04/06 and AC-CON-06 (payload/copy) · CON-01, 02, 04 · PROP-07/08 (existing OV/XP tests) |
 
+**Integration-only IDs, re-checked by C (2026-11-27)** against E2's uncommitted `tests/integration/test_arena_integration.py`, `test_arena_flow.py` and `test_fuel_xp.py`:
+
+| ID | Test | C's verdict |
+|---|---|---|
+| ADV-04 | `test_adv04_comeback_marker_and_no_reason_stored` | Covered |
+| ADV-06, 07, 26 | `test_adv06_adv07_adv26_…` | Covered |
+| ADV-22, AC-CREW-04/06 | `test_adv22_ac_crew_04_06_projection` | Covered |
+| ADV-23 / XP-12 | `test_xp12_no_nutrition_xp_in_arena`; `test_arena_flow` `_no_nutrition()` on the board with counted entries and on PROVISIONAL and FINAL results, with a `NUTRITION_LOG_DAY` precondition; INV-10 static check `\bfuel\b` | Covered |
+| ADV-24 | `test_adv24_idempotent_manual_entry` | Covered |
+| ADV-27 | `test_adv27_backdating_over_48h_rejected` | Covered |
+| ADV-29, CON-02 | `test_adv29_con02_snapshot_ignores_later_records` | Covered |
+| CON-01 | `test_con01_two_syncs_same_day_concurrently`: one credit row, raw 95, counted 80 | Covered; C ran it 5×, passing each time. It found a recompute race, fixed with a participant row lock |
+| CON-03 | `test_con03_…` (concurrent ticks) | Covered (also by engine keys) |
+| CON-04 | `test_con04_leave_and_pause_together_stay_consistent`: no future pause stays in effect after LEFT | Covered |
+| AC-CON-06 | `test_ac_con06_no_loss_wording_in_arena_copy` | Covered |
+| ADV-10–13, 25, PROP-07/08 | Existing Phase 3 OV/TU/XP tests | Covered by Phase 3 |
+
 AC-PGR-01 is obsolete, because par is no longer typed (D-035, R-JOIN-2): bounds clamp the derived par instead, as `test_bounds_and_minor_upper_factor` shows. AC-PGR-03 was written with m = 1.5. Under the approved m = 2.0 and h = 0.75 it gives the same 112.5 min, now from the h limit.
 
 ## 5. Re-check of migration `0004_arena_crews.py` against DATA_MODEL (2026-11-27)
@@ -83,3 +100,19 @@ AC-PGR-01 is obsolete, because par is no longer typed (D-035, R-JOIN-2): bounds 
 | M-7 | Known, non-blocking | INV-10 says "`arena_svc` has no grant on `fuel`", but there is one app role (`pn_app`), and it has fuel grants from 0001. A grant can't enforce this | The control is the contract test (XP-12 / ADV-23). C will record it in DATA_MODEL as a limitation rather than a grant |
 
 C added C-T12 / C-T14 to the engine with the R-06 keys `C-T12#<revision>` / `C-T14#<result_version>` (`dispute_removal`, `platform_correction`).
+
+### 5.1 Re-check of `0005_arena_fixes.py` (2026-11-27, uncommitted)
+
+**Run by C:** `uv run pytest -q` → **209 passed** (incl. the R-MIN-2 minor-row projection test); concurrency tests (CON-01/03/04) ×5 → 3 passed each time; `ruff check` → all passed; `alembic heads` → 0005.
+
+| ID | Fix in 0005 | C's verdict |
+|---|---|---|
+| M-1 | `challenge_day` nullable + `CHECK (status = 'OUT_OF_WINDOW' OR challenge_day IS NOT NULL)` | Accepted |
+| M-2 | INV-02 trigger covers window, par trace and `comeback_declared_at` | Accepted |
+| M-3 | Guard on INSERT, UPDATE and DELETE while locked; cascade from a challenge delete still works | Accepted |
+| M-4 | DELETE revoked; `BEFORE INSERT OR UPDATE` guard in the PTZ: no past-date insert, no date or participant move, past pauses immutable, today's pause can't be cancelled | Accepted |
+| M-5 | `reached_on_day` = 1-based day from `start_date` (column comment) | Accepted |
+| M-6 | CHECKs on the 13 result outcomes (match the engine and service) and on pledge bounds | Accepted |
+| M-7 | INV-10 is enforced by test, not grant (DATA_MODEL) | Recorded |
+
+A nit about `STEPPED_BACK` turned out not to be a defect. `STEPPED_BACK` is the outcome and marker for the `WITHDRAWN_HEALTH` state (`service.py` maps one to the other), and that state is already in the leave-side cancel list, which cancels future pauses.

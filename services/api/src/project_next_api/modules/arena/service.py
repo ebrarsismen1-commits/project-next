@@ -237,6 +237,16 @@ async def apply(s: AsyncSession, cid, transitions: list[sm.Transition], actor_ty
                 text(f"update arena.participants set {sets} where id=:p"),
                 {"st": t.to_state, "r": t.reason, "p": t.subject_id, "at": t.occurred_at or now},
             )
+            if t.to_state in ("LEFT", "WITHDRAWN_HEALTH", "REMOVED"):
+                # CON-04: a pause that raced a leave never stays in effect for someone who left
+                await s.execute(
+                    text(
+                        "update arena.participant_pauses pp set cancelled_at = now() from arena.participants p"
+                        " where pp.participant_id = p.id and p.id = :p and pp.cancelled_at is null"
+                        " and pp.local_date > (now() at time zone coalesce(p.timezone, 'UTC'))::date"
+                    ),
+                    {"p": t.subject_id},
+                )
             continue
         row = await challenge_row(s, cid)
         ch = sm.timers_after(t, await engine_challenge(s, row), await consts(s, row.scoring_version))
@@ -355,9 +365,7 @@ async def _records(s: AsyncSession, p, metric: str, w: scoring.Window, c: Engine
         totals = await daily_totals(s, p.user_id, "STEPS", tz, a, b, p.declared_step_source)
         ids = {d: f"{p.declared_step_source}:{d}" for d in totals}
         held = await _held_ids(s, p.user_id, list(ids.values()))
-        return [
-            scoring.Record(id=ids[d], local_date=d, steps=int(n), held=ids[d] in held) for d, n in totals.items()
-        ]
+        return [scoring.Record(id=ids[d], local_date=d, steps=int(n), held=ids[d] in held) for d, n in totals.items()]
     t0 = datetime.combine(a, datetime.min.time(), ZoneInfo(tz))
     t1 = datetime.combine(b + timedelta(days=1), datetime.min.time(), ZoneInfo(tz))
     rows = list(
@@ -468,7 +476,9 @@ async def _confirmed_ids(s: AsyncSession, user_id, ids: list[str]) -> set[str]:
 
 def window_of(p, ch_row, pauses: frozenset[date], end_before: date | None = None) -> scoring.Window:
     start = p.window_start_date or ch_row.start_date
-    return scoring.Window(start_date=start, days=(ch_row.end_date - start).days + 1, pauses=pauses, end_before=end_before)
+    return scoring.Window(
+        start_date=start, days=(ch_row.end_date - start).days + 1, pauses=pauses, end_before=end_before
+    )
 
 
 async def qualifying_rule(s: AsyncSession, pid):
@@ -508,6 +518,8 @@ async def recompute(s: AsyncSession, ch_row, p, c: EngineConstants) -> list[scor
     """Replace a participant's non-frozen contribution and credit rows (R-11, INV-16, INV-17)."""
     if p.metric is None or p.window_start_date is None:
         return []
+    # CON-01: concurrent recomputes of one participant serialise here (lock order: challenge → participant).
+    await s.execute(text("select 1 from arena.participants where id=:p for update"), {"p": p.id})
     pauses = await pauses_of(s, p.id)
     end_before = await _end_before(s, p) if ch_row.mode == "CREW_GOAL" else None
     w = window_of(p, ch_row, pauses, end_before)
@@ -529,7 +541,10 @@ async def recompute(s: AsyncSession, ch_row, p, c: EngineConstants) -> list[scor
         )
     ]
     await s.execute(
-        text("delete from arena.contributions where participant_id=:p and not (challenge_day = any(:f))"),
+        text(
+            "delete from arena.contributions where participant_id=:p"
+            " and (challenge_day is null or not (challenge_day = any(:f)))"
+        ),
         {"p": p.id, "f": frozen},
     )
     await s.execute(text("delete from arena.daily_credits where participant_id=:p and frozen_at is null"), {"p": p.id})
@@ -550,7 +565,7 @@ async def recompute(s: AsyncSession, ch_row, p, c: EngineConstants) -> list[scor
                 "rt": "STEPS_DAY" if is_steps else "ACTIVITY",
                 "a": None if is_steps else r.record_id,
                 "sd": r.local_date if is_steps else None,
-                "d": r.challenge_day if r.challenge_day is not None else 0,
+                "d": r.challenge_day,  # None only for OUT_OF_WINDOW (M-1)
                 "am": r.amount,
                 "st": r.status,
                 "m": list(r.markers),
@@ -638,7 +653,14 @@ async def standings(s: AsyncSession, ch_row, parts, c: EngineConstants):
             st = scoring.consistency_standing(str(p.id), credits, w, rule.weekly_target_days if rule else 0, c)
         if p.state == "WITHDRAWN_HEALTH":  # stepped back: shown, never ranked (P-T13)
             st = scoring.Standing(
-                st.participant_id, st.score, st.score_rank_value, False, None, "STEPPED_BACK", st.counted_total, st.detail
+                st.participant_id,
+                st.score,
+                st.score_rank_value,
+                False,
+                None,
+                "STEPPED_BACK",
+                st.counted_total,
+                st.detail,
             )
         prelim.append(st)
     ranked, reason = scoring.rank_standings(prelim, c)
@@ -718,7 +740,8 @@ async def compute_results(s: AsyncSession, cid, kind: str, now: datetime) -> Non
         ),
         {"n": now, "c": str(cid)},
     )
-    revision = ch_row.provisional_revision + 1
+    # PROVISIONAL revision = challenges.provisional_revision (0 at C-T11, +1 only via C-T12) — C, 0004 review.
+    revision = ch_row.provisional_revision
     st, crew, reason = await standings(s, ch_row, parts, c)
     by_id = {str(p.id): p for p in parts}
     if crew is not None:
@@ -891,7 +914,9 @@ async def invite(s: AsyncSession, ch_row, user_id, inviter) -> None:
             "ch": ch_row.id,
             "by": inviter,
             "u": user_id,
-            "e": datetime.combine(ch_row.end_date + timedelta(days=1), datetime.min.time(), ZoneInfo(ch_row.reference_tz)),
+            "e": datetime.combine(
+                ch_row.end_date + timedelta(days=1), datetime.min.time(), ZoneInfo(ch_row.reference_tz)
+            ),
         },
     )
 

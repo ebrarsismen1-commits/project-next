@@ -238,3 +238,142 @@ async def test_app_role_cannot_write_templates():
         with pytest.raises(Exception, match="permission denied"):
             async with s.begin_nested():
                 await s.execute(text("update arena.templates set active = false"))
+
+
+# ---- 0005: C's re-check M-1…M-6 (PHASE4_ENGINE §5) ----------------------------------------
+
+
+def test_m1_out_of_window_rows_may_have_no_challenge_day():
+    with _admin().begin() as c:
+        u = _user(c)
+        cid = _challenge(c, u)
+        pid = _participant(c, cid, u)
+        ins = (
+            "insert into arena.contributions (id, challenge_id, participant_id, record_type, activity_id,"
+            " challenge_day, amount, status, rule_version, input_hash) values (gen_random_uuid(), :c, :p, 'ACTIVITY',"
+            " gen_random_uuid(), null, 30, :s, 'rules-1.1.0', :h)"
+        )
+        c.execute(text(ins), {"c": cid, "p": pid, "s": "OUT_OF_WINDOW", "h": "a"})
+        _raises(c, ins, {"c": cid, "p": pid, "s": "COUNTED", "h": "b"}, match="check")
+
+
+def test_m2_window_and_par_trace_locked_after_lock():
+    with _admin().begin() as c:
+        u = _user(c)
+        pid = _participant(
+            c,
+            _challenge(c, u, state="ACTIVE"),
+            u,
+            metric="ACTIVE_MINUTES",
+            planned_active_days=4,
+            par_value=150,
+            window_start_date=date.today(),
+            target_locked_at=date.today(),
+        )
+        for col, val in (
+            ("window_start_date", date.today() + timedelta(days=1)),
+            ("window_days", 3),
+            ("starter_level", "X"),
+            ("d1_flagged", True),
+            ("band_applied", True),
+            ("bound_clamped", True),
+            ("par_inputs", '{"base": "1"}'),
+            ("par_input_hash", "h"),
+            ("par_scoring_version", "sv-x"),
+            ("comeback_declared_at", date.today()),
+        ):
+            _raises(
+                c,
+                f"update arena.participants set {col} = cast(:v as {'jsonb' if col == 'par_inputs' else 'text'})"
+                + (
+                    "::"
+                    + {
+                        "window_start_date": "date",
+                        "window_days": "smallint",
+                        "d1_flagged": "boolean",
+                        "band_applied": "boolean",
+                        "bound_clamped": "boolean",
+                        "comeback_declared_at": "timestamptz",
+                    }.get(col, "text")
+                    if col != "par_inputs"
+                    else ""
+                )
+                + " where id = :i",
+                {"v": str(val), "i": pid},
+                match="INV-02",
+            )
+
+
+def test_m3_qualifying_rule_delete_and_insert_blocked_after_lock():
+    with _admin().begin() as c:
+        u = _user(c)
+        pid = _participant(c, _challenge(c, u), u)
+        c.execute(
+            text(
+                "insert into arena.qualifying_rules (participant_id, metric, threshold, weekly_target_days)"
+                " values (:p, 'ACTIVE_MINUTES', 20, 3)"
+            ),
+            {"p": pid},
+        )
+        c.execute(text("update arena.participants set target_locked_at = now() where id = :p"), {"p": pid})
+        _raises(c, "delete from arena.qualifying_rules where participant_id = :p", {"p": pid}, match="INV-02")
+
+
+async def test_m4_pauses_cannot_be_deleted_or_cancelled_retroactively():
+    with _admin().begin() as c:
+        u = _user(c)
+        pid = _participant(c, _challenge(c, u, state="ACTIVE"), u, timezone="UTC")
+        for d in (date.today(), date.today() + timedelta(days=2)):
+            c.execute(
+                text("insert into arena.participant_pauses (participant_id, local_date) values (:p, :d)"),
+                {"p": pid, "d": d},
+            )
+        # yesterday's row exists from before (owner bypass of the trigger), as if paused back then
+        c.execute(text("alter table arena.participant_pauses disable trigger participant_pauses_guard"))
+        c.execute(
+            text("insert into arena.participant_pauses (participant_id, local_date) values (:p, :d)"),
+            {"p": pid, "d": date.today() - timedelta(days=1)},
+        )
+        c.execute(text("alter table arena.participant_pauses enable trigger participant_pauses_guard"))
+        # C's 0005 re-check: no retroactive insert, no moving a future pause into the past
+        _raises(
+            c,
+            "insert into arena.participant_pauses (participant_id, local_date) values (:p, :d)",
+            {"p": pid, "d": date.today() - timedelta(days=2)},
+            match="R-PAUSE-1",
+        )
+        _raises(
+            c,
+            "update arena.participant_pauses set local_date = :n where participant_id = :p and local_date = :d",
+            {"p": pid, "d": date.today() + timedelta(days=2), "n": date.today() - timedelta(days=1)},
+            match="R-PAUSE-1",
+        )
+        upd = "update arena.participant_pauses set cancelled_at = now() where participant_id = :p and local_date = :d"
+        _raises(c, upd, {"p": pid, "d": date.today() - timedelta(days=1)}, match="R-PAUSE-1")
+        _raises(c, upd, {"p": pid, "d": date.today()}, match="R-PAUSE-1")
+        c.execute(text(upd), {"p": pid, "d": date.today() + timedelta(days=2)})  # future: allowed
+    async with session_scope() as s:
+        with pytest.raises(Exception, match="permission denied"):
+            async with s.begin_nested():
+                await s.execute(text("delete from arena.participant_pauses"))
+
+
+def test_m6_outcome_values_and_pledge_bounds():
+    with _admin().begin() as c:
+        u = _user(c)
+        cid = _challenge(c, u)
+        pid = _participant(c, cid, u)
+        _raises(
+            c,
+            "insert into arena.results (challenge_id, result_kind, revision, participant_id, completion, rankable,"
+            " outcome) values (:c, 'PROVISIONAL', 0, :p, 0.5, true, 'LOSER')",
+            {"c": cid, "p": pid},
+            match="check",
+        )
+        _raises(
+            c,
+            "update arena.challenges set mode='CREW_GOAL', crew_metric='QUALIFYING_DAYS', pledge_per_week=7"
+            " where id = :c",
+            {"c": cid},
+            match="check",
+        )

@@ -297,7 +297,7 @@ class LvSection extends StatelessWidget {
                     child: Text(title, style: LevelNumerics.of(context).label),
                   ),
                 ),
-                ?trailing,
+                if (trailing != null) Flexible(child: trailing!),
                 if (actionLabel != null)
                   LvButton.text(
                     label: actionLabel!,

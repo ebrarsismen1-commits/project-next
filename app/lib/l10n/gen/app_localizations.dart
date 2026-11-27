@@ -2308,6 +2308,1152 @@ abstract class AppLocalizations {
   /// **'{value} mi'**
   String unitMi(String value);
 
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get arenaTabChallenges;
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Crews'**
+  String get arenaTabCrews;
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations'**
+  String get arenaInvitations;
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get arenaActive;
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get arenaUpcoming;
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get arenaFinished;
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get arenaSeeAll;
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String arenaStartsOn(String date);
+
+  /// [S-200] Phase 4. R-JOIN-3
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setup'**
+  String get arenaSetupNeeded;
+
+  /// [S-200] Phase 4. Your rank of rankable participants
+  ///
+  /// In en, this message translates to:
+  /// **'{rank}/{total}'**
+  String arenaRank(int rank, int total);
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a crew'**
+  String get arenaEmptyNoCrewTitle;
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges happen inside crews. Create one or join with a code from a friend.'**
+  String get arenaEmptyNoCrewBody;
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'No challenges yet'**
+  String get arenaEmptyTitle;
+
+  /// [S-200] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Set one up for your crew. Everyone aims for their own par.'**
+  String get arenaEmptyBody;
+
+  /// [S-200] Phase 4. R-CRE-4
+  ///
+  /// In en, this message translates to:
+  /// **'You can be in 3 challenges at a time.'**
+  String get arenaLimitUser;
+
+  /// [S-200] Phase 4. R-CRE-4
+  ///
+  /// In en, this message translates to:
+  /// **'This crew already has 3 challenges running or scheduled.'**
+  String get arenaLimitCrew;
+
+  /// [S-230] Phase 4. MODE_NAMING descriptor
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone aims for 100 % of their own par.'**
+  String get modeParDesc;
+
+  /// [S-230] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit your own number of active days each week.'**
+  String get modeConsistencyDesc;
+
+  /// [S-230] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'One shared goal. Everyone pledges the same.'**
+  String get modeCrewGoalDesc;
+
+  /// [S-230] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get modeHowItWorks;
+
+  /// [S-230] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'New challenge'**
+  String get createChallenge;
+
+  /// [S-230] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of challenge?'**
+  String get createModeTitle;
+
+  /// [S-230] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 10 people. You can be in 3 challenges at a time.'**
+  String get createLimitsNote;
+
+  /// [S-231] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Which crew?'**
+  String get createCrewTitle;
+
+  /// [S-231] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'What counts'**
+  String get createTemplate;
+
+  /// [S-231] Phase 4. pgr.move_your_way
+  ///
+  /// In en, this message translates to:
+  /// **'Move your way'**
+  String get tplMoveYourWay;
+
+  /// [S-231] Phase 4. pgr.minutes_only
+  ///
+  /// In en, this message translates to:
+  /// **'Active minutes only'**
+  String get tplMinutesOnly;
+
+  /// [S-231] Phase 4. crew/cons active days
+  ///
+  /// In en, this message translates to:
+  /// **'Active days'**
+  String get tplActiveDays;
+
+  /// [S-231] Phase 4. crew.minutes_together
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes together'**
+  String get tplMinutesTogether;
+
+  /// [S-231] Phase 4. Crew Goal pledge
+  ///
+  /// In en, this message translates to:
+  /// **'Each person, per week'**
+  String get createPledge;
+
+  /// [S-231] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 active day} other{{count} active days}}'**
+  String createPledgeDays(int count);
+
+  /// [S-231] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get createName;
+
+  /// [S-231] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'3–40 characters. Your crew sees it.'**
+  String get createNameHelp;
+
+  /// [S-231] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 3–40 characters, without links.'**
+  String get createNameError;
+
+  /// [S-231] Phase 4. Moderation reject; neutral
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a different name.'**
+  String get createNameModeration;
+
+  /// [S-232] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'When?'**
+  String get createScheduleTitle;
+
+  /// [S-232] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get createDuration;
+
+  /// [S-232] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} days}}'**
+  String createDays(int count);
+
+  /// [S-232] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get createStart;
+
+  /// [S-232] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Earliest tomorrow, at most 30 days ahead.'**
+  String get createStartHelp;
+
+  /// [S-232] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow late joining'**
+  String get createLateJoin;
+
+  /// [S-232] Phase 4. R-LATE-1 cutoff
+  ///
+  /// In en, this message translates to:
+  /// **'People can join until the end of day {day}.'**
+  String createLateJoinHelp(int day);
+
+  /// [S-234] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and publish'**
+  String get createReviewTitle;
+
+  /// [S-234] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the crew gets an invitation.'**
+  String get createInviteNote;
+
+  /// [S-234] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish challenge'**
+  String get createPublish;
+
+  /// [S-234] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge published. Your crew has been invited.'**
+  String get createPublished;
+
+  /// [S-234] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to challenge'**
+  String get createGoToChallenge;
+
+  /// [S-230] Phase 4. R-MIN-7; never mention age
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t create a challenge in this crew.'**
+  String get createBlockedMinor;
+
+  /// [S-210] Phase 4. R-LATE-2
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re joining late: counting starts tomorrow.'**
+  String get joinLateBanner;
+
+  /// [S-240] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time zone'**
+  String get joinTzTitle;
+
+  /// [S-240] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays fixed for this challenge.'**
+  String get joinTzHelp;
+
+  /// [S-241] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'What will you count?'**
+  String get joinUnitTitle;
+
+  /// [S-241] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what fits how you move. Your par is set in this unit.'**
+  String get joinUnitHelp;
+
+  /// [S-242] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your par'**
+  String get joinParTitle;
+
+  /// [S-242] Phase 4. value pre-formatted with unit
+  ///
+  /// In en, this message translates to:
+  /// **'{value} a week'**
+  String joinParValue(String value);
+
+  /// [S-242] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'It locks when the challenge starts for you.'**
+  String get joinParLocked;
+
+  /// [S-242] Phase 4. No reason asked
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m coming back after a break'**
+  String get joinComeback;
+
+  /// [S-242] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your par then uses only your most recent weeks.'**
+  String get joinComebackHelp;
+
+  /// [S-242] Phase 4. Once per 90 days
+  ///
+  /// In en, this message translates to:
+  /// **'Available again from {date}.'**
+  String joinComebackUsed(String date);
+
+  /// [S-242] Phase 4. No history yet
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a starter par'**
+  String get joinStarterTitle;
+
+  /// [S-242] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get joinStarterLight;
+
+  /// [S-242] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get joinStarterMedium;
+
+  /// [S-242] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get joinStarterStrong;
+
+  /// [S-242] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'We set this from your recent weeks. Rest is part of the plan.'**
+  String get joinDaysParHelp;
+
+  /// [S-243] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Active days per week'**
+  String get joinPlanTitle;
+
+  /// [S-243] Phase 4. Must not suggest gaming the cap
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what fits your normal week.'**
+  String get joinPlanHelp;
+
+  /// [S-245] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'What your crew sees'**
+  String get joinSharingTitle;
+
+  /// [S-245] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crew sees'**
+  String get joinCrewSees;
+
+  /// [S-245] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress %, rank, par and unit, number of pause days, markers'**
+  String get joinCrewSeesList;
+
+  /// [S-245] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see'**
+  String get joinOnlyYou;
+
+  /// [S-245] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'What counted each day, pause reasons'**
+  String get joinOnlyYouList;
+
+  /// [S-245] Phase 4. Default off; locked for minors
+  ///
+  /// In en, this message translates to:
+  /// **'Show my activity list'**
+  String get joinShareActivities;
+
+  /// [S-245] Phase 4. Crew Goal; default off; locked for minors
+  ///
+  /// In en, this message translates to:
+  /// **'Show my contribution'**
+  String get joinShareContribution;
+
+  /// [S-245] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept rules and join'**
+  String get joinConfirm;
+
+  /// [S-245] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules {version}'**
+  String rulesVersion(String version);
+
+  /// [S-220] Phase 4. value pre-formatted with unit
+  ///
+  /// In en, this message translates to:
+  /// **'Today counts up to {value}'**
+  String challengeTodayCap(String value);
+
+  /// [S-220] Phase 4. R-VER-4
+  ///
+  /// In en, this message translates to:
+  /// **'How is this scored?'**
+  String get boardHowScored;
+
+  /// [S-221] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get boardTitle;
+
+  /// [S-221] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get boardYou;
+
+  /// [S-221] Phase 4. Tie chip (R-PGR-5)
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get boardShared;
+
+  /// [S-221] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'On par'**
+  String get boardOnPar;
+
+  /// [S-221] Phase 4. R-PGR-7
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet'**
+  String get boardNotRanked;
+
+  /// [S-221] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter par'**
+  String get markerStarter;
+
+  /// [S-221] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Comeback par'**
+  String get markerComeback;
+
+  /// [S-221] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined day {day}'**
+  String markerLateJoin(int day);
+
+  /// [S-221] Phase 4. Count only, never reason
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pause day} other{{count} pause days}}'**
+  String markerPaused(int count);
+
+  /// [S-221] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get markerDisputed;
+
+  /// [S-221] Phase 4. Neutral (R-HW-2)
+  ///
+  /// In en, this message translates to:
+  /// **'Stepped back'**
+  String get markerSteppedBack;
+
+  /// [S-222] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Started with a starter par because there wasn\'t enough history yet.'**
+  String get markerStarterHelp;
+
+  /// [S-222] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Chose a comeback par after a break.'**
+  String get markerComebackHelp;
+
+  /// [S-222] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined later, so their goal fits a shorter window.'**
+  String get markerLateJoinHelp;
+
+  /// [S-222] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused some days. Their goal shrank to match.'**
+  String get markerPausedHelp;
+
+  /// [S-222] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'An activity is being checked.'**
+  String get markerDisputedHelp;
+
+  /// [S-222] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'How this is calculated'**
+  String get breakdownTitle;
+
+  /// [S-222] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Par per week'**
+  String get breakdownPar;
+
+  /// [S-222] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal for this challenge'**
+  String get breakdownTarget;
+
+  /// [S-222] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted so far'**
+  String get breakdownCounted;
+
+  /// [S-222] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts up to per day'**
+  String get breakdownDailyCap;
+
+  /// [S-220] Phase 4. values pre-formatted with unit
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {goal}'**
+  String crewGoalProgress(String done, String goal);
+
+  /// [S-220] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person {value} a week'**
+  String crewGoalPledge(String value);
+
+  /// [S-220] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached on day {day}'**
+  String crewGoalReached(int day);
+
+  /// [S-220] Phase 4. No blame (E-CREW-4)
+  ///
+  /// In en, this message translates to:
+  /// **'A new member joined, so the goal grew a little.'**
+  String get crewGoalReopened;
+
+  /// [S-220] Phase 4. Visible to you only
+  ///
+  /// In en, this message translates to:
+  /// **'Your contribution: {mine} · your share {share}'**
+  String crewGoalYours(String mine, String share);
+
+  /// [S-220] Phase 4. Shown to you only when capped
+  ///
+  /// In en, this message translates to:
+  /// **'Each person counts up to 1.5× their share.'**
+  String get crewGoalCapNote;
+
+  /// [S-220] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking part'**
+  String get memberParticipating;
+
+  /// [S-220] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pause day} other{{count} pause days}}'**
+  String memberPaused(int count);
+
+  /// [S-220] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Stepped back'**
+  String get memberSteppedBack;
+
+  /// [S-220] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get memberLeft;
+
+  /// [S-225] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew goal reached'**
+  String get crewGoalReachedShort;
+
+  /// [S-225] Phase 4. Neutral
+  ///
+  /// In en, this message translates to:
+  /// **'Not reached · {percent} of the goal'**
+  String crewGoalNotReached(String percent);
+
+  /// [S-224] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause days'**
+  String get pauseTitle;
+
+  /// [S-224] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No pause days left} =1{1 pause day left} other{{count} pause days left}}'**
+  String pauseLeft(int count);
+
+  /// [S-224] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal shrinks to match. We don\'t ask why.'**
+  String get pauseHelp;
+
+  /// [S-224] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause these days'**
+  String get pauseConfirm;
+
+  /// [S-226] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this challenge?'**
+  String get leaveTitle;
+
+  /// [S-226] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t rejoin this one. Anything you added to a crew goal stays.'**
+  String get leaveBody;
+
+  /// [S-226] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leaveConfirm;
+
+  /// [S-226] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Step back for health reasons'**
+  String get stepBackOption;
+
+  /// [S-226] Phase 4. R-HW-3; no medical claims
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll be shown as \"stepped back\". If something feels wrong, it\'s worth talking to a professional.'**
+  String get stepBackBody;
+
+  /// [S-225] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached your par'**
+  String get resultOnPar;
+
+  /// [S-225] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached {percent} of your par'**
+  String resultPercent(String percent);
+
+  /// [S-225] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person reached their par and takes the top spot.} other{{count} people reached their par and share the top spot.}}'**
+  String resultCoWinners(int count);
+
+  /// [S-225] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'No ranking this time.'**
+  String get resultNoResult;
+
+  /// [S-252] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a crew'**
+  String get crewCreate;
+
+  /// [S-254] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with a code'**
+  String get crewJoinWithCode;
+
+  /// [S-250] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/10 members'**
+  String crewMembers(int count);
+
+  /// [S-251] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Founder'**
+  String get crewFounder;
+
+  /// [S-253] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get crewInvite;
+
+  /// [S-253] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite to {crew}'**
+  String crewInviteTitle(String crew);
+
+  /// [S-253] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String crewInviteExpires(String date);
+
+  /// [S-253] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invite link'**
+  String get crewShareLink;
+
+  /// [S-253] Phase 4. System share text
+  ///
+  /// In en, this message translates to:
+  /// **'Join my crew {crew}: {link}'**
+  String crewShareMessage(String crew, String link);
+
+  /// [S-253] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get crewCopyCode;
+
+  /// [S-253] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get crewCodeCopied;
+
+  /// [S-253] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people you invite can join.'**
+  String get crewInviteNote;
+
+  /// [S-253] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'This crew is full (10 members).'**
+  String get crewFull;
+
+  /// [S-254] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter invite code'**
+  String get crewJoinTitle;
+
+  /// [S-254] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Join crew'**
+  String get crewJoinConfirm;
+
+  /// [S-254] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'This code doesn\'t work. Check it and try again.'**
+  String get crewCodeInvalid;
+
+  /// [S-254] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite has expired. Ask for a new one.'**
+  String get crewCodeExpired;
+
+  /// [S-252] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew name'**
+  String get crewNameLabel;
+
+  /// [S-252] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Crest colour'**
+  String get crewColorLabel;
+
+  /// [S-251] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew activity'**
+  String get crewFeed;
+
+  /// [S-251] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined the crew'**
+  String feedJoined(String name);
+
+  /// [S-251] Phase 4. Challenge name
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started'**
+  String feedChallengeStarted(String name);
+
+  /// [S-251] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ended'**
+  String feedChallengeEnded(String name);
+
+  /// [S-251] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reached their par'**
+  String feedReachedPar(String name);
+
+  /// [S-251] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'The crew reached its goal'**
+  String get feedCrewGoalReached;
+
+  /// [S-251] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave crew'**
+  String get crewLeave;
+
+  /// [S-251] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll also leave this crew\'s ongoing challenges.'**
+  String get crewLeaveBody;
+
+  /// [S-251] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s just you so far'**
+  String get crewEmptyTitle;
+
+  /// [S-221] Phase 4. Fixed set CHEER/FIRE/CLAP/STRONG; no free text
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get reactionsLabel;
+
+  /// [S-260] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportAction;
+
+  /// [S-260] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockAction;
+
+  /// [S-260] Phase 4. Admin only
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from crew'**
+  String get removeAction;
+
+  /// [S-260] Phase 4. R-REM-2
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t remove someone while a challenge is running.'**
+  String get removeNotDuringChallenge;
+
+  /// [S-261] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s wrong?'**
+  String get reportTitle;
+
+  /// [S-261] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment or bullying'**
+  String get reportReasonHarassment;
+
+  /// [S-261] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get reportReasonSpam;
+
+  /// [S-261] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate name or image'**
+  String get reportReasonInappropriate;
+
+  /// [S-261] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspected cheating'**
+  String get reportReasonCheating;
+
+  /// [S-261] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportReasonOther;
+
+  /// [S-261] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Only our review team sees this.'**
+  String get reportNoteHelp;
+
+  /// [S-261] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'They won\'t see who reported them.'**
+  String get reportAnonymous;
+
+  /// [S-261] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get reportSend;
+
+  /// [S-263] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for letting us know'**
+  String get reportSentTitle;
+
+  /// [S-263] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll review it. You can see your reports in Settings → Safety.'**
+  String get reportSentBody;
+
+  /// [S-262] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}?'**
+  String blockTitle(String name);
+
+  /// [S-262] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see each other\'s activity or board rows. They won\'t be told.'**
+  String get blockBody;
+
+  /// [S-262] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockConfirm;
+
+  /// [S-262] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Also leave this crew'**
+  String get blockAlsoLeave;
+
+  /// [S-221] Phase 4. ANTI_CHEAT
+  ///
+  /// In en, this message translates to:
+  /// **'Question this activity'**
+  String get disputeFlag;
+
+  /// [S-223] Phase 4. mode = localized mode name
+  ///
+  /// In en, this message translates to:
+  /// **'How {mode} works'**
+  String rulesTitle(String mode);
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'These rules are fixed for this challenge.'**
+  String get rulesPinned;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what you\'ll count. Your par for this challenge comes from your own recent activity.'**
+  String get rulesPar1;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal locks when the challenge starts for you.'**
+  String get rulesPar2;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is ranked by how much of their own goal they\'ve completed. 100 % is the top; going over doesn\'t move you up.'**
+  String get rulesPar3;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Each day counts only up to a limit, so spreading activity out works better than one huge day.'**
+  String get rulesPar4;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling unwell or injured? Pause days. Your goal shrinks to match.'**
+  String get rulesPar5;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone who reaches 100 % shares first place.'**
+  String get rulesPar6;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what you\'ll count. We set what an active day means for you, and how many you aim for each week, from your recent weeks.'**
+  String get rulesCons1;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly number is never more than 6. Rest is part of the plan.'**
+  String get rulesCons2;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Each week you hit your number, you\'re on target. Extra days are good for you but don\'t add points.'**
+  String get rulesCons3;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing removes days from your week, and your weekly number shrinks to match.'**
+  String get rulesCons4;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score is the share of your required active days that you hit.'**
+  String get rulesCons5;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'The crew shares one goal. Everyone pledges the same number of active days or minutes per week.'**
+  String get rulesCrew1;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person counts up to 1.5× their share, so reaching the goal takes the whole crew and nobody has to overdo it.'**
+  String get rulesCrew2;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'If someone pauses or leaves, the goal shrinks to match. Nobody is penalised for taking care of themselves.'**
+  String get rulesCrew3;
+
+  /// [S-223] Phase 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your individual contribution is private unless you choose to share it.'**
+  String get rulesCrew4;
+
+  /// [S-253] Phase 4. Snackbar when share falls back to clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link copied'**
+  String get crewLinkCopied;
+
+  /// [S-210] Phase 4. Fallback when the creator's name is unavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Invite from {crew}'**
+  String inviteFromCrew(String crew);
+
   /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
   ///
   /// In en, this message translates to:

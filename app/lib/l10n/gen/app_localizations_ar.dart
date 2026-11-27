@@ -1325,6 +1325,713 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get arenaTabChallenges => 'Challenges';
+
+  @override
+  String get arenaTabCrews => 'Crews';
+
+  @override
+  String get arenaInvitations => 'Invitations';
+
+  @override
+  String get arenaActive => 'Active';
+
+  @override
+  String get arenaUpcoming => 'Upcoming';
+
+  @override
+  String get arenaFinished => 'Finished';
+
+  @override
+  String get arenaSeeAll => 'See all';
+
+  @override
+  String arenaStartsOn(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get arenaSetupNeeded => 'Finish setup';
+
+  @override
+  String arenaRank(int rank, int total) {
+    return '$rank/$total';
+  }
+
+  @override
+  String get arenaEmptyNoCrewTitle => 'Start with a crew';
+
+  @override
+  String get arenaEmptyNoCrewBody =>
+      'Challenges happen inside crews. Create one or join with a code from a friend.';
+
+  @override
+  String get arenaEmptyTitle => 'No challenges yet';
+
+  @override
+  String get arenaEmptyBody =>
+      'Set one up for your crew. Everyone aims for their own par.';
+
+  @override
+  String get arenaLimitUser => 'You can be in 3 challenges at a time.';
+
+  @override
+  String get arenaLimitCrew =>
+      'This crew already has 3 challenges running or scheduled.';
+
+  @override
+  String get modeParDesc => 'Everyone aims for 100 % of their own par.';
+
+  @override
+  String get modeConsistencyDesc =>
+      'Hit your own number of active days each week.';
+
+  @override
+  String get modeCrewGoalDesc => 'One shared goal. Everyone pledges the same.';
+
+  @override
+  String get modeHowItWorks => 'How it works';
+
+  @override
+  String get createChallenge => 'New challenge';
+
+  @override
+  String get createModeTitle => 'What kind of challenge?';
+
+  @override
+  String get createLimitsNote =>
+      'Up to 10 people. You can be in 3 challenges at a time.';
+
+  @override
+  String get createCrewTitle => 'Which crew?';
+
+  @override
+  String get createTemplate => 'What counts';
+
+  @override
+  String get tplMoveYourWay => 'Move your way';
+
+  @override
+  String get tplMinutesOnly => 'Active minutes only';
+
+  @override
+  String get tplActiveDays => 'Active days';
+
+  @override
+  String get tplMinutesTogether => 'Minutes together';
+
+  @override
+  String get createPledge => 'Each person, per week';
+
+  @override
+  String createPledgeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active days',
+      one: '1 active day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get createName => 'Name';
+
+  @override
+  String get createNameHelp => '3–40 characters. Your crew sees it.';
+
+  @override
+  String get createNameError => 'Use 3–40 characters, without links.';
+
+  @override
+  String get createNameModeration => 'Please choose a different name.';
+
+  @override
+  String get createScheduleTitle => 'When?';
+
+  @override
+  String get createDuration => 'Length';
+
+  @override
+  String createDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get createStart => 'Starts';
+
+  @override
+  String get createStartHelp => 'Earliest tomorrow, at most 30 days ahead.';
+
+  @override
+  String get createLateJoin => 'Allow late joining';
+
+  @override
+  String createLateJoinHelp(int day) {
+    return 'People can join until the end of day $day.';
+  }
+
+  @override
+  String get createReviewTitle => 'Check and publish';
+
+  @override
+  String get createInviteNote => 'Everyone in the crew gets an invitation.';
+
+  @override
+  String get createPublish => 'Publish challenge';
+
+  @override
+  String get createPublished =>
+      'Challenge published. Your crew has been invited.';
+
+  @override
+  String get createGoToChallenge => 'Go to challenge';
+
+  @override
+  String get createBlockedMinor =>
+      'You can\'t create a challenge in this crew.';
+
+  @override
+  String get joinLateBanner =>
+      'You\'re joining late: counting starts tomorrow.';
+
+  @override
+  String get joinTzTitle => 'Your time zone';
+
+  @override
+  String get joinTzHelp => 'It stays fixed for this challenge.';
+
+  @override
+  String get joinUnitTitle => 'What will you count?';
+
+  @override
+  String get joinUnitHelp =>
+      'Pick what fits how you move. Your par is set in this unit.';
+
+  @override
+  String get joinParTitle => 'Your par';
+
+  @override
+  String joinParValue(String value) {
+    return '$value a week';
+  }
+
+  @override
+  String get joinParLocked => 'It locks when the challenge starts for you.';
+
+  @override
+  String get joinComeback => 'I\'m coming back after a break';
+
+  @override
+  String get joinComebackHelp =>
+      'Your par then uses only your most recent weeks.';
+
+  @override
+  String joinComebackUsed(String date) {
+    return 'Available again from $date.';
+  }
+
+  @override
+  String get joinStarterTitle => 'Pick a starter par';
+
+  @override
+  String get joinStarterLight => 'Easy';
+
+  @override
+  String get joinStarterMedium => 'Moderate';
+
+  @override
+  String get joinStarterStrong => 'Strong';
+
+  @override
+  String get joinDaysParHelp =>
+      'We set this from your recent weeks. Rest is part of the plan.';
+
+  @override
+  String get joinPlanTitle => 'Active days per week';
+
+  @override
+  String get joinPlanHelp => 'Pick what fits your normal week.';
+
+  @override
+  String get joinSharingTitle => 'What your crew sees';
+
+  @override
+  String get joinCrewSees => 'Your crew sees';
+
+  @override
+  String get joinCrewSeesList =>
+      'Progress %, rank, par and unit, number of pause days, markers';
+
+  @override
+  String get joinOnlyYou => 'Only you see';
+
+  @override
+  String get joinOnlyYouList => 'What counted each day, pause reasons';
+
+  @override
+  String get joinShareActivities => 'Show my activity list';
+
+  @override
+  String get joinShareContribution => 'Show my contribution';
+
+  @override
+  String get joinConfirm => 'Accept rules and join';
+
+  @override
+  String rulesVersion(String version) {
+    return 'Rules $version';
+  }
+
+  @override
+  String challengeTodayCap(String value) {
+    return 'Today counts up to $value';
+  }
+
+  @override
+  String get boardHowScored => 'How is this scored?';
+
+  @override
+  String get boardTitle => 'Board';
+
+  @override
+  String get boardYou => 'You';
+
+  @override
+  String get boardShared => 'Shared';
+
+  @override
+  String get boardOnPar => 'On par';
+
+  @override
+  String get boardNotRanked => 'No activity yet';
+
+  @override
+  String get markerStarter => 'Starter par';
+
+  @override
+  String get markerComeback => 'Comeback par';
+
+  @override
+  String markerLateJoin(int day) {
+    return 'Joined day $day';
+  }
+
+  @override
+  String markerPaused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pause days',
+      one: '1 pause day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get markerDisputed => 'Under review';
+
+  @override
+  String get markerSteppedBack => 'Stepped back';
+
+  @override
+  String get markerStarterHelp =>
+      'Started with a starter par because there wasn\'t enough history yet.';
+
+  @override
+  String get markerComebackHelp => 'Chose a comeback par after a break.';
+
+  @override
+  String get markerLateJoinHelp =>
+      'Joined later, so their goal fits a shorter window.';
+
+  @override
+  String get markerPausedHelp =>
+      'Paused some days. Their goal shrank to match.';
+
+  @override
+  String get markerDisputedHelp => 'An activity is being checked.';
+
+  @override
+  String get breakdownTitle => 'How this is calculated';
+
+  @override
+  String get breakdownPar => 'Par per week';
+
+  @override
+  String get breakdownTarget => 'Goal for this challenge';
+
+  @override
+  String get breakdownCounted => 'Counted so far';
+
+  @override
+  String get breakdownDailyCap => 'Counts up to per day';
+
+  @override
+  String crewGoalProgress(String done, String goal) {
+    return '$done of $goal';
+  }
+
+  @override
+  String crewGoalPledge(String value) {
+    return 'Each person $value a week';
+  }
+
+  @override
+  String crewGoalReached(int day) {
+    return 'Goal reached on day $day';
+  }
+
+  @override
+  String get crewGoalReopened =>
+      'A new member joined, so the goal grew a little.';
+
+  @override
+  String crewGoalYours(String mine, String share) {
+    return 'Your contribution: $mine · your share $share';
+  }
+
+  @override
+  String get crewGoalCapNote => 'Each person counts up to 1.5× their share.';
+
+  @override
+  String get memberParticipating => 'Taking part';
+
+  @override
+  String memberPaused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pause days',
+      one: '1 pause day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberSteppedBack => 'Stepped back';
+
+  @override
+  String get memberLeft => 'Left';
+
+  @override
+  String get crewGoalReachedShort => 'Crew goal reached';
+
+  @override
+  String crewGoalNotReached(String percent) {
+    return 'Not reached · $percent of the goal';
+  }
+
+  @override
+  String get pauseTitle => 'Pause days';
+
+  @override
+  String pauseLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pause days left',
+      one: '1 pause day left',
+      zero: 'No pause days left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pauseHelp => 'Your goal shrinks to match. We don\'t ask why.';
+
+  @override
+  String get pauseConfirm => 'Pause these days';
+
+  @override
+  String get leaveTitle => 'Leave this challenge?';
+
+  @override
+  String get leaveBody =>
+      'You can\'t rejoin this one. Anything you added to a crew goal stays.';
+
+  @override
+  String get leaveConfirm => 'Leave';
+
+  @override
+  String get stepBackOption => 'Step back for health reasons';
+
+  @override
+  String get stepBackBody =>
+      'You\'ll be shown as \"stepped back\". If something feels wrong, it\'s worth talking to a professional.';
+
+  @override
+  String get resultOnPar => 'You reached your par';
+
+  @override
+  String resultPercent(String percent) {
+    return 'You reached $percent of your par';
+  }
+
+  @override
+  String resultCoWinners(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people reached their par and share the top spot.',
+      one: '1 person reached their par and takes the top spot.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultNoResult => 'No ranking this time.';
+
+  @override
+  String get crewCreate => 'Create a crew';
+
+  @override
+  String get crewJoinWithCode => 'Join with a code';
+
+  @override
+  String crewMembers(int count) {
+    return '$count/10 members';
+  }
+
+  @override
+  String get crewFounder => 'Founder';
+
+  @override
+  String get crewInvite => 'Invite';
+
+  @override
+  String crewInviteTitle(String crew) {
+    return 'Invite to $crew';
+  }
+
+  @override
+  String crewInviteExpires(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get crewShareLink => 'Share invite link';
+
+  @override
+  String crewShareMessage(String crew, String link) {
+    return 'Join my crew $crew: $link';
+  }
+
+  @override
+  String get crewCopyCode => 'Copy code';
+
+  @override
+  String get crewCodeCopied => 'Code copied';
+
+  @override
+  String get crewInviteNote => 'Only people you invite can join.';
+
+  @override
+  String get crewFull => 'This crew is full (10 members).';
+
+  @override
+  String get crewJoinTitle => 'Enter invite code';
+
+  @override
+  String get crewJoinConfirm => 'Join crew';
+
+  @override
+  String get crewCodeInvalid =>
+      'This code doesn\'t work. Check it and try again.';
+
+  @override
+  String get crewCodeExpired => 'This invite has expired. Ask for a new one.';
+
+  @override
+  String get crewNameLabel => 'Crew name';
+
+  @override
+  String get crewColorLabel => 'Crest colour';
+
+  @override
+  String get crewFeed => 'Crew activity';
+
+  @override
+  String feedJoined(String name) {
+    return '$name joined the crew';
+  }
+
+  @override
+  String feedChallengeStarted(String name) {
+    return '$name started';
+  }
+
+  @override
+  String feedChallengeEnded(String name) {
+    return '$name ended';
+  }
+
+  @override
+  String feedReachedPar(String name) {
+    return '$name reached their par';
+  }
+
+  @override
+  String get feedCrewGoalReached => 'The crew reached its goal';
+
+  @override
+  String get crewLeave => 'Leave crew';
+
+  @override
+  String get crewLeaveBody =>
+      'You\'ll also leave this crew\'s ongoing challenges.';
+
+  @override
+  String get crewEmptyTitle => 'It\'s just you so far';
+
+  @override
+  String get reactionsLabel => 'React';
+
+  @override
+  String get reportAction => 'Report';
+
+  @override
+  String get blockAction => 'Block';
+
+  @override
+  String get removeAction => 'Remove from crew';
+
+  @override
+  String get removeNotDuringChallenge =>
+      'You can\'t remove someone while a challenge is running.';
+
+  @override
+  String get reportTitle => 'What\'s wrong?';
+
+  @override
+  String get reportReasonHarassment => 'Harassment or bullying';
+
+  @override
+  String get reportReasonSpam => 'Spam';
+
+  @override
+  String get reportReasonInappropriate => 'Inappropriate name or image';
+
+  @override
+  String get reportReasonCheating => 'Suspected cheating';
+
+  @override
+  String get reportReasonOther => 'Something else';
+
+  @override
+  String get reportNoteHelp => 'Optional. Only our review team sees this.';
+
+  @override
+  String get reportAnonymous => 'They won\'t see who reported them.';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get reportSentTitle => 'Thanks for letting us know';
+
+  @override
+  String get reportSentBody =>
+      'We\'ll review it. You can see your reports in Settings → Safety.';
+
+  @override
+  String blockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get blockBody =>
+      'You won\'t see each other\'s activity or board rows. They won\'t be told.';
+
+  @override
+  String get blockConfirm => 'Block';
+
+  @override
+  String get blockAlsoLeave => 'Also leave this crew';
+
+  @override
+  String get disputeFlag => 'Question this activity';
+
+  @override
+  String rulesTitle(String mode) {
+    return 'How $mode works';
+  }
+
+  @override
+  String get rulesPinned => 'These rules are fixed for this challenge.';
+
+  @override
+  String get rulesPar1 =>
+      'Pick what you\'ll count. Your par for this challenge comes from your own recent activity.';
+
+  @override
+  String get rulesPar2 => 'Your goal locks when the challenge starts for you.';
+
+  @override
+  String get rulesPar3 =>
+      'Everyone is ranked by how much of their own goal they\'ve completed. 100 % is the top; going over doesn\'t move you up.';
+
+  @override
+  String get rulesPar4 =>
+      'Each day counts only up to a limit, so spreading activity out works better than one huge day.';
+
+  @override
+  String get rulesPar5 =>
+      'Feeling unwell or injured? Pause days. Your goal shrinks to match.';
+
+  @override
+  String get rulesPar6 => 'Everyone who reaches 100 % shares first place.';
+
+  @override
+  String get rulesCons1 =>
+      'Pick what you\'ll count. We set what an active day means for you, and how many you aim for each week, from your recent weeks.';
+
+  @override
+  String get rulesCons2 =>
+      'Your weekly number is never more than 6. Rest is part of the plan.';
+
+  @override
+  String get rulesCons3 =>
+      'Each week you hit your number, you\'re on target. Extra days are good for you but don\'t add points.';
+
+  @override
+  String get rulesCons4 =>
+      'Pausing removes days from your week, and your weekly number shrinks to match.';
+
+  @override
+  String get rulesCons5 =>
+      'Your score is the share of your required active days that you hit.';
+
+  @override
+  String get rulesCrew1 =>
+      'The crew shares one goal. Everyone pledges the same number of active days or minutes per week.';
+
+  @override
+  String get rulesCrew2 =>
+      'Each person counts up to 1.5× their share, so reaching the goal takes the whole crew and nobody has to overdo it.';
+
+  @override
+  String get rulesCrew3 =>
+      'If someone pauses or leaves, the goal shrinks to match. Nobody is penalised for taking care of themselves.';
+
+  @override
+  String get rulesCrew4 =>
+      'Your individual contribution is private unless you choose to share it.';
+
+  @override
+  String get crewLinkCopied => 'Invite link copied';
+
+  @override
+  String inviteFromCrew(String crew) {
+    return 'Invite from $crew';
+  }
+
+  @override
   String get legalTextPending => '[Approved legal text pending]';
 
   @override

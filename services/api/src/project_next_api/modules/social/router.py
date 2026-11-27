@@ -184,7 +184,9 @@ async def _leave(s: AsyncSession, crew_id, user_id, reason: str) -> None:
 
 
 @router.post("/crews/{crew_id}/leave", status_code=204)
-async def leave_crew(crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def leave_crew(
+    crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+):
     await _leave(s, crew_id, u.id, "LEFT")
     return Response(status_code=204)
 
@@ -241,9 +243,7 @@ async def create_invitation(
 ):
     """A code / link any member can share privately. The code is shown once and stored only as a hash."""
     await svc.require_member(s, crew_id, u.id)
-    crew = (
-        await s.execute(text("select max_members from social.crews where id = :c"), {"c": crew_id})
-    ).one()
+    crew = (await s.execute(text("select max_members from social.crews where id = :c"), {"c": crew_id})).one()
     code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(8))
     iid = uuid.uuid7()
     expires = datetime.now(UTC) + INVITE_TTL
@@ -300,6 +300,23 @@ async def preview_invitation(code: str, u: CurrentUser = Depends(current_user), 
 async def accept_crew_invitation(
     code: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
 ):
+    """`acceptInvitation`: a Crew code, or a challenge invitation id (uuid) from the Arena list."""
+    try:
+        inv_id = uuid.UUID(code)
+    except ValueError:
+        inv_id = None
+    if inv_id is not None:
+        ch = (
+            await s.execute(
+                text("select challenge_id from social.invitations where id=:i and kind='CHALLENGE' and invitee_id=:u"),
+                {"i": inv_id, "u": u.id},
+            )
+        ).scalar()
+        if ch is None:
+            raise ApiError(404, "not_found", "Not found")
+        from project_next_api.modules.arena.router import accept_challenge
+
+        return await accept_challenge(s, ch, u)
     inv = await _crew_invite_by_code(s, code)
     if inv.invitee_id is not None and inv.invitee_id != u.id:
         raise ApiError(404, "not_found", "Not found")
@@ -351,9 +368,82 @@ async def revoke_invitation(
 
 # ---- reactions (fixed set, R-022) ------------------------------------------------
 class ReactionIn(BaseModel):
-    target_type: Literal["CHALLENGE_PROGRESS", "BADGE"]
+    target_type: Literal["CHALLENGE_PROGRESS", "BADGE", "FEED_EVENT"]
     target_id: uuid.UUID
     kind: Literal["CHEER", "FIRE", "CLAP", "STRONG"]
+
+
+FEED_NS = uuid.UUID("6f1b7c1e-4a0e-4b8e-9a51-2a3f0c4d5e60")
+
+
+@router.get("/crews/{crew_id}/feed")
+async def crew_feed(crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+    """System events only (Brand §6, R-022): joined, challenge started/ended, reached par, Crew Goal reached.
+    Derived from existing rows; there is no compose endpoint. Each item carries fixed-set reaction counts."""
+    await svc.require_member(s, crew_id, u.id)
+    hidden = await svc.hidden_ids_for(s, u.id)
+    rows = await s.execute(
+        text(
+            "select 'JOINED' kind, m.joined_at at, m.user_id who, null::uuid challenge_id, null::text challenge_name"
+            " from social.crew_members m where m.crew_id = :c"
+            " union all select case e.transition when 'C-T4' then 'CHALLENGE_STARTED' else 'CHALLENGE_ENDED' end,"
+            " e.occurred_at, null, ch.id, ch.name from arena.challenge_events e"
+            " join arena.challenges ch on ch.id = e.challenge_id where ch.crew_id = :c and e.transition in ('C-T4','C-T13')"
+            " union all select case when r.outcome = 'REACHED' then 'CREW_GOAL_REACHED' else 'REACHED_PAR' end,"
+            " r.created_at, p.user_id, ch.id, ch.name from arena.results r"
+            " join arena.participants p on p.id = r.participant_id join arena.challenges ch on ch.id = r.challenge_id"
+            " where ch.crew_id = :c and r.result_kind = 'FINAL' and r.outcome in ('GOAL_MET','ON_TARGET')"
+            " union all select 'CREW_GOAL_REACHED', cr.created_at, null, ch.id, ch.name from arena.challenge_results cr"
+            " join arena.challenges ch on ch.id = cr.challenge_id"
+            " where ch.crew_id = :c and cr.result_kind = 'FINAL' and cr.outcome = 'REACHED'"
+            " order by 2 desc limit 50"
+        ),
+        {"c": crew_id},
+    )
+    items = [r for r in rows.all() if r.who not in hidden]
+    names = {}
+    ids = [r.who for r in items if r.who]
+    if ids:
+        names = {
+            r.id: (r.display_name or "").strip()
+            for r in await s.execute(text("select id, display_name from identity.users where id = any(:i)"), {"i": ids})
+        }
+    out = []
+    for r in items:
+        eid = uuid.uuid5(FEED_NS, f"{crew_id}:{r.kind}:{r.who}:{r.challenge_id}:{r.at.isoformat()}")
+        counts = {
+            k: n
+            for k, n in await s.execute(
+                text(
+                    "select kind, count(*) from social.reactions where target_type='FEED_EVENT' and target_id=:t"
+                    " group by kind"
+                ),
+                {"t": eid},
+            )
+        }
+        mine = [
+            x[0]
+            for x in await s.execute(
+                text(
+                    "select kind from social.reactions where target_type='FEED_EVENT' and target_id=:t and user_id=:u"
+                ),
+                {"t": eid, "u": u.id},
+            )
+        ]
+        out.append(
+            {
+                "id": str(eid),
+                "kind": r.kind,
+                "at": r.at.isoformat(),
+                "name": names.get(r.who) if r.who else None,
+                "is_me": r.who == u.id,
+                "challenge_id": str(r.challenge_id) if r.challenge_id else None,
+                "challenge_name": r.challenge_name,
+                "reactions": counts,
+                "my_reactions": mine,
+            }
+        )
+    return out
 
 
 @router.post("/crews/{crew_id}/reactions", status_code=201)
@@ -388,7 +478,9 @@ async def block_user(body: BlockIn, u: CurrentUser = Depends(current_user), s: A
 
 
 @router.delete("/blocks/{user_id}", status_code=204)
-async def unblock_user(user_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def unblock_user(
+    user_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+):
     await s.execute(
         text("delete from social.blocks where blocker_id = :a and blocked_id = :b"), {"a": u.id, "b": user_id}
     )
@@ -410,7 +502,9 @@ async def list_blocks(u: CurrentUser = Depends(current_user), s: AsyncSession = 
 class ReportIn(BaseModel):
     target_type: Literal["PROFILE", "CREW_NAME", "CHALLENGE_NAME", "DISPUTE_NOTE"]
     target_id: uuid.UUID
-    reason: Literal["OFFENSIVE", "SPAM", "IMPERSONATION", "UNSAFE", "OTHER"]
+    reason: Literal["HARASSMENT", "SPAM", "INAPPROPRIATE", "CHEATING", "OTHER"]
+    note: str | None = Field(default=None, max_length=500)  # private to moderation, never shown to members
+    anonymous: bool = False
 
 
 @router.post("/reports", status_code=202)
@@ -432,9 +526,17 @@ async def create_report(body: ReportIn, u: CurrentUser = Depends(current_user), 
             raise ApiError(404, "not_found", "Not found")
     await s.execute(
         text(
-            "insert into moderation.reports (id, reporter_id, target_type, target_id, reason)"
-            " values (:i, :u, :t, :ti, :r) on conflict do nothing"
+            "insert into moderation.reports (id, reporter_id, target_type, target_id, reason, note, anonymous)"
+            " values (:i, :u, :t, :ti, :r, :n, :a) on conflict do nothing"
         ),
-        {"i": uuid.uuid7(), "u": u.id, "t": body.target_type, "ti": body.target_id, "r": body.reason},
+        {
+            "i": uuid.uuid7(),
+            "u": u.id,
+            "t": body.target_type,
+            "ti": body.target_id,
+            "r": body.reason,
+            "n": body.note,
+            "a": body.anonymous,
+        },
     )
     return Response(status_code=202)

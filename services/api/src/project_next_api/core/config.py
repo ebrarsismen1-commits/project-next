@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     dev_auth_enabled: bool = False
     # S-431 optional adult nutrition reference: OFF until the RK-026 review sets the minimum (D-059, RV-2).
     feature_fuel_reference: bool = False
+    # Arena scheduler: seconds between ticks (0 = off; tests drive `arena.service.tick` directly).
+    arena_tick_seconds: int = 60
 
     @model_validator(mode="after")
     def _guard_dev_auth(self) -> Settings:

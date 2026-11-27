@@ -296,9 +296,67 @@ async def test_xp11_cap_is_read_from_scoring_versions(client):
     assert c["behaviour_daily_cap"] == 50 and c["xp"]["ACTIVE_DAY"] == 10
 
 
-@pytest.mark.skip(reason="XP-12: arena endpoints arrive in Phase 4; covered there")
-async def test_xp12_no_nutrition_xp_in_arena():
-    pass
+async def test_xp12_no_nutrition_xp_in_arena(client):
+    """XP-12 / ADV-23 / D-017: a user with nutrition logs and XP sees none of it anywhere in Arena."""
+    import pathlib
+    from datetime import UTC, datetime, timedelta
+
+    h = await sign_in(client, "xp12-a", timezone="Europe/Istanbul")
+    b = await sign_in(client, "xp12-b", timezone="Europe/Istanbul")
+    today = datetime.now(UTC).date()
+    foods = (await client.get("/fuel/foods?q=simit", headers=h)).json()["items"]
+    r = await client.post(
+        "/fuel/logs",
+        headers=h,
+        json={
+            "food_id": foods[0]["id"],
+            "serving_id": foods[0]["servings"][0]["id"],
+            "quantity": 1,
+            "meal": "BREAKFAST",
+            "local_date": today.isoformat(),
+        },
+    )
+    assert r.status_code == 201, r.text
+    crew = (await client.post("/crews", headers=h, json={"name": "Fuel-free"})).json()
+    code = (await client.post(f"/crews/{crew['id']}/invitations", headers=h, json={})).json()["code"]
+    await client.post(f"/invitations/{code}/accept", headers=b)
+    start = (today + timedelta(days=2)).isoformat()
+    ch = (
+        await client.post(
+            f"/crews/{crew['id']}/challenges",
+            headers=h,
+            json={"template_id": "pgr.minutes_only", "name": "No food here", "start_date": start, "duration_days": 7},
+        )
+    ).json()
+    await client.post(f"/arena/challenges/{ch['id']}/publish", headers=h)
+    await client.put(
+        f"/arena/challenges/{ch['id']}/me",
+        headers=h,
+        json={"metric": "ACTIVE_MINUTES", "planned_active_days": 3, "starter_level": "SOMETIMES_ACTIVE"},
+    )
+    paths = (
+        f"/arena/challenges/{ch['id']}",
+        f"/arena/challenges/{ch['id']}/board",
+        "/arena/me/challenges",
+        f"/crews/{crew['id']}/challenges",
+        f"/arena/challenges/{ch['id']}/me/days",
+        "/arena/templates",
+        f"/crews/{crew['id']}/members",
+    )
+    forbidden = ("kcal", "protein", "carb", "fat_", "calorie", "NUTRITION", "nutrition", '"xp', "level", "macro")
+    for p in paths:
+        body = (await client.get(p, headers=h)).text
+        assert not [w for w in forbidden if w in body], (p, body[:300])
+    # INV-10: the arena and social modules never import the fuel module or query the fuel schema
+    import re
+
+    root = pathlib.Path(__file__).parents[2] / "src/project_next_api/modules"
+    for mod in ("arena", "social"):
+        for f in (root / mod).rglob("*.py"):
+            src = f.read_text()
+            imports = [ln for ln in src.splitlines() if ln.lstrip().startswith(("import ", "from "))]
+            assert not [ln for ln in imports if re.search(r"\bfuel\b", ln)], f
+            assert not re.search(r"\bfuel\s*\.\s*[a-z_]+", src), f
 
 
 async def test_xp13_app_role_cannot_update_or_delete_ledger(client):
