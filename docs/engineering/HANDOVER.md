@@ -97,3 +97,4 @@ The previous Engineering session ran out of context. Check git for what is commi
   - **Captures (phase4/):** S-243_par_starter, S-244_plan_starter (a temporary no-history member "Arda Yeni", demo-starter, who has since left the crew), S-245_sharing_minor (Defne's own LvLockedRow), S-225 + S-225_board + S-200_finished at AX5, S-252_share_sheet.
   - **Demo DB side effects:** user demo-starter exists (not in any crew); Defne accepted the Aralık turu invite (setup not finished).
   - **Open for Brand:** `joinCrewSeesList` lists "par hedefi ve birim" even for a minor, but R-MIN-2 hides those from others. A minor variant key is needed.
+- **Round 3b (Brand R4):** `joinCrewSeesListMinor` synced from docs/design/phase3/l10n (app ARB 562 keys = Brand 560 + devSignIn + legalTextPending) and shown on S-245 when `is_minor`. The pause-day count stays in the string because the server still sends `paused_days_count` for a minor's row. S-245_sharing_minor recaptured.

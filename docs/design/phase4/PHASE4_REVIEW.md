@@ -57,5 +57,6 @@ These don't block the demo; capture them before beta.
 
 ## Round 4 (2026-11-27): before-beta captures
 - Starter-path join (Hafif 60 / Orta 120 / Yoğun 180 dk → days step), the minor's own locked sharing step, the AX5 result (headline clamp, no mid-word break) and the share_plus system sheet: accepted as reported by Engineering 2.
-- New key `joinCrewSeesListMinor` for the minor's S-245 ("İlerleme yüzdesi, sıralama, sonuç, mola günü sayısı, işaretler"): par and unit are omitted for others (R-MIN-2).
+- New key `joinCrewSeesListMinor` for the minor's S-245 ("İlerleme yüzdesi, sıralama, sonuç, işaretler"; pause count dropped to match R-MIN-2 strictly): par and unit are omitted for others (R-MIN-2).
 - All before-beta design items are closed except the Arabic copy and the legal texts (Founder).
+- Update: `joinCrewSeesListMinor` restored to include the pause count, because the server sends `paused_days_count` for a minor's row. The copy follows the actual projection. Flagged to governance and Challenge: R-MIN-2's text ("only %, rank, outcome") is stricter than the API projection. If they decide to omit the pause count, drop it from this string.

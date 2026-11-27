@@ -2672,6 +2672,6 @@
   },
   "joinCrewSeesListMinor": "Progress %, rank, outcome, number of pause days, markers",
   "@joinCrewSeesListMinor": {
-    "description": "[S-245] Phase 4. 16–17 variant: par/unit omitted for others (R-MIN-2, API §4). Never mention age"
+    "description": "[S-245] Phase 4. 16–17 variant; must match the server projection (par/unit/metric/weekly target omitted, pause count shown). Never mention age"
   }
 }
