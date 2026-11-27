@@ -1,4 +1,6 @@
-# Store listing draft: App Store and Google Play (text only, unpublished)
+# Store listing draft: App Store (text only, unpublished)
+
+> **D-071: v1 is iOS only.** The Google Play lines below are kept only for a **later Android release** and are not part of v1.
 
 - **Status:** **Draft. Not to be published or submitted.**
   - Working name only. The final name waits for trademark clearance (D-032); `{app_name}` is a placeholder.
@@ -19,7 +21,7 @@
 • Fair by design. Daily limits stop one huge day from deciding a challenge, and everyone who reaches their par shares first place.
 • Three ways to play. Par Challenge, Consistency Challenge and Crew Goal, a shared goal where nobody has to overdo it.
 • Crews, invite-only. Challenge the people you know. No public profiles, no chat with strangers.
-• Track any sport. Log workouts yourself, or read steps, workouts and distance from Apple Health / Health Connect (read-only).
+• Track any sport. Log workouts yourself, or read steps, workouts and distance from Apple Health (read-only).
 • Fuel, private by default. Log meals for yourself. Food never appears in challenges or to your crew.
 • Rest counts too. Pause days shrink your goal. No streaks to break.
 
@@ -28,7 +30,7 @@ For people aged 16 and over. Not a medical device and not medical advice.
 
 **Keywords (≤ 100):** fitness challenge,friends,steps,workout,crew,running,walking,habit,fair,par
 
-**Play short description (≤ 80):** Fair fitness challenges with friends: everyone aims for their own par.
+**[Later Android release] Play short description (≤ 80):** Fair fitness challenges with friends: everyone aims for their own par.
 
 ## Türkçe
 
@@ -42,7 +44,7 @@ For people aged 16 and over. Not a medical device and not medical advice.
 • Adil tasarım. Günlük sınırlar tek bir dev günün mücadeleyi belirlemesini engeller; par hedefine ulaşan herkes birinciliği paylaşır.
 • Üç mod. Par Mücadelesi, Süreklilik Mücadelesi ve kimsenin abartmasına gerek olmayan ortak bir Ekip Hedefi.
 • Yalnızca davetle ekipler. Tanıdığın insanlarla mücadele et. Herkese açık profil yok, yabancılarla sohbet yok.
-• Her sporu takip et. Antrenmanlarını kendin kaydet ya da Apple Health / Health Connect'ten adım, antrenman ve mesafeyi oku (yalnızca okuma).
+• Her sporu takip et. Antrenmanlarını kendin kaydet ya da Apple Health'ten adım, antrenman ve mesafeyi oku (yalnızca okuma).
 • Beslenme varsayılan olarak sana özel. Öğünlerini kendin için kaydet; yiyecekler hiçbir zaman mücadelelerde ya da ekibinde görünmez.
 • Dinlenmek de sayılır. Mola günleri hedefini küçültür. Kırılacak seri yok.
 
@@ -51,9 +53,9 @@ Verilerin satılmaz, reklam için kullanılmaz. Hesabını istediğin zaman uygu
 
 **Anahtar kelimeler (≤ 100):** fitness,mücadele,arkadaş,adım,antrenman,ekip,koşu,yürüyüş,alışkanlık,adil
 
-**Play kısa açıklama (≤ 80):** Arkadaşlarınla adil fitness mücadeleleri: herkes kendi par hedefine odaklanır.
+**[Sonraki Android sürümü] Play kısa açıklama (≤ 80):** Arkadaşlarınla adil fitness mücadeleleri: herkes kendi par hedefine odaklanır.
 
 ## Notes for review
 - **TR subtitle:** decided as a working draft (governance, D-030): "Senin sporun, senin hedefin". "Par" stays an in-app term.
-- **Claims to verify against the build before submitting:** Health Connect (Android build), invite-only crews, in-app deletion. All are true in the current spec and build.
+- **Claims to verify against the build before submitting:** invite-only crews, in-app deletion. All are true in the current spec and build.
 - **Age rating:** 16+ in-app gate. The store questionnaire needs the Founder's account; nothing is submitted.
