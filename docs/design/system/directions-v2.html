@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Directions v2</title>
+<!-- D-074 · Phase 6 visual reset. Board only: not tokens, not code. All fonts OFL (Google Fonts), bundled in the app at build time, no spend. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Doto:wght@700;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0D0C;--surface:#121513;--raised:#1A1E1C;--ink:#F4F5F2;--ink2:#A3A9A4;--ink3:#8A918C;--line:#232825;--lineS:#666D68;
+  --volt:#C6F432;--onVolt:#0B0D0C;--par:#FFC233;--parC:#2E2610;--onParC:#FFD66B;--bar:#5B625D;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#070807;color:var(--ink);font-family:var(--sans)}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 16px 80px}
+h1.board{font:600 28px/1.2 var(--sans);margin:0 0 6px}
+.lead{color:var(--ink2);max-width:860px;font-size:15px;line-height:1.55;margin:0 0 8px}
+.dir{margin-top:56px;border-top:1px solid var(--line);padding-top:28px}
+.dir h2{margin:0;font:600 22px/1.2 var(--sans)}
+.dir h2 small{display:block;font:500 12px/1.4 var(--mono);color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.dir .why{color:var(--ink2);max-width:860px;line-height:1.55;font-size:15px;margin:8px 0 0}
+.phones{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px}
+.cap{font:500 12px/1.4 var(--mono);color:var(--ink3);margin:10px 4px 0;max-width:375px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 28px;margin-top:26px}
+.spec div{border-top:1px solid var(--line);padding-top:10px}
+.spec b{display:block;font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.spec p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+.verdict{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;max-width:860px;line-height:1.6;color:var(--ink2)}
+.verdict b{color:var(--ink)}
+@media (max-width:420px){.ph{transform:scale(.9);transform-origin:top left;margin-bottom:-80px}}
+
+/* phone shell */
+.ph{width:375px;height:812px;border-radius:46px;overflow:hidden;position:relative;background:var(--bg);border:1px solid #262a28;flex:none}
+.sb{height:48px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px;font:600 15px var(--sans)}
+.sc{padding:6px 16px 0}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:86px;padding-bottom:30px;display:flex}
+.num{font-variant-numeric:tabular-nums}
+.bidi{unicode-bidi:isolate}
+.home-ind{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#F4F5F2;opacity:.9}
+
+/* ============ A · PİST ============ */
+.A{--cond:'Big Shoulders Display',var(--sans);background-color:#0B0D0C;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.A .k{font:700 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.A .h{font:800 40px/.95 var(--cond);text-transform:uppercase;letter-spacing:.01em;margin:0}
+.A .meta{font-size:13px;color:var(--ink2)}
+.A .tabbar{border-top:1px solid var(--line);background:#0B0D0C}
+.A .tab{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink3);font:700 12px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;border-inline-start:1px solid var(--line)}
+.A .tab:first-child{border-inline-start:0}
+.A .tab i{position:absolute;top:6px;inset-inline-start:7px;font:700 10px var(--cond);font-style:normal;color:var(--lineS)}
+.A .tab.on{color:var(--ink)}
+.A .tab.on::before{content:"";position:absolute;top:-1px;left:0;right:0;height:3px;background:var(--volt)}
+.A .tab.on i{color:var(--volt)}
+.A .tab svg{width:24px;height:24px}
+.A .lanehead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
+.A .wk{display:grid;grid-template-columns:34px 1fr 52px;align-items:center;height:26px;border-top:1px solid var(--line)}
+.A .wk b{font:700 14px var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.A .wk .ln{position:relative;height:8px;background:#151917}
+.A .wk .ln u{position:absolute;top:0;bottom:0;inset-inline-start:0;background:var(--bar)}
+.A .wk .ln s{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--par);inset-inline-start:35.8%}
+.A .wk span{text-align:end;font:700 16px var(--cond)}
+.A .wk.today b,.A .wk.today span{color:var(--ink)}
+.A .wk.today .ln u{background:var(--volt)}
+.A .wk.fut span{color:var(--ink3)}
+.A .board{position:relative}
+.A .lane{position:relative;height:74px;border-top:1px solid #2a302c}
+.A .lane:last-child{border-bottom:1px solid #2a302c}
+.A .lane .pos{position:absolute;inset-inline-start:0;top:12px;width:30px;text-align:center;font:900 34px/1 var(--cond);color:#4a524d}
+.A .lane .pos small{display:block;font:700 9px/1.2 var(--cond);letter-spacing:.1em;color:var(--ink3);margin-top:2px}
+.A .lane .who{position:absolute;inset-inline-start:40px;top:9px;inset-inline-end:60px}
+.A .lane .who b{font-size:15px;font-weight:600}
+.A .lane .who small{display:block;font-size:12px;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.A .chip{display:inline-block;font:600 10px/16px var(--sans);padding:0 6px;border-radius:3px;background:#1F2421;color:var(--ink2);margin-inline-start:6px;vertical-align:2px}
+.A .chip.par{background:var(--parC);color:var(--onParC)}
+.A .lane .trk{position:absolute;inset-inline-start:40px;width:243px;top:55px;height:2px;background:#232825}
+.A .lane .trk u{position:absolute;top:0;bottom:0;inset-inline-start:0;background:var(--bar)}
+.A .lane .dot{position:absolute;top:-11px;width:24px;height:24px;margin-inline-start:-12px;border-radius:50%;background:#2c322e;color:var(--ink);font:700 9px/20px var(--sans);text-align:center;border:2px solid #0B0D0C}
+.A .lane .pct{position:absolute;inset-inline-end:0;top:14px;font:800 26px/1 var(--cond);text-align:end}
+.A .lane.me .pos{color:var(--volt)}
+.A .lane.me .trk u{background:var(--volt);height:4px;top:-1px}
+.A .lane.me .dot{background:var(--volt);color:var(--onVolt)}
+.A .finish{position:absolute;top:-18px;bottom:0;inset-inline-start:283px;width:2px;background:var(--par);z-index:0}
+.A .finish em{position:absolute;top:0;inset-inline-start:6px;font:800 11px/1 var(--cond);letter-spacing:.12em;color:var(--par);font-style:normal}
+.A .btn{display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 20px;border-radius:24px;background:var(--volt);color:var(--onVolt);font:600 15px var(--sans)}
+.A .days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:14px;border:1px solid var(--line)}
+.A .days div{height:64px;border-inline-start:1px solid var(--line);padding:7px 0 0;text-align:center;position:relative}
+.A .days div:first-child{border-inline-start:0}
+.A .days b{display:block;font:700 12px var(--cond);letter-spacing:.08em;color:var(--ink3)}
+.A .days span{display:block;font:800 19px var(--cond);margin-top:5px}
+.A .days div.t{outline:2px solid var(--volt);outline-offset:-1px}
+.A .days div.t b{color:var(--volt)}
+.A .days div.f span{color:var(--ink3)}
+.A .days i{position:absolute;left:6px;bottom:6px;height:3px;background:var(--bar)}
+.A .days div.t i{background:var(--volt)}
+.A .stat3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px}
+.A .stat3 div{border-inline-start:1px solid var(--line);padding-inline-start:10px}
+.A .stat3 div:first-child{border:0;padding:0}
+.A .stat3 b{display:block;font:800 34px/1 var(--cond);margin-bottom:4px}
+.A .stat3 b small{font-size:16px;color:var(--ink2);margin-inline-start:2px}
+.A .dayh{display:flex;align-items:center;gap:10px;margin:18px 0 0;font:700 13px var(--cond);letter-spacing:.14em;color:var(--ink3);text-transform:uppercase}
+.A .dayh::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,#3a403c 0 6px,transparent 6px 10px)}
+.A .act{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.A .act svg{color:var(--ink)}
+.A .act b{font-size:16px;font-weight:600}
+.A .act small{display:block;font-size:13px;color:var(--ink3);margin-top:2px}
+.A .act .v{font:800 24px var(--cond);text-align:end}
+.A .act .v small{font:600 12px var(--sans);color:var(--ink3)}
+
+/* ============ B · TABELA ============ */
+.B{background:#050605;--dot:'Doto',var(--mono)}
+.B .k{font:500 11px/1.2 var(--mono);letter-spacing:.12em;color:var(--ink3);text-transform:uppercase}
+.B .meta{font:400 12px/1.4 var(--mono);color:var(--ink2)}
+.B .panel{border:1px solid #1d211f;background:#080908;border-radius:6px;padding:14px 14px 16px;position:relative}
+.B .panel::before,.B .panel::after{content:"";position:absolute;top:8px;width:4px;height:4px;border-radius:50%;background:#262b28}
+.B .panel::before{left:8px}.B .panel::after{right:8px}
+.B .led{font:900 132px/0.9 var(--dot);letter-spacing:-.02em;color:var(--ink);display:flex;align-items:flex-start;gap:4px}
+.B .led small{font:900 54px/1 var(--dot);color:var(--ink2);margin-top:12px}
+.B .cells{display:flex;gap:2px;margin-top:12px}
+.B .cells i{flex:1;height:14px;background:#151917;border-radius:1px}
+.B .cells i.on{background:var(--volt)}
+.B .cells i.o{background:#A3A9A4}
+.B .cells i.p{background:transparent;outline:2px solid var(--par);outline-offset:-2px}
+.B .row2{display:flex;justify-content:space-between;margin-top:10px}
+.B .wkc{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;position:relative;margin-top:12px}
+.B .wkc .col{display:flex;flex-direction:column-reverse;gap:3px}
+.B .wkc .col i{height:8px;background:#141816;border-radius:1px}
+.B .wkc .col i.on{background:var(--bar)}
+.B .wkc .col.t i.on{background:var(--volt)}
+.B .wkc .parl{position:absolute;left:-4px;right:-4px;height:0;border-top:2px dashed var(--par)}
+.B .wkl{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px;text-align:center}
+.B .wkl b{display:block;font:600 10px var(--mono);color:var(--ink3);letter-spacing:.06em}
+.B .wkl span{display:block;font:500 11px var(--mono);color:var(--ink2)}
+.B .wkl .t b,.B .wkl .t span{color:var(--volt)}
+.B .tabbar{background:#050605;border-top:1px solid #1d211f}
+.B .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:500 10px var(--mono);letter-spacing:.02em;color:var(--ink3);white-space:nowrap}
+.B .px{display:grid;grid-template-columns:repeat(7,3px);gap:1px}
+.B .px i{width:3px;height:3px}
+.B .px i.x{background:currentColor}
+.B .tab.on{color:var(--ink)}
+.B .tab.on span::before{content:"[";color:var(--volt)}
+.B .tab.on span::after{content:"]";color:var(--volt)}
+.B .rh{display:grid;grid-template-columns:34px 1fr 64px;font:500 10px var(--mono);letter-spacing:.1em;color:var(--ink3);padding:0 0 6px;border-bottom:1px solid #1d211f;margin-top:16px}
+.B .r{display:grid;grid-template-columns:34px 1fr 64px;align-items:start;padding:10px 0 11px;border-bottom:1px solid #141816;position:relative}
+.B .r .ps{font:600 20px/1 var(--mono)}
+.B .r .ps small{display:block;font:500 9px var(--mono);letter-spacing:.06em;color:var(--ink3);margin-top:4px}
+.B .r .nm{font:600 15px/1.2 var(--sans)}
+.B .r .u{font:400 11px var(--mono);color:var(--ink3);margin-top:2px}
+.B .r .pc{font:600 20px/1 var(--mono);text-align:end}
+.B .r .cells{margin-top:7px;gap:2px}
+.B .r .cells i{height:7px}
+.B .r.me::before{content:"";position:absolute;inset-inline-start:-16px;top:0;bottom:0;width:3px;background:var(--volt)}
+.B .r.me .ps{color:var(--volt)}
+.B .tag{display:inline-block;font:500 9.5px/1 var(--mono);letter-spacing:.02em;color:var(--ink2);margin-inline-start:6px;vertical-align:2px}
+.B .tag.par{color:var(--onParC)}
+.B .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.B .stat3 > div{border:1px solid #1d211f;border-radius:4px;padding:8px 8px 10px;background:#080908}
+.B .stat3 b{display:block;font:900 40px/1 var(--dot);margin-top:6px}
+.B .log{margin-top:14px}
+.B .logh{font:500 11px var(--mono);letter-spacing:.12em;color:var(--ink3);padding:12px 0 6px;border-bottom:1px solid #1d211f;display:flex;justify-content:space-between}
+.B .le{display:grid;grid-template-columns:44px 24px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #141816}
+.B .le .tm{font:500 12px var(--mono);color:var(--ink3)}
+.B .le b{font:600 15px var(--sans)}
+.B .le small{display:block;font:400 11px var(--mono);color:var(--ink3);margin-top:2px}
+.B .le .v{font:600 16px var(--mono);text-align:end}
+.B .le .px{color:var(--ink)}
+.B .btn{display:flex;justify-content:center;align-items:center;height:52px;border-radius:26px;background:var(--volt);color:var(--onVolt);font:600 15px var(--sans);margin-top:16px}
+
+/* ============ C · PROGRAM ============ */
+.C{--paper:#0E0D0B;--ink:#EFEAE0;--ink2:#ABA595;--ink3:#8C877A;--line:#2A2823;--serif:'Instrument Serif',Georgia,serif;background:var(--paper);color:var(--ink)}
+.C .sc{padding:6px 20px 0}
+.C .k{font:500 11px/1.3 var(--mono);letter-spacing:.14em;color:var(--ink3);text-transform:uppercase}
+.C .h{font:400 italic 46px/1 var(--serif);margin:6px 0 0;letter-spacing:-.01em}
+.C .meta{font-size:13px;color:var(--ink2)}
+.C .big{font:400 italic 200px/.8 var(--serif);letter-spacing:-.04em;display:flex;align-items:flex-start;margin:18px 0 0 -6px}
+.C .big small{font:400 italic 70px/1 var(--serif);color:var(--ink2);margin:10px 4px 0 0}
+.C .ruler{position:relative;height:44px;margin-top:18px}
+.C .ruler .base{position:absolute;left:0;right:0;top:14px;height:1px;background:var(--ink3)}
+.C .ruler .fill{position:absolute;left:0;top:12px;height:5px;background:var(--volt)}
+.C .ruler .tk{position:absolute;top:10px;width:1px;height:9px;background:var(--ink3)}
+.C .ruler .tk span{position:absolute;top:13px;left:-10px;width:20px;text-align:center;font:500 10px var(--mono);color:var(--ink3)}
+.C .ruler .pt{position:absolute;right:-1px;top:2px;width:3px;height:26px;background:var(--par)}
+.C .ruler .pt span{position:absolute;top:28px;right:-2px;font:600 10px var(--mono);letter-spacing:.12em;color:var(--par)}
+.C .sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.C .sec .t{font:400 italic 24px/1 var(--serif)}
+.C .sec a{font:500 11px var(--mono);letter-spacing:.1em;color:var(--ink2);text-decoration:none}
+.C .dl{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:8px;height:33px;border-bottom:1px solid var(--line)}
+.C .dl b{font:500 14px var(--sans)}
+.C .dl i{border-bottom:1px dotted var(--ink3);height:1px;align-self:center;margin-top:6px}
+.C .dl span{font:400 italic 24px/1 var(--serif)}
+.C .dl.t b,.C .dl.t span{color:var(--volt)}
+.C .dl.f b,.C .dl.f span{color:var(--ink3)}
+.C .tabbar{background:var(--paper);border-top:1px solid var(--ink3);padding-inline:6px}
+.C .tab{flex:1;display:flex;align-items:center;justify-content:center;font:500 13px var(--sans);color:var(--ink3);position:relative;white-space:nowrap}
+.C .tab.on{color:var(--ink)}
+.C .tab.on::before{content:"";position:absolute;top:12px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--volt)}
+.C .res{display:grid;grid-template-columns:52px 1fr auto;gap:6px 10px;align-items:start;padding:8px 0 10px;border-bottom:1px solid var(--line)}
+.C .res .rk{font:400 italic 44px/.85 var(--serif)}
+.C .res .rk small{display:block;font:500 9px var(--mono);font-style:normal;letter-spacing:.12em;color:var(--ink3);margin-top:6px}
+.C .res b{font:600 16px var(--sans)}
+.C .res .u{font-size:12px;color:var(--ink3);margin-top:2px}
+.C .res .pc{font:400 italic 30px/1 var(--serif);text-align:end}
+.C .res .rule{grid-column:2/4;position:relative;height:3px;margin-top:4px;background:var(--line)}
+.C .res .rule u{position:absolute;top:0;bottom:0;inset-inline-start:0;background:var(--ink2)}
+.C .res .rule s{position:absolute;top:-5px;inset-inline-end:0;width:2px;height:13px;background:var(--par)}
+.C .res.me .rk,.C .res.me .pc{color:var(--volt)}
+.C .res.me .rule u{background:var(--volt)}
+.C .mk{font:500 10px var(--mono);letter-spacing:.04em;color:var(--ink2);margin-inline-start:6px;text-transform:uppercase}
+.C .mk.par{color:var(--onParC)}
+.C .note{font:400 italic 18px/1.35 var(--serif);color:var(--ink2);margin:10px 0 0}
+.C .stat3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.C .stat3 div{padding:10px 0 12px;border-inline-start:1px solid var(--line);padding-inline-start:10px}
+.C .stat3 div:first-child{border:0;padding-inline-start:0}
+.C .stat3 b{display:block;font:400 italic 40px/1 var(--serif);margin-top:6px}
+.C .stat3 b small{font:400 italic 18px var(--serif);color:var(--ink2)}
+.C .en{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.C .en .tm{font:500 11px var(--mono);color:var(--ink3)}
+.C .en b{font:500 16px var(--sans)}
+.C .en small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+.C .en .v{font:400 italic 26px/1 var(--serif);text-align:end}
+.C .en .v small{display:inline;font:500 11px var(--sans);color:var(--ink3);margin-inline-start:3px}
+.C .addl{display:flex;justify-content:space-between;align-items:center;height:52px;border-radius:26px;background:var(--volt);color:#0B0D0C;font:600 15px var(--sans);padding:0 22px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="board">Directions v2: three departures</h1>
+<p class="lead">D-074. The Founder found v1.2 "very default". Governance's diagnosis holds: a stock tab bar, a settings-style row on every list, the same page skeleton everywhere, a dashboard chart, and no graphic language. Each direction below is a different idea of what the brand <i>is</i>, not a recolour. All three use the same demo week (24–30 Kas, today is Thursday the 27th; Ana is "you"). Each is shown on Home, the Arena board (S-221) and Track. Dark mode only, TR copy. There is no logo or name (D-032).</p>
+<p class="lead">Shared constraints: volt is used only for you and the active state, never in Fuel. Amber is used only for par. A board bar never passes the par tick, and ties read "Ortak". Nutrition stays out of Arena (D-017). For a minor, the board shows % / rank / outcome / markers only (D-069). Every display face is OFL and bundled, so there is no spend.</p>
+
+<section class="dir">
+<h2><small>Direction A</small>Pist: the par is a lane</h2>
+<p class="why">The idea: <b>everyone runs their own lane to their own finish line</b>, which is exactly what par means. The track becomes the product's graphic system. Home is a top-down lap, and the Arena board is a straight with lanes and one amber finish line across all of them. Track is laid out in lane cells. Big Shoulders, a condensed signage face, supplies the stadium-paint numerals, and a faint grain gives the dark surface some texture.</p>
+<div class="phones">
+<div><div class="ph A" id="A1"></div><p class="cap">Home: the weekly par as one lap. The volt runner sits at 82 % of your lane, and the amber line is both start and finish.</p></div>
+<div><div class="ph A" id="A2"></div><p class="cap">Arena S-221: a lane per person, sorted by position. One amber finish line runs across all lanes, and nobody passes it.</p></div>
+<div><div class="ph A" id="A3"></div><p class="cap">Track: the week as seven lane cells, splits as big numerals, and activity rows with no grey icon tiles.</p></div>
+</div>
+<div class="spec">
+<div><b>Signature</b><p>The lane: an oval lap on Home and a straight on the board. The finish line is the par, the single amber element.</p></div>
+<div><b>Tab bar</b><p>Five lane cells divided by lane lines, each with a painted lane number (1–5). The active tab gets a volt top edge and a volt number. There is no pill. In Fuel the edge is ink, not volt.</p></div>
+<div><b>Icons</b><p>A custom monoline set on a 24 grid: 1.75 stroke, square caps, mitred joins. Each one is built from track parts (a stadium, a flag, a stopwatch, a bib).</p></div>
+<div><b>Typeface</b><p>Big Shoulders Display 700–900 (OFL, Latin Ext, so ş ğ İ ı are covered) for numerals and headers. IBM Plex Sans stays for body text.</p></div>
+<div><b>Motion</b><p>"Lap": on open, the runner traces the lane from the start line to the current % (900 ms, ease-out). Reaching 100 % pulses the finish line once, with no confetti. With Reduce Motion it is static.</p></div>
+<div><b>Contrast</b><p>Ink on bg is 17.9:1. Volt on bg is 15.2:1. Amber on bg is 12.0:1. Others' lane fill #5B625D is 3.1:1 (non-text, ≥ 3). Grain sits at 3.5 % alpha and is never placed behind text smaller than 17 px.</p></div>
+<div><b>AX5</b><p>The oval shrinks to a ring above the numeral. Lane rows grow to two lines (name and markers, then a full-width lane), and position moves inline. The tab bar keeps its size and uses the iOS large-content viewer.</p></div>
+<div><b>RTL</b><p>Lanes run right to left, so the finish line sits on the left. The lap direction mirrors. Lane numerals are Western digits, wrapped in an isolate. Arabic text falls back to IBM Plex Sans Arabic.</p></div>
+<div><b>Minors · Fuel</b><p>A minor's lane shows % and position only, with no unit line. Fuel gets no lanes and no volt. It keeps the ink action colour, so the race metaphor never touches eating (D-017).</p></div>
+</div>
+</section>
+
+<section class="dir">
+<h2><small>Direction B</small>Tabela: the stadium timing board</h2>
+<p class="why">The idea: <b>the app is the official results board</b>. It reads as neutral, precise and fair. Big numbers are lit dot-matrix (Doto), and everything is measured in cells. A 25-cell strip ends in an amber par cell, and the week is a column of LED cells. Labels are monospaced, the way a timing sheet reads. Of the three, it makes the strongest "this is a fair, objective count" statement.</p>
+<div class="phones">
+<div><div class="ph B" id="B1"></div><p class="cap">Home: the par panel as a scoreboard. Each of 50 cells is 2 %, and the last cell is the amber par. The week is LED columns with a dashed amber par row.</p></div>
+<div><div class="ph B" id="B2"></div><p class="cap">Arena S-221: a results sheet with position, name and unit, then a 25-cell strip. Your row has a volt edge and volt cells.</p></div>
+<div><div class="ph B" id="B3"></div><p class="cap">Track: a timing log with a time, a pixel glyph, the activity and its value. The stats are three small boards.</p></div>
+</div>
+<div class="spec">
+<div><b>Signature</b><p>The cell strip: progress is always counted in discrete lit cells, and the par cell is always amber-outlined. It reads as counted, never estimated.</p></div>
+<div><b>Tab bar</b><p>Pixel glyphs on a 7×7 grid over mono labels. The active label is bracketed in volt [ARENA]. No pill, no Material icons.</p></div>
+<div><b>Icons</b><p>Pixel icons on a 7×7 grid (3 pt cells), drawn as rects. They are crisp at every scale and easy to extend.</p></div>
+<div><b>Typeface</b><p>Doto 900 (OFL, Latin Ext), only for numerals of 40 pt and up, because dot-matrix fails when small. IBM Plex Mono handles labels and data, and Plex Sans handles names and body text.</p></div>
+<div><b>Motion</b><p>"Refresh": cells light up one by one (12 ms each), and rows update top to bottom with a 40 ms stagger, like a board refreshing. With Reduce Motion everything shows instantly.</p></div>
+<div><b>Contrast</b><p>Ink on #050605 is 18.6:1. Volt is 15.8:1, amber 12.6:1, and ink3 labels 6.3:1. Unlit cells are decorative. A lit cell (volt or #A3A9A4) against an unlit one is at least 3:1.</p></div>
+<div><b>AX5</b><p>The Doto numeral caps at 132 pt and the text below it scales. At AX3 and above, Doto gives way to Plex Mono Bold for anything under 40 pt. Result rows grow to two lines, and the strip goes full width.</p></div>
+<div><b>RTL</b><p>Columns mirror and cells fill from the right. Digits stay LTR in an isolate. Mono labels switch to IBM Plex Sans Arabic, since no Arabic mono matches.</p></div>
+<div><b>Minors · Fuel</b><p>A minor's row drops the unit line, so it shows only position, cells and %. Fuel uses no cells and no board: a scoreboard on food would read as scoring meals, which D-017 forbids.</p></div>
+</div>
+</section>
+
+<section class="dir">
+<h2><small>Direction C</small>Program: the race programme</h2>
+<p class="why">The idea: <b>a printed race programme or sports-section page</b>. It reads as editorial, human and confident rather than "techy". Huge italic serif numerals (Instrument Serif) and ruled lines with dotted leaders do the work, along with a warm paper-black ground. Navigation is words only. It is the least "app-like", and that is what makes it distinct in the category. It argues for one palette change: the neutrals shift warm (bg #0E0D0B, ink #EFEAE0). Volt and amber stay the same.</p>
+<div class="phones">
+<div><div class="ph C" id="C1"></div><p class="cap">Home: one giant numeral and a printed ruler to par. The week is set as a table with leaders.</p></div>
+<div><div class="ph C" id="C2"></div><p class="cap">Arena S-221: interim results in programme style, with italic positions, a hairline progress rule and an amber par tick.</p></div>
+<div><div class="ph C" id="C3"></div><p class="cap">Track: a training journal with a time column, the entry, and an italic value.</p></div>
+</div>
+<div class="spec">
+<div><b>Signature</b><p>The numeral: one oversized italic figure per screen, set off-grid. The par is a printed ruler with an amber end mark.</p></div>
+<div><b>Tab bar</b><p>Words only (Ana sayfa · Arena · Takip · Beslenme · Profil) under a ruled line. The active tab is ink with a volt dot. The labels are the identity.</p></div>
+<div><b>Icons</b><p>None in navigation or lists. Where an icon is unavoidable (back, more, add), it is a 1.25 stroke "engraved" glyph.</p></div>
+<div><b>Typeface</b><p>Instrument Serif Italic (OFL, Latin Ext) for numerals and titles. Plex Mono for small caps labels, and Plex Sans for body text. The serif is never used below 18 pt.</p></div>
+<div><b>Motion</b><p>"Ink": rules draw left to right (600 ms), and the numeral sets with a short fade-up. The par mark "stamps" (scale 1.15 → 1). With Reduce Motion it uses fades only.</p></div>
+<div><b>Contrast</b><p>Warm ink on paper is 16.2:1, ink2 7.9:1 and ink3 5.4:1. Volt is 15.2:1 and amber 12.0:1. All text passes AA, and body text passes AAA.</p></div>
+<div><b>AX5</b><p>The hero numeral caps at 200 pt. Leaders drop, and rows stack the value under the label. Word tabs keep their size and use the iOS large-content viewer, the same as the system tab bar.</p></div>
+<div><b>RTL</b><p>Rules fill from the right, and the par mark moves to the left end. An italic Latin serif has no Arabic partner, so ar uses Noto Naskh Arabic for titles (OFL) and IBM Plex Sans Arabic for body text. Digits stay Latin, in an isolate.</p></div>
+<div><b>Minors · Fuel</b><p>A minor's row drops the unit line. Fuel keeps the editorial type but gets no rulers to "par" and no volt, so a meal is never ranked or measured against anyone.</p></div>
+</div>
+</section>
+
+<div class="verdict">
+<p><b>Brand recommendation: A, Pist.</b> It is the only direction where the signature <i>is</i> the product idea. "Your lane, your finish line" explains par, fairness and the board in one picture, and it scales across Home, Arena and Track without strain. Its cost is moderate: one CustomPainter for the oval and one lane-board widget.</p>
+<p><b>B</b> is the most "fair and objective" and the cheapest to build (cell grid plus pixel icons). Its risk is that dot-matrix reads as a gadget or retro, and that its legibility is weaker at small sizes, which is why Doto is limited to 40 pt and up. <b>C</b> is the most premium and the most distinct in the category, but it is the quietest during workouts and carries no race graphic. It works if the Founder wants "editorial calm" more than "sport energy".</p>
+<p>A hybrid is possible: A's lane as the signature, with C's italic numeral only on Home. I'd only do that after a pick, never as a blend of all three.</p>
+<p>No logo, wordmark or name appears on this board (D-032). It is a proposal: tokens and components change only after the Founder picks, and are then logged as DD-040.</p>
+</div>
+</div>
+
+<script>
+const WEEK=[['Pzt',9100],['Sal',8900],['Çar',6900],['Per',7300,1],['Cum'],['Cmt'],['Paz']];
+const CAP=15700, DPAR=39300/7;
+const fmt=n=>n.toLocaleString('tr-TR');
+const P=v=>`<span class="bidi num">%${v}</span>`;
+const BOARD=[
+ {p:'1',tie:1,n:'Mert',i:'MK',u:'Koşu · 23,0 km/hafta',v:100},
+ {p:'1',tie:1,n:'Deniz',i:'DN',u:'Seans · 3/hafta',v:100,m:[['Başlangıç hedefi','par']]},
+ {p:'3',n:'Ana',i:'AN',u:'Adım · 39.300/hafta',v:82,me:1,m:[['2 gün mola','']]},
+ {p:'4',n:'Selin',i:'SE',u:'Dakika · 150/hafta',v:64,m:[['Dönüş hedefi','par'],['3. gün katıldı','']]},
+ {p:'5',n:'Ece',i:'EC',u:'Adım · 52.500/hafta',v:41},
+ {p:'–',n:'Kerem',i:'KE',u:'Henüz aktivite yok',v:null},
+];
+const status=`<div class="sb"><span>9:41</span><span style="font-size:12px;letter-spacing:2px">●●● ▮</span></div>`;
+const hi=`<div class="home-ind"></div>`;
+const TABS=['Ana sayfa','Arena','Takip','Beslenme','Profil'];
+
+const AI={
+ home:'<rect x="3" y="6" width="18" height="12" rx="6"/><rect x="7" y="10" width="10" height="4" rx="2"/>',
+ arena:'<path d="M5 21V4h12l-2.5 3.5L17 11H5"/>',
+ track:'<circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.5M10 3h4M18.5 6.5l1.5-1.5"/>',
+ fuel:'<path d="M12 3c4 5 6.5 8.2 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 11.2 8 8 12 3z"/>',
+ prof:'<rect x="5" y="4" width="14" height="16"/><path d="M8 7.5h.01M16 7.5h.01M9 15h6M9 12h6"/>',
+ walk:'<circle cx="13" cy="4.5" r="1.6"/><path d="M10.5 21l2.2-6.2-2.2-3 1-4.3 3.2 3.2 3 1M9.2 12.5l-2.4 3.5"/>',
+ run:'<circle cx="15" cy="4.5" r="1.6"/><path d="M5 20l4.5-1 2.3-4-2.6-2.2 2.6-5 3.4 3.4H19M11.8 15l2.7 2.4V21"/>',
+ lift:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'};
+const ai=(k,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">${AI[k]}</svg>`;
+const Atabs=on=>`<div class="tabbar">${['home','arena','track','fuel','prof'].map((k,j)=>`<div class="tab ${j===on?'on':''}"><i>${j+1}</i>${ai(k)}${TABS[j]}</div>`).join('')}</div>`;
+
+(function(){
+ const oval=`<svg viewBox="0 0 340 200" width="343" style="display:block;margin:0 auto" role="img" aria-label="Par hedefinin yüzde 82'si">
+  ${[0,12,24,36].map(i=>`<rect x="${i+1}" y="${i+1}" width="${338-2*i}" height="${198-2*i}" rx="${99-i}" fill="none" stroke="rgba(244,245,242,.16)" stroke-width="1"/>`).join('')}
+  <path d="M170 182H100A82 82 0 0 1 100 18H240A82 82 0 0 1 240 182H170" fill="none" stroke="#1F2421" stroke-width="7"/>
+  <path d="M170 182H100A82 82 0 0 1 100 18H240A82 82 0 0 1 240 182H170" fill="none" stroke="#C6F432" stroke-width="7" pathLength="100" stroke-dasharray="82 100"/>
+  <line x1="170" y1="160" x2="170" y2="200" stroke="#FFC233" stroke-width="3"/>
+  <circle cx="303.8" cy="151.5" r="8" fill="#C6F432" stroke="#0B0D0C" stroke-width="3"/>
+  <text x="170" y="66" text-anchor="middle" fill="#8A918C" style="font:700 12px 'Big Shoulders Display';letter-spacing:.16em">PAR HEDEFİN</text>
+  <text x="170" y="142" text-anchor="middle" fill="#F4F5F2" style="font:900 92px 'Big Shoulders Display'"><tspan style="font-size:44px" fill="#A3A9A4">%</tspan>82</text>
+ </svg>`;
+ const wk=WEEK.map(([d,v,t])=>`<div class="wk ${t?'today':''} ${v==null?'fut':''}"><b>${d}</b><div class="ln">${v!=null?`<u style="width:${(v/CAP*100).toFixed(1)}%"></u>`:''}<s></s></div><span class="num">${v!=null?fmt(v):'–'}</span></div>`).join('');
+ document.getElementById('A1').innerHTML=status+`<div class="sc">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="k">Perşembe · 27 Kasım</div><span style="width:34px;height:34px;border-radius:50%;background:#1F2421;display:grid;place-items:center;font:600 12px var(--sans)">AN</span></div>
+  <h1 class="h" style="margin:10px 0 14px">Bu hafta</h1>
+  ${oval}
+  <div style="display:flex;justify-content:space-between;margin-top:12px"><span class="meta"><b class="num" style="color:var(--ink);font-weight:600">32.200</b> / 39.300 adım</span><span class="meta">3 gün kaldı</span></div>
+  <div class="lanehead"><span class="k">Günler</span><span class="k" style="color:var(--par)">│ Günlük par payı</span></div>
+  ${wk}
+ </div>`+Atabs(0)+hi;
+})();
+
+(function(){
+ const W=243;
+ const lanes=BOARD.map(r=>{
+  const x=r.v==null?0:r.v/100*W;
+  const chips=(r.m||[]).map(([t,c])=>`<span class="chip ${c}">${t}</span>`).join('');
+  return `<div class="lane ${r.me?'me':''}"><div class="pos num">${r.p}${r.tie?'<small>ORTAK</small>':''}</div>
+   <div class="who"><b>${r.n}${r.me?' <span style="color:var(--ink3);font-weight:500">(sen)</span>':''}</b>${chips}<small>${r.u}</small></div>
+   <div class="trk"><u style="width:${x}px"></u><div class="dot" style="inset-inline-start:${x}px">${r.i}</div></div>
+   <div class="pct">${r.v==null?'<span style="color:var(--ink3)">–</span>':P(r.v)}</div></div>`;}).join('');
+ document.getElementById('A2').innerHTML=status+`<div class="sc">
+  <div style="display:flex;justify-content:space-between;color:var(--ink)">${ai('back')}${ai('more')}</div>
+  <div class="k" style="margin-top:10px">Par Mücadelesi</div>
+  <h1 class="h" style="margin-top:4px">Hareket Haftası</h1>
+  <div class="meta" style="margin-top:6px">Northbound · 24–30 Kas · 3 gün kaldı</div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:24px"><span class="k">Sıralama · 6</span><a style="font-size:13px;color:var(--ink2);text-decoration:underline">Nasıl hesaplanıyor?</a></div>
+  <div class="board" style="margin-top:24px"><div class="finish"><em>PAR</em></div>${lanes}</div>
+  <div class="meta" style="margin-top:12px">Bugün 15.700 adım kadarı sayılır</div>
+ </div>`+Atabs(1)+hi;
+})();
+
+(function(){
+ const days=WEEK.map(([d,v,t])=>`<div class="${t?'t':''} ${v==null?'f':''}"><b>${d.toLocaleUpperCase('tr-TR')}</b><span class="num">${v!=null?(v/1000).toFixed(1).replace('.',','):'–'}</span>${v!=null?`<i style="width:${(Math.min(1,v/CAP)*80).toFixed(0)}%"></i>`:''}</div>`).join('');
+ const act=(ic,t,s,v,u)=>`<div class="act">${ai(ic,26)}<div><b>${t}</b><small>${s}</small></div><div class="v num">${v}<small> ${u}</small></div></div>`;
+ document.getElementById('A3').innerHTML=status+`<div class="sc">
+  <div class="k">24–30 Kas</div>
+  <h1 class="h" style="margin-top:4px">Takip</h1>
+  <div class="days">${days}</div>
+  <div class="meta" style="margin-top:6px;font-size:12px;color:var(--ink3)">bin adım / gün</div>
+  <div class="stat3"><div><b class="num">7.300</b><span class="k">Bugün adım</span></div><div><b class="num">42<small>dk</small></b><span class="k">Aktif</span></div><div><b class="num">3</b><span class="k">Antrenman</span></div></div>
+  <div class="dayh">Bugün · Per 27</div>
+  ${act('walk','Yürüyüş','Apple Health · 42 dk','7.300','adım')}
+  <div class="dayh">Sal 25</div>
+  ${act('run','Koşu','Elle · 31 dk','5,2','km')}
+  <div class="dayh">Pzt 24</div>
+  ${act('lift','Güç antrenmanı','Elle · 18:10','45','dk')}
+  <div style="display:flex;justify-content:flex-end;margin-top:16px"><span class="btn">+ Aktivite kaydet</span></div>
+ </div>`+Atabs(2)+hi;
+})();
+
+const PX={
+ home:["...#...","..###..",".#####.","#######",".#...#.",".#.#.#.",".#.#.#."],
+ arena:["#......","######.","#####..","######.","#......","#......","#......"],
+ track:["..###..","...#...",".#####.","#..#..#","#..##.#","#.....#",".#####."],
+ fuel:["...#...","..###..",".#####.",".#####.","#######","#######",".#####."],
+ prof:["..###..",".#####.","..###..",".......",".#####.","#######","#######"],
+ walk:["...#...","..###..","...#...","..##...","...#...","..#.#..","..#.#.."],
+ run:["....##.","....##.","..###..",".#.#.#.","...#...","..#.#..",".#...#."],
+ lift:[".......","#.....#","##...##","#######","##...##","#.....#","......."]};
+const px=k=>`<div class="px">${PX[k].join('').split('').map(c=>`<i class="${c==='#'?'x':''}"></i>`).join('')}</div>`;
+const Btabs=on=>`<div class="tabbar">${['home','arena','track','fuel','prof'].map((k,j)=>`<div class="tab ${j===on?'on':''}">${px(k)}<span>${TABS[j].toLocaleUpperCase('tr-TR')}</span></div>`).join('')}</div>`;
+const cells=(n,lit,cls)=>Array.from({length:n},(_,j)=>{const last=j===n-1;if(last&&j>=lit)return '<i class="p"></i>';return `<i class="${j<lit?cls:''}" ${last?'style="outline:2px solid var(--par);outline-offset:-2px"':''}></i>`}).join('');
+
+(function(){
+ const ROWS=12,ch=11;
+ const cols=WEEK.map(([d,v,t])=>{const lit=v==null?0:Math.round(v/CAP*ROWS);return `<div class="col ${t?'t':''}">${Array.from({length:ROWS},(_,j)=>`<i class="${j<lit?'on':''}"></i>`).join('')}</div>`}).join('');
+ const parY=ROWS*ch-(DPAR/CAP*ROWS)*ch;
+ const lbl=WEEK.map(([d,v,t])=>`<div class="${t?'t':''}"><b>${d.toLocaleUpperCase('tr-TR')}</b><span class="num">${v!=null?(v/1000).toFixed(1).replace('.',','):'—'}</span></div>`).join('');
+ document.getElementById('B1').innerHTML=status+`<div class="sc">
+  <div style="display:flex;justify-content:space-between"><span class="k">PER 27.11 · HAFTA 48</span><span class="k">AN</span></div>
+  <div class="panel" style="margin-top:14px">
+   <div style="display:flex;justify-content:space-between"><span class="k" style="padding-inline-start:10px">PAR HEDEFİN</span><span class="k" style="padding-inline-end:10px">3 GÜN KALDI</span></div>
+   <div class="led num bidi" style="margin-top:12px"><small>%</small>82</div>
+   <div class="cells">${cells(50,41,'on')}</div>
+   <div class="row2"><span class="meta"><span style="color:var(--ink)">32.200</span> / 39.300 ADIM</span><span class="meta" style="color:var(--par)">PAR ▮</span></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-top:22px"><span class="k">BU HAFTA · BİN ADIM</span><span class="k" style="color:var(--par)">- - GÜNLÜK PAR PAYI</span></div>
+  <div class="wkc">${cols}<div class="parl" style="top:${parY.toFixed(0)}px"></div></div>
+  <div class="wkl">${lbl}</div>
+  <div class="panel" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px"><div><div class="k">ARENA · HAREKET HAFTASI</div><div style="font:600 15px var(--sans);margin-top:4px">3. sıra · ${P(82)}</div></div><span class="meta">→</span></div>
+ </div>`+Btabs(0)+hi;
+})();
+
+(function(){
+ const rows=BOARD.map(r=>{const lit=r.v==null?0:Math.round(r.v/4);
+  const tags=(r.m||[]).map(([t,c])=>`<span class="tag ${c}">[${t.toLocaleUpperCase('tr-TR')}]</span>`).join('');
+  return `<div class="r ${r.me?'me':''}"><div class="ps num">${r.p}${r.tie?'<small>ORTAK</small>':''}</div>
+  <div><div class="nm">${r.n}${r.me?' <span style="font:400 11px var(--mono);color:var(--ink3)">SEN</span>':''}${tags}</div><div class="u">${r.u.toLocaleUpperCase('tr-TR')}</div>
+  ${r.v==null?'':`<div class="cells">${cells(25,lit,r.me?'on':'o')}</div>`}</div>
+  <div class="pc">${r.v==null?'<span style="color:var(--ink3)">—</span>':P(r.v)}</div></div>`}).join('');
+ document.getElementById('B2').innerHTML=status+`<div class="sc">
+  <div style="display:flex;justify-content:space-between" class="k"><span>← ARENA</span><span>···</span></div>
+  <div class="panel" style="margin-top:12px;padding:14px 16px">
+   <div class="k">PAR MÜCADELESİ · NORTHBOUND</div>
+   <div style="font:700 26px/1.1 var(--sans);margin-top:6px">Hareket Haftası</div>
+   <div style="display:flex;justify-content:space-between;margin-top:8px"><span class="meta">24–30 KAS</span><span class="meta">3 GÜN KALDI</span></div>
+  </div>
+  <div class="rh"><span>SIRA</span><span>İSİM · BİRİM</span><span style="text-align:end">PAR</span></div>
+  ${rows}
+  <div style="display:flex;justify-content:space-between;margin-top:12px"><span class="meta">BUGÜN 15.700 ADIM KADARI SAYILIR</span><span class="meta" style="text-decoration:underline">NASIL?</span></div>
+ </div>`+Btabs(1)+hi;
+})();
+
+(function(){
+ const le=(tm,ic,t,s,v)=>`<div class="le"><span class="tm num">${tm}</span>${px(ic)}<div><b>${t}</b><small>${s}</small></div><span class="v num">${v}</span></div>`;
+ document.getElementById('B3').innerHTML=status+`<div class="sc">
+  <div class="k">TAKİP · 24–30 KAS</div>
+  <div style="font:700 30px/1.1 var(--sans);margin-top:6px">Takip</div>
+  <div class="stat3"><div><span class="k">BUGÜN ADIM</span><b class="num">7.300</b></div><div><span class="k">AKTİF DK</span><b class="num">42</b></div><div><span class="k">ANTR./HAFTA</span><b class="num">3</b></div></div>
+  <div class="log">
+   <div class="logh"><span>BUGÜN · PER 27.11</span><span>7.300 ADIM</span></div>
+   ${le('07:42','walk','Yürüyüş','APPLE HEALTH · 42 DK','7.300')}
+   <div class="logh"><span>SAL 25.11</span><span>8.900 ADIM</span></div>
+   ${le('19:05','run','Koşu','ELLE · 31 DK','5,2 km')}
+   <div class="logh"><span>PZT 24.11</span><span>9.100 ADIM</span></div>
+   ${le('18:10','lift','Güç antrenmanı','ELLE','45 dk')}
+  </div>
+  <div class="btn">+ Aktivite kaydet</div>
+ </div>`+Btabs(2)+hi;
+})();
+
+const Ctabs=on=>`<div class="tabbar">${TABS.map((t,j)=>`<div class="tab ${j===on?'on':''}">${t}</div>`).join('')}</div>`;
+const thin=d=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">${d}</svg>`;
+
+(function(){
+ const DAYS={Pzt:'Pazartesi',Sal:'Salı','Çar':'Çarşamba',Per:'Perşembe',Cum:'Cuma',Cmt:'Cumartesi',Paz:'Pazar'};
+ const dl=WEEK.map(([d,v,t])=>`<div class="dl ${t?'t':''} ${v==null?'f':''}"><b>${DAYS[d]}${t?' <span style="font:500 10px var(--mono);letter-spacing:.1em">· BUGÜN</span>':''}</b><i></i><span class="num">${v!=null?fmt(v):'—'}</span></div>`).join('');
+ document.getElementById('C1').innerHTML=status+`<div class="sc">
+  <div class="k">Perşembe 27 Kasım — Hafta 48</div>
+  <div class="k" style="margin-top:22px;color:var(--ink2)">Par hedefin</div>
+  <div class="big num bidi"><small>%</small>82</div>
+  <div class="ruler"><div class="base"></div><div class="fill" style="width:82%"></div>
+   ${[0,25,50,75].map(v=>`<div class="tk" style="left:${v}%"><span>${v}</span></div>`).join('')}
+   <div class="pt"><span>PAR</span></div></div>
+  <div style="display:flex;justify-content:space-between;margin-top:6px"><span class="meta"><span class="num" style="color:var(--ink)">32.200</span> / 39.300 adım</span><span class="meta">3 gün kaldı</span></div>
+  <div class="sec"><span class="t">Bu hafta</span><a>TAKİP →</a></div>
+  ${dl}
+ </div>`+Ctabs(0)+hi;
+})();
+
+(function(){
+ const rows=BOARD.map(r=>{const mk=(r.m||[]).map(([t,c])=>`<span class="mk ${c}">${t}</span>`).join('');
+  return `<div class="res ${r.me?'me':''}"><div class="rk num">${r.p}${r.tie?'<small>ORTAK</small>':''}</div>
+  <div><b>${r.n}</b>${r.me?' <span class="mk">(sen)</span>':''}${mk}<div class="u">${r.u}</div></div>
+  <div class="pc">${r.v==null?'<span style="color:var(--ink3)">—</span>':P(r.v)}</div>
+  ${r.v==null?'':`<div class="rule"><u style="width:${r.v}%"></u><s></s></div>`}</div>`}).join('');
+ document.getElementById('C2').innerHTML=status+`<div class="sc">
+  <div style="display:flex;justify-content:space-between;color:var(--ink)">${thin('<path d="M15 5l-7 7 7 7"/>')}${thin('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.5"/>')}</div>
+  <div class="k" style="margin-top:12px">Par Mücadelesi · Northbound · 24–30 Kas</div>
+  <h1 class="h">Hareket Haftası</h1>
+  <p class="note">Ara sonuçlar. Kapanışa üç gün var.</p>
+  <div class="sec" style="margin-top:16px"><span class="t">Sıralama</span><a>NASIL HESAPLANIYOR?</a></div>
+  ${rows}
+  <div class="meta" style="margin-top:10px">Bugün 15.700 adım kadarı sayılır</div>
+ </div>`+Ctabs(1)+hi;
+})();
+
+(function(){
+ const en=(tm,t,s,v,u)=>`<div class="en"><span class="tm num">${tm}</span><div><b>${t}</b><small>${s}</small></div><span class="v num">${v}<small>${u}</small></span></div>`;
+ document.getElementById('C3').innerHTML=status+`<div class="sc">
+  <div class="k">24–30 Kasım</div>
+  <h1 class="h">Takip</h1>
+  <div class="stat3"><div><span class="k">Bugün adım</span><b class="num">7.300</b></div><div><span class="k">Aktif</span><b class="num">42<small> dk</small></b></div><div><span class="k">Antrenman</span><b class="num">3<small> /hf</small></b></div></div>
+  <div class="sec"><span class="t">Bugün</span><a>PER 27</a></div>
+  ${en('07:42','Yürüyüş','Apple Health · 42 dk','7.300','adım')}
+  <div class="sec"><span class="t">Salı</span><a>25 KAS</a></div>
+  ${en('19:05','Koşu','Elle · 31 dk','5,2','km')}
+  <div class="sec"><span class="t">Pazartesi</span><a>24 KAS</a></div>
+  ${en('18:10','Güç antrenmanı','Elle','45','dk')}
+  <div class="addl"><span>Aktivite kaydet</span><span style="font-size:22px;font-weight:400">+</span></div>
+ </div>`+Ctabs(2)+hi;
+})();
+</script>
+</body>
+</html>
