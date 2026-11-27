@@ -139,55 +139,11 @@ async def list_crew_members(
     return out  # no health, nutrition or age fields (PublicProfile)
 
 
-async def _leave(s: AsyncSession, crew_id, user_id, reason: str) -> None:
-    role = await svc.active_role(s, crew_id, user_id)
-    if role is None:
-        raise ApiError(404, "not_found", "Not found")
-    await s.execute(
-        text(
-            "update social.crew_members set left_at = now(), left_reason = :r"
-            " where crew_id = :c and user_id = :u and left_at is null"
-        ),
-        {"c": crew_id, "u": user_id, "r": reason},
-    )
-    # Challenge invitations for this Crew lapse (P-T5); arena participations follow P-T17 in the arena service.
-    await s.execute(
-        text(
-            "update social.invitations set status = 'REVOKED', responded_at = now()"
-            " where kind = 'CHALLENGE' and crew_id = :c and invitee_id = :u and status = 'PENDING'"
-        ),
-        {"c": crew_id, "u": user_id},
-    )
-    from project_next_api.modules.arena import service as arena
-
-    await arena.on_crew_left(s, crew_id, user_id)
-    if role == "OWNER":
-        nxt = (
-            await s.execute(
-                text(
-                    "select user_id from social.crew_members where crew_id = :c and left_at is null"
-                    " order by joined_at limit 1"
-                ),
-                {"c": crew_id},
-            )
-        ).scalar()
-        if nxt is None:
-            await s.execute(text("update social.crews set hidden_at = now() where id = :c"), {"c": crew_id})
-        else:
-            await s.execute(
-                text(
-                    "update social.crew_members set role = 'OWNER'"
-                    " where crew_id = :c and user_id = :u and left_at is null"
-                ),
-                {"c": crew_id, "u": nxt},
-            )
-
-
 @router.post("/crews/{crew_id}/leave", status_code=204)
 async def leave_crew(
     crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
 ):
-    await _leave(s, crew_id, u.id, "LEFT")
+    await svc.leave_crew(s, crew_id, u.id, "LEFT")
     return Response(status_code=204)
 
 
@@ -202,7 +158,7 @@ async def remove_member(
         raise ApiError(403, "not_owner", "Only the Crew owner can do this")
     if user_id == u.id:
         raise ApiError(422, "cannot_remove_self", "Use leave instead")
-    await _leave(s, crew_id, user_id, "REMOVED")
+    await svc.leave_crew(s, crew_id, user_id, "REMOVED")
     return Response(status_code=204)
 
 

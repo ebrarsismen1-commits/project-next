@@ -32,7 +32,7 @@ For people aged 16 and over. Not a medical device and not medical advice.
 
 ## Türkçe
 
-**Alt başlık (≤ 30):** Senin sporun. Senin par'ın.
+**Alt başlık (≤ 30):** Senin sporun, senin hedefin. *(Working draft, D-030; final at listing time with the name. "Par" isn't used in the store subtitle because visitors don't know the term yet.)*
 **Tanıtım metni (≤ 170):** Farklı sporlar yapan arkadaşlarınla mücadele et. Herkes kendi son aktivitesinden belirlenen par hedefine odaklanır; yürüyen ve koşan biri zirveyi paylaşabilir.
 
 **Açıklama:**
@@ -54,6 +54,6 @@ Verilerin satılmaz, reklam için kullanılmaz. Hesabını istediğin zaman uygu
 **Play kısa açıklama (≤ 80):** Arkadaşlarınla adil fitness mücadeleleri: herkes kendi par hedefine odaklanır.
 
 ## Notes for review
-- **TR subtitle:** "Senin par'ın" is short for the 30-char limit. DD-036 prefers "par hedefin", which is too long here. Alternative: "Senin sporun, senin hedefin". The Founder picks.
+- **TR subtitle:** decided as a working draft (governance, D-030): "Senin sporun, senin hedefin". "Par" stays an in-app term.
 - **Claims to verify against the build before submitting:** Health Connect (Android build), invite-only crews, in-app deletion. All are true in the current spec and build.
 - **Age rating:** 16+ in-app gate. The store questionnaire needs the Founder's account; nothing is submitted.

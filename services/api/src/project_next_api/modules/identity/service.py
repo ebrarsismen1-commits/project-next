@@ -1,5 +1,6 @@
 """Identity: account creation behind the 16+ age gate, deletion window, purge, export."""
 
+import secrets
 import uuid
 from datetime import UTC, date, datetime, timedelta
 
@@ -117,8 +118,85 @@ async def export_user(s: AsyncSession, user_id) -> dict:
             "xp_ledger": await q(
                 "select local_date, source, amount, created_at from progression.xp_ledger where user_id=:u"
             ),
+            # Arena, Crews and moderation (Phase 5 privacy re-check, D-070): own rows only, never other people's.
+            "crews": await q(
+                "select m.crew_id, c.name, m.role, m.joined_at, m.left_at, m.left_reason"
+                " from social.crew_members m join social.crews c on c.id = m.crew_id where m.user_id=:u"
+                " order by m.joined_at"
+            ),
+            "challenges": await _challenges(s, user_id),
+            "invitations_sent": await q(
+                "select kind, crew_id, challenge_id, status, created_at from social.invitations where inviter_id=:u"
+            ),
+            "reactions": await q(
+                "select crew_id, target_type, target_id, kind, created_at from social.reactions where user_id=:u"
+            ),
+            "blocks": await q("select blocked_id, created_at from social.blocks where blocker_id=:u"),
+            "reports": await q(
+                "select target_type, target_id, reason, note, anonymous, status, created_at"
+                " from moderation.reports where reporter_id=:u"
+            ),
+            "activity_holds": await q(
+                "select record_type, record_id, rule, state, opened_at, resolved_at, resolution"
+                " from arena.activity_holds where user_id=:u"
+            ),
+            "appeals": await q(
+                "select object_type, object_id, state, created_at, resolved_at from arena.appeals where user_id=:u"
+            ),
         }
     )
+
+
+async def _challenges(s: AsyncSession, user_id) -> list[dict]:
+    """The user's participations with their own par, counted days and result; nothing about others."""
+    parts = (
+        (
+            await s.execute(
+                text(
+                    "select p.id, p.challenge_id, c.name, c.mode, c.start_date, c.duration_days, p.state, p.metric,"
+                    " p.par_value, p.par_kind, p.planned_active_days, p.cap_day, p.timezone, p.joined_at,"
+                    " p.share_activity_list, p.share_crew_contribution"
+                    " from arena.participants p join arena.challenges c on c.id = p.challenge_id"
+                    " where p.user_id = :u order by c.start_date"
+                ),
+                {"u": user_id},
+            )
+        )
+        .mappings()
+        .all()
+    )
+    out = []
+    for p in parts:
+        pid = {"p": p["id"]}
+        credits = (
+            (
+                await s.execute(
+                    text(
+                        "select challenge_day, local_date, raw_amount, counted_amount, qualifies, is_paused from arena.daily_credits"
+                        " where participant_id = :p order by challenge_day"
+                    ),
+                    pid,
+                )
+            )
+            .mappings()
+            .all()
+        )
+        result = (
+            (
+                await s.execute(
+                    text(
+                        "select result_kind, revision, outcome, completion, rank_group from arena.results"
+                        " where participant_id = :p order by created_at desc, revision desc limit 1"
+                    ),
+                    pid,
+                )
+            )
+            .mappings()
+            .first()
+        )
+        row = {k: v for k, v in p.items() if k != "id"}
+        out.append({**row, "daily_credits": [dict(c) for c in credits], "result": dict(result) if result else None})
+    return out
 
 
 def _jsonable(v):
@@ -147,7 +225,36 @@ async def purge_due(s: AsyncSession, now: datetime | None = None) -> int:
         .scalars()
         .all()
     )
+    from project_next_api.modules.social import service as social
+
     for uid in ids:
+        # E-CREW-5 / P-T17: leave every Crew first, so owners hand over and open challenges see a LEFT
+        # participant. Finished results keep an unlinked row ("Former member", OD-10) via ON DELETE SET NULL.
+        crews = (
+            (
+                await s.execute(
+                    text(
+                        "select m.crew_id from social.crew_members m join social.crews c on c.id = m.crew_id"
+                        " where m.user_id = :u and m.left_at is null and c.hidden_at is null"
+                    ),
+                    {"u": uid},
+                )
+            )
+            .scalars()
+            .all()
+        )
+        for crew_id in crews:
+            await social.leave_crew(s, crew_id, uid, "ACCOUNT_DELETED")
+        # Each participation gets its own random pseudonym (never derived from the user id), so rows from
+        # different challenges can't be linked back together once the user link is gone (OD-10).
+        parts = (
+            (await s.execute(text("select id from arena.participants where user_id = :u"), {"u": uid})).scalars().all()
+        )
+        for pid in parts:
+            await s.execute(
+                text("update arena.participants set pseudonym = :n where id = :p and pseudonym is null"),
+                {"n": f"former-{secrets.token_hex(8)}", "p": pid},
+            )
         # Apple/Google grant revocation happens at request time (ADR-0006 §5); the DEV stub has nothing to revoke.
         await s.execute(text("delete from identity.users where id=:u"), {"u": uid})
     return len(ids)

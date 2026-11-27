@@ -70,6 +70,8 @@ Test types: **U** unit · **P** property-based · **I** integration (API + DB) �
 
 > Phase 4 engine coverage by ID, and what is left for integration tests: `PHASE4_ENGINE.md` §4.
 >
+> Phase 5 audit of every ID here, plus the ANTI_CHEAT and R-MIN-* rules, against the built system, with gaps and pre-beta items: `PHASE5_AUDIT.md`.
+>
 > Phase 3 fixtures with exact expected values for time-union (TU-1…9), overlap precedence (OV-1…12) and the XP ledger (XP-1…13): `PHASE3_TEST_REVIEW.md`.
 
 ## 4. Simulation regression anchors (synthetic)
