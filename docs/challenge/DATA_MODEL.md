@@ -72,7 +72,7 @@ Severity:
 | INV-07 | Participant `ACTIVE` only while the challenge is `ACTIVE` (X-1); entering `PROVISIONAL` sets all `ACTIVE` to `FINISHED` in the same transaction (X-3) | `challenges`, `participants` | One transaction | X-1, X-3 |
 | INV-08 | `FINAL` results, challenge events, XP rows, audit rows are insert-only | grants | DB privileges | PROP-08, R-FIN-4 |
 | INV-09 | Minors' sharing flags are false | `participants` | `CHECK` | ADV-22 |
-| INV-10 | No arena or progression table or response contains nutrient values; `arena_svc` has no grant on `fuel` | grants, schemas | Grants + contract test | ADV-23 |
+| INV-10 | No arena or progression table or response contains nutrient values; `arena_svc` has no grant on `fuel` | grants, schemas | Contract test (ADV-23 / XP-12) + schema test. **Limitation (2026-11-27, PHASE4_ENGINE M-7):** v1 has one app role `pn_app` with `fuel` grants, so the grant part is not enforced; a separate arena role is deferred | ADV-23 |
 | INV-11 | A merge group contributes only its canonical record | `contributions.status = MERGED` | Engine | PROP-07, ADV-10 |
 | INV-12 | Non-cancelled pause dates ≤ `floor(0.3 · window_days)`; at creation each date ≥ today (PTZ), today only if today's `counted_amount = 0` | `participant_pauses` | Service under participant lock | ADV-15/16 |
 | INV-13 | Behaviour XP per (user, local_date) ≤ cap; nutrition ≤ 5 | `xp_daily` | Locked counter | ADV-25 |

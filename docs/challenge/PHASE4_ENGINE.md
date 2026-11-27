@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/PHASE4_ENGINE.md` |
 | Phase | 4 (D-067). C writes the engine rules as pure, tested Python; E2 owns persistence, API, scheduler and app |
-| Status | **Draft for review.** Code is uncommitted (governance commits). Rules version `rules-1.1.0`; constants are `[C2]`/`[C3]` placeholders |
+| Status | Engine and migration 0004 committed (41d2848, D-068). M-1…M-4 open with E2. Rules version `rules-1.1.0`; constants are `[C2]`/`[C3]` placeholders |
 | Code | `services/api/src/project_next_api/modules/arena/engine/` |
 | Tests | `services/api/tests/unit/test_arena_par_caps.py`, `test_arena_scoring.py`, `test_arena_state_trust.py` |
 | Data | All fixtures are **synthetic**. No user data was used or invented |
@@ -34,7 +34,7 @@ No engine type has a nutrition, calorie or weight field; a test checks this (D-0
   - `XpAward` → `progression` award at C-T13 with key `(challenge_id, participant, source)`.
 - **Order per tick.** Apply all returned transitions in one transaction (X-5). Then call `timers_after` for the challenge transition and tick again on the next schedule. Only one challenge transition is returned per tick, so `GRACE` is never skipped.
 
-## 3. Assumptions and interpretations (for governance to confirm)
+## 3. Assumptions and interpretations (**Approved, D-068**; logged as CD-044)
 
 | ID | Point | What the code does | Why |
 |---|---|---|---|
