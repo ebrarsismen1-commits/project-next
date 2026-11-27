@@ -36,7 +36,7 @@
 | RK-005 — Crews UGC / harassment | Open | Dispute rate limits, moderation path (R-DISP-2, R-DISP-6); full design in C3. |
 | RK-009 / Apple 5.3 — prize-based challenges | Open | No real money or prizes (P9, CD-004). |
 | RK-011 (owner C) — baseline sandbagging | Open | C1 locks targets/baselines at window start, with no mid-challenge changes (R-LOCK-2), plus bounds and transparency. Calibration period and anomaly checks are designed in C2/C3 (§15.1). |
-| D-027 — minimum age 16+; RK-022 | Approved / Open | §5.5 stricter defaults for 16–17 (R-MIN-1..8) as RK-022 mitigation; consent gate §5.2 item 8. |
+| D-027 — minimum age 16+; RK-022 | Approved / Open | §5.5 stricter defaults for 16–17 (R-MIN-1..8) as RK-022 mitigation; consent gate §5.2 item 7. |
 | D-025 — global regions | Approved | §12 adds region regimes, RTL and fasting-period notes; legal review via RK-020. |
 | Growth finding — perceived fairness of cross-sport scoring is the top untested risk | Reported by G | User-facing rules are written so they can be read aloud in interviews (§7.7, §8.7, §9.7); testable hypotheses are in `COMPETITIVE_ANALYSIS.md` §4. |
 
@@ -170,7 +170,7 @@ A user may join if **all** of the following hold:
 4. Has granted the data permissions needed for the chosen metric, *or* chooses manual entry.
 5. Is below the concurrent-challenge limit (R-CRE-4).
 6. Is not `REMOVED` from, and has never `LEFT`, this challenge (R-LEAVE-3).
-. Has every consent their region requires for sharing health-derived progress with other users. For 16–17-year-olds this may include guardian consent where local law requires it (`consent_status = SATISFIED`, determined by E/legal per region — RK-022).
+7. Has every consent their region requires for sharing health-derived progress with other users. For 16–17-year-olds this may include guardian consent where local law requires it (`consent_status = SATISFIED`, determined by E/legal per region — RK-022). This is the **progress-sharing** consent. It is **never** the Fuel / food-logging purpose (`SENSITIVE_DATA_PROCESSING`), and no nutrition consent is needed to join (D-017, D-072). The in-app sharing acknowledgement is taken at setup (§5.4 step 5, A-09), not at join.
 
 ### 5.3 Invitations
 
@@ -217,7 +217,7 @@ These defaults apply while the user is under 18 **on the participant's join date
 | R-MIN-7 | A 16–17-year-old **cannot create** a challenge whose other participants are all adults they are not already in a Crew with. In v1 Crews are invite-only, so in practice this only restricts future features. | Prevents use as a contact vector. |
 | R-MIN-8 | The age band is derived from the date of birth at the signup age gate (E). The challenge engine stores only `age_band ∈ {MINOR_16_17, ADULT}` per participant, never the date of birth. | Data minimisation. |
 
-Open for legal review (RK-022, RK-020): whether any target region requires guardian consent for 16–17-year-olds to share health-derived progress (KVKK, Gulf PDPLs, some US state laws). If so, the eligibility gate in §5.2 item 8 blocks joining until consent is recorded.
+Open for legal review (RK-022, RK-020): whether any target region requires guardian consent for 16–17-year-olds to share health-derived progress (KVKK, Gulf PDPLs, some US state laws). If so, the eligibility gate in §5.2 item 7 blocks joining until consent is recorded.
 
 ## 6. Time model
 

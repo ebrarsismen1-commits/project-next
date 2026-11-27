@@ -78,7 +78,7 @@ These rules apply to every arena command:
 
 | `operationId` | Guards | Effect | Errors |
 |---|---|---|---|
-| `acceptInvitation` (challenge invitation) | Joinable (`SCHEDULED`, or `ACTIVE` before the late-join cutoff with `late_join_allowed`); §5.2 eligibility; below `max_participants`; user below 3 concurrent challenges; never `LEFT`/`REMOVED` from this challenge | `JOINED`; PTZ captured from the device zone and confirmed in setup | `not_joinable` (410), `challenge_full`, `concurrent_challenge_limit`, `rejoin_not_allowed`, `not_eligible` with `errors[].code` ∈ `age`, `consent_required`, `not_crew_member` |
+| `acceptInvitation` (challenge invitation) | Joinable (`SCHEDULED`, or `ACTIVE` before the late-join cutoff with `late_join_allowed`); §5.2 eligibility; below `max_participants`; user below 3 concurrent challenges; never `LEFT`/`REMOVED` from this challenge | `JOINED`; PTZ captured from the device zone and confirmed in setup | `not_joinable` (410), `challenge_full`, `concurrent_challenge_limit`, `rejoin_not_allowed`, `not_eligible` with `errors[].code` ∈ `age`, `consent_required`, `not_crew_member`. `consent_required` covers only §5.2 item 7: a regional or guardian consent for sharing health-derived progress (`consent_status ≠ SATISFIED` where a region requires it; no region is configured in v1). It is never the Fuel purpose `SENSITIVE_DATA_PROCESSING` (D-072). The sharing acknowledgement is checked at `completeSetup` (`setup_incomplete`) |
 | `declineInvitation` | `PENDING` | `DECLINED`; reminders stop; can still be accepted later (R-INV-4) | `not_joinable` |
 
 ### 2.3 Setup, par and lock

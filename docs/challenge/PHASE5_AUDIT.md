@@ -163,6 +163,8 @@ Not an engine gap, but still open: E1 validation (D-018) is still required befor
 
 ## 6. Open items by kind of action (for governance, 2026-11-27)
 
+D-071 (v1 is iOS only): no TEST_MATRIX ID is Android-only. The only Health Connect item in this audit is the `origin_app` check under G-13, now marked deferred (D-071).
+
 Kinds: **(a)** a rule decision by governance/Challenge (D-030), with C's recommended option first; **(b)** a build, test or device run; **(c)** a Founder action.
 
 | Item | Kind | What is needed | C's recommendation |
@@ -172,7 +174,7 @@ Kinds: **(a)** a rule decision by governance/Challenge (D-030), with C's recomme
 | G-6 S-5 beta telemetry | **(a)** then (b) | Decide the scope and the alert thresholds | **Recommended:** server-side aggregates only, computed from existing arena tables: D1-flag rate per join, comeback claims per user per 90 days, comeback-marked vs other win rate by unit type. Weekly, k ≥ 10 participants per cell or suppressed. No new data collection, no per-user export, no health values. Proposed alert thresholds `[C3]`, placeholders until beta data exists: the D1-flag rate is > 2× the synthetic rate in `c3_results.json`, or the comeback-marked win-rate gap is > +0.13 (the top of the D-044 accepted residual). These are not derived from real users |
 | G-7 Part 6 rate limits | (b) | Build and test manual creates ≤ 10/day and edits ≤ 20/day (values already set `[C3]`), with neutral reject copy (Brand) | No decision needed. Same limits for minors |
 | G-9 audit retention and pseudonymisation | **(c)** and (b) | Founder: obtain the OD-10 legal check (KVKK) on the 12-month retention and on pseudonymising instead of deleting. Then E2 builds the retention job | Keep 12 months then aggregate-only, as `[C3]`, unless legal advice says otherwise |
-| G-13 trust never depends on `origin_app` / `recordingMethod` | (b) + device | E2 test now. The Health Connect `origin_app` behaviour still needs the first Android device run (D-046, Q3) | No decision |
+| G-13 trust never depends on `origin_app` / `recordingMethod` | (b) | E2 test now, for HealthKit and manual sources. The Health Connect `origin_app` part (ANTI_CHEAT Part 2, Q3; D-046) is **deferred (D-071)**: v1 is iOS only | No decision |
 | G-14 an edit during ACTIVE recomputes `daily_credits` | (b) | E2 integration test | No decision |
 | F-1 kept dispute holds FINAL 7 d | **(a)** then (b) | Decide when a dispute the owner already answered stops holding FINAL | **Option 1 (recommended):** apply DS-T5 at dispute-window end. OWNER_RESPONDED → RESOLVED_KEPT_BY_OWNER at `dispute_window_ends_at`, or at response time if the window has already ended. Only OPEN holds FINAL, up to +7 d (DS-T6). C splits the engine helper, E2 adapts `open_dispute_count`. Option 2: keep today's behaviour (any dispute holds 7 d) and change R-FIN-3/DS-T5 to say so |
 | F-2 flagger identity to the flagged adult | (b) | E2 returns the flagger `display_name` to the flagged adult owner only, with asserts | No decision: settled by R-DISP-2 + D-033, with the R-MIN-5 exception |
