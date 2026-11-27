@@ -5,7 +5,7 @@
 | Document | `docs/challenge/PHASE5_AUDIT.md` (new; supersedes nothing. `PHASE4_ENGINE.md` §4 stays the Phase 4 record) |
 | Phase | 5 (D-070) |
 | Scope | Every ID in `TEST_MATRIX.md`, the `ANTI_CHEAT.md` rules (S-, O-, P-, Parts 2 and 4–7) and `R-MIN-1…8`, checked against the built system |
-| Base | `1ae1009`. Run by C on an isolated per-run DB: `uv run pytest -q` → **210 passed** |
+| Base | `1ae1009`. Run by C on an isolated per-run DB: `uv run pytest -q` → **210 passed**. Update 2026-11-27: E2's `tests/integration/test_phase5_audit.py` (uncommitted, 9 tests) → **222 passed** (§5) |
 | Method | A rule is **Covered** only if a named test asserts it. **Unit only** means the engine rule is tested but the API path is not. **Gap** means there is no test, or the rule is not built. Synthetic fixtures only |
 
 Pre-beta column: **B** = must be done before the Free Private Beta (Phase 6). **L** = later or non-blocking.
@@ -136,4 +136,43 @@ PROP-01/02 for Consistency mode are not randomised (L, G-12).
 | G-16 | Schema test: no birth-date column in arena or social | E2 | L |
 | — | P-7 review signal; P-5/P-6 API paths; API error codes for ADV-15/16/21 | E2 | L |
 
+## 5. Update after E2's gap tests (2026-11-27)
+
+`tests/integration/test_phase5_audit.py`: C checked each test's asserts and ran the suite on an isolated DB (222 passed).
+
+| Gap | Test | Status |
+|---|---|---|
+| G-1 | `test_g1_dispute_api_limits_minor_routing_and_provisional_removal` | **Covered**, with F-2 below still open |
+| G-2 | `test_g2_minor_confirmed_hold_is_private` | Covered |
+| G-8 | `test_g8_concurrent_challenge_limit`, `test_g8_appeal_once_per_item` | Covered |
+| G-10 | `test_g10_no_public_search_or_listing_routes`, `test_g10_crew_listing_is_scoped_to_the_caller` | Covered |
+| G-11 | `test_g11_no_accusatory_words_in_arena_copy` | Covered |
+| G-15 | `test_g15_only_crew_members_can_join` | Covered |
+| G-16 | `test_g16_no_birth_date_outside_identity` | Covered |
+| G-9 | E2 reports that the account purge does P-T17 (`LEFT`), uses a random per-challenge pseudonym, and keeps finished results as "Former member" (E-CREW-5) | Partial: the 12-month audit retention is not built. The OD-10 legal check is still open |
+| G-3, G-5, G-6, G-7, G-13, G-14 | — | Open (need builds or decisions) |
+
+**New findings from E2's questions**
+
+| ID | Finding | Rule | Requested change | Pre-beta |
+|---|---|---|---|---|
+| F-1 | `open_dispute_count` counts `OWNER_RESPONDED` as open. Disputes resolve only inside C-T13, through `trust.resolve_at_window_end`. So a dispute the owner already answered ("keep") holds FINAL until `provisional_at + 7 d`, the same as an unanswered one | DS-T5: `OWNER_RESPONDED → RESOLVED_KEPT_BY_OWNER` at dispute-window end. R-FIN-3: finalisation waits only for **open** disputes, at most 7 d | **Proposed (needs governance OK):** at `dispute_window_ends_at`, move `OWNER_RESPONDED → RESOLVED_KEPT_BY_OWNER` (DS-T5); also do this at response time when the window has already ended. Only `OPEN` holds FINAL, and it becomes `RESOLVED_EXPIRED` at the 7-day limit (DS-T6). An **unanswered** flag delaying FINAL up to 7 d is intended: it gives the owner time to respond | **B** |
+| F-2 | `GET …/disputes` returns no flagger identity to anyone | R-DISP-2 + D-033 (OD-11 closed: "flagger visible"); R-MIN-5 exception | The **rule is right**. Return the flagger's `display_name` (not the user id) to the flagged **adult** owner only. Never to a minor owner (R-MIN-5), and not to the creator (the rule names only the flagged participant). Add asserts to G-1 | **B** |
+
 Not an engine gap, but still open: E1 validation (D-018) is still required before Phase 6 (D-070).
+
+## 6. Open items by kind of action (for governance, 2026-11-27)
+
+Kinds: **(a)** a rule decision by governance/Challenge (D-030), with C's recommended option first; **(b)** a build, test or device run; **(c)** a Founder action.
+
+| Item | Kind | What is needed | C's recommendation |
+|---|---|---|---|
+| G-3 R-MIN-6 notifications | **(a)** then (b) | Decide whether the beta sends challenge notifications to minors | **Option 1 (recommended):** in the beta, minors get **no challenge push notifications**, only in-app state. Back it with a test that none is queued for a minor. Build the PTZ quiet hours (21:00–09:00) and the 1/day limit before any notification ships to minors. Option 2: build quiet hours and 1/day now, with tests, before the beta |
+| G-5 simulation anchors on the production engine | (b) | C writes a harness that runs the seeded synthetic population (seed 20261124) through the production engine (`sv-1.1.0`) and checks the TEST_MATRIX §4 anchors. E2 wires it into CI | No decision now. If an anchor falls outside tolerance, that becomes an (a) decision and no fairness claim is made until it is settled |
+| G-6 S-5 beta telemetry | **(a)** then (b) | Decide the scope and the alert thresholds | **Recommended:** server-side aggregates only, computed from existing arena tables: D1-flag rate per join, comeback claims per user per 90 days, comeback-marked vs other win rate by unit type. Weekly, k ≥ 10 participants per cell or suppressed. No new data collection, no per-user export, no health values. Proposed alert thresholds `[C3]`, placeholders until beta data exists: the D1-flag rate is > 2× the synthetic rate in `c3_results.json`, or the comeback-marked win-rate gap is > +0.13 (the top of the D-044 accepted residual). These are not derived from real users |
+| G-7 Part 6 rate limits | (b) | Build and test manual creates ≤ 10/day and edits ≤ 20/day (values already set `[C3]`), with neutral reject copy (Brand) | No decision needed. Same limits for minors |
+| G-9 audit retention and pseudonymisation | **(c)** and (b) | Founder: obtain the OD-10 legal check (KVKK) on the 12-month retention and on pseudonymising instead of deleting. Then E2 builds the retention job | Keep 12 months then aggregate-only, as `[C3]`, unless legal advice says otherwise |
+| G-13 trust never depends on `origin_app` / `recordingMethod` | (b) + device | E2 test now. The Health Connect `origin_app` behaviour still needs the first Android device run (D-046, Q3) | No decision |
+| G-14 an edit during ACTIVE recomputes `daily_credits` | (b) | E2 integration test | No decision |
+| F-1 kept dispute holds FINAL 7 d | **(a)** then (b) | Decide when a dispute the owner already answered stops holding FINAL | **Option 1 (recommended):** apply DS-T5 at dispute-window end. OWNER_RESPONDED → RESOLVED_KEPT_BY_OWNER at `dispute_window_ends_at`, or at response time if the window has already ended. Only OPEN holds FINAL, up to +7 d (DS-T6). C splits the engine helper, E2 adapts `open_dispute_count`. Option 2: keep today's behaviour (any dispute holds 7 d) and change R-FIN-3/DS-T5 to say so |
+| F-2 flagger identity to the flagged adult | (b) | E2 returns the flagger `display_name` to the flagged adult owner only, with asserts | No decision: settled by R-DISP-2 + D-033, with the R-MIN-5 exception |

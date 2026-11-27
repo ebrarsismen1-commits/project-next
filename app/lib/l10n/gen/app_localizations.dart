@@ -1855,7 +1855,7 @@ abstract class AppLocalizations {
   /// [S-535]
   ///
   /// In en, this message translates to:
-  /// **'We\'ll prepare a file (JSON) with your account, activity, food logs and settings.'**
+  /// **'We\'ll prepare a file (JSON) with your account, activity, food logs, challenges, crews and settings.'**
   String get exportBody;
 
   /// [S-535]
@@ -3454,19 +3454,7 @@ abstract class AppLocalizations {
   /// **'Invite from {crew}'**
   String inviteFromCrew(String crew);
 
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
-  ///
-  /// In en, this message translates to:
-  /// **'[Approved legal text pending]'**
-  String get legalTextPending;
-
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
-  ///
-  /// In en, this message translates to:
-  /// **'Continue with DEV sign-in (local build only)'**
-  String get devSignIn;
-
-  /// [S-245] Phase 4. 16–17 variant: par/unit omitted for others (R-MIN-2, API §4). Never mention age
+  /// [S-245] Phase 4. 16–17 variant per R-MIN-2 / D-069: others see only progress %, rank, outcome, markers. Never mention age
   ///
   /// In en, this message translates to:
   /// **'Progress %, rank, outcome, markers'**
@@ -3477,6 +3465,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Joined later'**
   String get markerLateJoinNoDay;
+
+  /// [S-245 error challenge_full] Phase 5
+  ///
+  /// In en, this message translates to:
+  /// **'This challenge is full (10 people).'**
+  String get joinErrorFull;
+
+  /// [S-245 error consent_required] Phase 5
+  ///
+  /// In en, this message translates to:
+  /// **'To join, turn on the data permission this challenge needs.'**
+  String get joinErrorConsentRequired;
+
+  /// [Opens the consent sheet] Phase 5
+  ///
+  /// In en, this message translates to:
+  /// **'Review permissions'**
+  String get joinErrorConsentAction;
+
+  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with DEV sign-in (local build only)'**
+  String get devSignIn;
+
+  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  ///
+  /// In en, this message translates to:
+  /// **'[Approved legal text pending]'**
+  String get legalTextPending;
 }
 
 class _AppLocalizationsDelegate

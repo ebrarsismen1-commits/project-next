@@ -1337,7 +1337,7 @@
   "@exportTitle": {
     "description": "[S-535]"
   },
-  "exportBody": "We'll prepare a file (JSON) with your account, activity, food logs and settings.",
+  "exportBody": "We'll prepare a file (JSON) with your account, activity, food logs, challenges, crews and settings.",
   "@exportBody": {
     "description": "[S-535]"
   },
@@ -2677,5 +2677,17 @@
   "markerLateJoinNoDay": "Joined later",
   "@markerLateJoinNoDay": {
     "description": "[S-221] Phase 4. LATE_JOIN marker without a day number (minor's row seen by others, D-069). Help text: markerLateJoinHelp"
+  },
+  "joinErrorFull": "This challenge is full (10 people).",
+  "@joinErrorFull": {
+    "description": "[S-245 error challenge_full] Phase 5"
+  },
+  "joinErrorConsentRequired": "To join, turn on the data permission this challenge needs.",
+  "@joinErrorConsentRequired": {
+    "description": "[S-245 error consent_required] Phase 5"
+  },
+  "joinErrorConsentAction": "Review permissions",
+  "@joinErrorConsentAction": {
+    "description": "[Opens the consent sheet] Phase 5"
   }
 }

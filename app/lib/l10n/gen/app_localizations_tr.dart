@@ -1011,7 +1011,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get exportBody =>
-      'Hesabın, aktivitelerin, beslenme kayıtların ve ayarlarınla bir dosya (JSON) hazırlarız.';
+      'Hesabın, aktivitelerin, beslenme kayıtların, mücadelelerin, ekiplerin ve ayarlarınla bir dosya (JSON) hazırlarız.';
 
   @override
   String get exportRequest => 'Dosyamı hazırla';
@@ -1992,7 +1992,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rulesCrew3 =>
-      'Biri mola verir ya da ayrılırsa hedef buna göre küçülür. Kendine iyi bakan kimse cezalandırılmaz.';
+      'Biri mola verir ya da ayrılırsa hedef buna göre küçülür. Kendine iyi bakmak kimseyi geri bırakmaz.';
 
   @override
   String get rulesCrew4 =>
@@ -2007,15 +2007,25 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
-
-  @override
-  String get devSignIn => 'DEV girişiyle devam et (yalnızca yerel derleme)';
-
-  @override
   String get joinCrewSeesListMinor =>
       'İlerleme yüzdesi, sıralama, sonuç, işaretler';
 
   @override
   String get markerLateJoinNoDay => 'Sonradan katıldı';
+
+  @override
+  String get joinErrorFull => 'Bu mücadele dolu (10 kişi).';
+
+  @override
+  String get joinErrorConsentRequired =>
+      'Katılmak için bu mücadelenin gerektirdiği veri iznini aç.';
+
+  @override
+  String get joinErrorConsentAction => 'İzinleri gözden geçir';
+
+  @override
+  String get devSignIn => 'DEV girişiyle devam et (yalnızca yerel derleme)';
+
+  @override
+  String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
 }

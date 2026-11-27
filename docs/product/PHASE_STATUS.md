@@ -14,12 +14,12 @@ Make the built app review-ready: verify Apple App Store and Google Play complian
 
 | # | Deliverable | Owner | Acceptance criterion | Status |
 |---|---|---|---|---|
-| 1 | Apple compliance verification | E + B | APPLE compliance matrix rows checked against the running app; privacy manifest and HealthKit strings present | Pending |
-| 2 | Google Play compliance verification | E | GP-001…015 checked; Data safety and Health apps declaration drafts | Pending (Android run needs Founder emulator approval) |
-| 3 | Privacy re-check across all modules | E + C | Deletion/export cover Arena, Crews, moderation; minor rules R-MIN-* tested | Pending |
+| 1 | Apple compliance verification | E + B | APPLE compliance matrix rows checked against the running app; privacy manifest and HealthKit strings present | In progress: matrix has evidence per row; PrivacyInfo.xcprivacy bundled (draft, Founder confirms at submission); localized HealthKit strings done |
+| 2 | Google Play compliance verification | E | GP-001…015 checked; Data safety and Health apps declaration drafts | Out of v1 scope (D-071: iOS only). Static checks and Android code kept, unverified |
+| 3 | Privacy re-check across all modules | E + C | Deletion/export cover Arena, Crews, moderation; minor rules R-MIN-* tested | Done: two purge defects fixed, migration 0006 (fb361f8) |
 | 4 | Anti-cheat and fairness audit | C + E | Full TEST_MATRIX mapped to tests; gaps closed or recorded | Pending |
-| 5 | Accessibility and RTL sweep | B + E | AX5 and RTL captures for all v1 screens; no P0/P1 | Pending |
-| 6 | Store listing text drafts | G + B | Text only, unpublished (D-022) | Pending |
+| 5 | Accessibility and RTL sweep | B + E | AX5 and RTL captures for all v1 screens; no P0/P1 | Done: Brand A-1…A-4 closed; 89 captures (ff52c68). Join error copy pending wiring |
+| 6 | Store listing text drafts | G + B | Text only, unpublished (D-022) | Draft done, App Store only (D-071) (1ae1009) |
 | 7 | Phase 5 end report | Governance | D-010 | Pending |
 
 ### Carried items

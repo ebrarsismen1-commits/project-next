@@ -1021,7 +1021,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportBody =>
-      'We\'ll prepare a file (JSON) with your account, activity, food logs and settings.';
+      'We\'ll prepare a file (JSON) with your account, activity, food logs, challenges, crews and settings.';
 
   @override
   String get exportRequest => 'Prepare my file';
@@ -2032,14 +2032,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get legalTextPending => '[Approved legal text pending]';
+  String get joinCrewSeesListMinor => 'Progress %, rank, outcome, markers';
+
+  @override
+  String get markerLateJoinNoDay => 'Joined later';
+
+  @override
+  String get joinErrorFull => 'This challenge is full (10 people).';
+
+  @override
+  String get joinErrorConsentRequired =>
+      'To join, turn on the data permission this challenge needs.';
+
+  @override
+  String get joinErrorConsentAction => 'Review permissions';
 
   @override
   String get devSignIn => 'Continue with DEV sign-in (local build only)';
 
   @override
-  String get joinCrewSeesListMinor => 'Progress %, rank, outcome, markers';
-
-  @override
-  String get markerLateJoinNoDay => 'Joined later';
+  String get legalTextPending => '[Approved legal text pending]';
 }

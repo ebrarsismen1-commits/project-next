@@ -42,3 +42,6 @@ No P0 was found in the reviewed captures. The Phase 3 and Phase 4 reviews closed
 | Deletion | `deleteWhat*`, `deleteConfirm*`, `deleteDone`, `restore*` | ✅ 30-day window with the date, sessions closed (D-066), no guilt copy |
 | Minors | `lockedNotAvailable`, `joinCrewSeesListMinor`, `markerLateJoinNoDay` | ✅ Never mentions age; matches D-069 |
 | Age gate | `ageGate*`, `under16*` | ✅ No default; neutral refusal; nothing stored |
+
+## Engineering sweep results (2026-11-27)
+A-1, A-2, A-3 and A-4 are done by E2; 54 AX5 + 35 ar captures; overflow fixes accepted. Brand answers: new keys `joinErrorFull`, `joinErrorConsentRequired`, `joinErrorConsentAction`; TR `rulesCrew3` reworded (AX5 width); `exportBody` now includes challenges and crews. The rules version shows "1.1.0" (no internal id). At AX5 the notice title must stay at least as large as its body. The chip check must not overlap the icon. ar bidi artifacts are accepted while ar is gated off.

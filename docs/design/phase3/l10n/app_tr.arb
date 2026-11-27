@@ -292,7 +292,7 @@
   "accountSignOut": "Çıkış yap",
   "accountDelete": "Hesabı sil",
   "exportTitle": "Verilerini indir",
-  "exportBody": "Hesabın, aktivitelerin, beslenme kayıtların ve ayarlarınla bir dosya (JSON) hazırlarız.",
+  "exportBody": "Hesabın, aktivitelerin, beslenme kayıtların, mücadelelerin, ekiplerin ve ayarlarınla bir dosya (JSON) hazırlarız.",
   "exportRequest": "Dosyamı hazırla",
   "exportPending": "Dosyanı hazırlıyoruz. Bu ekrandan çıkabilirsin.",
   "exportReady": "Dosyan hazır. Bağlantı {date} tarihine kadar geçerli.",
@@ -555,10 +555,13 @@
   "rulesCons5": "Puanın, gereken aktif günlerinden ne kadarını yakaladığındır.",
   "rulesCrew1": "Ekip tek bir hedefi paylaşır. Herkes haftada aynı sayıda aktif gün ya da dakika üstlenir.",
   "rulesCrew2": "Herkesin payının 1,5 katına kadarı sayılır; hedefe tüm ekip birlikte ulaşır ve kimsenin abartmasına gerek kalmaz.",
-  "rulesCrew3": "Biri mola verir ya da ayrılırsa hedef buna göre küçülür. Kendine iyi bakan kimse cezalandırılmaz.",
+  "rulesCrew3": "Biri mola verir ya da ayrılırsa hedef buna göre küçülür. Kendine iyi bakmak kimseyi geri bırakmaz.",
   "rulesCrew4": "Kendi katkın, paylaşmayı seçmedikçe yalnızca sende kalır.",
   "crewLinkCopied": "Davet bağlantısı kopyalandı",
   "inviteFromCrew": "{crew} ekibinden davet",
   "joinCrewSeesListMinor": "İlerleme yüzdesi, sıralama, sonuç, işaretler",
-  "markerLateJoinNoDay": "Sonradan katıldı"
+  "markerLateJoinNoDay": "Sonradan katıldı",
+  "joinErrorFull": "Bu mücadele dolu (10 kişi).",
+  "joinErrorConsentRequired": "Katılmak için bu mücadelenin gerektirdiği veri iznini aç.",
+  "joinErrorConsentAction": "İzinleri gözden geçir"
 }

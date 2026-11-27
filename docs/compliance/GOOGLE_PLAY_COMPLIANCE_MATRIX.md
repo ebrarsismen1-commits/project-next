@@ -1,5 +1,7 @@
 # Google Play Compliance Matrix — Project Next
 
+> **Out of v1 scope (D-071, 2026-11-27): v1 launches on iOS only.** The static checks below and the Android code changes are kept for a later Android release; nothing here has been run on a device or emulator.
+
 - **Maintainer:** Engineering workstream (E1), file created with governance permission (2026-11-24). Rows owned by the listed workstream.
 - **Last updated:** 2026-11-27 (Phase 5 static check by E2; no Android build or emulator run)
 - **Reference:** Google Play Developer Policy Center, Play Console Help and Android Health Connect publishing docs, as read on 2026-11-24 (sources below). Policy text changes often: **re-check every row against the live policy before marking it Verified.**
