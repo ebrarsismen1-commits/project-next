@@ -301,7 +301,8 @@ class LvParHero extends StatelessWidget {
       body = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          // AX5: never split "hazırlanıyor" mid-word (Brand A11Y sweep).
+          LvFitTitle(
             l.homeHeroCalibratingTitle,
             style: t.titleLarge!.copyWith(color: c.heroInk, fontSize: 24),
           ),
@@ -637,13 +638,18 @@ class LvWeekChart extends StatelessWidget {
       ],
     );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        bars,
-        const SizedBox(height: LevelSpace.s8),
-        labels,
-      ],
+    // AX5 (Brand A11Y sweep): axis labels sit in 1/7-width columns, so weekdays were cut ("C") and rest labels
+    // collided. Chart text caps at 1.5×; VoiceOver still reads each bar through its own semantics label.
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.5,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          bars,
+          const SizedBox(height: LevelSpace.s8),
+          labels,
+        ],
+      ),
     );
   }
 }
@@ -680,7 +686,8 @@ class _Bar extends StatelessWidget {
         children: [
           if (!day.isFuture && !day.isToday && restLabel != null)
             Padding(
-              padding: const EdgeInsetsDirectional.only(bottom: 4),
+              // Side padding keeps a gap between neighbouring columns' labels ("DinlenmeDinlenme").
+              padding: const EdgeInsetsDirectional.fromSTEB(3, 0, 3, 4),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
@@ -884,7 +891,7 @@ class LvSourceRow extends StatelessWidget {
         onPressed: onConnect,
       );
     }
-    return Row(
+    final head = Row(
       children: [
         LvIconTile(
           icon: connected ? Icons.favorite : Icons.favorite_border,
@@ -906,6 +913,23 @@ class LvSourceRow extends StatelessWidget {
             ],
           ),
         ),
+      ],
+    );
+    // AX5 (Brand A11Y sweep): beside the button the title had one letter per line. Above 1.35× the
+    // button moves under the text.
+    if (MediaQuery.textScalerOf(context).scale(1) > 1.35) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          head,
+          const SizedBox(height: LevelSpace.s8),
+          trailing,
+        ],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: head),
         const SizedBox(width: LevelSpace.s8),
         trailing,
       ],

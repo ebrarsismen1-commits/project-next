@@ -254,6 +254,8 @@ class CrewDetailScreen extends ConsumerWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable:
+            true, // AX5: long body scrolls, buttons stay pinned (Phase 5 sweep)
         title: Text(l.crewLeave),
         content: Text(l.crewLeaveBody),
         actionsPadding: const EdgeInsetsDirectional.all(24),
@@ -414,6 +416,7 @@ class _MemberMenu extends ConsumerWidget {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, set) => AlertDialog(
+          scrollable: true, // AX5: long body scrolls, buttons stay pinned (Phase 5 sweep)
           title: Text(l.blockTitle((member['display_name'] as String?) ?? '')),
           content: Column(
             mainAxisSize: MainAxisSize.min,

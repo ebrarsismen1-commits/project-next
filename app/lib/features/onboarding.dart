@@ -74,9 +74,10 @@ class WelcomeScreen extends StatelessWidget {
                     padding: const EdgeInsetsDirectional.symmetric(
                       horizontal: LevelSpace.gutter,
                     ),
+                    // AX5: display-size titles clamp at 1.6× so words never split (Brand A11Y sweep).
                     child: Semantics(
                       header: true,
-                      child: Text(l.welcomeTitle, style: t.displayLarge),
+                      child: LvFitTitle(l.welcomeTitle, style: t.displayLarge),
                     ),
                   ),
                   const SizedBox(height: LevelSpace.s32),
@@ -221,7 +222,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           children: [
             Semantics(
               header: true,
-              child: Text(
+              child: LvFitTitle(
                 l.signInTitle,
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
@@ -285,7 +286,7 @@ class RegionScreen extends ConsumerWidget {
             const SizedBox(height: LevelSpace.s8),
             Semantics(
               header: true,
-              child: Text(
+              child: LvFitTitle(
                 l.regionTitle,
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
@@ -359,26 +360,36 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const LvStepHeader(step: 2, total: 7),
-              const SizedBox(height: LevelSpace.s8),
-              Semantics(
-                header: true,
-                child: Text(
-                  l.ageGateTitle,
-                  style: Theme.of(context).textTheme.headlineMedium,
+              // AX5: the copy and picker scroll; the button stays pinned (Brand A11Y sweep, no overflow).
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const LvStepHeader(step: 2, total: 7),
+                      const SizedBox(height: LevelSpace.s8),
+                      Semantics(
+                        header: true,
+                        child: LvFitTitle(
+                          l.ageGateTitle,
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                      ),
+                      const SizedBox(height: LevelSpace.s8),
+                      Text(
+                        l.ageGateBody,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: LevelSpace.s24),
+                      LvMonthYearPicker(
+                        monthNames: months,
+                        onChanged: (v) => setState(() => value = v),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: LevelSpace.s8),
-              Text(
-                l.ageGateBody,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: LevelSpace.s24),
-              LvMonthYearPicker(
-                monthNames: months,
-                onChanged: (v) => setState(() => value = v),
-              ),
-              const Spacer(),
+              const SizedBox(height: LevelSpace.s12),
               LvButton.primary(
                 key: const Key('ageContinue'),
                 label: l.actionContinue,
@@ -473,7 +484,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
               const SizedBox(height: LevelSpace.s8),
               Semantics(
                 header: true,
-                child: Text(
+                child: LvFitTitle(
                   l.consentTitle,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),

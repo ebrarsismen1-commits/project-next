@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -19,6 +20,15 @@ import 'l10n/gen/app_localizations.dart';
 
 /// Optional locale override for screenshots (e.g. --dart-define=LOCALE=tr).
 const _forcedLocale = String.fromEnvironment('LOCALE');
+
+/// Brand A-4: Arabic has no translated copy yet, so a release build doesn't offer it unless a build opts in
+/// with --dart-define=ENABLE_AR=true (after the copywriter delivers). Debug/profile keep it for RTL checks.
+const _enableAr = bool.fromEnvironment('ENABLE_AR');
+List<Locale> get shippedLocales => kReleaseMode && !_enableAr
+    ? AppLocalizations.supportedLocales
+          .where((l) => l.languageCode != 'ar')
+          .toList()
+    : AppLocalizations.supportedLocales;
 
 const _onboarding = {'/welcome', '/sign-in', '/region', '/age', '/under16'};
 
@@ -197,7 +207,7 @@ class ProjectNextApp extends ConsumerWidget {
       onGenerateTitle: (c) => AppLocalizations.of(c).homeTitle,
       routerConfig: router,
       locale: forced,
-      supportedLocales: AppLocalizations.supportedLocales,
+      supportedLocales: shippedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

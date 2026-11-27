@@ -408,26 +408,33 @@ class _InviteRow extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: LevelSpace.s8),
-          Row(
-            children: [
-              const SizedBox(width: 52),
-              LvButton.tonal(
-                key: Key('invite-${c['id']}'),
-                label: l.inviteJoin,
-                onPressed: () => context.push('/arena/join/${c['id']}'),
-              ),
-              const SizedBox(width: LevelSpace.s8),
-              LvButton.text(
-                label: l.actionNotNow,
-                compact: true,
-                onPressed: () async {
-                  await ref
-                      .read(apiProvider)
-                      .post('/arena/challenges/${c['id']}/invitation/decline');
-                  ref.invalidate(arenaHomeProvider);
-                },
-              ),
-            ],
+          // Wrap so the two actions stack at large text instead of overflowing (AX5 +143 px, Phase 5 sweep).
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 52),
+            child: Wrap(
+              spacing: LevelSpace.s8,
+              runSpacing: LevelSpace.s4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                LvButton.tonal(
+                  key: Key('invite-${c['id']}'),
+                  label: l.inviteJoin,
+                  onPressed: () => context.push('/arena/join/${c['id']}'),
+                ),
+                LvButton.text(
+                  label: l.actionNotNow,
+                  compact: true,
+                  onPressed: () async {
+                    await ref
+                        .read(apiProvider)
+                        .post(
+                          '/arena/challenges/${c['id']}/invitation/decline',
+                        );
+                    ref.invalidate(arenaHomeProvider);
+                  },
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -724,7 +731,12 @@ class _CreateState extends ConsumerState<CreateChallengeScreen> {
     padding: const EdgeInsetsDirectional.only(bottom: LevelSpace.s16),
     child: Semantics(
       header: true,
-      child: Text(s, style: Theme.of(context).textTheme.headlineSmall),
+      // LvFitTitle: words never split at large text ("mücadele?" broke mid-word at AX5, Phase 5 sweep).
+      child: LvFitTitle(
+        s,
+        style: Theme.of(context).textTheme.headlineSmall!,
+        maxScale: 2.5,
+      ),
     ),
   );
 
@@ -1361,7 +1373,11 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
     final loc = Localizations.localeOf(context).toLanguageTag();
     Widget title(String s) => Padding(
       padding: const EdgeInsetsDirectional.only(bottom: LevelSpace.s12),
-      child: Semantics(header: true, child: Text(s, style: t.headlineSmall)),
+      // LvFitTitle: words never split at large text ("sayacaksın?" broke mid-word at AX5, Phase 5 sweep).
+      child: Semantics(
+        header: true,
+        child: LvFitTitle(s, style: t.headlineSmall!, maxScale: 2.5),
+      ),
     );
     final unit = unitOfMetric(metric);
     switch (_kind) {
@@ -1386,7 +1402,12 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(c['name'] as String, style: t.headlineSmall),
+                    // Challenge names are user text: fit so words never split at AX5 (Phase 5 sweep).
+                    LvFitTitle(
+                      c['name'] as String,
+                      style: t.headlineSmall!,
+                      maxScale: 2.5,
+                    ),
                     Text(inviteLine(l, c), style: t.bodySmall),
                   ],
                 ),
@@ -1496,7 +1517,9 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
           title(starterMode ? l.joinStarterTitle : l.joinParTitle),
           if (p != null && p['par'] != null) ...[
             Text(
-              l.joinParValue(metricValue(l, loc, unit, p['par'] as num)),
+              l.joinParValue(
+                bidi(context, metricValue(l, loc, unit, p['par'] as num)),
+              ),
               style: n.hero.copyWith(fontSize: 32),
             ),
             const SizedBox(height: LevelSpace.s8),
@@ -1523,7 +1546,10 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
                     subtitle: starterValues[lv] == null
                         ? l.lockedNotAvailable
                         : l.joinParValue(
-                            metricValue(l, loc, unit, starterValues[lv]),
+                            bidi(
+                              context,
+                              metricValue(l, loc, unit, starterValues[lv]),
+                            ),
                           ),
                     selected: starter == lv,
                     onTap: () {
@@ -1574,7 +1600,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
               leading: const LvIconTile(icon: Icons.speed_rounded),
               title: l.breakdownDailyCap,
               trailing: Text(
-                metricValue(l, loc, unit, cap as num),
+                bidi(context, metricValue(l, loc, unit, cap as num)),
                 style: n.row,
               ),
               showChevron: false,

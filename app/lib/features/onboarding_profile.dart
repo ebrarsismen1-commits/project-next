@@ -91,7 +91,7 @@ class _StepScaffold extends StatelessWidget {
                     const SizedBox(height: LevelSpace.s16),
                     Semantics(
                       header: true,
-                      child: Text(title, style: t.displayLarge),
+                      child: LvFitTitle(title, style: t.displayLarge),
                     ),
                     if (body != null) ...[
                       const SizedBox(height: LevelSpace.s8),
@@ -139,26 +139,31 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
-    return FilterChip(
-      label: Text(label),
-      avatar: !selected && icon != null
-          ? Icon(icon, size: 18, color: c.inkPrimary)
-          : null,
-      selected: selected,
-      showCheckmark: true,
-      onSelected: (_) => onTap(),
-      backgroundColor: c.bg,
-      selectedColor: c.primaryContainer,
-      checkmarkColor: c.onPrimaryContainer,
-      labelStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
-        color: selected ? c.onPrimaryContainer : c.inkPrimary,
-        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-      ),
-      side: BorderSide(color: selected ? c.primaryContainer : c.lineStrong),
-      materialTapTargetSize: MaterialTapTargetSize.padded,
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: 8,
-        vertical: 6,
+    // AX5 (Brand A11Y sweep): a Material chip keeps one line and fades the rest ("Metrik (km, …"). Short
+    // labels stay large but whole at 2.0×.
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 2.0,
+      child: FilterChip(
+        label: Text(label),
+        avatar: !selected && icon != null
+            ? Icon(icon, size: 18, color: c.inkPrimary)
+            : null,
+        selected: selected,
+        showCheckmark: true,
+        onSelected: (_) => onTap(),
+        backgroundColor: c.bg,
+        selectedColor: c.primaryContainer,
+        checkmarkColor: c.onPrimaryContainer,
+        labelStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
+          color: selected ? c.onPrimaryContainer : c.inkPrimary,
+          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+        ),
+        side: BorderSide(color: selected ? c.primaryContainer : c.lineStrong),
+        materialTapTargetSize: MaterialTapTargetSize.padded,
+        padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: 8,
+          vertical: 6,
+        ),
       ),
     );
   }

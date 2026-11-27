@@ -124,7 +124,10 @@ class HealthPrimerView extends StatelessWidget {
                   const SizedBox(height: LevelSpace.s20),
                   Semantics(
                     header: true,
-                    child: Text(l.healthPrimerTitle, style: t.displayLarge),
+                    child: LvFitTitle(
+                      l.healthPrimerTitle,
+                      style: t.displayLarge,
+                    ),
                   ),
                   const SizedBox(height: LevelSpace.s24),
                   Text(
@@ -197,13 +200,29 @@ Future<bool> showFuelConsent(BuildContext context) async {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.fuelConsentTitle, style: Theme.of(ctx).textTheme.titleLarge),
-            const SizedBox(height: 12),
-            const LvPrivacyLine(),
-            const SizedBox(height: 12),
-            const LvLegalSlot(),
-            const SizedBox(height: 8),
-            Text(l.primerChangeLater, style: Theme.of(ctx).textTheme.bodySmall),
+            // Content scrolls, buttons stay pinned (AX5 overflowed by 345 px, Phase 5 sweep).
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l.fuelConsentTitle,
+                      style: Theme.of(ctx).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 12),
+                    const LvPrivacyLine(),
+                    const SizedBox(height: 12),
+                    const LvLegalSlot(),
+                    const SizedBox(height: 8),
+                    Text(
+                      l.primerChangeLater,
+                      style: Theme.of(ctx).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
             const SizedBox(height: 16),
             LvButton.primary(
               key: const Key('fuelConsentContinue'),

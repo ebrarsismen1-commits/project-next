@@ -38,7 +38,7 @@
 		<true/>
 	</dict>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Reads your steps, workouts and distance so they count in Track. Read-only: nothing is written to Health.</string>
+	<string>Reads your steps, workouts and distance so they count in your history and in the challenges you join. Read-only: nothing is written to Health. Never used for ads or sold.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

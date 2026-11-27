@@ -493,7 +493,28 @@ class _FoodSearchSheetState extends ConsumerState<FoodSearchSheet> {
       final serving = (picked!['servings'] as List).first as Map;
       final grams = (serving['grams'] as num) * qty;
       final k = grams / 100;
-      return Padding(
+      final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.35;
+      final servingLabel = Text(
+        '${l.portionServing}: ${tr ? serving['label_tr'] : serving['label_en']}',
+      );
+      final servingControls = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip: '−',
+            onPressed: () => setState(() => qty = (qty - 0.5).clamp(0.5, 20)),
+            icon: const Icon(Icons.remove_circle_outline_rounded),
+          ),
+          Text(qty.toString(), style: LevelNumerics.of(context).row),
+          IconButton(
+            tooltip: '+',
+            onPressed: () => setState(() => qty = (qty + 0.5).clamp(0.5, 20)),
+            icon: const Icon(Icons.add_circle_outline_rounded),
+          ),
+        ],
+      );
+      // Scrolls at large text sizes (AX5 overflowed by 590 px, Phase 5 sweep).
+      return SingleChildScrollView(
         padding: const EdgeInsetsDirectional.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -506,31 +527,26 @@ class _FoodSearchSheetState extends ConsumerState<FoodSearchSheet> {
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '${l.portionServing}: ${tr ? serving['label_tr'] : serving['label_en']}',
-                  ),
-                ),
-                IconButton(
-                  tooltip: '−',
-                  onPressed: () =>
-                      setState(() => qty = (qty - 0.5).clamp(0.5, 20)),
-                  icon: const Icon(Icons.remove_circle_outline_rounded),
-                ),
-                Text(qty.toString(), style: LevelNumerics.of(context).row),
-                IconButton(
-                  tooltip: '+',
-                  onPressed: () =>
-                      setState(() => qty = (qty + 0.5).clamp(0.5, 20)),
-                  icon: const Icon(Icons.add_circle_outline_rounded),
-                ),
-              ],
-            ),
+            // Large text (>1.35×): serving label above the −/qty/+ controls so words never split (Phase 5 AX5).
+            if (largeText) ...[
+              servingLabel,
+              servingControls,
+            ] else
+              Row(
+                children: [
+                  Expanded(child: servingLabel),
+                  servingControls,
+                ],
+              ),
             const SizedBox(height: 8),
             Text(
-              l.unitKcal(((picked!['kcal_100'] as num) * k).round().toString()),
+              // LTR isolate: "94 kcal" must not reorder in RTL (DD-032, Phase 5 sweep).
+              bidi(
+                context,
+                l.unitKcal(
+                  ((picked!['kcal_100'] as num) * k).round().toString(),
+                ),
+              ),
               style: LevelNumerics.of(context).row,
             ),
             const SizedBox(height: 8),

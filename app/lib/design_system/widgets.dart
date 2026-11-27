@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../core/format.dart';
@@ -359,6 +361,10 @@ class LvListRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
     final t = Theme.of(context).textTheme;
+    // AX5 (Phase 5 sweep): a text value beside the title squeezed it to one word per line. Above 1.35×
+    // a Text trailing moves under the title; interactive trailings (switches, buttons) stay beside it.
+    final stackTrailing =
+        trailing is Text && MediaQuery.textScalerOf(context).scale(1) > 1.35;
     return InkWell(
       onTap: onTap,
       child: ConstrainedBox(
@@ -386,10 +392,11 @@ class LvListRow extends StatelessWidget {
                       ),
                     ),
                     if (subtitle != null) Text(subtitle!, style: t.bodySmall),
+                    if (stackTrailing) trailing!,
                   ],
                 ),
               ),
-              ?trailing,
+              if (!stackTrailing) ?trailing,
               if (onTap != null && trailing == null && showChevron)
                 Icon(
                   Icons.chevron_right_rounded,
@@ -427,23 +434,35 @@ class LvToggleRow extends StatelessWidget {
           padding: const EdgeInsetsDirectional.symmetric(
             vertical: LevelSpace.s8,
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
+          // AX5 (Brand A11Y sweep): beside a switch, long words ("Antrenmanlar") broke mid-word. Above
+          // 1.35× the switch moves under the text so the label gets the full width.
+          child: Builder(
+            builder: (context) {
+              final text = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: Theme.of(context).textTheme.bodyLarge),
+                  if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                ],
+              );
+              final toggle = Switch(value: value, onChanged: onChanged);
+              if (MediaQuery.textScalerOf(context).scale(1) > 1.35) {
+                return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: Theme.of(context).textTheme.bodyLarge),
-                    if (subtitle != null)
-                      Text(
-                        subtitle!,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                  ],
-                ),
-              ),
-              Switch(value: value, onChanged: onChanged),
-            ],
+                  children: [text, toggle],
+                );
+              }
+              return Row(
+                children: [
+                  Expanded(child: text),
+                  toggle,
+                ],
+              );
+            },
           ),
         ),
       ),
@@ -494,50 +513,56 @@ class _LvMonthYearPickerState extends State<LvMonthYearPicker> {
         field,
       ],
     );
+    final monthField = labelled(
+      l.ageGateMonth,
+      DropdownButtonFormField<int>(
+        key: const Key('month'),
+        initialValue: month,
+        isExpanded: true,
+        decoration: deco,
+        items: [
+          for (var m = 1; m <= 12; m++)
+            DropdownMenuItem(value: m, child: Text(widget.monthNames[m - 1])),
+        ],
+        onChanged: (v) => setState(() {
+          month = v;
+          _emit();
+        }),
+      ),
+    );
+    final yearField = labelled(
+      l.ageGateYear,
+      DropdownButtonFormField<int>(
+        key: const Key('year'),
+        initialValue: year,
+        isExpanded: true,
+        decoration: deco,
+        items: [
+          for (final y in years) DropdownMenuItem(value: y, child: Text('$y')),
+        ],
+        onChanged: (v) => setState(() {
+          year = v;
+          _emit();
+        }),
+      ),
+    );
+    // AX5 (Brand A11Y sweep): side by side, month names broke mid-word in the half-width menu. Above 1.35×
+    // the two pickers stack at full width.
+    if (MediaQuery.textScalerOf(context).scale(1) > 1.35) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          monthField,
+          const SizedBox(height: LevelSpace.s16),
+          yearField,
+        ],
+      );
+    }
     return Row(
       children: [
-        Expanded(
-          child: labelled(
-            l.ageGateMonth,
-            DropdownButtonFormField<int>(
-              key: const Key('month'),
-              initialValue: month,
-              isExpanded: true,
-              decoration: deco,
-              items: [
-                for (var m = 1; m <= 12; m++)
-                  DropdownMenuItem(
-                    value: m,
-                    child: Text(widget.monthNames[m - 1]),
-                  ),
-              ],
-              onChanged: (v) => setState(() {
-                month = v;
-                _emit();
-              }),
-            ),
-          ),
-        ),
+        Expanded(child: monthField),
         const SizedBox(width: LevelSpace.s12),
-        Expanded(
-          child: labelled(
-            l.ageGateYear,
-            DropdownButtonFormField<int>(
-              key: const Key('year'),
-              initialValue: year,
-              isExpanded: true,
-              decoration: deco,
-              items: [
-                for (final y in years)
-                  DropdownMenuItem(value: y, child: Text('$y')),
-              ],
-              onChanged: (v) => setState(() {
-                year = v;
-                _emit();
-              }),
-            ),
-          ),
-        ),
+        Expanded(child: yearField),
       ],
     );
   }
@@ -814,26 +839,44 @@ class LvNeutralNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
+    // AX5 (Brand A11Y sweep): centred while it fits, scrolls when it doesn't; buttons stay pinned below.
     return SafeArea(
       child: Padding(
         padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Spacer(),
-            Icon(icon, size: 48, color: c.inkSecondary),
-            const SizedBox(height: LevelSpace.s16),
-            Semantics(
-              header: true,
-              child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) => SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: box.maxHeight),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Icon(icon, size: 48, color: c.inkSecondary),
+                        const SizedBox(height: LevelSpace.s16),
+                        Semantics(
+                          header: true,
+                          child: LvFitTitle(
+                            title,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ),
+                        const SizedBox(height: LevelSpace.s8),
+                        Text(
+                          body,
+                          style: Theme.of(context).textTheme.bodyLarge!
+                              .copyWith(color: c.inkSecondary),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
-            const SizedBox(height: LevelSpace.s8),
-            Text(
-              body,
-              style: Theme.of(context).textTheme.bodyLarge!
-                  .copyWith(color: c.inkSecondary),
-            ),
-            const Spacer(),
+            const SizedBox(height: LevelSpace.s12),
             ?primary,
             if (secondary != null) ...[
               const SizedBox(height: LevelSpace.s8),
@@ -988,6 +1031,53 @@ class LvBanner extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// A screen title that follows Dynamic Type up to [maxScale] but never splits a word: the scale drops just
+/// enough for the longest word to fit the width (Brand A11Y sweep: "Antrenmanla/rın" at AX5).
+class LvFitTitle extends StatelessWidget {
+  const LvFitTitle(
+    this.text, {
+    required this.style,
+    this.maxScale = 1.6,
+    super.key,
+  });
+  final String text;
+  final TextStyle? style;
+  final double maxScale;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) {
+        var scale = math.min(
+          MediaQuery.textScalerOf(context).scale(1),
+          maxScale,
+        );
+        final direction = Directionality.of(context);
+        var longest = 0.0;
+        for (final word in text.split(RegExp(r'\s+'))) {
+          final tp = TextPainter(
+            text: TextSpan(text: word, style: style),
+            textDirection: direction,
+            textScaler: TextScaler.noScaling,
+          )..layout();
+          longest = math.max(longest, tp.width);
+        }
+        if (longest > 0 && box.maxWidth.isFinite) {
+          scale = math.min(
+            scale,
+            box.maxWidth * 0.95 / longest,
+          ); // 5 % margin: glyph metrics vs layout
+        }
+        return MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(math.max(scale, 0.8))),
+          child: Text(text, style: style),
+        );
+      },
     );
   }
 }

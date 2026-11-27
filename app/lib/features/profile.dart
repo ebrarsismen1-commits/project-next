@@ -338,6 +338,8 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       context: context,
       // LvDialog (v1.2 §4): stacked full-width buttons, destructive pill on top, Cancel below.
       builder: (ctx) => AlertDialog(
+        scrollable:
+            true, // AX5: long body scrolls, buttons stay pinned (Phase 5 sweep)
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
         contentPadding: const EdgeInsetsDirectional.fromSTEB(24, 12, 24, 0),
         actionsPadding: const EdgeInsetsDirectional.all(24),

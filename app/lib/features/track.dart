@@ -429,24 +429,48 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
       String value,
       VoidCallback dec,
       VoidCallback inc,
-    ) => Row(
-      children: [
-        Expanded(
-          child: Text(label, style: Theme.of(context).textTheme.bodyLarge),
-        ),
+    ) {
+      final controls = [
         IconButton(
           tooltip: '−',
           onPressed: dec,
           icon: const Icon(Icons.remove_circle_outline_rounded),
         ),
-        Text(value, style: LevelNumerics.of(context).row),
+        // LTR isolate so "30 min" never reorders to "min 30" in RTL (DD-032, Phase 5 sweep).
+        Flexible(
+          child: Text(
+            bidi(context, value),
+            style: LevelNumerics.of(context).row,
+          ),
+        ),
         IconButton(
           tooltip: '+',
           onPressed: inc,
           icon: const Icon(Icons.add_circle_outline_rounded),
         ),
-      ],
-    );
+      ];
+      final labelText = Text(
+        label,
+        style: Theme.of(context).textTheme.bodyLarge,
+      );
+      // Large text (>1.35×): label above the −/value/+ controls so neither squeezes (Phase 5 AX5).
+      if (MediaQuery.textScalerOf(context).scale(1) > 1.35) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            labelText,
+            Row(children: controls),
+          ],
+        );
+      }
+      return Row(
+        children: [
+          Expanded(child: labelText),
+          ...controls,
+        ],
+      );
+    }
+
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(
         24,
@@ -454,51 +478,54 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
         24,
         24 + MediaQuery.viewInsetsOf(context).bottom,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l.logTitle, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: LevelSpace.s16),
-          Text(l.logFamily, style: Theme.of(context).textTheme.labelLarge),
-          const SizedBox(height: LevelSpace.s8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final t in _orderedFamilies())
-                ChoiceChip(
-                  label: Text(sportLabel(l, t)),
-                  selected: type == t,
-                  onSelected: (_) => setState(() => type = t),
-                ),
-            ],
-          ),
-          const SizedBox(height: LevelSpace.s16),
-          stepper(
-            l.logDuration,
-            l.unitMinutes(minutes),
-            () => setState(() => minutes = (minutes - 5).clamp(5, 600)),
-            () => setState(() => minutes = (minutes + 5).clamp(5, 600)),
-          ),
-          stepper(
-            l.logDistance,
-            // `km` holds the value in the user's unit (S-015): miles when imperial.
-            unitsImperial
-                ? l.unitMi(km.toStringAsFixed(1))
-                : l.unitKm(km.toStringAsFixed(1)),
-            () => setState(() => km = (km - 0.5).clamp(0, 300)),
-            () => setState(() => km = (km + 0.5).clamp(0, 300)),
-          ),
-          const SizedBox(height: LevelSpace.s16),
-          LvButton.primary(
-            key: const Key('saveActivity'),
-            label: l.logSave,
-            fullWidth: true,
-            loading: busy,
-            onPressed: _save,
-          ),
-        ],
+      // Scrolls at large text sizes (AX5 overflowed by 854 px, Phase 5 sweep).
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.logTitle, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: LevelSpace.s16),
+            Text(l.logFamily, style: Theme.of(context).textTheme.labelLarge),
+            const SizedBox(height: LevelSpace.s8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final t in _orderedFamilies())
+                  ChoiceChip(
+                    label: Text(sportLabel(l, t)),
+                    selected: type == t,
+                    onSelected: (_) => setState(() => type = t),
+                  ),
+              ],
+            ),
+            const SizedBox(height: LevelSpace.s16),
+            stepper(
+              l.logDuration,
+              l.unitMinutes(minutes),
+              () => setState(() => minutes = (minutes - 5).clamp(5, 600)),
+              () => setState(() => minutes = (minutes + 5).clamp(5, 600)),
+            ),
+            stepper(
+              l.logDistance,
+              // `km` holds the value in the user's unit (S-015): miles when imperial.
+              unitsImperial
+                  ? l.unitMi(km.toStringAsFixed(1))
+                  : l.unitKm(km.toStringAsFixed(1)),
+              () => setState(() => km = (km - 0.5).clamp(0, 300)),
+              () => setState(() => km = (km + 0.5).clamp(0, 300)),
+            ),
+            const SizedBox(height: LevelSpace.s16),
+            LvButton.primary(
+              key: const Key('saveActivity'),
+              label: l.logSave,
+              fullWidth: true,
+              loading: busy,
+              onPressed: _save,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -269,7 +269,10 @@ class _Pending extends StatelessWidget {
               LvListRow(
                 leading: const LvIconTile(icon: Icons.flag_rounded),
                 title: l.joinParValue(
-                  metricValue(l, loc, unit, me!['par_value'] as num),
+                  bidi(
+                    context,
+                    metricValue(l, loc, unit, me!['par_value'] as num),
+                  ),
                 ),
                 subtitle: l.joinParLocked,
                 showChevron: false,
@@ -473,7 +476,10 @@ class BoardRow extends ConsumerWidget {
     String? parLine;
     if (e['par_week'] != null) {
       final par = l.joinParValue(
-        metricValue(l, loc, e['unit'] as String?, e['par_week'] as num),
+        bidi(
+          context,
+          metricValue(l, loc, e['unit'] as String?, e['par_week'] as num),
+        ),
       );
       final lower = par.isEmpty ? par : par[0].toLowerCase() + par.substring(1);
       parLine = '${unitWord(l, e['metric'] as String?)} · $lower';
@@ -751,9 +757,18 @@ class _CrewGoal extends StatelessWidget {
           ),
           const SizedBox(height: LevelSpace.s12),
         ],
-        Text(
-          bidi(context, pct(loc, progress)),
-          style: n.mega.copyWith(fontSize: 72, color: cl.inkPrimary),
+        // Mega numeral: clamp like LvMegaPercent and never wrap ("%37" split as "%3 / 7" at AX5, Phase 5 sweep).
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.2,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              bidi(context, pct(loc, progress)),
+              maxLines: 1,
+              style: n.mega.copyWith(fontSize: 72, color: cl.inkPrimary),
+            ),
+          ),
         ),
         Text(
           bidi(
@@ -1091,6 +1106,8 @@ Future<void> confirmLeave(BuildContext context, WidgetRef ref, Map c) async {
   final choice = await showDialog<String>(
     context: context,
     builder: (ctx) => AlertDialog(
+      scrollable:
+          true, // AX5: long body scrolls, buttons stay pinned (Phase 5 sweep)
       insetPadding: const EdgeInsets.symmetric(horizontal: 24),
       contentPadding: const EdgeInsetsDirectional.fromSTEB(24, 12, 24, 0),
       actionsPadding: const EdgeInsetsDirectional.all(24),
