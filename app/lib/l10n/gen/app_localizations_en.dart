@@ -2063,4 +2063,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalTextPending => '[Approved legal text pending]';
+
+  @override
+  String get logLimitCreate =>
+      'You\'ve reached today\'s limit for logging activities. You can log more tomorrow.';
+
+  @override
+  String get logLimitEdit =>
+      'You\'ve reached today\'s limit for editing activities. You can edit again tomorrow.';
+
+  @override
+  String get logNotSyncedBadge => 'Not synced';
+
+  @override
+  String get logNotSyncedLimitBody =>
+      'This activity is saved on your phone, but it went over today\'s logging limit. We\'ll try again tomorrow. Until then it doesn\'t count toward your par.';
+
+  @override
+  String get logNotSyncedDelete => 'Delete this entry';
 }

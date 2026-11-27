@@ -565,5 +565,10 @@
   "joinErrorConsentRequired": "Katılmak için bu mücadelenin gerektirdiği veri iznini aç.",
   "joinErrorConsentAction": "İzinleri gözden geçir",
   "devSignIn": "DEV girişiyle devam et (yalnızca yerel derleme)",
-  "legalTextPending": "[Onaylı yasal metin bekleniyor]"
+  "legalTextPending": "[Onaylı yasal metin bekleniyor]",
+  "logLimitCreate": "Bugün için aktivite kaydı sınırına ulaştın. Yarın yeniden kaydedebilirsin.",
+  "logLimitEdit": "Bugün için düzenleme sınırına ulaştın. Yarın yeniden düzenleyebilirsin.",
+  "logNotSyncedBadge": "Eşitlenmedi",
+  "logNotSyncedLimitBody": "Bu aktivite telefonuna kaydedildi ama bugünkü kayıt sınırını aştı. Yarın yeniden deneyeceğiz. O zamana kadar par hedefine sayılmaz.",
+  "logNotSyncedDelete": "Bu kaydı sil"
 }

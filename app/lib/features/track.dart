@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../core/format.dart';
 
 import '../core/api.dart';
+import '../core/pending_logs.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -16,6 +17,12 @@ import 'home.dart'
 final trackProvider = FutureProvider.autoDispose
     .family<Map<String, dynamic>, int>((ref, firstDayOfWeekIndex) async {
       final api = ref.watch(apiProvider);
+      // D-073: logs kept after a daily-limit reject go out again once the local date has moved on.
+      try {
+        await ref
+            .read(pendingLogsProvider.notifier)
+            .retryDue(api, DateTime.now());
+      } catch (_) {}
       final results = await Future.wait([
         fetchWeek(api, firstDayOfWeekIndex),
         api.get('/track/activities'),
@@ -189,6 +196,8 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
             final days = weekDays(d['week'] as List, firstDay);
             final summary = d['summary'] as Map;
             final all = d['activities'] as List;
+            final pending =
+                ref.watch(pendingLogsProvider).value ?? const <PendingLog>[];
             final acts = all
                 .where((a) => a['merged_into_id'] == null)
                 .take(10)
@@ -295,7 +304,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                   LvSection(
                     title: l.trackSectionRecent,
                     children: [
-                      if (acts.isEmpty)
+                      if (acts.isEmpty && pending.isEmpty)
                         LvEmptyState(
                           icon: Icons.directions_run_rounded,
                           title: l.trackEmptyTitle,
@@ -304,6 +313,25 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                       else
                         LvListGroup(
                           children: [
+                            // Not synced first: kept on the phone, never in any total (D-073).
+                            for (final p in pending)
+                              LvActivityRow(
+                                key: ValueKey('pending-${p.key}'),
+                                icon: sportIcon(
+                                  p.body['activity_type'] as String,
+                                ),
+                                title: sportLabel(
+                                  l,
+                                  p.body['activity_type'] as String,
+                                ),
+                                subtitle:
+                                    '${l.sourceManual} · '
+                                    '${appDigits(DateFormat.MMMd(loc)).add_Hm().format(DateTime.parse(p.body['started_at'] as String).toLocal())}',
+                                valueText: l.unitMinutes(_pendingMinutes(p)),
+                                valueNumber: '${_pendingMinutes(p)}',
+                                notSynced: true,
+                                onTap: () => _showPending(context, p),
+                              ),
                             for (final a in acts)
                               LvActivityRow(
                                 icon: sportIcon(a['activity_type'] as String),
@@ -403,17 +431,57 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
   double km = 0;
   bool busy = false;
 
+  /// One idempotency key per entry (ADV-24): saving again, or the midnight retry, never duplicates it.
+  final String _key = newLogKey();
+  final _scroll = ScrollController();
+
+  /// Set when the server's daily limit turned the entry away (D-073): the form keeps its input and the
+  /// entry stays on the phone as "Not synced".
+  String? limitError;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
   Future<void> _save() async {
     setState(() => busy = true);
     final end = DateTime.now().toUtc();
     final start = end.subtract(Duration(minutes: minutes));
-    await ref.read(apiProvider).post('/track/activities', {
+    final body = {
       'activity_type': type,
       'started_at': start.toIso8601String(),
       'ended_at': end.toIso8601String(),
       'timezone': 'Europe/Istanbul',
       if (km > 0) 'distance_m': unitsImperial ? km * metresPerMile : km * 1000,
-    });
+    };
+    try {
+      await ref.read(apiProvider).post('/track/activities', body, {
+        'Idempotency-Key': _key,
+      });
+    } on ApiError catch (e) {
+      if (e.code != 'daily_limit_reached') rethrow;
+      await ref
+          .read(pendingLogsProvider.notifier)
+          .keep(_key, body, DateTime.now());
+      if (!mounted) return;
+      setState(() {
+        busy = false;
+        limitError = AppLocalizations.of(context).logLimitCreate;
+      });
+      if (_scroll.hasClients) {
+        _scroll.animateTo(
+          0,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
+      }
+      return;
+    } finally {
+      if (mounted && limitError == null) setState(() => busy = false);
+    }
+    await ref.read(pendingLogsProvider.notifier).remove(_key);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(AppLocalizations.of(context).logSaved)),
@@ -480,11 +548,21 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
       ),
       // Scrolls at large text sizes (AX5 overflowed by 854 px, Phase 5 sweep).
       child: SingleChildScrollView(
+        controller: _scroll,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(l.logTitle, style: Theme.of(context).textTheme.titleLarge),
+            // D-073 / Brand: the limit message sits at the top, is scrolled to and announced (live region).
+            if (limitError != null) ...[
+              const LvNotSyncedBadge(),
+              const SizedBox(height: LevelSpace.s8),
+              LvBanner.info(
+                key: const Key('logLimitBanner'),
+                message: limitError!,
+              ),
+            ],
             const SizedBox(height: LevelSpace.s16),
             Text(l.logFamily, style: Theme.of(context).textTheme.labelLarge),
             const SizedBox(height: LevelSpace.s8),
@@ -529,4 +607,52 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
       ),
     );
   }
+}
+
+int _pendingMinutes(PendingLog p) =>
+    DateTime.parse(p.body['ended_at'] as String)
+        .difference(DateTime.parse(p.body['started_at'] as String))
+        .inMinutes;
+
+/// S-310 detail for a log kept after the daily limit (D-073, Brand): why it is not counted yet, and a way
+/// to delete it. It retries by itself after local midnight.
+Future<void> _showPending(BuildContext context, PendingLog p) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (ctx) => Consumer(
+      builder: (ctx, ref, _) {
+        final l = AppLocalizations.of(ctx);
+        return Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 16, 24, 24),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  sportLabel(l, p.body['activity_type'] as String),
+                  style: Theme.of(ctx).textTheme.titleLarge,
+                ),
+                const LvNotSyncedBadge(),
+                const SizedBox(height: LevelSpace.s12),
+                Text(l.logNotSyncedLimitBody),
+                const SizedBox(height: LevelSpace.s16),
+                LvButton.text(
+                  key: const Key('deletePendingLog'),
+                  label: l.logNotSyncedDelete,
+                  fullWidth: true,
+                  onPressed: () async {
+                    await ref.read(pendingLogsProvider.notifier).remove(p.key);
+                    if (ctx.mounted) Navigator.of(ctx).pop();
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
 }

@@ -2725,5 +2725,40 @@
   "joinErrorConsentAction": "Review permissions",
   "@joinErrorConsentAction": {
     "description": "[Opens the consent sheet] Phase 5"
+  },
+  "logLimitCreate": "You've reached today's limit for logging activities. You can log more tomorrow.",
+  "@logLimitCreate": {
+    "description": "[S-310 error rate_limited create] D-073/G-7: shown inline on save; keep the form input. No number, no reason."
+  },
+  "logLimitEdit": "You've reached today's limit for editing activities. You can edit again tomorrow.",
+  "@logLimitEdit": {
+    "description": "[S-310 error rate_limited edit] D-073/G-7: shown inline on save; keep the edited values. No number, no reason."
+  },
+  "logNotSyncedBadge": "Not synced",
+  "@logNotSyncedBadge": {
+    "description": "[S-300 row / S-310] D-073: offline manual entry rejected by the daily limit at sync. Neutral text, no warning colour."
+  },
+  "logNotSyncedLimitBody": "This activity is saved on your phone, but it went over today's logging limit. We'll try again tomorrow. Until then it doesn't count toward your par.",
+  "@logNotSyncedLimitBody": {
+    "description": "[S-310 detail] D-073: shown when opening a not-synced entry. Auto-retry after local midnight."
+  },
+  "logNotSyncedDelete": "Delete this entry",
+  "@logNotSyncedDelete": {
+    "description": "[S-310 detail] D-073: secondary action. Deletes don't count toward the limit."
+  },
+  "logTooOldBadge": "Couldn't add",
+  "logTooOldBody": "This activity is more than {hours} hours old, so it can't be added anymore. It doesn't count toward your par. You can delete it.",
+  "@logTooOldBadge": {
+    "description": "[S-300 row / S-310] D-073 follow-up: unsynced manual entry past the backdate limit; never retried. text.secondary, no red/amber. Pending governance rule."
+  },
+  "@logTooOldBody": {
+    "description": "[S-310 detail] Pair with logNotSyncedDelete. Pending governance rule.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "48",
+        "description": "Server backdate limit in hours."
+      }
+    }
   }
 }

@@ -246,3 +246,67 @@ async def test_g14_an_edit_re_evaluates_the_activitys_hold(client, monkeypatch):
     assert (await client.patch(f"/track/activities/{aid}", headers=b, json=fast)).status_code == 200
     await _tick(t0 + timedelta(hours=4))
     assert await holds() == [("P-1", "EDITED"), ("P-1", "OPEN")]
+
+
+async def test_g7_limits_reset_at_local_midnight(client, monkeypatch):
+    """D-073: counts are per local calendar day in the profile timezone, not a rolling 24 h."""
+    h = await sign_in(client, "g7-midnight", timezone=TZ)
+    now = datetime.now(UTC)
+    for i in range(10):
+        r = await client.post("/track/activities", headers=h, json=_manual(now - timedelta(hours=1, minutes=i)))
+        assert r.status_code == 201
+    assert (
+        await client.post("/track/activities", headers=h, json=_manual(now - timedelta(hours=2)))
+    ).status_code == 429
+    local_tomorrow = datetime.combine(now.astimezone(ZoneInfo(TZ)).date() + timedelta(days=1), time(0, 5), ZoneInfo(TZ))
+    monkeypatch.setattr(track_router, "_now", lambda: local_tomorrow)
+    r = await client.post("/track/activities", headers=h, json=_manual(now - timedelta(hours=2)))
+    assert r.status_code == 201, r.text
+
+
+async def test_g7_limit_day_uses_the_challenge_ptz(client):
+    """Inside a challenge the participant's PTZ sets the day (D-073), otherwise the profile timezone."""
+    a = await sign_in(client, "g7-ptz-a", timezone=TZ)
+    b = await sign_in(client, "g7-ptz-b", timezone=TZ)
+    uid = (await client.get("/me", headers=b)).json()["id"]
+    async with session_scope() as s:
+        assert await track_router._limit_timezone(s, uid, TZ) == TZ
+    _, ch, _ = await _par_challenge(client, a, [b])
+    await _setup(client, b, ch["id"])
+    async with session_scope() as s:
+        await s.execute(
+            text("update arena.participants set state='ACTIVE', timezone='Pacific/Auckland' where user_id=:u"),
+            {"u": uid},
+        )
+    async with session_scope() as s:
+        assert await track_router._limit_timezone(s, uid, TZ) == "Pacific/Auckland"
+
+
+async def test_deleting_an_activity_closes_its_open_holds(client, monkeypatch):
+    """ANTI_CHEAT Part 4: delete is one of the owner's ways to resolve a hold. The open hold ends as DELETED;
+    a confirmed hold stays confirmed (it counts toward the attachment rule)."""
+    a = await sign_in(client, "g7del-a", timezone=TZ)
+    b = await sign_in(client, "g7del-b", timezone=TZ)
+    _, ch, start = await _par_challenge(client, a, [b])
+    for h in (a, b):
+        await _setup(client, h, ch["id"])
+    await _tick(_at(start))
+    t0 = datetime.combine(start, time(10), ZoneInfo(TZ))
+    monkeypatch.setattr(track_router, "_now", lambda: t0 + timedelta(hours=1))
+    fast = {**_manual(t0, 10, "running"), "distance_m": 5000}  # P-1
+    aid = (await client.post("/track/activities", headers=b, json=fast)).json()["id"]
+    await _tick(t0 + timedelta(hours=2))
+
+    async def holds():
+        async with session_scope() as s:
+            rows = await s.execute(
+                text("select rule, state, resolved_at is not null from arena.activity_holds where record_id=:r"),
+                {"r": aid},
+            )
+            return [tuple(r) for r in rows]
+
+    assert await holds() == [("P-1", "OPEN", False)]
+    assert (await client.delete(f"/track/activities/{aid}", headers=b)).status_code == 204
+    assert await holds() == [("P-1", "DELETED", True)]
+    await _tick(t0 + timedelta(hours=3))
+    assert await holds() == [("P-1", "DELETED", True)]  # a deleted record is never held again

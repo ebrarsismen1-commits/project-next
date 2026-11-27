@@ -19,8 +19,9 @@ from project_next_api.modules.track import service as svc
 
 router = APIRouter(prefix="/track", tags=["Track"])
 
-# ANTI_CHEAT Part 6 rate limits [C3] (D-073 G-7): same values for minors. Counted over a rolling 24 h, so a
-# timezone change or midnight cannot reset them. Rejections use one neutral code (`daily_limit_reached`).
+# ANTI_CHEAT Part 6 rate limits [C3] (D-073 G-7): same values for minors. Counted per local calendar day
+# (profile timezone, or the PTZ inside a challenge) and reset at local midnight. Only manual creates and
+# manual edits count; health imports and deletes never do. One neutral code: `daily_limit_reached`.
 MANUAL_CREATES_PER_DAY = 10
 MANUAL_EDITS_PER_DAY = 20
 
@@ -28,6 +29,19 @@ MANUAL_EDITS_PER_DAY = 20
 def _now() -> datetime:
     """Request time; a seam so tests can place entries inside a simulated challenge window."""
     return datetime.now(UTC)
+
+
+async def _limit_timezone(s: AsyncSession, user_id, profile_tz: str) -> str:
+    from project_next_api.modules.arena import service as arena
+
+    return await arena.active_ptz(s, user_id) or profile_tz or "UTC"
+
+
+async def _used_today(s: AsyncSession, u: CurrentUser, sql: str) -> int:
+    """Count the user's rows whose timestamp falls on today's local date (`:tz`, `:day` bound here)."""
+    tz = await _limit_timezone(s, u.id, u.timezone)
+    day = _now().astimezone(ZoneInfo(tz)).date()
+    return (await s.execute(text(sql), {"u": u.id, "tz": tz, "day": day})).scalar()
 
 
 def _daily_limit() -> ApiError:
@@ -164,15 +178,12 @@ async def create_manual(
         raise ApiError(422, "attachment_required", "Add a photo or screenshot for this entry")
     c = await xp_constants(s)
     _check_entry_time(c, body.started_at, now)
-    created = (
-        await s.execute(
-            text(
-                "select count(*) from track.activities where user_id=:u and source='MANUAL'"
-                " and created_at > now() - interval '24 hours'"
-            ),
-            {"u": u.id},
-        )
-    ).scalar()
+    created = await _used_today(
+        s,
+        u,
+        "select count(*) from track.activities where user_id=:u and source='MANUAL'"
+        " and (created_at at time zone :tz)::date = :day",
+    )
     if created >= MANUAL_CREATES_PER_DAY:
         raise _daily_limit()
     aid = svc.new_id()
@@ -220,15 +231,11 @@ async def update_activity(
     if new == old:
         return _out(r)  # nothing changed: no version, not counted
     _check_entry_time(await xp_constants(s), body.started_at, _now())
-    edits = (
-        await s.execute(
-            text(
-                "select count(*) from track.activity_versions where user_id=:u"
-                " and changed_at > now() - interval '24 hours'"
-            ),
-            {"u": u.id},
-        )
-    ).scalar()
+    edits = await _used_today(
+        s,
+        u,
+        "select count(*) from track.activity_versions where user_id=:u and (changed_at at time zone :tz)::date = :day",
+    )
     if edits >= MANUAL_EDITS_PER_DAY:
         raise _daily_limit()
     await s.execute(
@@ -271,6 +278,9 @@ async def update_activity(
 async def delete_activity(aid: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
     r = await _get(s, u.id, aid)
     await s.execute(text("update track.activities set deleted_at=now() where id=:i"), {"i": r.id})
+    from project_next_api.modules.arena import service as arena  # the engine owns holds (ANTI_CHEAT Part 2)
+
+    await arena.on_activity_deleted(s, r.id)
     await svc.regroup(s, u.id, r.started_at, r.ended_at, u.timezone, u.is_minor)
     return Response(status_code=204)
 

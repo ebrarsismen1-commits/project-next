@@ -430,6 +430,32 @@ async def _open_holds(s: AsyncSession, p, rows, c: EngineConstants) -> None:
             await _insert_hold(s, p.user_id, rid, "P-6")
 
 
+async def active_ptz(s: AsyncSession, user_id) -> str | None:
+    """The participant timezone of the user's earliest-joined running participation, if any (D-073: the
+    manual-entry limit day follows the PTZ inside a challenge)."""
+    return (
+        await s.execute(
+            text(
+                "select p.timezone from arena.participants p where p.user_id=:u and p.timezone is not null"
+                " and p.state in ('ACTIVE','PAUSED') order by p.joined_at limit 1"
+            ),
+            {"u": user_id},
+        )
+    ).scalar()
+
+
+async def on_activity_deleted(s: AsyncSession, activity_id) -> None:
+    """ANTI_CHEAT Part 4: deleting is one of the owner's ways to resolve a hold. Open holds end as DELETED; a
+    confirmed hold stays confirmed (it counts toward the attachment rule)."""
+    await s.execute(
+        text(
+            "update arena.activity_holds set state='DELETED', resolved_at=now()"
+            " where record_type='ACTIVITY' and record_id=:r and state='OPEN'"
+        ),
+        {"r": str(activity_id)},
+    )
+
+
 async def on_activity_edited(s: AsyncSession, activity_id) -> None:
     """ANTI_CHEAT Part 4/5: an edited activity is re-evaluated. Its open holds end as EDITED and the next pass
     applies P-1…P-6 to the new version. A hold the owner already confirmed stays confirmed (it counts toward

@@ -2039,4 +2039,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
+
+  @override
+  String get logLimitCreate =>
+      'Bugün için aktivite kaydı sınırına ulaştın. Yarın yeniden kaydedebilirsin.';
+
+  @override
+  String get logLimitEdit =>
+      'Bugün için düzenleme sınırına ulaştın. Yarın yeniden düzenleyebilirsin.';
+
+  @override
+  String get logNotSyncedBadge => 'Eşitlenmedi';
+
+  @override
+  String get logNotSyncedLimitBody =>
+      'Bu aktivite telefonuna kaydedildi ama bugünkü kayıt sınırını aştı. Yarın yeniden deneyeceğiz. O zamana kadar par hedefine sayılmaz.';
+
+  @override
+  String get logNotSyncedDelete => 'Bu kaydı sil';
 }

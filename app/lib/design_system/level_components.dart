@@ -946,17 +946,23 @@ class LvActivityRow extends StatelessWidget {
     required this.valueText,
     required this.valueNumber,
     this.merged = false,
+    this.notSynced = false,
+    this.onTap,
     super.key,
   });
   final IconData icon;
   final String title, subtitle, valueText, valueNumber;
   final bool merged;
 
+  /// D-073: a manual log kept on the phone after the server's daily limit (LvNotSyncedBadge under the subtitle).
+  final bool notSynced;
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
     final t = Theme.of(context).textTheme;
-    return MergeSemantics(
+    final row = MergeSemantics(
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 56),
         child: Padding(
@@ -991,6 +997,7 @@ class LvActivityRow extends StatelessWidget {
                         ],
                       ],
                     ),
+                    if (notSynced) const LvNotSyncedBadge(),
                   ],
                 ),
               ),
@@ -1005,6 +1012,7 @@ class LvActivityRow extends StatelessWidget {
         ),
       ),
     );
+    return onTap == null ? row : InkWell(onTap: onTap, child: row);
   }
 }
 
@@ -1074,6 +1082,34 @@ class LvProfileHeader extends StatelessWidget {
             onPressed: onEdit,
           ),
       ],
+    );
+  }
+}
+
+/// "Not synced" (D-073, Brand): neutral text.secondary with a small sync-off icon. Never error red, never
+/// amber (amber is par-only).
+class LvNotSyncedBadge extends StatelessWidget {
+  const LvNotSyncedBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LevelColors.of(context);
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(top: 2),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.sync_disabled_rounded, size: 14, color: c.inkSecondary),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              AppLocalizations.of(context).logNotSyncedBadge,
+              style: Theme.of(context).textTheme.bodySmall!
+                  .copyWith(color: c.inkSecondary),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

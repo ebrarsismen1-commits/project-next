@@ -4,7 +4,7 @@ Setup rows are written as the migration owner; grant checks run as the app role 
 """
 
 import uuid
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 from sqlalchemy import create_engine, text
@@ -320,10 +320,11 @@ def test_m3_qualifying_rule_delete_and_insert_blocked_after_lock():
 
 
 async def test_m4_pauses_cannot_be_deleted_or_cancelled_retroactively():
+    today = datetime.now(UTC).date()  # the participant is in UTC; machine-local date breaks 00:00–03:00 +03
     with _admin().begin() as c:
         u = _user(c)
         pid = _participant(c, _challenge(c, u, state="ACTIVE"), u, timezone="UTC")
-        for d in (date.today(), date.today() + timedelta(days=2)):
+        for d in (today, today + timedelta(days=2)):
             c.execute(
                 text("insert into arena.participant_pauses (participant_id, local_date) values (:p, :d)"),
                 {"p": pid, "d": d},
@@ -332,26 +333,26 @@ async def test_m4_pauses_cannot_be_deleted_or_cancelled_retroactively():
         c.execute(text("alter table arena.participant_pauses disable trigger participant_pauses_guard"))
         c.execute(
             text("insert into arena.participant_pauses (participant_id, local_date) values (:p, :d)"),
-            {"p": pid, "d": date.today() - timedelta(days=1)},
+            {"p": pid, "d": today - timedelta(days=1)},
         )
         c.execute(text("alter table arena.participant_pauses enable trigger participant_pauses_guard"))
         # C's 0005 re-check: no retroactive insert, no moving a future pause into the past
         _raises(
             c,
             "insert into arena.participant_pauses (participant_id, local_date) values (:p, :d)",
-            {"p": pid, "d": date.today() - timedelta(days=2)},
+            {"p": pid, "d": today - timedelta(days=2)},
             match="R-PAUSE-1",
         )
         _raises(
             c,
             "update arena.participant_pauses set local_date = :n where participant_id = :p and local_date = :d",
-            {"p": pid, "d": date.today() + timedelta(days=2), "n": date.today() - timedelta(days=1)},
+            {"p": pid, "d": today + timedelta(days=2), "n": today - timedelta(days=1)},
             match="R-PAUSE-1",
         )
         upd = "update arena.participant_pauses set cancelled_at = now() where participant_id = :p and local_date = :d"
-        _raises(c, upd, {"p": pid, "d": date.today() - timedelta(days=1)}, match="R-PAUSE-1")
-        _raises(c, upd, {"p": pid, "d": date.today()}, match="R-PAUSE-1")
-        c.execute(text(upd), {"p": pid, "d": date.today() + timedelta(days=2)})  # future: allowed
+        _raises(c, upd, {"p": pid, "d": today - timedelta(days=1)}, match="R-PAUSE-1")
+        _raises(c, upd, {"p": pid, "d": today}, match="R-PAUSE-1")
+        c.execute(text(upd), {"p": pid, "d": today + timedelta(days=2)})  # future: allowed
     async with session_scope() as s:
         with pytest.raises(Exception, match="permission denied"):
             async with s.begin_nested():

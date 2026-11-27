@@ -2733,5 +2733,25 @@
   "legalTextPending": "[Approved legal text pending]",
   "@legalTextPending": {
     "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+  },
+  "logLimitCreate": "You've reached today's limit for logging activities. You can log more tomorrow.",
+  "@logLimitCreate": {
+    "description": "[S-310 error rate_limited create] D-073/G-7: shown inline on save; keep the form input. No number, no reason."
+  },
+  "logLimitEdit": "You've reached today's limit for editing activities. You can edit again tomorrow.",
+  "@logLimitEdit": {
+    "description": "[S-310 error rate_limited edit] D-073/G-7: shown inline on save; keep the edited values. No number, no reason."
+  },
+  "logNotSyncedBadge": "Not synced",
+  "@logNotSyncedBadge": {
+    "description": "[S-300 row / S-310] D-073: offline manual entry rejected by the daily limit at sync. Neutral text, no warning colour."
+  },
+  "logNotSyncedLimitBody": "This activity is saved on your phone, but it went over today's logging limit. We'll try again tomorrow. Until then it doesn't count toward your par.",
+  "@logNotSyncedLimitBody": {
+    "description": "[S-310 detail] D-073: shown when opening a not-synced entry. Auto-retry after local midnight."
+  },
+  "logNotSyncedDelete": "Delete this entry",
+  "@logNotSyncedDelete": {
+    "description": "[S-310 detail] D-073: secondary action. Deletes don't count toward the limit."
   }
 }

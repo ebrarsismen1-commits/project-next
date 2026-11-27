@@ -156,8 +156,19 @@ class Api {
 
   Future<dynamic> get(String path, [Map<String, dynamic>? q]) =>
       _wrap(() => _dio.get(path, queryParameters: q, options: _opts));
-  Future<dynamic> post(String path, [Object? body]) =>
-      _wrap(() => _dio.post(path, data: body, options: _opts));
+  Future<dynamic> post(
+    String path, [
+    Object? body,
+    Map<String, String>? headers,
+  ]) => _wrap(
+    () => _dio.post(
+      path,
+      data: body,
+      options: headers == null
+          ? _opts
+          : _opts.copyWith(headers: {..._opts.headers!, ...headers}),
+    ),
+  );
   Future<dynamic> patch(String path, [Object? body]) =>
       _wrap(() => _dio.patch(path, data: body, options: _opts));
   Future<dynamic> put(String path, [Object? body]) =>

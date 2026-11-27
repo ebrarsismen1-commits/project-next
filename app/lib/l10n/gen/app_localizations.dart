@@ -3495,6 +3495,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'[Approved legal text pending]'**
   String get legalTextPending;
+
+  /// [S-310 error rate_limited create] D-073/G-7: shown inline on save; keep the form input. No number, no reason.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached today\'s limit for logging activities. You can log more tomorrow.'**
+  String get logLimitCreate;
+
+  /// [S-310 error rate_limited edit] D-073/G-7: shown inline on save; keep the edited values. No number, no reason.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached today\'s limit for editing activities. You can edit again tomorrow.'**
+  String get logLimitEdit;
+
+  /// [S-300 row / S-310] D-073: offline manual entry rejected by the daily limit at sync. Neutral text, no warning colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced'**
+  String get logNotSyncedBadge;
+
+  /// [S-310 detail] D-073: shown when opening a not-synced entry. Auto-retry after local midnight.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity is saved on your phone, but it went over today\'s logging limit. We\'ll try again tomorrow. Until then it doesn\'t count toward your par.'**
+  String get logNotSyncedLimitBody;
+
+  /// [S-310 detail] D-073: secondary action. Deletes don't count toward the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry'**
+  String get logNotSyncedDelete;
 }
 
 class _AppLocalizationsDelegate
