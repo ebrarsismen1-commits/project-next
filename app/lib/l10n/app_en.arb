@@ -2706,9 +2706,17 @@
   "@markerLateJoinNoDay": {
     "description": "[S-221] Phase 4. LATE_JOIN marker without a day number (minor's row seen by others, D-069). Help text: markerLateJoinHelp"
   },
-  "joinErrorFull": "This challenge is full (10 people).",
+  "joinErrorFull": "This challenge is full ({max} people).",
   "@joinErrorFull": {
-    "description": "[S-245 error challenge_full] Phase 5"
+    "description": "[S-245 error challenge_full] Phase 5",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "6",
+        "description": "The challenge's own member limit (challenge.maxMembers), not a global constant."
+      }
+    }
   },
   "joinErrorConsentRequired": "To join, turn on the data permission this challenge needs.",
   "@joinErrorConsentRequired": {

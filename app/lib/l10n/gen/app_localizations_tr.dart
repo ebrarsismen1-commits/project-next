@@ -2018,7 +2018,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get markerLateJoinNoDay => 'Sonradan katıldı';
 
   @override
-  String get joinErrorFull => 'Bu mücadele dolu (10 kişi).';
+  String joinErrorFull(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Bu mücadele dolu ($maxString kişi).';
+  }
 
   @override
   String get joinErrorConsentRequired =>

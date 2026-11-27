@@ -561,7 +561,7 @@
   "inviteFromCrew": "{crew} ekibinden davet",
   "joinCrewSeesListMinor": "İlerleme yüzdesi, sıralama, sonuç, işaretler",
   "markerLateJoinNoDay": "Sonradan katıldı",
-  "joinErrorFull": "Bu mücadele dolu (10 kişi).",
+  "joinErrorFull": "Bu mücadele dolu ({max} kişi).",
   "joinErrorConsentRequired": "Katılmak için bu mücadelenin gerektirdiği veri iznini aç.",
   "joinErrorConsentAction": "İzinleri gözden geçir",
   "devSignIn": "DEV girişiyle devam et (yalnızca yerel derleme)",

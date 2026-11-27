@@ -1371,7 +1371,8 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
       if (mounted) setState(() => step++);
     } on ApiError catch (e) {
       if (mounted) {
-        // not_eligible has one cause today: the SENSITIVE_DATA_PROCESSING consent (arena router).
+        // D-072: the server no longer asks for the Fuel consent to join; this mapping stays for any future
+        // purpose a challenge may require (not_eligible / consent_required).
         final consent =
             e.code == 'not_eligible' || e.code == 'consent_required';
         setState(() {
@@ -1380,7 +1381,9 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
               ? l.joinErrorConsentRequired
               : switch (e.code) {
                   'concurrent_challenge_limit' => l.arenaLimitUser,
-                  'challenge_full' => l.joinErrorFull,
+                  'challenge_full' => l.joinErrorFull(
+                    (ch?['max_participants'] as num?)?.toInt() ?? 10,
+                  ),
                   'not_joinable' => l.crewCodeExpired,
                   _ => l.errorBody,
                 };

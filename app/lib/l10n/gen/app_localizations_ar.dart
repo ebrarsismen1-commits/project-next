@@ -2042,7 +2042,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get markerLateJoinNoDay => 'Joined later';
 
   @override
-  String get joinErrorFull => 'This challenge is full (10 people).';
+  String joinErrorFull(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'This challenge is full ($maxString people).';
+  }
 
   @override
   String get joinErrorConsentRequired =>

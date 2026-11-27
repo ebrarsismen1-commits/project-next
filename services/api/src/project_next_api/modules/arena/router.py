@@ -17,7 +17,6 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from project_next_api.core.consent import has_consent
 from project_next_api.core.db import get_session
 from project_next_api.core.errors import ApiError
 from project_next_api.core.security import CurrentUser, current_user
@@ -486,11 +485,7 @@ async def accept_challenge(s: AsyncSession, challenge_id, u: CurrentUser) -> dic
     )
     if previous is not None and previous.state in svc.NON_TERMINAL:
         return await _challenge_out(s, row, u)
-    errors = []
-    if not await has_consent(s, u.id, "SENSITIVE_DATA_PROCESSING"):
-        errors.append({"code": "consent_required"})
-    if errors:
-        raise ApiError(403, "not_eligible", "Not eligible yet", None)
+    # D-072: joining needs no Fuel (food-logging) consent; requiring it broke D-017.
     n = (
         await s.execute(
             text(

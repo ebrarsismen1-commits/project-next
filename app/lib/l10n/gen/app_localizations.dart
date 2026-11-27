@@ -3469,8 +3469,8 @@ abstract class AppLocalizations {
   /// [S-245 error challenge_full] Phase 5
   ///
   /// In en, this message translates to:
-  /// **'This challenge is full (10 people).'**
-  String get joinErrorFull;
+  /// **'This challenge is full ({max} people).'**
+  String joinErrorFull(int max);
 
   /// [S-245 error consent_required] Phase 5
   ///

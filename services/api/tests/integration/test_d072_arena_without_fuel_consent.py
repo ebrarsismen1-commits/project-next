@@ -3,12 +3,11 @@ skips food logging could not take part (D-017)."""
 
 import pathlib
 import re
-
-from fastapi.routing import APIRoute
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from tests.conftest import sign_in
-from tests.integration.test_arena_flow import TZ, _setup
-from tests.integration.test_arena_integration import _par_challenge
+from tests.integration.test_arena_flow import TZ, _crew_of, _setup
 
 FUEL = "SENSITIVE_DATA_PROCESSING"
 HEALTH = ("HEALTH_STEPS", "HEALTH_WORKOUTS", "HEALTH_DISTANCE")
@@ -26,24 +25,27 @@ async def _without_fuel(client, subject):
 async def test_fuel_consent_off_can_create_join_and_complete_setup(client):
     a = await _without_fuel(client, "d072-a")
     b = await _without_fuel(client, "d072-b")
-    _, ch, _ = await _par_challenge(client, a, [])  # creator without Fuel consent
+    crew = await _crew_of(client, a, [b])
+    start = datetime.now(ZoneInfo(TZ)).date() + timedelta(days=1)
+    body = {"template_id": "pgr.minutes_only", "name": "D-072", "start_date": start.isoformat(), "duration_days": 7}
+    r = await client.post(f"/crews/{crew['id']}/challenges", headers=a, json=body)  # creator without Fuel consent
+    assert r.status_code == 201, r.text
+    ch = r.json()
+    assert (await client.post(f"/arena/challenges/{ch['id']}/publish", headers=a)).status_code == 200
     r = await client.post(f"/arena/challenges/{ch['id']}/invitation/accept", headers=b)
     assert r.status_code == 200, r.text
     for h in (a, b):
-        assert (await _setup(client, h, ch["id"]))["me"]["state"] in ("READY", "JOINED", "ACTIVE")
+        assert (await _setup(client, h, ch["id"]))["state"] in ("READY", "JOINED", "ACTIVE")
 
 
 def test_no_arena_route_checks_the_fuel_consent():
-    """Grep-style: nothing in the arena module, or behind any /arena route or /crews/{id}/challenges, names it."""
-    from project_next_api.main import create_app
-
+    """Grep-style: every /arena/* and /crews/{id}/challenges route is declared in the arena module, and nothing in
+    that module names the Fuel consent purpose."""
     root = pathlib.Path(__file__).resolve().parents[2] / "src" / "project_next_api"
     arena = root / "modules" / "arena"
-    hits = [str(p.relative_to(root)) for p in arena.rglob("*.py") if FUEL in p.read_text()]
-    assert hits == []
-    arena_routes = [
-        r for r in create_app().routes if isinstance(r, APIRoute) and re.match(r"/api/v1/(arena/|crews/\{[^}]+\}/challenges)", r.path)
-    ]
-    assert arena_routes
-    outside = {pathlib.Path(r.endpoint.__code__.co_filename).resolve() for r in arena_routes} - set(arena.rglob("*.py"))
-    assert outside == set(), outside
+    route = re.compile(r'@router\.\w+\(\s*"(/arena/[^"]*|/crews/\{[^}]+\}/challenges[^"]*)"')
+    declared = {p: route.findall(p.read_text()) for p in root.rglob("*.py")}
+    assert declared[arena / "router.py"], "arena routes not found"
+    outside = {str(p.relative_to(root)): r for p, r in declared.items() if r and arena not in p.parents}
+    assert outside == {}
+    assert [str(p.relative_to(root)) for p in arena.rglob("*.py") if FUEL in p.read_text()] == []
