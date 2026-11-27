@@ -1574,7 +1574,7 @@ components:
           items: {$ref: '#/components/schemas/BoardEntry'}
     CrewGoalBoard:
       type: object
-      description: 'Cooperative mode: no individual ranking and no per-member contribution amounts (OD-09, R-CREW). rank_group is never present.'
+      description: 'Cooperative mode: no individual ranking; per-member amounts only for the viewer and opted-in adults (OD-09, R-CREW, A-20). rank_group is never present.'
       additionalProperties: false
       required: [mode, challenge_id, state, crew_progress, crew_target_g, members]
       properties:
@@ -1597,7 +1597,9 @@ components:
               participant_id: {type: string, format: uuid}
               display_name: {type: string}
               status: {type: string, enum: [PARTICIPATING, PAUSED, STEPPED_BACK, LEFT]}
-              contribution_share: {type: number, minimum: 0, maximum: 1, description: 'Share of the member''s own cap. Present only for an opted-in adult member (updateMySharing); omitted otherwise (A-20)'}
+              contribution: {type: number, minimum: 0, description: 'Counted amount in the goal''s unit. Present on the viewer''s own row, and on another member''s row only when that member opted in (updateMySharing) and is not a minor; omitted otherwise (A-20, revised 2026-11-27, Brand R2-1)'}
+              share: {type: number, minimum: 0, description: 'Viewer''s own row only: the viewer''s share of the goal, in the goal''s unit (A-20)'}
+              capped: {type: boolean, description: 'Viewer''s own row only: counted >= member cap; drives the cap note (A-20, R2-2)'}
     XpSummary:
       type: object
       properties:

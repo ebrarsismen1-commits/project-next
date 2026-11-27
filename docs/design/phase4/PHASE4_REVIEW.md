@@ -47,3 +47,10 @@
 - The AX5 result screen.
 
 These don't block the demo; capture them before beta.
+
+## Round 3 (2026-11-27): closure
+- **R2-1 ✅** Amounts are in the unit ("Senin katkın: 140 dk · payın 300 dk"; opted-in members "155 dk"). The API no longer sends a per-member percentage.
+- **R2-2 ✅** The cap note appears only once you reach your cap (1.5×; 1.25× for minors per R-MIN-3).
+- **R2-3 ✅** Isolates kept.
+
+**Brand sign-off: Arena and Crews (Phase 4 UI) for the Founder demo.** No P0 or P1 is open. Before beta (in HANDOVER): starter-par join captures, the minor's own locked-row capture, the AX5 result, `share_plus`, the Arabic copy, and the counsel-approved legal texts.

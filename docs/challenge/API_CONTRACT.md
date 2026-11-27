@@ -4,7 +4,7 @@
 |---|---|
 | Document | `docs/challenge/API_CONTRACT.md` |
 | Phase | 2 (D-047). Documents only |
-| Status | **Proposed** by Challenge (C). YAML 0.2.0-draft checked 2026-11-26: A-01…A-17 applied and AC-Q1…Q4 answered (pauses split; `previewPar` is a GET; internal `/internal/*` router with audit; notification limits set by C and enforced by E, D-050). A-18 **closed** in 0.3.0-draft (Board `oneOf` IndividualBoard / CrewGoalBoard). A-19 and A-20 **closed** in 0.4.0-draft. **YAML confirmed against this contract** |
+| Status | **Proposed** by Challenge (C). YAML 0.2.0-draft checked 2026-11-26: A-01…A-17 applied and AC-Q1…Q4 answered (pauses split; `previewPar` is a GET; internal `/internal/*` router with audit; notification limits set by C and enforced by E, D-050). A-18 **closed** in 0.3.0-draft (Board `oneOf` IndividualBoard / CrewGoalBoard). A-19 and A-20 **closed** in 0.4.0-draft. **YAML confirmed against this contract.** 2026-11-27: A-20 revised for Brand R2-1 (`contribution` replaces `contribution_share`). The YAML still has `contribution_share` and is to be updated by its owner |
 | Scope | Behaviour, guards, visibility and error codes for `/arena/*`, `/progression/*` and the arena-relevant parts of `/track/*`. **Paths and schemas live only in** `docs/engineering/openapi/openapi-v1.draft.yaml` (E). This document refers to operations by `operationId` and does not keep its own path list |
 | Sources | `CHALLENGE_RULES.md` rules-1.1.0, `STATE_MACHINE.md`, `SCORING_SPEC.md`, `ANTI_CHEAT.md`, `DATA_MODEL.md`, ADR-0004 |
 
@@ -45,7 +45,7 @@ The YAML is a good base: problem+json, `Idempotency-Key`, a `Metric` enum withou
 |---|---|---|---|
 | A-18 | The `Board` schema has no Crew Goal fields: `crew_progress`, `crew_target_g`, `reached_on_day`, `outcome` (`REACHED`/`NOT_REACHED`/`NO_RESULT`), and per-member status (participating / paused / stepped back / left) without contribution amounts | §9.5, R-CREW-3/4, §4 below | Add a Crew Goal variant of `Board` (e.g. `oneOf` by mode), with `rank_group` always omitted — **Closed (0.3.0-draft)** |
 | A-19 | `CrewGoalBoard.crew_progress` has `minimum: 0` but no maximum | R-CREW-3 `min(1, Σ counted / G)` | `maximum: 1` |
-| A-20 | `CrewGoalBoard.members[]` has `additionalProperties: false` and no contribution field, so a member who opted in (`updateMySharing`) can't have their contribution shown | §10.10, CD-017 | Optional `contribution_share` (0–1, share of own cap), present only when that member opted in and is not a minor. Otherwise omitted |
+| A-20 | `CrewGoalBoard.members[]` has `additionalProperties: false` and no contribution field, so a member who opted in (`updateMySharing`) can't have their contribution shown | §10.10, CD-017 | **Revised 2026-11-27 (Brand R2-1: no per-member percentages on the Crew Goal).** Optional `contribution` = the member's counted amount in the goal's unit (engine `CrewMemberResult.counted`). Present on the viewer's own row, and on another member's row only when that member opted in (`share_crew_contribution`) and is not a minor. Otherwise omitted. The viewer's own row also carries `share` (`CrewMemberResult.share`, in the goal's unit) and `capped` (counted ≥ `member_cap`, which drives `crewGoalCapNote`). Neither is ever sent for another member. `contribution_share` (0–1) is removed. The YAML (`openapi-v1.draft.yaml`) needs the same change |
 
 ### 1.3 Fine as is
 

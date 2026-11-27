@@ -1,11 +1,11 @@
 # Phase Status — Project Next
 
 - **Maintainer:** Governance session
-- **Last updated:** 2026-11-26
+- **Last updated:** 2026-11-27
 
 ## Current phase
 
-**Phase 4 — Challenge Engine and Crews** · Opened 2026-11-26 (D-067) · Gate status: `In progress`
+**Phase 4 — Challenge Engine and Crews** · Opened 2026-11-26 (D-067) · Gate status: `In progress` (deliverables 1–6 done for the demo; gate needs E1 evidence or a Founder waiver, D-056)
 
 ### Objective
 Build Arena: Par Challenge, Consistency Challenge and Crew Goal per CHALLENGE_RULES rules-1.1.0. Also Crews (create, invite, join, leave; no chat), scoring per SCORING_SPEC, trust/anti-cheat per ANTI_CHEAT, and the Arena UI in v1.2 Night track. All of it runs locally on the simulator.
@@ -14,12 +14,12 @@ Build Arena: Par Challenge, Consistency Challenge and Crew Goal per CHALLENGE_RU
 
 | # | Deliverable | Owner | Acceptance criterion | Status |
 |---|---|---|---|---|
-| 1 | Arena schema migration (DATABASE_SCHEMA §12) + scoring_versions | E + C | C re-checks the migration against DATA_MODEL | Pending |
-| 2 | Challenge engine (C4): state machine, par snapshot, daily credit, caps, completion ≤ 100 %, co-winners | C + E | STATE_MACHINE, SCORING_SPEC tests; XP-12 unskipped | Pending |
-| 3 | Trust layer: overlap precedence, plausibility holds, late-sync marker, appeals | C + E | TEST_MATRIX ADV cases pass | Pending |
-| 4 | Crews: create/invite/join/leave, roles, report/block; no chat | E + C | R-022, AC-002/GP-013, minors rules | Pending |
-| 5 | Arena API per API_CONTRACT / OpenAPI | E | Contract tests; no nutrition field reachable (D-017) | Pending |
-| 6 | Arena app screens (v1.2) | B + E | Brand review with no P0/P1; RTL/AX goldens | Pending |
+| 1 | Arena schema migration (DATABASE_SCHEMA §12) + scoring_versions | E + C | C re-checks the migration against DATA_MODEL | Done: 0004 + 0005; C accepted M-1…M-6 (2e1f032) |
+| 2 | Challenge engine (C4): state machine, par snapshot, daily credit, caps, completion ≤ 100 %, co-winners | C + E | STATE_MACHINE, SCORING_SPEC tests; XP-12 unskipped | Done: C accepted; XP-12 unskipped (41d2848, 2e1f032) |
+| 3 | Trust layer: overlap precedence, plausibility holds, late-sync marker, appeals | C + E | TEST_MATRIX ADV cases pass | Done for the engine and integration IDs C listed; CON-01 real concurrent test (2e1f032) |
+| 4 | Crews: create/invite/join/leave, roles, report/block; no chat | E + C | R-022, AC-002/GP-013, minors rules | Done: no chat; minors see/show %, rank, markers only (R-MIN-2) |
+| 5 | Arena API per API_CONTRACT / OpenAPI | E | Contract tests; no nutrition field reachable (D-017) | Done: ADV-23 scan; OpenAPI A-20 revised (contribution/share/capped) |
+| 6 | Arena app screens (v1.2) | B + E | Brand review with no P0/P1; RTL/AX goldens | Done for the demo: Brand Round 3, no P0/P1. Before beta: starter-path join, minor's own view, AX5 result captures; share_plus; Arabic copy |
 | 7 | Phase 4 end report | Governance | D-010; gate needs E1 evidence or waiver (D-056) | Pending |
 
 ### Carried Phase 3 items
