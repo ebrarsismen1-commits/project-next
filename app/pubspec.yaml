@@ -93,6 +93,11 @@ flutter:
           weight: 400
         - asset: assets/fonts/IBMPlexMono-SemiBold.ttf
           weight: 600
+    # D-075 "Pist" display face (OFL, assets/fonts/OFL-Big-Shoulders.txt). Variable wght 100–900; styles set
+    # the weight through fontVariations (the file's default instance is 100).
+    - family: BigShouldersDisplay
+      fonts:
+        - asset: assets/fonts/BigShouldersDisplay-Variable.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

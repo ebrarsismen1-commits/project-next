@@ -1,5 +1,5 @@
 {
-  "$description": "LEVEL design tokens v1.2 (D-064: 'Night track'). Dark is the default mode; light is derived (mono structure, volt-on-ink). Volt never appears in Fuel; amber is par-only. Previous v1.1 values are in git history.",
+  "$description": "LEVEL design tokens v1.2 (D-064: 'Night track'). Dark is the default mode; light is derived (mono structure, volt-on-ink). Volt never appears in Fuel; amber is par-only. Previous v1.1 values are in git history. v2.0 (D-075): Pist direction added: lane colour roles, grain, Big Shoulders Display numerals, lap/board motion.",
   "primitive": {
     "green": {
       "900": {
@@ -356,6 +356,38 @@
         "$type": "color",
         "$value": "#FFFFFF"
       }
+    },
+    "pist": {
+      "laneLine": {
+        "$type": "color",
+        "$value": "#F4F5F229",
+        "$description": "Lane line, 16 % ink. Decorative only."
+      },
+      "laneSeparator": {
+        "$type": "color",
+        "$value": "#2A302C",
+        "$description": "Board lane separators. Decorative (1.45:1)."
+      },
+      "laneTrack": {
+        "$type": "color",
+        "$value": "#1F2421",
+        "$description": "Unfilled part of a lane / lap."
+      },
+      "laneNumberIdle": {
+        "$type": "color",
+        "$value": "#666D68",
+        "$description": "Painted lane number in the tab bar. Decorative; the label carries meaning."
+      },
+      "position": {
+        "$type": "color",
+        "$value": "#6E7671",
+        "$description": "Board position numeral, ≥ 34 px bold (large text): 4.17:1 on bg, 3.93:1 on surface."
+      },
+      "runnerOther": {
+        "$type": "color",
+        "$value": "#2C322E",
+        "$description": "Other people's runner dot. Ink initials on it 11.97:1."
+      }
     }
   },
   "color": {
@@ -584,6 +616,84 @@
           "$type": "color",
           "$value": "{primitive.crew.dark.graphite}"
         }
+      },
+      "pist": {
+        "laneLine": {
+          "$type": "color",
+          "$value": "{primitive.pist.laneLine}"
+        },
+        "laneSeparator": {
+          "$type": "color",
+          "$value": "{primitive.pist.laneSeparator}"
+        },
+        "laneTrack": {
+          "$type": "color",
+          "$value": "{primitive.pist.laneTrack}"
+        },
+        "laneFillYou": {
+          "$type": "color",
+          "$value": "{primitive.volt.500}",
+          "$description": "Volt: your lane only."
+        },
+        "laneFillOther": {
+          "$type": "color",
+          "$value": "#5B625D",
+          "$description": "Others' fill, 3.11:1 (non-text ≥ 3)."
+        },
+        "runnerYou": {
+          "$type": "color",
+          "$value": "{primitive.volt.500}"
+        },
+        "onRunnerYou": {
+          "$type": "color",
+          "$value": "#0B0D0C",
+          "$description": "15.21:1"
+        },
+        "runnerOther": {
+          "$type": "color",
+          "$value": "{primitive.pist.runnerOther}"
+        },
+        "onRunnerOther": {
+          "$type": "color",
+          "$value": "#F4F5F2",
+          "$description": "11.97:1"
+        },
+        "finishLine": {
+          "$type": "color",
+          "$value": "#FFC233",
+          "$description": "= accent.par. The only amber element: the par/finish line."
+        },
+        "position": {
+          "$type": "color",
+          "$value": "{primitive.pist.position}"
+        },
+        "positionYou": {
+          "$type": "color",
+          "$value": "{primitive.volt.500}"
+        },
+        "laneNumberIdle": {
+          "$type": "color",
+          "$value": "{primitive.pist.laneNumberIdle}"
+        },
+        "laneNumberActive": {
+          "$type": "color",
+          "$value": "{primitive.volt.500}",
+          "$description": "Not in Fuel: Fuel uses ink.primary."
+        },
+        "tabEdgeActive": {
+          "$type": "color",
+          "$value": "{primitive.volt.500}",
+          "$description": "Fuel tab: ink.primary (D-017)."
+        },
+        "todayOutline": {
+          "$type": "color",
+          "$value": "{primitive.volt.500}"
+        },
+        "dashed": {
+          "$type": "color",
+          "$value": "#3A403C",
+          "$description": "Dashed day-header rule. Decorative."
+        }
       }
     },
     "light": {
@@ -811,6 +921,82 @@
           "$type": "color",
           "$value": "{primitive.crew.light.graphite}"
         }
+      },
+      "pist": {
+        "laneLine": {
+          "$type": "color",
+          "$value": "#0A0A0A1F",
+          "$description": "12 % ink. Decorative."
+        },
+        "laneSeparator": {
+          "$type": "color",
+          "$value": "#E4E5E8"
+        },
+        "laneTrack": {
+          "$type": "color",
+          "$value": "#F2F3F4"
+        },
+        "laneFillYou": {
+          "$type": "color",
+          "$value": "#0A0A0A",
+          "$description": "Light mode is mono: you = ink; volt only on ink (runner dot)."
+        },
+        "laneFillOther": {
+          "$type": "color",
+          "$value": "#8F9599",
+          "$description": "3.03:1"
+        },
+        "runnerYou": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "onRunnerYou": {
+          "$type": "color",
+          "$value": "#C6F432",
+          "$description": "Volt on ink."
+        },
+        "runnerOther": {
+          "$type": "color",
+          "$value": "#F2F3F4"
+        },
+        "onRunnerOther": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "finishLine": {
+          "$type": "color",
+          "$value": "#A87400",
+          "$description": "= light accent.par"
+        },
+        "position": {
+          "$type": "color",
+          "$value": "#6B7075",
+          "$description": "5.0:1"
+        },
+        "positionYou": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "laneNumberIdle": {
+          "$type": "color",
+          "$value": "#80868D"
+        },
+        "laneNumberActive": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "tabEdgeActive": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "todayOutline": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "dashed": {
+          "$type": "color",
+          "$value": "#D6D8DA"
+        }
       }
     }
   },
@@ -1033,46 +1219,46 @@
       "mega": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "IBM Plex Sans",
-          "fontWeight": 700,
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 900,
           "fontSize": "88px",
           "lineHeight": 0.95,
-          "letterSpacing": "-0.04em",
-          "fontFeatureSettings": "'tnum' 1"
-        }
+          "letterSpacing": "0em"
+        },
+        "$description": "v2.0: Big Shoulders Display (D-075). Plex stays for row/inline/unit/meta. Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
       },
       "hero": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "IBM Plex Sans",
-          "fontWeight": 700,
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 800,
           "fontSize": "72px",
           "lineHeight": 1.0,
-          "letterSpacing": "-0.035em",
-          "fontFeatureSettings": "'tnum' 1"
-        }
+          "letterSpacing": "0em"
+        },
+        "$description": "v2.0: Big Shoulders Display (D-075). Plex stays for row/inline/unit/meta. Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
       },
       "display": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "IBM Plex Sans",
-          "fontWeight": 700,
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 800,
           "fontSize": "48px",
           "lineHeight": 1.05,
-          "letterSpacing": "-0.02em",
-          "fontFeatureSettings": "'tnum' 1"
-        }
+          "letterSpacing": "0em"
+        },
+        "$description": "v2.0: Big Shoulders Display (D-075). Plex stays for row/inline/unit/meta. Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
       },
       "score": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "IBM Plex Sans",
-          "fontWeight": 700,
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 800,
           "fontSize": "28px",
           "lineHeight": 1.1,
-          "letterSpacing": "-0.01em",
-          "fontFeatureSettings": "'tnum' 1"
-        }
+          "letterSpacing": "0em"
+        },
+        "$description": "v2.0: Big Shoulders Display (D-075). Plex stays for row/inline/unit/meta. Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
       },
       "row": {
         "$type": "typography",
@@ -1114,6 +1300,165 @@
           "fontWeight": 500,
           "fontSize": "12px",
           "lineHeight": 1.33,
+          "letterSpacing": "0em"
+        }
+      }
+    },
+    "pist": {
+      "lap": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 900,
+          "fontSize": "92px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0em"
+        },
+        "$description": "Numeral inside the lap. % sign at 0.48× in ink.secondary. Cap at 92 for AX sizes; layout reflows instead. Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "hero": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 900,
+          "fontSize": "72px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0em"
+        },
+        "$description": "Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "pageTitle": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 800,
+          "fontSize": "40px",
+          "lineHeight": 0.95,
+          "letterSpacing": "0.01em",
+          "textTransform": "uppercase"
+        },
+        "$description": "Screen titles. Uppercase must be locale-aware (tr: i→İ). Dart toUpperCase is NOT; use the l10n helper. Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "sectionTitle": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 800,
+          "fontSize": "28px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0.01em",
+          "textTransform": "uppercase"
+        },
+        "$description": "Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "position": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 900,
+          "fontSize": "34px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0em"
+        },
+        "$description": "Board position. Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "pct": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 800,
+          "fontSize": "26px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0em"
+        },
+        "$description": "Board %. Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "stat": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 800,
+          "fontSize": "34px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0em"
+        },
+        "$description": "Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "rowValue": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 800,
+          "fontSize": "24px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0em"
+        },
+        "$description": "Trailing value in activity/food rows. Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "dayCell": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 800,
+          "fontSize": "19px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0em"
+        },
+        "$description": "Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "dayValue": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 700,
+          "fontSize": "16px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0em"
+        },
+        "$description": "Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 700,
+          "fontSize": "13px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0.14em",
+          "textTransform": "uppercase"
+        },
+        "$description": "Section labels / kickers. Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "tab": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 700,
+          "fontSize": "12px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0.08em",
+          "textTransform": "uppercase"
+        },
+        "$description": "Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "laneNumber": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Big Shoulders Display",
+          "fontWeight": 700,
+          "fontSize": "10px",
+          "lineHeight": 1.0,
+          "letterSpacing": "0em"
+        },
+        "$description": "Big Shoulders has no tabular figures (measured: '1111'=101px vs '8888'=184px at 92px, tnum unchanged). Right-align numeric columns; for numbers that change in place (count-up, live board) use LvFixedDigits (each digit in a box of the '0' advance)."
+      },
+      "chip": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "IBM Plex Sans",
+          "fontWeight": 600,
+          "fontSize": "10px",
+          "lineHeight": 1.6,
           "letterSpacing": "0em"
         }
       }
@@ -1197,6 +1542,11 @@
     "pill": {
       "$type": "dimension",
       "$value": "999px"
+    },
+    "chip": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "Pist chips/markers: near-square, painted-label look."
     }
   },
   "border": {
@@ -1215,6 +1565,23 @@
     "focus": {
       "$type": "dimension",
       "$value": "2px"
+    },
+    "lane": {
+      "$type": "border",
+      "$value": {
+        "color": "{color.dark.pist.laneLine}",
+        "width": "1px",
+        "style": "solid"
+      }
+    },
+    "dashed": {
+      "$type": "border",
+      "$value": {
+        "color": "{color.dark.pist.dashed}",
+        "width": "1px",
+        "style": "dashed"
+      },
+      "$description": "dash 6 / gap 4"
     }
   },
   "elevation": {
@@ -1288,6 +1655,74 @@
         },
         "$description": "Critically damped: never overshoots the par line (P2)."
       }
+    },
+    "pist": {
+      "lapTrace": {
+        "$type": "transition",
+        "$value": {
+          "duration": "900ms",
+          "delay": "120ms",
+          "timingFunction": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "$description": "Runner traces the lap from the start line to current % on first open per day. Never past the finish line."
+      },
+      "finishPulse": {
+        "$type": "transition",
+        "$value": {
+          "duration": "600ms",
+          "delay": "0ms",
+          "timingFunction": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "$description": "Finish line: opacity 1→0.4→1 and width 3→6→3, once, when you reach 100 %. No confetti, no haptic loop (one light haptic)."
+      },
+      "boardStagger": {
+        "$type": "duration",
+        "$value": "40ms",
+        "$description": "Per lane, top to bottom, on board open/update."
+      },
+      "laneFill": {
+        "$type": "transition",
+        "$value": {
+          "duration": "450ms",
+          "delay": "0ms",
+          "timingFunction": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "$description": "Lane fill + runner move. Uses spring.parFill where the platform supports springs."
+      },
+      "tabEdge": {
+        "$type": "transition",
+        "$value": {
+          "duration": "200ms",
+          "delay": "0ms",
+          "timingFunction": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "$description": "Volt edge slides between lane cells."
+      },
+      "reduceMotion": {
+        "$type": "string",
+        "$value": "instant",
+        "$description": "All pist motion → final state, no trace, no pulse, crossfade ≤ 120ms."
+      }
     }
   },
   "size": {
@@ -1326,6 +1761,80 @@
     "tabPill": {
       "$type": "dimension",
       "$value": "56x32px"
+    },
+    "pist": {
+      "laneRow": {
+        "$type": "dimension",
+        "$value": "74px",
+        "$description": "Board row; grows to 2 lines at AX3+."
+      },
+      "laneTrack": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "laneTrackYou": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "runnerDot": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Visual; hit target is the whole row."
+      },
+      "finishLine": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "finishLineHero": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "lapStroke": {
+        "$type": "dimension",
+        "$value": "7px"
+      },
+      "lapLaneInset": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "lapAspect": {
+        "$type": "number",
+        "$value": 1.7,
+        "$description": "width/height of the stadium oval"
+      },
+      "tabBar": {
+        "$type": "dimension",
+        "$value": "56px",
+        "$description": "+ bottom safe area"
+      },
+      "tabEdge": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "dayCell": {
+        "$type": "dimension",
+        "$value": "64px"
+      },
+      "weekBar": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "weekParTick": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "activityIcon": {
+        "$type": "dimension",
+        "$value": "26px"
+      },
+      "positionColumn": {
+        "$type": "dimension",
+        "$value": "30px"
+      },
+      "pctColumn": {
+        "$type": "dimension",
+        "$value": "58px"
+      }
     }
   },
   "layout": {
@@ -1354,15 +1863,33 @@
   },
   "$extensions": {
     "level": {
-      "version": "1.2",
+      "version": "2.0",
       "defaultMode": "dark",
       "decisions": [
         "D-036",
         "D-063",
         "D-064",
         "D-017",
-        "D-049"
-      ]
+        "D-049",
+        "D-074",
+        "D-075"
+      ],
+      "direction": "Pist"
+    }
+  },
+  "pist": {
+    "grain": {
+      "$type": "object",
+      "$value": {
+        "color": "#FFFFFF",
+        "opacityDark": 0.035,
+        "opacityLight": 0,
+        "tileSize": 140,
+        "noise": "fractal",
+        "baseFrequency": 0.9,
+        "octaves": 2
+      },
+      "$description": "Static bundled PNG tile (generate once from these params, 140×140 @3x). Dark only; off in light mode, Fuel and behind text < 17 px. Never animated."
     }
   }
 }
