@@ -430,15 +430,31 @@ async def _open_holds(s: AsyncSession, p, rows, c: EngineConstants) -> None:
             await _insert_hold(s, p.user_id, rid, "P-6")
 
 
+async def on_activity_edited(s: AsyncSession, activity_id) -> None:
+    """ANTI_CHEAT Part 4/5: an edited activity is re-evaluated. Its open holds end as EDITED and the next pass
+    applies P-1…P-6 to the new version. A hold the owner already confirmed stays confirmed (it counts toward
+    the attachment rule)."""
+    await s.execute(
+        text(
+            "update arena.activity_holds set state='EDITED', resolved_at=now()"
+            " where record_type='ACTIVITY' and record_id=:r and state='OPEN'"
+        ),
+        {"r": str(activity_id)},
+    )
+
+
 async def _insert_hold(s: AsyncSession, user_id, record_id: str, rule: str) -> None:
     exists = (
         await s.execute(
-            text("select 1 from arena.activity_holds where record_type='ACTIVITY' and record_id=:r and rule=:ru"),
+            text(
+                "select 1 from arena.activity_holds where record_type='ACTIVITY' and record_id=:r and rule=:ru"
+                " and state <> 'EDITED'"
+            ),
             {"r": record_id, "ru": rule},
         )
     ).first()
     if exists:
-        return  # a resolved hold is not re-opened for the same record
+        return  # a resolved hold is not re-opened for the same record, unless the record was edited since
     await s.execute(
         text(
             "insert into arena.activity_holds (id, record_type, record_id, user_id, rule, rule_version)"

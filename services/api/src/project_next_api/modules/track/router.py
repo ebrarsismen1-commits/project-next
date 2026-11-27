@@ -19,6 +19,27 @@ from project_next_api.modules.track import service as svc
 
 router = APIRouter(prefix="/track", tags=["Track"])
 
+# ANTI_CHEAT Part 6 rate limits [C3] (D-073 G-7): same values for minors. Counted over a rolling 24 h, so a
+# timezone change or midnight cannot reset them. Rejections use one neutral code (`daily_limit_reached`).
+MANUAL_CREATES_PER_DAY = 10
+MANUAL_EDITS_PER_DAY = 20
+
+
+def _now() -> datetime:
+    """Request time; a seam so tests can place entries inside a simulated challenge window."""
+    return datetime.now(UTC)
+
+
+def _daily_limit() -> ApiError:
+    return ApiError(429, "daily_limit_reached", "Daily limit reached")
+
+
+def _check_entry_time(c: dict, started_at: datetime, now: datetime) -> None:
+    if started_at < now - timedelta(hours=int(c["backdate_hours"])):  # D-059: rolling 48 h
+        raise ApiError(422, "backdate_limit_exceeded", "This is too far in the past to add")
+    if started_at > now + timedelta(minutes=5):
+        raise ApiError(422, "activity_in_future", "This starts in the future")
+
 
 class ActivityInput(BaseModel):
     activity_type: str = Field(min_length=1, max_length=60)
@@ -115,7 +136,7 @@ async def create_manual(
     u: CurrentUser = Depends(current_user),
     s: AsyncSession = Depends(get_session),
 ):
-    now = datetime.now(UTC)
+    now = _now()
     if idempotency_key:  # ADV-24: a replay returns the original entry; one activity, one XP transaction
         source_id = f"idem:{idempotency_key}"
         prev = (
@@ -142,10 +163,18 @@ async def create_manual(
     if required_until is not None and required_until > now and not body.attachment_ref:
         raise ApiError(422, "attachment_required", "Add a photo or screenshot for this entry")
     c = await xp_constants(s)
-    if body.started_at < now - timedelta(hours=int(c["backdate_hours"])):  # D-059: rolling 48 h
-        raise ApiError(422, "backdate_limit_exceeded", "This is too far in the past to add")
-    if body.started_at > now + timedelta(minutes=5):
-        raise ApiError(422, "activity_in_future", "This starts in the future")
+    _check_entry_time(c, body.started_at, now)
+    created = (
+        await s.execute(
+            text(
+                "select count(*) from track.activities where user_id=:u and source='MANUAL'"
+                " and created_at > now() - interval '24 hours'"
+            ),
+            {"u": u.id},
+        )
+    ).scalar()
+    if created >= MANUAL_CREATES_PER_DAY:
+        raise _daily_limit()
     aid = svc.new_id()
     await s.execute(
         text(
@@ -168,6 +197,73 @@ async def create_manual(
         },
     )
     await svc.regroup(s, u.id, body.started_at, body.ended_at, u.timezone, u.is_minor)
+    return _out(await _get(s, u.id, aid))
+
+
+@router.patch("/activities/{aid}")
+async def update_activity(
+    aid: str, body: ActivityInput, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+):
+    """updateActivity (ANTI_CHEAT Part 5): a manual entry gets a new version, the previous one is kept in
+    track.activity_versions, and the arena recomputes the affected days on its next pass (R-ACT-4)."""
+    r = await _get(s, u.id, aid)
+    if r.source != "MANUAL":
+        raise ApiError(409, "invalid_state", "Device activities are edited on the device")
+    new = (body.activity_type, body.started_at, body.ended_at, body.timezone, body.distance_m)
+    old = (
+        r.activity_type,
+        r.started_at,
+        r.ended_at,
+        r.timezone,
+        float(r.distance_m) if r.distance_m is not None else None,
+    )
+    if new == old:
+        return _out(r)  # nothing changed: no version, not counted
+    _check_entry_time(await xp_constants(s), body.started_at, _now())
+    edits = (
+        await s.execute(
+            text(
+                "select count(*) from track.activity_versions where user_id=:u"
+                " and changed_at > now() - interval '24 hours'"
+            ),
+            {"u": u.id},
+        )
+    ).scalar()
+    if edits >= MANUAL_EDITS_PER_DAY:
+        raise _daily_limit()
+    await s.execute(
+        text(
+            "insert into track.activity_versions (activity_id, version, user_id, activity_type, activity_family,"
+            " started_at, ended_at, timezone, duration_s, distance_m, change_source)"
+            " select id, version, user_id, activity_type, activity_family, started_at, ended_at, timezone,"
+            " duration_s, distance_m, 'USER_EDIT' from track.activities where id=:i"
+        ),
+        {"i": r.id},
+    )
+    await s.execute(
+        text(
+            "update track.activities set activity_type=:t, activity_family=:fam, family_rule_version=:rv,"
+            " started_at=:s, ended_at=:e, timezone=:tz, duration_s=:dur, distance_m=:dist,"
+            " version=version+1, updated_at=now() where id=:i"
+        ),
+        {
+            "i": r.id,
+            "t": body.activity_type,
+            "fam": overlap.family_of(body.activity_type),
+            "rv": overlap.RULE_VERSION,
+            "s": body.started_at,
+            "e": body.ended_at,
+            "tz": body.timezone,
+            "dur": int((body.ended_at - body.started_at).total_seconds()),
+            "dist": body.distance_m,
+        },
+    )
+    from project_next_api.modules.arena import service as arena  # the engine owns holds (ANTI_CHEAT Part 2)
+
+    await arena.on_activity_edited(s, r.id)
+    await svc.regroup(
+        s, u.id, min(r.started_at, body.started_at), max(r.ended_at, body.ended_at), u.timezone, u.is_minor
+    )
     return _out(await _get(s, u.id, aid))
 
 

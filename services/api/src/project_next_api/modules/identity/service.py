@@ -106,6 +106,10 @@ async def export_user(s: AsyncSession, user_id) -> dict:
                 "select id, source, activity_type, started_at, ended_at, distance_m, trust"
                 " from track.activities where user_id=:u and deleted_at is null"
             ),
+            "activity_versions": await q(
+                "select activity_id, version, activity_type, started_at, ended_at, distance_m, changed_at"
+                " from track.activity_versions where user_id=:u order by changed_at"
+            ),
             "daily_steps": await q(
                 "select local_date, source_device_key, steps_union from track.daily_steps where user_id=:u"
             ),
