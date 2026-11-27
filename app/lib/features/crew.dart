@@ -53,16 +53,16 @@ class CrewDetailScreen extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final data = ref.watch(crewDetailProvider(id));
     return Scaffold(
-      appBar: AppBar(
+      appBar: LvAppBar(
         leading: LvIconButton(
-          icon: Icons.chevron_left_rounded,
+          icon: LvIcons.back,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () =>
               context.canPop() ? context.pop() : context.go('/arena'),
         ),
       ),
       body: data.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const Center(child: LvSpinner()),
         error: (_, _) => Padding(
           padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
           child: LvBanner.error(
@@ -167,7 +167,7 @@ class CrewDetailScreen extends ConsumerWidget {
                 if (members.length <= 1) ...[
                   const SizedBox(height: LevelSpace.s24),
                   LvEmptyState(
-                    icon: Icons.person_add_alt_rounded,
+                    icon: LvIcons.invite,
                     title: l.crewEmptyTitle,
                     body: l.crewInviteNote,
                   ),
@@ -251,9 +251,9 @@ class CrewDetailScreen extends ConsumerWidget {
 
   Future<void> _leave(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context);
-    final ok = await showDialog<bool>(
+    final ok = await showLvDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => LvDialog(
         scrollable:
             true, // AX5: long body scrolls, buttons stay pinned (Phase 5 sweep)
         title: Text(l.crewLeave),
@@ -374,7 +374,7 @@ class _MemberMenu extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     return PopupMenuButton<String>(
       tooltip: MaterialLocalizations.of(context).showMenuTooltip,
-      icon: const Icon(Icons.more_horiz_rounded),
+      icon: const Icon(LvIcons.more),
       onSelected: (v) async {
         final api = ref.read(apiProvider);
         switch (v) {
@@ -412,17 +412,17 @@ class _MemberMenu extends ConsumerWidget {
   Future<void> _block(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context);
     var alsoLeave = false;
-    final ok = await showDialog<bool>(
+    final ok = await showLvDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, set) => AlertDialog(
+        builder: (ctx, set) => LvDialog(
           scrollable: true, // AX5: long body scrolls, buttons stay pinned (Phase 5 sweep)
           title: Text(l.blockTitle((member['display_name'] as String?) ?? '')),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(l.blockBody),
-              CheckboxListTile(
+              LvCheckRow(
                 contentPadding: EdgeInsets.zero,
                 value: alsoLeave,
                 title: Text(l.blockAlsoLeave),
@@ -483,7 +483,7 @@ Future<void> showReportSheet(
   String? reason;
   final note = TextEditingController();
   var sent = false;
-  await showModalBottomSheet<void>(
+  await showLvSheet<void>(
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
@@ -500,7 +500,7 @@ Future<void> showReportSheet(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   LvEmptyState(
-                    icon: Icons.check_rounded,
+                    icon: LvIcons.check,
                     title: l.reportSentTitle,
                     body: l.reportSentBody,
                     actionLabel: l.actionDone,
@@ -528,7 +528,7 @@ Future<void> showReportSheet(
                         ),
                     ],
                   ),
-                  TextField(
+                  LvTextField(
                     controller: note,
                     maxLength: 500,
                     maxLines: 3,
@@ -581,7 +581,7 @@ Future<void> showInviteSheet(
   final grouped = '${code.substring(0, 4)}-${code.substring(4)}';
   final expires = appDigits(DateFormat.yMMMd(loc))
       .format(DateTime.parse(inv['expires_at'] as String).toLocal());
-  await showModalBottomSheet<void>(
+  await showLvSheet<void>(
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
@@ -610,8 +610,7 @@ Future<void> showInviteSheet(
                 grouped,
                 key: const Key('inviteCode'),
                 textAlign: TextAlign.center,
-                style: LevelNumerics.of(ctx).display
-                    .copyWith(fontSize: 48, letterSpacing: 2),
+                style: LevelNumerics.of(ctx).code,
               ),
             ),
           ),
@@ -646,7 +645,7 @@ Future<void> showInviteSheet(
                   if (ctx.mounted) {
                     ScaffoldMessenger.of(
                       ctx,
-                    ).showSnackBar(SnackBar(content: Text(l.crewLinkCopied)));
+                    ).showSnackBar(LvSnackBar(content: Text(l.crewLinkCopied)));
                   }
                 }
               },
@@ -660,7 +659,7 @@ Future<void> showInviteSheet(
               await Clipboard.setData(ClipboardData(text: code));
               if (ctx.mounted) {
                 ScaffoldMessenger.of(ctx)
-                    .showSnackBar(SnackBar(content: Text(l.crewCodeCopied)));
+                    .showSnackBar(LvSnackBar(content: Text(l.crewCodeCopied)));
               }
             },
           ),
@@ -752,10 +751,10 @@ class _CrewJoinState extends ConsumerState<CrewJoinScreen> {
     final t = Theme.of(context).textTheme;
     final p = preview;
     return Scaffold(
-      appBar: AppBar(
+      appBar: LvAppBar(
         automaticallyImplyLeading: false,
         leading: LvIconButton(
-          icon: Icons.close_rounded,
+          icon: LvIcons.close,
           tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
           onPressed: () => context.pop(),
         ),
@@ -772,7 +771,7 @@ class _CrewJoinState extends ConsumerState<CrewJoinScreen> {
             const SizedBox(height: LevelSpace.s16),
             Directionality(
               textDirection: TextDirection.ltr,
-              child: TextField(
+              child: LvTextField(
                 key: const Key('crewCode'),
                 controller: controller,
                 textCapitalization: TextCapitalization.characters,
@@ -852,10 +851,10 @@ class _CrewCreateState extends ConsumerState<CrewCreateScreen> {
     final l = AppLocalizations.of(context);
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(
+      appBar: LvAppBar(
         automaticallyImplyLeading: false,
         leading: LvIconButton(
-          icon: Icons.close_rounded,
+          icon: LvIcons.close,
           tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
           onPressed: () => context.pop(),
         ),
@@ -870,7 +869,7 @@ class _CrewCreateState extends ConsumerState<CrewCreateScreen> {
               child: Text(l.crewCreate, style: t.headlineSmall),
             ),
             const SizedBox(height: LevelSpace.s16),
-            TextField(
+            LvTextField(
               key: const Key('crewName'),
               controller: name,
               maxLength: 40,

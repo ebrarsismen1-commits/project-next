@@ -83,9 +83,9 @@ class ChallengeDetailScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final data = ref.watch(challengeDetailProvider(id));
     return Scaffold(
-      appBar: AppBar(
+      appBar: LvAppBar(
         leading: LvIconButton(
-          icon: Icons.chevron_left_rounded,
+          icon: LvIcons.back,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () =>
               context.canPop() ? context.pop() : context.go('/arena'),
@@ -96,7 +96,7 @@ class ChallengeDetailScreen extends ConsumerWidget {
         ],
       ),
       body: data.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const Center(child: LvSpinner()),
         error: (_, _) => Padding(
           padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
           child: LvBanner.error(
@@ -160,7 +160,7 @@ class _Body extends ConsumerWidget {
           runSpacing: LevelSpace.s4,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            InkWell(
+            LvTapArea(
               onTap: () => context.push('/crew/${c['crew_id']}'),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -260,7 +260,7 @@ class _Pending extends StatelessWidget {
         LvListGroup(
           children: [
             LvListRow(
-              leading: const LvIconTile(icon: Icons.event_rounded),
+              leading: const LvIconTile(icon: LvIcons.event),
               title: l.arenaStartsOn(
                 appDigits(DateFormat.yMMMd(loc))
                     .format(DateTime.parse(c['start_date'] as String)),
@@ -270,7 +270,7 @@ class _Pending extends StatelessWidget {
             ),
             if (me?['par_value'] != null)
               LvListRow(
-                leading: const LvIconTile(icon: Icons.flag_rounded),
+                leading: const LvIconTile(icon: LvIcons.challenge),
                 title: l.joinParValue(
                   bidi(
                     context,
@@ -356,7 +356,7 @@ class _Hero extends StatelessWidget {
                   LvMarkerChip(
                     label: l.boardOnPar,
                     tone: MarkerTone.you,
-                    icon: Icons.check_rounded,
+                    icon: LvIcons.check,
                   ),
                 ...markerChips(l, e),
               ],
@@ -490,7 +490,7 @@ class BoardRow extends ConsumerWidget {
     final name = (e['display_name'] as String?)?.isNotEmpty == true
         ? e['display_name'] as String
         : '—';
-    return InkWell(
+    return LvTapArea(
       onTap: () => _breakdown(context, ref),
       onLongPress: me ? null : () => _react(context, ref),
       child: ConstrainedBox(
@@ -517,13 +517,7 @@ class BoardRow extends ConsumerWidget {
                   children: [
                     if (stacked) ...[
                       // Above 1.35× text: the full name gets its own line; chips and % follow (Brand AX5).
-                      Text(
-                        name,
-                        style: t.bodyLarge!.copyWith(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                        ),
-                      ),
+                      Text(name, style: t.rowName),
                       Wrap(
                         spacing: 6,
                         runSpacing: 4,
@@ -548,10 +542,7 @@ class BoardRow extends ConsumerWidget {
                                   child: Text(
                                     name,
                                     overflow: TextOverflow.ellipsis,
-                                    style: t.bodyLarge!.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 16,
-                                    ),
+                                    style: t.rowName,
                                   ),
                                 ),
                                 if (me) ...[
@@ -582,7 +573,7 @@ class BoardRow extends ConsumerWidget {
                           LvMarkerChip(
                             label: l.boardOnPar,
                             tone: MarkerTone.you,
-                            icon: Icons.check_rounded,
+                            icon: LvIcons.check,
                           ),
                         ...markerChips(l, e),
                       ],
@@ -613,7 +604,7 @@ class BoardRow extends ConsumerWidget {
       if ((e['paused_days_count'] ?? 0) as int > 0) l.markerPausedHelp,
       if (markers.contains('DISPUTED')) l.markerDisputedHelp,
     ];
-    showModalBottomSheet<void>(
+    showLvSheet<void>(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -676,7 +667,7 @@ class BoardRow extends ConsumerWidget {
   /// Fixed reactions on someone's progress (no self-reaction, no free text).
   void _react(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    showModalBottomSheet<void>(
+    showLvSheet<void>(
       context: context,
       useSafeArea: true,
       builder: (ctx) => Padding(
@@ -769,7 +760,7 @@ class _CrewGoal extends StatelessWidget {
             child: Text(
               bidi(context, pct(loc, progress)),
               maxLines: 1,
-              style: n.mega.copyWith(fontSize: 72, color: cl.inkPrimary),
+              style: n.megaCompact.copyWith(color: cl.inkPrimary),
             ),
           ),
         ),
@@ -789,7 +780,7 @@ class _CrewGoal extends StatelessWidget {
         Row(
           children: [
             if (progress >= 1) ...[
-              Icon(Icons.check_circle_rounded, size: 18, color: cl.inkPrimary),
+              Icon(LvIcons.checkCircle, size: 18, color: cl.inkPrimary),
               const SizedBox(width: 6),
             ],
             Expanded(
@@ -900,7 +891,7 @@ class _Menu extends ConsumerWidget {
         c['is_creator'] == true && const {'DRAFT', 'SCHEDULED'}.contains(state);
     return PopupMenuButton<String>(
       tooltip: MaterialLocalizations.of(context).showMenuTooltip,
-      icon: const Icon(Icons.more_horiz_rounded),
+      icon: const Icon(LvIcons.more),
       onSelected: (v) async {
         switch (v) {
           case 'rules':
@@ -955,7 +946,7 @@ void showRules(BuildContext context, Map c) {
       l.rulesPar6,
     ],
   };
-  showModalBottomSheet<void>(
+  showLvSheet<void>(
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
@@ -1023,7 +1014,7 @@ Future<void> showPauseSheet(BuildContext context, WidgetRef ref, Map c) async {
   ];
   final picked = <String>{};
   String? error;
-  await showModalBottomSheet<void>(
+  await showLvSheet<void>(
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
@@ -1053,7 +1044,7 @@ Future<void> showPauseSheet(BuildContext context, WidgetRef ref, Map c) async {
                 runSpacing: LevelSpace.s8,
                 children: [
                   for (final d in days)
-                    FilterChip(
+                    LvFilterChip(
                       label: Text(appDigits(DateFormat.MMMEd(loc)).format(d)),
                       selected: picked.contains(isoDate(d)),
                       onSelected: (v) => set(() {
@@ -1109,9 +1100,9 @@ Future<void> confirmLeave(BuildContext context, WidgetRef ref, Map c) async {
     'ACTIVE',
     'PAUSED',
   }.contains((c['me'] as Map)['state']);
-  final choice = await showDialog<String>(
+  final choice = await showLvDialog<String>(
     context: context,
-    builder: (ctx) => AlertDialog(
+    builder: (ctx) => LvDialog(
       scrollable:
           true, // AX5: long body scrolls, buttons stay pinned (Phase 5 sweep)
       insetPadding: const EdgeInsets.symmetric(horizontal: 24),

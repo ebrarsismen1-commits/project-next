@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 
 import 'core/api.dart';
 import 'design_system/level_theme.dart';
+import 'design_system/chrome.dart';
+import 'design_system/icons.dart';
 import 'features/arena.dart';
 import 'features/challenge.dart';
 import 'features/crew.dart';
@@ -159,11 +161,11 @@ class _TabShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final tabs = [
-      (Icons.home_outlined, Icons.home_rounded, l.tabHome),
-      (Icons.flag_outlined, Icons.flag_rounded, l.tabArena),
-      (Icons.directions_run_outlined, Icons.directions_run_rounded, l.tabTrack),
-      (Icons.restaurant_outlined, Icons.restaurant_rounded, l.tabFuel),
-      (Icons.person_outline_rounded, Icons.person_rounded, l.tabProfile),
+      (LvIcons.homeOutline, LvIcons.home, l.tabHome),
+      (LvIcons.challengeOutline, LvIcons.challenge, l.tabArena),
+      (LvIcons.trackOutline, LvIcons.sportRun, l.tabTrack),
+      (LvIcons.fuelOutline, LvIcons.fuel, l.tabFuel),
+      (LvIcons.profileOutline, LvIcons.profile, l.tabProfile),
     ];
     return Scaffold(
       body: shell,
@@ -176,13 +178,13 @@ class _TabShell extends StatelessWidget {
               top: BorderSide(color: Theme.of(context).dividerTheme.color!),
             ),
           ),
-          child: NavigationBar(
+          child: LvNavBar(
             selectedIndex: shell.currentIndex,
             onDestinationSelected: (i) =>
                 shell.goBranch(i, initialLocation: i == shell.currentIndex),
             destinations: [
               for (final (outline, filled, label) in tabs)
-                NavigationDestination(
+                LvNavDestination(
                   icon: Icon(outline),
                   selectedIcon: Icon(filled),
                   label: label,

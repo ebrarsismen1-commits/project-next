@@ -52,16 +52,16 @@ const _families = <String, String>{
 };
 
 IconData sportIcon(String type) => switch (type) {
-  'walking' || 'hiking' => Icons.directions_walk_rounded,
-  'running' || 'treadmill' => Icons.directions_run_rounded,
-  'cycling' || 'biking' => Icons.directions_bike_rounded,
-  'swimming' => Icons.pool_rounded,
+  'walking' || 'hiking' => LvIcons.sportWalk,
+  'running' || 'treadmill' => LvIcons.sportRun,
+  'cycling' || 'biking' => LvIcons.sportCycle,
+  'swimming' => LvIcons.sportSwim,
   'traditional_strength_training' ||
   'functional_strength_training' ||
-  'strength_training' => Icons.fitness_center_rounded,
-  'yoga' || 'pilates' => Icons.self_improvement_rounded,
-  'soccer' || 'basketball' => Icons.sports_soccer_rounded,
-  _ => Icons.bolt_rounded,
+  'strength_training' => LvIcons.sportStrength,
+  'yoga' || 'pilates' => LvIcons.sportMindBody,
+  'soccer' || 'basketball' => LvIcons.sportTeam,
+  _ => LvIcons.activityOther,
 };
 
 String sportLabel(AppLocalizations l, String type) => switch (type) {
@@ -185,7 +185,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
       body: SafeArea(
         bottom: false,
         child: data.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const Center(child: LvSpinner()),
           error: (e, _) => Padding(
             padding: const EdgeInsetsDirectional.all(16),
             child: LvBanner.error(
@@ -251,10 +251,10 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                       ),
                       LvIconButton(
                         key: const Key('logActivity'),
-                        icon: Icons.add_rounded,
+                        icon: LvIcons.add,
                         tooltip: l.logTitle,
                         onPressed: () async {
-                          final saved = await showModalBottomSheet<bool>(
+                          final saved = await showLvSheet<bool>(
                             context: context,
                             isScrollControlled: true,
                             useSafeArea: true,
@@ -308,7 +308,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                     children: [
                       if (acts.isEmpty && pending.isEmpty)
                         LvEmptyState(
-                          icon: Icons.directions_run_rounded,
+                          icon: LvIcons.sportRun,
                           title: l.trackEmptyTitle,
                           body: l.trackEmptyBody,
                         )
@@ -362,7 +362,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                     children: [
                       Row(
                         children: [
-                          const LvIconTile(icon: Icons.directions_walk_rounded),
+                          const LvIconTile(icon: LvIcons.sportWalk),
                           const SizedBox(width: LevelSpace.s12),
                           Expanded(
                             child: Column(
@@ -496,7 +496,7 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
     await ref.read(pendingLogsProvider.notifier).remove(_key);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).logSaved)),
+      LvSnackBar(content: Text(AppLocalizations.of(context).logSaved)),
     );
     Navigator.of(context).pop(true);
   }
@@ -511,10 +511,10 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
       VoidCallback inc,
     ) {
       final controls = [
-        IconButton(
+        LvStepButton(
           tooltip: '−',
           onPressed: dec,
-          icon: const Icon(Icons.remove_circle_outline_rounded),
+          icon: const Icon(LvIcons.stepDown),
         ),
         // LTR isolate so "30 min" never reorders to "min 30" in RTL (DD-032, Phase 5 sweep).
         Flexible(
@@ -523,10 +523,10 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
             style: LevelNumerics.of(context).row,
           ),
         ),
-        IconButton(
+        LvStepButton(
           tooltip: '+',
           onPressed: inc,
-          icon: const Icon(Icons.add_circle_outline_rounded),
+          icon: const Icon(LvIcons.stepUp),
         ),
       ];
       final labelText = Text(
@@ -583,7 +583,7 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
               runSpacing: 8,
               children: [
                 for (final t in _orderedFamilies())
-                  ChoiceChip(
+                  LvChoiceChip(
                     label: Text(sportLabel(l, t)),
                     selected: type == t,
                     onSelected: (_) => setState(() => type = t),
@@ -629,7 +629,7 @@ int _pendingMinutes(PendingLog p) =>
 /// S-310 detail for a log kept after the daily limit (D-073, Brand): why it is not counted yet, and a way
 /// to delete it. It retries by itself after local midnight.
 Future<void> _showPending(BuildContext context, PendingLog p) {
-  return showModalBottomSheet<void>(
+  return showLvSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,

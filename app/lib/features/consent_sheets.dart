@@ -60,7 +60,7 @@ class HealthPrimerView extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            read ? Icons.check_rounded : Icons.remove_rounded,
+            read ? LvIcons.check : LvIcons.minus,
             size: 22,
             color: read ? c.brandPrimary : c.inkTertiary,
           ),
@@ -70,19 +70,19 @@ class HealthPrimerView extends StatelessWidget {
       ),
     );
     return Scaffold(
-      appBar: AppBar(
+      appBar: LvAppBar(
         automaticallyImplyLeading: false,
         leading: onBack == null
             ? null
             : LvIconButton(
-                icon: Icons.chevron_left_rounded,
+                icon: LvIcons.back,
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: onBack,
               ),
         actions: [
           if (onBack == null) ...[
             LvIconButton(
-              icon: Icons.close_rounded,
+              icon: LvIcons.close,
               tooltip: l.actionNotNow,
               onPressed: () => onDone(false),
             ),
@@ -115,7 +115,7 @@ class HealthPrimerView extends StatelessWidget {
                         color: c.surfaceSunken,
                       ),
                       child: Icon(
-                        Icons.favorite_rounded,
+                        LvIcons.health,
                         size: 28,
                         color: c.inkPrimary,
                       ),
@@ -188,7 +188,7 @@ class HealthPrimerView extends StatelessWidget {
 /// Fuel consent before the first entry (Brand P0-3). Legal body = approved text (placeholder slot).
 Future<bool> showFuelConsent(BuildContext context) async {
   final l = AppLocalizations.of(context);
-  final ok = await showModalBottomSheet<bool>(
+  final ok = await showLvSheet<bool>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,

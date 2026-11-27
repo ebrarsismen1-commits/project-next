@@ -74,9 +74,9 @@ String modeDesc(AppLocalizations l, String? mode) => switch (mode) {
 };
 
 IconData modeIcon(String? mode) => switch (mode) {
-  'CONSISTENCY' => Icons.event_repeat_rounded,
-  'CREW_GOAL' => Icons.groups_rounded,
-  _ => Icons.flag_rounded,
+  'CONSISTENCY' => LvIcons.recurring,
+  'CREW_GOAL' => LvIcons.crew,
+  _ => LvIcons.challenge,
 };
 
 String dateRange(BuildContext context, String start, String end) {
@@ -138,7 +138,7 @@ class _ArenaScreenState extends ConsumerState<ArenaScreen> {
       body: SafeArea(
         bottom: false,
         child: data.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const Center(child: LvSpinner()),
           error: (e, _) => Padding(
             padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
             child: LvBanner.error(
@@ -191,7 +191,7 @@ class _ArenaScreenState extends ConsumerState<ArenaScreen> {
                               : l.createChallenge,
                           child: LvIconButton(
                             key: const Key('arenaCreate'),
-                            icon: Icons.add_rounded,
+                            icon: LvIcons.add,
                             tooltip: atLimit
                                 ? l.arenaLimitUser
                                 : l.createChallenge,
@@ -208,7 +208,7 @@ class _ArenaScreenState extends ConsumerState<ArenaScreen> {
                       child: Column(
                         children: [
                           LvEmptyState(
-                            icon: Icons.groups_rounded,
+                            icon: LvIcons.crew,
                             title: l.arenaEmptyNoCrewTitle,
                             body: l.arenaEmptyNoCrewBody,
                             actionLabel: l.crewCreate,
@@ -273,7 +273,7 @@ class _ArenaScreenState extends ConsumerState<ArenaScreen> {
       return [
         const SizedBox(height: 64),
         LvEmptyState(
-          icon: Icons.flag_rounded,
+          icon: LvIcons.challenge,
           title: l.arenaEmptyTitle,
           body: l.arenaEmptyBody,
           actionLabel: l.createChallenge,
@@ -384,13 +384,7 @@ class _InviteRow extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      c['name'] as String,
-                      style: t.titleMedium!.copyWith(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    Text(c['name'] as String, style: t.listTitle),
                     Text(
                       '${inviteLine(l, c)} · ${modeName(l, c['mode'] as String)}',
                       style: t.bodySmall,
@@ -469,7 +463,7 @@ class ChallengeRow extends StatelessWidget {
             .format(DateTime.parse(c['start_date'] as String)),
       );
       if (me != null && me['state'] == 'JOINED') {
-        trailing = InkWell(
+        trailing = LvTapArea(
           onTap: () => context.push('/arena/join/${c['id']}'),
           child: LvMarkerChip(label: l.arenaSetupNeeded, tone: MarkerTone.you),
         );
@@ -500,7 +494,7 @@ class ChallengeRow extends StatelessWidget {
             Text(
               bidi(context, pct(loc, frac)),
               maxLines: 1,
-              style: n.score.copyWith(fontSize: 20),
+              style: n.scoreSmall,
             ),
             crewGoal
                 ? LvCrewGoalMeter(fraction: frac)
@@ -517,7 +511,7 @@ class ChallengeRow extends StatelessWidget {
         ),
       );
     }
-    return InkWell(
+    return LvTapArea(
       onTap: () => context.push('/arena/challenge/${c['id']}'),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 72),
@@ -539,13 +533,7 @@ class ChallengeRow extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          c['name'] as String,
-                          style: t.titleMedium!.copyWith(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
+                        Text(c['name'] as String, style: t.listTitle),
                         Text(meta, style: t.bodySmall),
                       ],
                     ),
@@ -652,12 +640,10 @@ class _CreateState extends ConsumerState<CreateChallengeScreen> {
     final crews = ref.watch(myCrewsProvider);
     final templates = ref.watch(templatesProvider);
     return Scaffold(
-      appBar: AppBar(
+      appBar: LvAppBar(
         automaticallyImplyLeading: false,
         leading: LvIconButton(
-          icon: step == 1 || published != null
-              ? Icons.close_rounded
-              : Icons.chevron_left_rounded,
+          icon: step == 1 || published != null ? LvIcons.close : LvIcons.back,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => step == 1 || published != null
               ? context.pop()
@@ -667,10 +653,10 @@ class _CreateState extends ConsumerState<CreateChallengeScreen> {
       body: SafeArea(
         top: false,
         child: crews.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const Center(child: LvSpinner()),
           error: (_, _) => Center(child: Text(l.errorBody)),
           data: (cs) => templates.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const Center(child: LvSpinner()),
             error: (_, _) => Center(child: Text(l.errorBody)),
             data: (ts) {
               crewId ??= cs.isEmpty ? null : cs.first['id'] as String;
@@ -800,7 +786,7 @@ class _CreateState extends ConsumerState<CreateChallengeScreen> {
         runSpacing: LevelSpace.s8,
         children: [
           for (final id in templatesByMode[mode]!)
-            ChoiceChip(
+            LvChoiceChip(
               label: Text(templateName(l, id)),
               selected: template == id,
               onSelected: (_) => setState(() {
@@ -835,7 +821,7 @@ class _CreateState extends ConsumerState<CreateChallengeScreen> {
         ),
       ],
       const SizedBox(height: LevelSpace.s24),
-      TextField(
+      LvTextField(
         key: const Key('createName'),
         controller: name,
         maxLength: 40,
@@ -862,7 +848,7 @@ class _CreateState extends ConsumerState<CreateChallengeScreen> {
         runSpacing: LevelSpace.s8,
         children: [
           for (final d in durations)
-            ChoiceChip(
+            LvChoiceChip(
               label: Text(l.createDays(d)),
               selected: duration == d,
               onSelected: (_) => setState(() => duration = d),
@@ -932,14 +918,14 @@ class _CreateState extends ConsumerState<CreateChallengeScreen> {
               showChevron: false,
             ),
           LvListRow(
-            leading: const LvIconTile(icon: Icons.calendar_month_rounded),
+            leading: const LvIconTile(icon: LvIcons.calendar),
             title: bidi(context, '${f.format(start)} – ${f.format(end)}'),
             subtitle: l.createDays(duration ?? 14),
             showChevron: false,
           ),
           if (mode == 'CREW_GOAL')
             LvListRow(
-              leading: const LvIconTile(icon: Icons.groups_rounded),
+              leading: const LvIconTile(icon: LvIcons.crew),
               title: l.crewGoalPledge(
                 template == 'crew.active_days_together'
                     ? l.createPledgeDays(pledgeDays.toInt())
@@ -998,7 +984,7 @@ class _CreateState extends ConsumerState<CreateChallengeScreen> {
       child: Padding(
         padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
         child: LvEmptyState(
-          icon: Icons.check_rounded,
+          icon: LvIcons.check,
           title: published!['name'] as String,
           body: l.createPublished,
           actionLabel: l.createGoToChallenge,
@@ -1038,9 +1024,7 @@ class RadioRow extends StatelessWidget {
         subtitle: subtitle,
         onTap: onTap,
         trailing: Icon(
-          selected
-              ? Icons.radio_button_checked_rounded
-              : Icons.radio_button_unchecked_rounded,
+          selected ? LvIcons.radioOn : LvIcons.radioOff,
           color: selected ? c.brandPrimary : c.inkTertiary,
           size: 24 * iconScale(context),
         ),
@@ -1064,7 +1048,7 @@ class _Stepper extends StatelessWidget {
     return Row(
       children: [
         LvIconButton(
-          icon: Icons.remove_rounded,
+          icon: LvIcons.minus,
           tooltip: l.createPledge,
           onPressed: onMinus,
         ),
@@ -1076,7 +1060,7 @@ class _Stepper extends StatelessWidget {
           ),
         ),
         LvIconButton(
-          icon: Icons.add_rounded,
+          icon: LvIcons.add,
           tooltip: l.createPledge,
           onPressed: onPlus,
         ),
@@ -1237,14 +1221,14 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     if (ch == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(body: Center(child: LvSpinner()));
     }
     final total = _steps.length;
     return Scaffold(
-      appBar: AppBar(
+      appBar: LvAppBar(
         automaticallyImplyLeading: false,
         leading: LvIconButton(
-          icon: step <= 1 ? Icons.close_rounded : Icons.chevron_left_rounded,
+          icon: step <= 1 ? LvIcons.close : LvIcons.back,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => step <= 1 ? context.pop() : setState(() => step--),
         ),
@@ -1410,12 +1394,12 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
   };
 
   IconData _unitIcon(String m) => switch (m) {
-    'STEPS' => Icons.directions_walk_rounded,
-    'SESSIONS' => Icons.fitness_center_rounded,
-    'DISTANCE_WALK_RUN' => Icons.directions_run_rounded,
-    'DISTANCE_CYCLE' => Icons.directions_bike_rounded,
-    'DISTANCE_SWIM' => Icons.pool_rounded,
-    _ => Icons.timer_outlined,
+    'STEPS' => LvIcons.sportWalk,
+    'SESSIONS' => LvIcons.sportStrength,
+    'DISTANCE_WALK_RUN' => LvIcons.sportRun,
+    'DISTANCE_CYCLE' => LvIcons.sportCycle,
+    'DISTANCE_SWIM' => LvIcons.sportSwim,
+    _ => LvIcons.minutes,
   };
 
   List<Widget> _stepBody(BuildContext context) {
@@ -1481,7 +1465,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
                 showChevron: false,
               ),
               LvListRow(
-                leading: const LvIconTile(icon: Icons.calendar_month_rounded),
+                leading: const LvIconTile(icon: LvIcons.calendar),
                 title: dateRange(
                   context,
                   c['start_date'] as String,
@@ -1523,7 +1507,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
           LvListGroup(
             children: [
               LvListRow(
-                leading: const LvIconTile(icon: Icons.public_rounded),
+                leading: const LvIconTile(icon: LvIcons.timezone),
                 title: bidi(context, _ptz ?? ''),
                 subtitle: l.joinTzHelp,
                 showChevron: false,
@@ -1541,7 +1525,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
             runSpacing: LevelSpace.s8,
             children: [
               for (final m in metrics)
-                ChoiceChip(
+                LvChoiceChip(
                   // The check replaces the unit icon when selected; both at once overlapped (Brand sweep).
                   avatar: metric == m ? null : Icon(_unitIcon(m), size: 18),
                   label: Text(_unitLabel(l, m)),
@@ -1574,7 +1558,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
               l.joinParValue(
                 bidi(context, metricValue(l, loc, unit, p['par'] as num)),
               ),
-              style: n.hero.copyWith(fontSize: 32),
+              style: n.heroSmall,
             ),
             const SizedBox(height: LevelSpace.s8),
             const LvBoardBar(fraction: 0, me: true),
@@ -1638,7 +1622,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
             runSpacing: LevelSpace.s8,
             children: [
               for (var d = 2; d <= 7; d++)
-                ChoiceChip(
+                LvChoiceChip(
                   label: Text(appDecimal(loc).format(d)),
                   selected: planned == d,
                   onSelected: (_) {
@@ -1651,7 +1635,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
           if (cap != null && c['mode'] == 'PERSONAL_GOAL_RACE') ...[
             const SizedBox(height: LevelSpace.s16),
             LvListRow(
-              leading: const LvIconTile(icon: Icons.speed_rounded),
+              leading: const LvIconTile(icon: LvIcons.intensity),
               title: l.breakdownDailyCap,
               trailing: Text(
                 bidi(context, metricValue(l, loc, unit, cap as num)),

@@ -70,7 +70,7 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
       await grantConsents(ref, ['SENSITIVE_DATA_PROCESSING']);
     }
     if (!mounted) return;
-    final added = await showModalBottomSheet<bool>(
+    final added = await showLvSheet<bool>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
@@ -113,7 +113,7 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
                     ),
                     LvIconButton(
                       key: const Key('fuelQuickAdd'),
-                      icon: Icons.add_rounded,
+                      icon: LvIcons.add,
                       tooltip: l.fuelAdd,
                       onPressed: () => _add(_defaultMeal()),
                     ),
@@ -125,7 +125,7 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
                   loading: () => [
                     const Padding(
                       padding: EdgeInsets.all(48),
-                      child: Center(child: CircularProgressIndicator()),
+                      child: Center(child: LvSpinner()),
                     ),
                   ],
                   error: (e, _) => [
@@ -142,7 +142,7 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
                       return [
                         const SizedBox(height: LevelSpace.s32),
                         LvEmptyState(
-                          icon: Icons.lock_outline_rounded,
+                          icon: LvIcons.private,
                           // R2-1: approved gate copy; the sheet shows the purpose text and Continue turns it on.
                           title: l.fuelConsentTitle,
                           body: l.fuelConsentBody,
@@ -250,7 +250,7 @@ class _FuelDay extends StatelessWidget {
         Row(
           children: [
             LvIconButton(
-              icon: Icons.chevron_left_rounded,
+              icon: LvIcons.back,
               tooltip: l.fuelYesterday,
               color: c.inkSecondary,
               onPressed: onBack,
@@ -259,11 +259,11 @@ class _FuelDay extends StatelessWidget {
               child: Text(
                 dayLabel,
                 textAlign: TextAlign.center,
-                style: n.label.copyWith(color: c.inkPrimary, fontSize: 15),
+                style: n.dayLabel.copyWith(color: c.inkPrimary),
               ),
             ),
             LvIconButton(
-              icon: Icons.chevron_right_rounded,
+              icon: LvIcons.forward,
               tooltip: l.fuelToday,
               color: c.inkSecondary,
               onPressed: canGoForward ? onForward : null,
@@ -273,7 +273,7 @@ class _FuelDay extends StatelessWidget {
         const SizedBox(height: LevelSpace.s8),
         if (empty) ...[
           LvEmptyState(
-            icon: Icons.restaurant_rounded,
+            icon: LvIcons.fuel,
             title: l.fuelEmptyTitle,
             body: l.fuelEmptyBody,
           ),
@@ -284,10 +284,7 @@ class _FuelDay extends StatelessWidget {
               text: l.unitKcal(kcal),
               number: kcal,
               style: n.hero,
-              unitStyle: n.unit.copyWith(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-              ),
+              unitStyle: n.unitLarge,
             ),
           ),
           const SizedBox(height: LevelSpace.s20),
@@ -301,7 +298,7 @@ class _FuelDay extends StatelessWidget {
           LvMacroLegend(protein: p, carbs: cb, fat: f),
         ],
         const SizedBox(height: LevelSpace.s8),
-        Divider(height: 1, color: c.lineDefault),
+        LvDivider(height: 1, color: c.lineDefault),
       ],
     );
   }
@@ -345,13 +342,7 @@ class _MealGroup extends StatelessWidget {
             Expanded(
               child: Semantics(
                 header: true,
-                child: Text(
-                  mealLabel(l, meal),
-                  style: t.titleMedium!.copyWith(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                child: Text(mealLabel(l, meal), style: t.sectionTitle),
               ),
             ),
             if (entries.isNotEmpty)
@@ -364,7 +355,7 @@ class _MealGroup extends StatelessWidget {
               key: Key('add_$meal'),
               compact: true,
               label: l.fuelAdd,
-              icon: Icons.add_rounded,
+              icon: LvIcons.add,
               onPressed: onAdd,
             ),
           ],
@@ -395,10 +386,7 @@ class _MealGroup extends StatelessWidget {
                             children: [
                               Text(
                                 foodName(context, foods[e['food_id']] as Map),
-                                style: t.bodyLarge!.copyWith(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                                style: t.rowName,
                               ),
                               const SizedBox(height: 2),
                               Wrap(
@@ -500,16 +488,16 @@ class _FoodSearchSheetState extends ConsumerState<FoodSearchSheet> {
       final servingControls = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton(
+          LvStepButton(
             tooltip: '−',
             onPressed: () => setState(() => qty = (qty - 0.5).clamp(0.5, 20)),
-            icon: const Icon(Icons.remove_circle_outline_rounded),
+            icon: const Icon(LvIcons.stepDown),
           ),
           Text(qty.toString(), style: LevelNumerics.of(context).row),
-          IconButton(
+          LvStepButton(
             tooltip: '+',
             onPressed: () => setState(() => qty = (qty + 0.5).clamp(0.5, 20)),
-            icon: const Icon(Icons.add_circle_outline_rounded),
+            icon: const Icon(LvIcons.stepUp),
           ),
         ],
       );
@@ -570,10 +558,10 @@ class _FoodSearchSheetState extends ConsumerState<FoodSearchSheet> {
       padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 0),
       child: Column(
         children: [
-          TextField(
+          LvTextField(
             key: const Key('foodSearch'),
             decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search_rounded),
+              prefixIcon: const Icon(LvIcons.search),
               hintText: l.foodSearchHint,
             ),
             textInputAction: TextInputAction.search,

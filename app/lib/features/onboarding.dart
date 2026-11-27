@@ -93,17 +93,17 @@ class WelcomeScreen extends StatelessWidget {
                         row(
                           l.welcomeCard1Title,
                           l.welcomeCard1Body,
-                          Icons.directions_run_rounded,
+                          LvIcons.sportRun,
                         ),
                         row(
                           l.welcomeCard2Title,
                           l.welcomeCard2Body,
-                          Icons.flag_rounded,
+                          LvIcons.challenge,
                         ),
                         row(
                           l.welcomeCard3Title,
                           l.welcomeCard3Body,
-                          Icons.lock_outline_rounded,
+                          LvIcons.private,
                         ),
                       ],
                     ),
@@ -159,7 +159,7 @@ class LvStepHeader extends StatelessWidget {
         ExcludeSemantics(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(1.5),
-            child: LinearProgressIndicator(
+            child: LvProgressBar(
               value: step / total,
               minHeight: 3,
               color: c.brandPrimary,
@@ -216,7 +216,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final l = AppLocalizations.of(context);
     const pending = 'ADR-0006 / provider setup pending';
     return Scaffold(
-      appBar: AppBar(),
+      appBar: LvAppBar(),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
@@ -235,14 +235,14 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             ],
             LvButton.outline(
               label: l.signInApple,
-              icon: Icons.apple,
+              icon: LvIcons.apple,
               fullWidth: true,
               disabledReason: pending,
             ),
             const SizedBox(height: LevelSpace.s12),
             LvButton.outline(
               label: l.signInGoogle,
-              icon: Icons.g_mobiledata,
+              icon: LvIcons.google,
               fullWidth: true,
               disabledReason: pending,
             ),
@@ -278,7 +278,7 @@ class RegionScreen extends ConsumerWidget {
       'ARAB': l.regionArab,
     };
     return Scaffold(
-      appBar: AppBar(),
+      appBar: LvAppBar(),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
@@ -355,7 +355,7 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
         appDigits(DateFormat.MMMM(locale)).format(DateTime(2000, m)),
     ];
     return Scaffold(
-      appBar: AppBar(),
+      appBar: LvAppBar(),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsetsDirectional.all(LevelSpace.s24),
@@ -477,7 +477,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
     return PopScope(
       canPop: false,
       child: Scaffold(
-        appBar: AppBar(automaticallyImplyLeading: false),
+        appBar: LvAppBar(automaticallyImplyLeading: false),
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsetsDirectional.all(LevelSpace.s24),

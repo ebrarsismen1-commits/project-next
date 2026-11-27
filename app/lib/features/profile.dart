@@ -42,7 +42,7 @@ class ProfileScreen extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: data.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const Center(child: LvSpinner()),
           error: (e, _) => Padding(
             padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
             child: LvBanner.error(
@@ -126,7 +126,7 @@ class _ProfileBody extends ConsumerWidget {
           children: [
             Row(
               children: [
-                const LvIconTile(icon: Icons.workspace_premium_rounded),
+                const LvIconTile(icon: LvIcons.badge),
                 const SizedBox(width: LevelSpace.s12),
                 Expanded(
                   child: Text(
@@ -145,13 +145,13 @@ class _ProfileBody extends ConsumerWidget {
             LvListGroup(
               children: [
                 LvListRow(
-                  leading: const LvIconTile(icon: Icons.verified_user_outlined),
+                  leading: const LvIconTile(icon: LvIcons.consents),
                   title: l.settingsConsents,
                   onTap: () => context.push('/profile/consents'),
                 ),
                 LvListRow(
                   key: const Key('exportRow'),
-                  leading: const LvIconTile(icon: Icons.download_rounded),
+                  leading: const LvIconTile(icon: LvIcons.download),
                   title: l.accountExport,
                   onTap: () => context.push('/profile/export'),
                 ),
@@ -171,16 +171,13 @@ class _ProfileBody extends ConsumerWidget {
         ),
         const SizedBox(height: LevelSpace.s16),
         Center(
-          child: TextButton(
+          child: LvTextAction(
             key: const Key('deleteRow'),
             onPressed: () => context.push('/delete'),
             style: TextButton.styleFrom(
               foregroundColor: c.error,
               minimumSize: const Size(88, 48),
-              textStyle: t.bodyMedium!.copyWith(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-              ),
+              textStyle: t.actionLabel,
             ),
             child: Text(l.accountDelete),
           ),
@@ -221,7 +218,7 @@ class _ConsentsSettingsScreenState
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.settingsConsents)),
+      appBar: LvAppBar(title: Text(l.settingsConsents)),
       body: ListView(
         padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
         children: [
@@ -272,7 +269,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       ),
     ).format(DateTime.now().add(const Duration(days: 7)));
     return Scaffold(
-      appBar: AppBar(title: Text(l.exportTitle)),
+      appBar: LvAppBar(title: Text(l.exportTitle)),
       body: ListView(
         padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
         children: [
@@ -304,7 +301,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
             LvCard(
               child: Text(
                 '$preview…',
-                style: LevelNumerics.of(context).inline.copyWith(fontSize: 11),
+                style: LevelNumerics.of(context).inlineSmall,
               ),
             ),
           ],
@@ -334,10 +331,10 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
   Future<void> _confirm() async {
     final l = AppLocalizations.of(context);
     final until = _fmt(DateTime.now().add(const Duration(days: 30)));
-    final ok = await showDialog<bool>(
+    final ok = await showLvDialog<bool>(
       context: context,
       // LvDialog (v1.2 §4): stacked full-width buttons, destructive pill on top, Cancel below.
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => LvDialog(
         scrollable:
             true, // AX5: long body scrolls, buttons stay pinned (Phase 5 sweep)
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
@@ -458,7 +455,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       ),
     };
     return Scaffold(
-      appBar: step < 2 ? AppBar(title: Text(l.accountDelete)) : null,
+      appBar: step < 2 ? LvAppBar(title: Text(l.accountDelete)) : null,
       body: body,
     );
   }
@@ -485,7 +482,7 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
           ).format(purge);
     return Scaffold(
       body: LvNeutralNotice(
-        icon: Icons.restore_rounded,
+        icon: LvIcons.restore,
         title: l.restoreTitle,
         body: l.restoreBody(date),
         primary: LvButton.primary(

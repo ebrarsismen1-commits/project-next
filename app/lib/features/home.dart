@@ -144,10 +144,7 @@ class HomeScreen extends ConsumerWidget {
         bottom: false,
         child: data.when(
           loading: () => Center(
-            child: Semantics(
-              label: l.loading,
-              child: const CircularProgressIndicator(),
-            ),
+            child: Semantics(label: l.loading, child: const LvSpinner()),
           ),
           error: (e, _) => Padding(
             padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
@@ -274,10 +271,10 @@ class _HomeBody extends ConsumerWidget {
               ),
               LvIconButton(
                 key: const Key('quickLog'),
-                icon: Icons.add_rounded,
+                icon: LvIcons.add,
                 tooltip: l.logTitle,
                 onPressed: () async {
-                  final saved = await showModalBottomSheet<bool>(
+                  final saved = await showLvSheet<bool>(
                     context: context,
                     isScrollControlled: true,
                     useSafeArea: true,
@@ -303,7 +300,7 @@ class _HomeBody extends ConsumerWidget {
               // Today strip (§4.1 item 3), or the empty state for a new user.
               if (noActivity)
                 LvEmptyState(
-                  icon: Icons.directions_walk_rounded,
+                  icon: LvIcons.sportWalk,
                   title: l.homeEmptyTitle,
                   body: l.homeEmptyBody(healthPlatformName(l)),
                   actionLabel: l.homeEmptyAction,
@@ -359,7 +356,7 @@ class _HomeBody extends ConsumerWidget {
                 title: l.homeSectionMonth,
                 children: [
                   LvListRow(
-                    leading: const LvIconTile(icon: Icons.bolt_rounded),
+                    leading: const LvIconTile(icon: LvIcons.activityOther),
                     title:
                         '${l.xpThisMonth(monthXp)} · ${l.activeDaysThisMonth(monthActive)}',
                     onTap: () => context.go('/profile'),
@@ -375,7 +372,7 @@ class _HomeBody extends ConsumerWidget {
 
   void _showHeroInfo(BuildContext context) {
     final l = AppLocalizations.of(context);
-    showModalBottomSheet<void>(
+    showLvSheet<void>(
       context: context,
       useSafeArea: true,
       builder: (ctx) => Padding(
@@ -420,7 +417,7 @@ class _HomeFuelSummary extends StatelessWidget {
     if (f == null) {
       // Consent off: neutral, links to consent settings; never an error.
       return LvListRow(
-        leading: const LvIconTile(icon: Icons.lock_outline_rounded),
+        leading: const LvIconTile(icon: LvIcons.private),
         title: l.consentPurposeSensitive,
         onTap: () => context.push('/profile/consents'),
       );
@@ -441,25 +438,21 @@ class _HomeFuelSummary extends StatelessWidget {
           const SizedBox(height: LevelSpace.s12),
           LvButton.neutral(
             label: l.fuelAdd,
-            icon: Icons.add_rounded,
+            icon: LvIcons.add,
             onPressed: () => context.go('/fuel'),
           ),
         ],
       );
     }
     final kcal = nf.format((f['kcal'] as num).round());
-    return InkWell(
+    return LvTapArea(
       onTap: () => context.go('/fuel'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const LvPrivacyLine(),
           const SizedBox(height: LevelSpace.s12),
-          LvValue(
-            text: l.unitKcal(kcal),
-            number: kcal,
-            style: n.score.copyWith(fontSize: 32),
-          ),
+          LvValue(text: l.unitKcal(kcal), number: kcal, style: n.scoreLarge),
           const SizedBox(height: LevelSpace.s12),
           LvMacroSplitBar(
             protein: (f['protein'] as num).toDouble(),

@@ -66,12 +66,12 @@ class _StepScaffold extends StatelessWidget {
         if (!didPop && back != null) context.go(back!);
       },
       child: Scaffold(
-        appBar: AppBar(
+        appBar: LvAppBar(
           automaticallyImplyLeading: false,
           leading: back == null
               ? null
               : LvIconButton(
-                  icon: Icons.chevron_left_rounded,
+                  icon: LvIcons.back,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.go(back!),
                 ),
@@ -143,7 +143,7 @@ class _Chip extends StatelessWidget {
     // labels stay large but whole at 2.0×.
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 2.0,
-      child: FilterChip(
+      child: LvFilterChip(
         label: Text(label),
         avatar: !selected && icon != null
             ? Icon(icon, size: 18, color: c.inkPrimary)
@@ -235,7 +235,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
       children: [
         Text(l.aboutName, style: n.label),
         const SizedBox(height: LevelSpace.s8),
-        TextField(
+        LvTextField(
           key: const Key('aboutName'),
           controller: name,
           maxLength: 30,

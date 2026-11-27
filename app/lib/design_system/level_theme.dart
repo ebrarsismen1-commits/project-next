@@ -395,6 +395,41 @@ class LevelNumerics extends ThemeExtension<LevelNumerics> {
   LevelNumerics lerp(ThemeExtension<LevelNumerics>? other, double t) => this;
 }
 
+/// Named text roles for sizes screens used to set inline (D-074 prep). Values are today's, so screens look
+/// the same; a new type scale changes them here only.
+extension LevelTextRoles on TextTheme {
+  /// Challenge / crew name in a list row.
+  TextStyle get listTitle =>
+      titleMedium!.copyWith(fontSize: 16, fontWeight: FontWeight.w700);
+
+  /// A person or food name in a board / log row.
+  TextStyle get rowName =>
+      bodyLarge!.copyWith(fontWeight: FontWeight.w600, fontSize: 16);
+
+  /// Meal section header (Fuel).
+  TextStyle get sectionTitle =>
+      titleMedium!.copyWith(fontSize: 18, fontWeight: FontWeight.w700);
+
+  /// Text-button label (e.g. account delete row).
+  TextStyle get actionLabel =>
+      bodyMedium!.copyWith(fontSize: 15, fontWeight: FontWeight.w600);
+}
+
+/// Named numeric roles beside the base LevelNumerics sizes (D-074 prep), at today's values.
+extension LevelNumericRoles on LevelNumerics {
+  TextStyle get scoreSmall => score.copyWith(fontSize: 20);
+  TextStyle get scoreLarge => score.copyWith(fontSize: 32);
+  TextStyle get heroSmall => hero.copyWith(fontSize: 32);
+  TextStyle get megaCompact => mega.copyWith(fontSize: 72);
+  TextStyle get unitLarge =>
+      unit.copyWith(fontSize: 20, fontWeight: FontWeight.w600);
+  TextStyle get dayLabel => label.copyWith(fontSize: 15);
+
+  /// Crew invite code.
+  TextStyle get code => display.copyWith(fontSize: 48, letterSpacing: 2);
+  TextStyle get inlineSmall => inline.copyWith(fontSize: 11);
+}
+
 abstract final class LevelSpace {
   static const s2 = 2.0,
       s4 = 4.0,
