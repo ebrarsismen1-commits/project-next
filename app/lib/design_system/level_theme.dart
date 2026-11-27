@@ -489,7 +489,17 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
   );
   final text = TextTheme(
     displayLarge: latin(LevelTypeLatin.onboardingTitle, c.inkPrimary),
-    headlineMedium: latin(LevelTypeLatin.screenTitle, c.inkPrimary),
+    // D-075 Pist: screen titles in stadium paint (Latin only; Arabic keeps Plex Sans Arabic).
+    headlineMedium: ar
+        ? latin(LevelTypeLatin.screenTitle, c.inkPrimary)
+        : latin(LevelTypeLatin.screenTitle, c.inkPrimary).copyWith(
+            fontFamily: 'BigShouldersDisplay',
+            fontSize: LevelTypeLatin.screenTitle.size * 1.35,
+            height: 1.0,
+            letterSpacing: 0.5,
+            fontWeight: FontWeight.w900,
+            fontVariations: const [FontVariation('wght', 900)],
+          ),
     titleLarge: _style(
       pick(LevelTypeLatin.title2, LevelTypeArabic.title2),
       c.inkPrimary,
@@ -524,11 +534,23 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
         fontFamily: s.family == 'IBMPlexMono' ? s.family : sans,
         letterSpacing: ar ? 0 : null,
       );
+  // D-075 Pist: stadium-paint numerals (Big Shoulders Display, OFL) for the large figures. The variable
+  // font defaults to wght 100, so the weight is always set. It has no tabular figures (Brand tokens v2).
+  TextStyle paint(LevelTypeSpec s, {double scale = 1.18, int wght = 800}) =>
+      num(s).copyWith(
+        fontFamily: 'BigShouldersDisplay',
+        fontSize: s.size * scale,
+        height: 0.92,
+        letterSpacing: 0,
+        fontWeight: _w(wght),
+        fontVariations: [FontVariation('wght', wght.toDouble())],
+        fontFeatures: const [],
+      );
   final numerics = LevelNumerics(
-    mega: num(LevelTypeNumeric.mega),
-    hero: num(LevelTypeNumeric.hero),
-    display: num(LevelTypeNumeric.display),
-    score: num(LevelTypeNumeric.score),
+    mega: paint(LevelTypeNumeric.mega, scale: 1.45, wght: 800),
+    hero: paint(LevelTypeNumeric.hero, scale: 1.3),
+    display: paint(LevelTypeNumeric.display),
+    score: paint(LevelTypeNumeric.score, scale: 1.2, wght: 800),
     row: num(LevelTypeNumeric.row),
     inline: num(LevelTypeNumeric.inline),
     unit: num(

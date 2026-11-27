@@ -236,8 +236,12 @@ void main() {
       state: LvParHeroState.par, percentText: '54%', fraction: .54, progressText: '30,300 of 55,800 steps',
       daysLeft: 3, activeDays: 4,
     )));
-    expect(paintedColors(t), contains(LevelColors.light.heroPar));
+    // D-075 Pist: the par is the amber finish line painted on the lap.
+    final lap = t.widget<LvLapTrack>(find.byType(LvLapTrack));
+    expect(lap.par, LevelColors.light.heroPar);
+    expect(lap.fraction, .54);
     await t.pumpWidget(harness(const LvParHero(state: LvParHeroState.calibrating, calibrationDone: 2, calibrationDaysLeft: 9)));
+    expect(find.byType(LvLapTrack), findsNothing);
     expect(paintedColors(t), isNot(contains(LevelColors.light.heroPar)));
     expect(find.text('Your par is on its way'), findsOneWidget);
   });
@@ -302,7 +306,8 @@ void main() {
       locale: const Locale('tr'),
       scale: 3.1,
     ));
-    expect(t.getSize(find.text('Beslenme')).height, lessThan(30 * 1.6 * 1.3));
+    // One line: D-075 titles are Big Shoulders at 1.35× the old size with line height 1.0.
+    expect(t.getSize(find.text('Beslenme')).height, lessThan(30 * 1.35 * 1.6 * 1.3));
   });
 
   // S-015 (R4-1): the digits choice is offered only where it changes something (Arabic);

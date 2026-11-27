@@ -250,32 +250,40 @@ class LvParHero extends StatelessWidget {
           .allMatches(percentText!)
           .map((m) => m.group(0)!)
           .toList();
+      // D-075 Pist: the weekly par is one lap. The volt runner sits at the progress point and the single
+      // amber finish line marks par. The number sits inside the lap.
+      final number = MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.2,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text.rich(
+            TextSpan(
+              children: [
+                for (final p in parts)
+                  TextSpan(
+                    text: p,
+                    style: RegExp(r'\d').hasMatch(p) ? mega : sign,
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
       body = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Already display-size: clamp Dynamic Type at 1.2× (body text still scales fully).
-          MediaQuery.withClampedTextScaling(
-            maxScaleFactor: 1.2,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    for (final p in parts)
-                      TextSpan(
-                        text: p,
-                        style: RegExp(r'\d').hasMatch(p) ? mega : sign,
-                      ),
-                  ],
-                ),
-              ),
+          LvLapTrack(
+            fraction: fraction,
+            track: c.heroTrack,
+            fill: c.heroFill,
+            par: c.heroPar,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 36),
+              child: number,
             ),
           ),
-          const SizedBox(height: LevelSpace.s8),
-          Text(progress, style: muted.copyWith(fontSize: 15)),
           const SizedBox(height: LevelSpace.s16),
-          LvParBar(fraction: fraction, onHero: true),
+          Text(progress, style: muted.copyWith(fontSize: 15)),
           const SizedBox(height: LevelSpace.s12),
           SizedBox(
             width: double.infinity,
@@ -1125,4 +1133,117 @@ class LvNotSyncedBadge extends StatelessWidget {
       ),
     );
   }
+}
+
+/// D-075 Pist: a top-down running lap (stadium shape). The lap starts and ends at the amber finish line
+/// (par). The volt arc and runner show this week's progress. Animates on first build unless the user asked
+/// for reduced motion.
+class LvLapTrack extends StatelessWidget {
+  const LvLapTrack({
+    required this.fraction,
+    required this.track,
+    required this.fill,
+    required this.par,
+    required this.child,
+    super.key,
+  });
+  final double fraction;
+  final Color track, fill, par;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final target = fraction.clamp(0.0, 1.0);
+    final still = MediaQuery.of(context).disableAnimations;
+    return AspectRatio(
+      aspectRatio: 1.75,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: still ? target : 0, end: target),
+        duration: still ? Duration.zero : const Duration(milliseconds: 900),
+        curve: Curves.easeOutCubic,
+        builder: (context, v, inner) => CustomPaint(
+          painter: _LapPainter(v, track, fill, par),
+          child: inner,
+        ),
+        child: Center(child: child),
+      ),
+    );
+  }
+}
+
+class _LapPainter extends CustomPainter {
+  _LapPainter(this.f, this.track, this.fill, this.par);
+  final double f;
+  final Color track, fill, par;
+
+  static const _w = 14.0;
+
+  Path _lap(Size s) {
+    // Starts at the bottom centre and runs clockwise on screen (towards the left first, like a
+    // counter-clockwise athletics lap seen from above is mirrored for reading direction).
+    final r = (s.height - _w) / 2;
+    final top = _w / 2, bottom = s.height - _w / 2;
+    final left = _w / 2 + r, right = s.width - _w / 2 - r;
+    final cx = s.width / 2;
+    return Path()
+      ..moveTo(cx, bottom)
+      ..lineTo(right, bottom)
+      ..arcToPoint(Offset(right, top), radius: Radius.circular(r), clockwise: false)
+      ..lineTo(left, top)
+      ..arcToPoint(Offset(left, bottom), radius: Radius.circular(r), clockwise: false)
+      ..lineTo(cx, bottom);
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final lap = _lap(size);
+    final base = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = _w
+      ..color = track;
+    canvas.drawPath(lap, base);
+    // Inner lane line.
+    final inner = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = track.withValues(alpha: 0.9);
+    final insetLap = _lap(Size(size.width, size.height));
+    canvas.save();
+    canvas.translate(_w * 1.6, _w * 1.6);
+    canvas.scale(
+      (size.width - _w * 3.2) / size.width,
+      (size.height - _w * 3.2) / size.height,
+    );
+    canvas.drawPath(insetLap, inner);
+    canvas.restore();
+
+    final metric = lap.computeMetrics().first;
+    final len = metric.length * f;
+    if (len > 0) {
+      final arc = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = _w
+        ..strokeCap = StrokeCap.round
+        ..color = fill;
+      canvas.drawPath(metric.extractPath(0, len), arc);
+      final pos = metric.getTangentForOffset(len)!.position;
+      canvas.drawCircle(pos, _w * 0.75, Paint()..color = fill);
+      canvas.drawCircle(pos, _w * 0.3, Paint()..color = const Color(0xFF0B0D0C));
+    }
+    // The finish line (par): one amber tick across the track at the start/finish point.
+    final start = metric.getTangentForOffset(0)!.position;
+    final finish = Paint()
+      ..color = par
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.square;
+    canvas.drawLine(
+      Offset(start.dx, start.dy - _w * 1.1),
+      Offset(start.dx, start.dy + _w * 0.6),
+      finish,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_LapPainter old) =>
+      old.f != f || old.track != track || old.fill != fill || old.par != par;
 }

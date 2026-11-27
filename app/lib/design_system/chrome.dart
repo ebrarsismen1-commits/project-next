@@ -133,22 +133,157 @@ class LvTextAction extends TextButton {
   });
 }
 
-class LvNavBar extends NavigationBar {
-  LvNavBar({
+/// D-075 Pist tab bar: five lane cells divided by lane lines, each with a painted lane number. The active
+/// lane gets a 3 px top edge and full-ink label. The edge is volt, except on the Fuel lane (index 3), where
+/// volt is never used (FuelScope); there it is ink.
+class LvNavBar extends StatelessWidget {
+  const LvNavBar({
     super.key,
-    super.selectedIndex,
-    super.onDestinationSelected,
-    required super.destinations,
+    this.selectedIndex = 0,
+    this.onDestinationSelected,
+    required this.destinations,
   });
+  final int selectedIndex;
+  final ValueChanged<int>? onDestinationSelected;
+  final List<LvNavDestination> destinations;
+
+  static const _fuelIndex = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final cs = t.colorScheme;
+    final line = t.dividerTheme.color ?? cs.outlineVariant;
+    final muted = cs.onSurfaceVariant;
+    return Material(
+      color: t.scaffoldBackgroundColor,
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 64,
+          child: Row(
+            children: [
+              for (var i = 0; i < destinations.length; i++)
+                Expanded(
+                  child: _Lane(
+                    number: i + 1,
+                    d: destinations[i],
+                    on: i == selectedIndex,
+                    edge: i == _fuelIndex ? cs.onSurface : cs.primary,
+                    line: line,
+                    muted: muted,
+                    ink: cs.onSurface,
+                    first: i == 0,
+                    onTap: () => onDestinationSelected?.call(i),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-class LvNavDestination extends NavigationDestination {
-  const LvNavDestination({
-    super.key,
-    required super.icon,
-    super.selectedIcon,
-    required super.label,
+class _Lane extends StatelessWidget {
+  const _Lane({
+    required this.number,
+    required this.d,
+    required this.on,
+    required this.edge,
+    required this.line,
+    required this.muted,
+    required this.ink,
+    required this.first,
+    required this.onTap,
   });
+  final int number;
+  final LvNavDestination d;
+  final bool on, first;
+  final Color edge, line, muted, ink;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = on ? ink : muted;
+    final label = Theme.of(context).textTheme.labelMedium!.copyWith(
+      color: fg,
+      fontSize: 11,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0.6,
+    );
+    return Semantics(
+      button: true,
+      selected: on,
+      label: d.label,
+      child: InkResponse(
+        onTap: onTap,
+        highlightShape: BoxShape.rectangle,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: BorderDirectional(
+              start: first ? BorderSide.none : BorderSide(color: line),
+              top: BorderSide(color: on ? edge : line, width: on ? 3 : 1),
+            ),
+          ),
+          child: ExcludeSemantics(
+            child: Stack(
+              children: [
+                PositionedDirectional(
+                  start: 6,
+                  top: 4,
+                  child: Text(
+                    '$number',
+                    style: TextStyle(
+                      fontFamily: 'BigShouldersDisplay',
+                      fontVariations: const [FontVariation('wght', 800)],
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      height: 1,
+                      color: on ? edge : line,
+                    ),
+                  ),
+                ),
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconTheme(
+                          data: IconThemeData(color: fg, size: 22),
+                          child: on ? (d.selectedIcon ?? d.icon) : d.icon,
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          d.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: label,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// One tab of [LvNavBar].
+class LvNavDestination {
+  const LvNavDestination({
+    required this.icon,
+    this.selectedIcon,
+    required this.label,
+  });
+  final Widget icon;
+  final Widget? selectedIcon;
+  final String label;
 }
 
 class LvDivider extends Divider {
