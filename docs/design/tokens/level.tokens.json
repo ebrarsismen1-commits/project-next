@@ -376,7 +376,7 @@
       "laneNumberIdle": {
         "$type": "color",
         "$value": "#666D68",
-        "$description": "Painted lane number in the tab bar. Decorative; the label carries meaning."
+        "$description": "Deprecated in v2.0.1: tab lane numbers use ink.tertiary."
       },
       "position": {
         "$type": "color",
@@ -673,7 +673,8 @@
         },
         "laneNumberIdle": {
           "$type": "color",
-          "$value": "{primitive.pist.laneNumberIdle}"
+          "$value": "{color.dark.ink.tertiary}",
+          "$description": "Tab-bar lane number: ink.tertiary, 6.04:1 (AA), per governance 2026-11-28. primitive.pist.laneNumberIdle is no longer used."
         },
         "laneNumberActive": {
           "$type": "color",
@@ -979,7 +980,8 @@
         },
         "laneNumberIdle": {
           "$type": "color",
-          "$value": "#80868D"
+          "$value": "{color.light.ink.tertiary}",
+          "$description": "AA on white."
         },
         "laneNumberActive": {
           "$type": "color",
@@ -1863,7 +1865,7 @@
   },
   "$extensions": {
     "level": {
-      "version": "2.0",
+      "version": "2.0.1",
       "defaultMode": "dark",
       "decisions": [
         "D-036",
