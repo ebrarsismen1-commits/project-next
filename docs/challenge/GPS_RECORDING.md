@@ -332,3 +332,23 @@ Type codes as in TEST_MATRIX: U unit, P property, I integration, R regression.
 | OQ-G3 | Retention period of raw points, and whether withdrawing location consent deletes existing routes | Compliance |
 | OQ-G4 | Real-device measurement of accuracy, gap rate and auto-pause on iPhone, needed to replace the `[C3]` values | Engineering |
 | OQ-G5 | Scoring version for the new `gps` constants section (R-VER-2), together with CD-045 | Governance |
+
+## 9. Build check against a780d5e (2026-11-29)
+
+Read-only review of `services/api/.../track/gps.py`, `overlap.py`, `service.py` and `router.py` against this spec. The tests were not re-run in this check.
+
+**Matches:** source `APP:gps`, `DEVICE_SOURCED`, recording UUID = `source_id` = Idempotency-Key, repeat upload returns the original (GPS-01). The server recomputes from untrimmed points; client totals are ignored. Sorting by `t`, duplicate and `h_acc` drops, `h_acc` ≤ 25 m. Jump ceilings 4/8/25 m/s (Q4). Long gap > 120 s: no distance and no moving time. Speed auto-pause 0.5/1.0 m/s after 10 s. S-SIM strong; S-TICK, S-ACC, S-CONST and S-LINE weak, 2+ → `GPS_PATTERN`. P-1 and P-2 on moving pace, too-short rule 60 s / 100 m. **Q2:** `canonical_key` puts `APP:gps` before `DEVICE:*` after the device-over-manual step (O-3(a′)), and a held `APP:gps` record still takes part in grouping, so the HealthKit copy stays merged (GPS-06). Trim 200 m after computing, no route under 400 m, minors' points never persisted, owner-only route read (404 for anyone else), hard delete of the route with the activity. Never steps, no D-073 limit. P-4 (> 6 h) is applied by the general arena plausibility (`trust.py`), so it also covers recordings.
+
+| Gap | Spec | Built | Severity | Proposed fix |
+|---|---|---|---|---|
+| GB-1 | §2.4 stationary rule: < 50 m displacement in 5 min counts as paused | Missing; only the speed-based auto-pause | **Medium.** Drift on a still phone often makes 1–3 m/s segments that count as moving, so `ACTIVE_MINUTES` can be collected (GPS-15) | Add the 5-minute displacement window to `gps.compute`, plus a test with jittered stationary points |
+| GB-2 | §2.1: up to 6 h × 3,600 = 21,600 points | `GPS_MAX_POINTS = 20_000` → 413 | Low. A 5 h 34 min+ recording at 1 Hz is rejected and its data is lost | Raise to 21,600, or downsample on the client to ≤ 20,000 before upload |
+| GB-3 | §2.2 coverage < 50 % of moving time → hold | Missing (only the 60-point minimum) | Low | Add, or drop it from the spec as covered by GB-4 |
+| GB-4 | §2.3 `GPS_GAPS` marker (owner only) | Missing | Low (marker only) | Add later |
+| GB-5 | §2.6 S-TELEPORT | Missing | Low (weak signal) | Add later |
+| GB-6 | §2.4 auto-pause exit after 3 s | Exit on the first fast segment | Low | Accept, update spec |
+| GB-7 | §2.7 relabel within a family allowed | All edits to non-manual records rejected | Low, stricter than spec | Accept for the beta |
+| GB-8 | §4.4 raw points kept 30 days / grace; trimmed distance stored | Only trimmed `t/lat/lon` stored; no raw `h_acc` etc. | Low. More private than the spec, but a later rule change cannot recompute a recording | Accept for the beta; record in §4.4 |
+| GB-9 | Part 4 confirm option for `GPS_PATTERN`; none for `GPS_SIMULATED` | No hold-confirm endpoint exists yet for any hold | Same as the existing G-items for holds | Must not offer confirm for `GPS_SIMULATED` when built |
+
+R-GPS-HK-1 (skip our own HealthKit writes) is not needed for now: the app does not write to HealthKit (OQ-G2 answered by the build). It becomes required if write-back is added.
