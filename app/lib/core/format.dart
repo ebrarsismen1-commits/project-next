@@ -24,6 +24,7 @@ NumberFormat appDecimal(String? loc) =>
     NumberFormat.decimalPattern(_numLocale(loc));
 NumberFormat appCompact(String? loc) =>
     NumberFormat.compact(locale: _numLocale(loc));
+
 /// One decimal in the locale's separator: tr "0,0", en "0.0" (DD-032). Use for every km/mi value; never
 /// `toStringAsFixed`, which is always a dot.
 NumberFormat appDecimal1(String? loc) => NumberFormat.decimalPatternDigits(
@@ -39,6 +40,13 @@ String bidi(BuildContext context, String value) =>
     Directionality.of(context) == TextDirection.rtl
     ? '\u2066$value\u2069'
     : value;
+
+/// Pist review R1 P2-3: above 1.35× text, leading crests, icons and avatars sit on the first line of the
+/// text beside them (top-aligned) instead of floating in the middle of a tall block.
+CrossAxisAlignment leadAlign(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(1) > 1.35
+    ? CrossAxisAlignment.start
+    : CrossAxisAlignment.center;
 
 /// Inline icons grow with text up to 1.6× (lock, chevrons).
 double iconScale(BuildContext context) =>

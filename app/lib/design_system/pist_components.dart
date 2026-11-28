@@ -450,9 +450,11 @@ class LvLaneWeek extends StatelessWidget {
     final loc = Localizations.localeOf(context);
     final full = appDecimal(loc.toLanguageTag());
     final label = pistStyle(LevelTypePist.label, color: c.inkSecondary);
-    // AX5: like the v1.2 chart, week text caps at 1.5× (each day keeps its full VoiceOver label).
+    // Pist review R1 P1-2: week rows follow Dynamic Type up to 2.0× (was a 1.5× cap); the day and value
+    // columns widen with the text so nothing shrinks back to ~12 pt.
+    final s = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
     return MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.5,
+      maxScaleFactor: 2.0,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -477,11 +479,11 @@ class LvLaneWeek extends StatelessWidget {
               label: semanticFor(d),
               excludeSemantics: true,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 28),
+                constraints: BoxConstraints(minHeight: 28 * s),
                 child: Row(
                   children: [
                     SizedBox(
-                      width: 52,
+                      width: 52 * s,
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: AlignmentDirectional.centerStart,
@@ -498,7 +500,7 @@ class LvLaneWeek extends StatelessWidget {
                       child: _lane(context, d, LevelPistSize.weekBar, 18),
                     ),
                     SizedBox(
-                      width: 72,
+                      width: 72 * s,
                       child: Text(
                         _value(context, d, full),
                         maxLines: 1,
@@ -702,6 +704,9 @@ class LvDayStrip extends StatelessWidget {
   final DateTime selected, today;
   final ValueChanged<DateTime> onSelect;
 
+  /// AX3 and above (text ≥ 2×): a single day header replaces the seven cells.
+  static const axHeaderAt = 2.0;
+
   static bool _same(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 
@@ -712,7 +717,22 @@ class LvDayStrip extends StatelessWidget {
     final mark = Theme.of(context).colorScheme.primary;
     final locale = Localizations.localeOf(context);
     final tag = locale.toLanguageTag();
-    final big = MediaQuery.textScalerOf(context).scale(1) > LvLaneRow.stackAt;
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    final big = scale > LvLaneRow.stackAt;
+    // Pist review R1 P1-2: at AX3+ seven cells can't hold scaled text, so the strip becomes one day header
+    // (Plex 600, following Dynamic Type) between the caller's back/forward buttons.
+    if (scale >= axHeaderAt) {
+      return Semantics(
+        header: true,
+        liveRegion: true,
+        child: Text(
+          appDigits(DateFormat.MMMMEEEEd(tag)).format(selected),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium!
+              .copyWith(fontWeight: FontWeight.w600, color: c.inkPrimary),
+        ),
+      );
+    }
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.5,
       child: Row(
@@ -929,10 +949,11 @@ class LvParBlock extends StatelessWidget {
         children: [
           Row(
             children: [
+              // Pist review R1 P2-4: the glyph grows with the label (2×14 at 1×).
               ExcludeSemantics(
                 child: SizedBox(
-                  width: 2,
-                  height: 14,
+                  width: 2 * MediaQuery.textScalerOf(context).scale(1),
+                  height: MediaQuery.textScalerOf(context).scale(14),
                   child: ColoredBox(color: p.finishLine),
                 ),
               ),

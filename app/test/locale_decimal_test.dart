@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:project_next/core/api.dart';
 import 'package:project_next/core/format.dart';
 import 'package:project_next/design_system/arena_components.dart'
-    show formatTarget;
+    show metricValue;
 import 'package:project_next/design_system/level_theme.dart';
 import 'package:project_next/features/track.dart' show LogActivitySheet;
 import 'package:project_next/l10n/gen/app_localizations.dart';
@@ -37,9 +37,9 @@ Future<void> _loadFonts() async {
     ..addFont(
       Future.value(
         ByteData.view(
-          File(
-            'assets/fonts/BigShouldersDisplay-Variable.ttf',
-          ).readAsBytesSync().buffer,
+          File('assets/fonts/BigShouldersDisplay-Variable.ttf')
+              .readAsBytesSync()
+              .buffer,
         ),
       ),
     );
@@ -77,8 +77,8 @@ void main() {
 
   test('targets in km follow the locale (tr comma)', () {
     final l = lookupAppLocalizations(const Locale('tr'));
-    expect(formatTarget(l, 'tr', 'km', 12.5), contains('12,5'));
-    expect(formatTarget(l, 'tr', 'km', 12.5), isNot(contains('12.5')));
+    expect(metricValue(l, 'tr', 'km', 12.5), contains('12,5'));
+    expect(metricValue(l, 'tr', 'km', 12.5), isNot(contains('12.5')));
   });
 
   testWidgets('S-310 log sheet reads "0,0 km" then "0,5 km" in tr (golden)', (

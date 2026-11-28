@@ -375,6 +375,7 @@ class _InviteRow extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
+            crossAxisAlignment: leadAlign(context),
             children: [
               LvCrewCrest(crewId: c['crew_id'] as String, name: crewName),
               const SizedBox(width: LevelSpace.s12),
@@ -518,6 +519,7 @@ class ChallengeRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
+                crossAxisAlignment: leadAlign(context),
                 children: [
                   LvCrewCrest(
                     crewId: c['crew_id'] as String,

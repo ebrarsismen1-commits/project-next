@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/api.dart';
+import '../core/format.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -105,28 +106,28 @@ class HealthPrimerView extends StatelessWidget {
                     header!,
                     const SizedBox(height: LevelSpace.s24),
                   ],
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Container(
-                      width: 64,
-                      height: 64,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: c.surfaceSunken,
+                  // Pist §4.3 / §3.6: the generic heart, bare at 48 pt, and the platform named in text only
+                  // (no HealthKit badge, never an imitation of the Health app icon).
+                  Row(
+                    children: [
+                      LvIcon(LvIcons.health, size: 48, color: c.inkPrimary),
+                      const SizedBox(width: LevelSpace.s12),
+                      Flexible(
+                        child: Text(
+                          healthPlatformName(l),
+                          style: t.titleMedium!.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
-                      child: LvIcon(
-                        LvIcons.health,
-                        size: 28,
-                        color: c.inkPrimary,
-                      ),
-                    ),
+                    ],
                   ),
                   const SizedBox(height: LevelSpace.s20),
                   Semantics(
                     header: true,
                     child: LvFitTitle(
                       l.healthPrimerTitle,
-                      style: t.displayLarge,
+                      style: t.questionTitle,
                     ),
                   ),
                   const SizedBox(height: LevelSpace.s24),

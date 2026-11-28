@@ -251,7 +251,8 @@ class LvParHero extends StatelessWidget {
       // stadium-paint lap number.
       final sign = mega.copyWith(
         fontSize: mega.fontSize! * 0.5,
-        color: c.isDark ? c.brandPrimary : c.heroInkMuted,
+        // Pist review R1 P2-1: the sign is ink.secondary in both themes (never volt).
+        color: c.heroInkMuted,
       );
       final parts = RegExp(r'[\d.,\s ]+|[^\d.,\s ]+')
           .allMatches(percentText!)
@@ -636,6 +637,7 @@ class LvSourceRow extends StatelessWidget {
       );
     }
     final head = Row(
+      crossAxisAlignment: leadAlign(context),
       children: [
         LvIconTile(icon: LvIcons.health, color: c.inkPrimary),
         const SizedBox(width: LevelSpace.s12),
@@ -715,6 +717,7 @@ class LvActivityRow extends StatelessWidget {
             vertical: LevelSpace.s12,
           ),
           child: Row(
+            crossAxisAlignment: leadAlign(context),
             children: [
               LvIconTile(icon: icon),
               const SizedBox(width: LevelSpace.s12),
@@ -791,6 +794,7 @@ class LvProfileHeader extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final l = AppLocalizations.of(context);
     return Row(
+      crossAxisAlignment: leadAlign(context),
       children: [
         ExcludeSemantics(
           child: Container(

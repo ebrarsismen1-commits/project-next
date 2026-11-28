@@ -510,6 +510,7 @@ class LvListRow extends StatelessWidget {
             vertical: LevelSpace.s12,
           ),
           child: Row(
+            crossAxisAlignment: leadAlign(context),
             children: [
               if (leading != null) ...[
                 leading!,
@@ -709,6 +710,7 @@ class LvPrivacyLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
     return Row(
+      crossAxisAlignment: leadAlign(context),
       children: [
         LvIcon(
           LvIcons.private,

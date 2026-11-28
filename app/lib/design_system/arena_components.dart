@@ -576,7 +576,7 @@ String unitWord(AppLocalizations l, String? metric) => switch (metric) {
   _ => l.todayActiveMinutes,
 };
 
-/// % with the sign smaller (40 px) and volt in dark, placed where the locale puts it (TR "%64", EN "64%").
+/// % with the sign smaller (40 px) in ink.secondary (Pist review R1 P2-1: never volt), placed where the locale puts it (TR "%64", EN "64%").
 class LvMegaPercent extends StatelessWidget {
   const LvMegaPercent({required this.text, this.size = 72, super.key});
   final String text;
@@ -587,10 +587,7 @@ class LvMegaPercent extends StatelessWidget {
     final c = LevelColors.of(context);
     final mega = LevelNumerics.of(context).mega
         .copyWith(fontSize: size, color: c.inkPrimary);
-    final sign = mega.copyWith(
-      fontSize: 40,
-      color: c.isDark ? c.brandPrimary : c.inkSecondary,
-    );
+    final sign = mega.copyWith(fontSize: 40, color: c.inkSecondary);
     final parts = RegExp(
       r'[\d.,\s\u00a0\u066b\u066c\u0660-\u0669]+|[^\d.,\s\u00a0\u066b\u066c\u0660-\u0669]+',
     ).allMatches(text).map((m) => m.group(0)!).toList();

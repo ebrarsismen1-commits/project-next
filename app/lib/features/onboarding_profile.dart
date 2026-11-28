@@ -150,14 +150,19 @@ class _Chip extends StatelessWidget {
         selected: selected,
         showCheckmark: true,
         onSelected: (_) => onTap(),
+        // Pist §3.4 / §4.3: options are outline chips; selected is a 1.5 ink border with a check, never a
+        // volt fill.
         backgroundColor: c.bg,
-        selectedColor: c.primaryContainer,
-        checkmarkColor: c.onPrimaryContainer,
+        selectedColor: c.bg,
+        checkmarkColor: c.inkPrimary,
         labelStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
-          color: selected ? c.onPrimaryContainer : c.inkPrimary,
+          color: c.inkPrimary,
           fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
         ),
-        side: BorderSide(color: selected ? c.primaryContainer : c.lineStrong),
+        side: BorderSide(
+          color: selected ? c.inkPrimary : c.lineStrong,
+          width: selected ? 1.5 : 1,
+        ),
         materialTapTargetSize: MaterialTapTargetSize.padded,
         padding: const EdgeInsetsDirectional.symmetric(
           horizontal: 8,
