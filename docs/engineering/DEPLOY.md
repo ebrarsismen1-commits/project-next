@@ -55,6 +55,6 @@ Building the image downloads the `python:3.14-slim` base image and the locked wh
 
 ## Before the first real deploy
 
-- **Sign-in verification:** add `pyjwt[crypto]` so Apple and Google RS256 signatures can be verified. Until then an enabled provider fails closed.
+- **Sign-in verification:** RS256 verification is in (`pyjwt[crypto]`); switch a provider on only with its audiences (F-1, F-5).
 - **Hosting:** TLS at the load balancer, a private network to Postgres and an EU/TR region, as ADR-0008 requires.
 - **Backups and restore:** see [BACKUP_AND_RESTORE.md](BACKUP_AND_RESTORE.md).

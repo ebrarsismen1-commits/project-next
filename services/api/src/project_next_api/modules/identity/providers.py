@@ -3,9 +3,9 @@
 Off until the Founder creates the Apple Services ID / key and the Google OAuth clients (F-1, F-5): the routes are
 mounted only when `PN_AUTH_APPLE_ENABLED` / `PN_AUTH_GOOGLE_ENABLED` are set with their audiences.
 
-Signature checking uses the provider's published JWKS (RS256). That needs PyJWT's `crypto` extra
-(`cryptography`), which is NOT installed yet: adding it is a package download that waits for an explicit OK.
-Until then `JwksVerifier` raises `InvalidIdToken("crypto_unavailable")`, so an enabled provider fails closed.
+Signature checking uses the provider's published JWKS (RS256) through PyJWT's `crypto` extra (`cryptography`,
+in the lockfile). If that backend is ever missing, `JwksVerifier` raises `InvalidIdToken("crypto_unavailable")`, so
+an enabled provider fails closed. Tested against a locally generated key: tests/unit/test_jwks_verifier.py.
 """
 
 from __future__ import annotations
