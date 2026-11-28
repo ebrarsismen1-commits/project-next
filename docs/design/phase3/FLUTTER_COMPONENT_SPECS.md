@@ -232,9 +232,9 @@ The format below is: API, then **behaviour**, then **semantics**, then **golden 
 - **Unit test:** the painter's fill rect `right <= parLineX` for any value > 1.
 
 **LvWeekSummary** — `LvWeekSummary({required List<DayValue> days, required String unit, bool compact=false})`
-- 7 columns; week start from `MaterialLocalizations.firstDayOfWeekIndex`. Bars are `inkSecondary`, never `par` or green. Zero days show a 2 px stub.
+- 7 columns; ~~week start from `MaterialLocalizations.firstDayOfWeekIndex`~~ **week = the server's ISO week, Mon–Sun, in every locale (superseded 2026-11-28)**; RTL mirrors the column order visually. Bars are `inkSecondary`, never `par` or green. Zero days show a 2 px stub.
 - **Semantics:** one node per day, "Tuesday, 8,900 steps", plus a total.
-- **Golden:** `week_steps`, `all_zero`, `tr_monday_start`, `ar_saturday_start` (via locale `ar_SA`).
+- **Golden:** `week_steps`, `all_zero`, `tr_monday_start`, ~~`ar_saturday_start`~~ → **`ar_iso_monday_mirrored`** (ar_SA: Monday is the rightmost column, Sunday the leftmost; superseded 2026-11-28).
 
 **LvActivityRow** — `LvActivityRow({sport, title, source, time, value, countedIn, mergedNote})`
 - Source badge text: `sourceAppleHealth`, `sourceHealthConnect`, `sourceManual`.
@@ -244,7 +244,7 @@ The format below is: API, then **behaviour**, then **semantics**, then **golden 
 **LvSourceStatusRow** — status text is neutral (`inkSecondary`); "not connected" is never `error`. Sync failure uses `LvBanner.error` above the list, not row colour.
 - **Golden:** `ios_connected`, `android_partial`, `not_connected`.
 
-**LvCalendar** — locale week start, neutral dots only.
+**LvCalendar** — ~~locale week start~~ ISO Monday start in every locale (2026-11-28), neutral dots only.
 - **Golden:** `month_dots`, `ar`.
 
 **LvParHistoryChart** — `LvParHistoryChart({required List<double> weeks, required double par, required String unit})`

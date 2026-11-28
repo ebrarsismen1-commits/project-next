@@ -178,7 +178,10 @@ Empty Home (new user): greeting, then the hero in calibrating state, then the ex
 
 ## 5. `LvWeekChart` (replaces `LvWeekSummary`)
 
-- **Size:** height 168 inside the card (compact Home variant: 132). 7 columns; the locale sets the week start (TR Monday; P1-1). The chart shows **the current calendar week**.
+> **Superseded 2026-11-28 (governance decision):** the par week is the server's **ISO week, Monday to Sunday, in every locale**, including ar, which no longer starts on Saturday. The week chart takes its start from the server's week, not from `MaterialLocalizations.firstDayOfWeekIndex`. In RTL the columns mirror (Monday on the right), but the order stays Mon→Sun.
+
+
+- **Size:** height 168 inside the card (compact Home variant: 132). 7 columns; ~~the locale sets the week start (TR Monday; P1-1)~~ ISO week Mon–Sun for every locale (see the note above). The chart shows **the current calendar week**.
 - **Bars:**
   - Width = column − 12, max 28; top radius `md 6`, flat bottom.
   - Past days use `chart.bar`; **today uses `chart.barToday`**.

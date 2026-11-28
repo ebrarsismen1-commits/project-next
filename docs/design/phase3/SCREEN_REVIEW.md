@@ -59,6 +59,7 @@ Suggested file names: `S-400__dark_en_1.0.png`, `S-400__light_ar_1.0.png`, `S-40
 | # | Screen | Finding | Fix |
 |---|---|---|---|
 | P1-1 | S-100, S-300 | **"Bu hafta" shows a rolling 7 days ending today** (Cum → Per), not a calendar week. TR weeks start on Monday (Pzt). The code uses `today − 6 days`. | Use the locale's week start (`MaterialLocalizations.firstDayOfWeekIndex`) and the current week; future days get an empty stub. If a rolling window is wanted, the label must say "Son 7 gün" (new key). |
+| ↳ | | **Superseded 2026-11-28:** the fix stands (calendar week, not rolling 7 days), but the week start is now the server's ISO week (Mon–Sun) in every locale, not the locale's first day. | |
 | P1-2 | S-300 | All activities use the dumbbell icon (`Icons.fitness_center`), including Koşu and Pilates. | Map icon to sport family: running → `directions_run`, walking → `directions_walk`, cycling → `directions_bike`, swimming → `pool`, strength → `fitness_center`, pilates/yoga → `self_improvement`, team → `sports_soccer`, other → `bolt`. |
 | P1-3 | S-300 | The source row says "Apple Health", but the button says "Apple Sağlık'tan oku" (an Engineering key). The names are mixed, and "oku" describes our mechanics, not the user's benefit. | Rename `healthReadNow` → `sourceConnect` ("Bağla" / "Connect") when not connected. When connected, add a new key `sourceSyncNow`: "Şimdi eşitle" / "Sync now". Keep "Apple Health" as the source name in both languages (it's how our copy and Apple's TR settings path refer to it). |
 | P1-4 | Arena placeholder | Engineering's copy uses English loanwords ("Challenge'lar", "Crew'ler") and "par'ına", against DD-036. "Çok yakında" implies a timing promise. | `arenaComingTitle`: "Mücadeleler yakında" / "Challenges are coming". `arenaComingBody`: "Ekipler ve mücadeleler bir sonraki güncellemeyle geliyor. Kaydettiğin aktiviteler şimdiden par hedefini oluşturuyor." / "Crews and challenges arrive in a later update. The activity you log now already builds your par." |
@@ -114,7 +115,7 @@ Suggested file names: `S-400__dark_en_1.0.png`, `S-400__light_ar_1.0.png`, `S-40
 | 5 | Pills 52, no shadows | ✅ Outline "Çıkış yap", neutral pill on the gate |
 | 6 | Icons render | ✅ |
 | 8 | Light: ink hero, volt only on ink | ✅ Today bar ink, par #A87400, "Takip" ink |
-| 9 | RTL mirroring | ✅ Fill from the right, par line on the left, week starts Saturday, rank and labels mirrored |
+| 9 | RTL mirroring | ✅ Fill from the right, par line on the left, week starts Saturday (superseded 2026-11-28: ISO Mon–Sun, mirrored), rank and labels mirrored |
 | — | Round 1 P0-3 (Fuel consent) | ✅ A gate now blocks Fuel while SENSITIVE_DATA_PROCESSING is off |
 | — | Round 1 P1-1, P1-2, P1-3, P1-4, P2-1, P2-2, P2-3 | ✅ Calendar week (Mon start in TR), sport icons, "Şimdi eşitle", Arena copy, Sans numerals, macro captions, Fuel empty state |
 
