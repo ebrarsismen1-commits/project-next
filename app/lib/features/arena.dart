@@ -78,13 +78,15 @@ LvIconData modeIcon(String? mode) => switch (mode) {
   _ => LvIcons.challenge,
 };
 
+/// "22 Kas – 5 Ara". In RTL (Brand, AR_COPYWRITER_LIST) the range reads right to left as a whole (RLI…PDI:
+/// start on the right) and each end is its own isolate (FSI…PDI), so "22 نوفمبر – 5 ديسمبر" never scrambles
+/// into the surrounding text or across the dash. LTR locales need no marks.
 String dateRange(BuildContext context, String start, String end) {
   final loc = Localizations.localeOf(context).toLanguageTag();
   final f = appDigits(DateFormat.MMMd(loc));
-  return bidi(
-    context,
-    '${f.format(DateTime.parse(start))} – ${f.format(DateTime.parse(end))}',
-  );
+  final a = f.format(DateTime.parse(start)), b = f.format(DateTime.parse(end));
+  if (!isRtl(context)) return '$a – $b';
+  return '\u2067\u2068$a\u2069 – \u2068$b\u2069\u2069';
 }
 
 int daysLeft(Map c) {

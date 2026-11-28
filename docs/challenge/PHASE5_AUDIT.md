@@ -178,3 +178,86 @@ Kinds: **(a)** a rule decision by governance/Challenge (D-030), with C's recomme
 | G-14 an edit during ACTIVE recomputes `daily_credits` | (b) | E2 integration test | No decision |
 | F-1 kept dispute holds FINAL 7 d | **(a)** then (b) | Decide when a dispute the owner already answered stops holding FINAL | **Option 1 (recommended):** apply DS-T5 at dispute-window end. OWNER_RESPONDED → RESOLVED_KEPT_BY_OWNER at `dispute_window_ends_at`, or at response time if the window has already ended. Only OPEN holds FINAL, up to +7 d (DS-T6). C splits the engine helper, E2 adapts `open_dispute_count`. Option 2: keep today's behaviour (any dispute holds 7 d) and change R-FIN-3/DS-T5 to say so |
 | F-2 flagger identity to the flagged adult | (b) | E2 returns the flagger `display_name` to the flagged adult owner only, with asserts | No decision: settled by R-DISP-2 + D-033, with the R-MIN-5 exception |
+
+## 7. G-5: simulation anchors on the production engine (2026-11-28)
+
+**Harness:** `services/api/tests/regression/test_sim_anchors.py`, written by C, uncommitted.
+- It takes the synthetic population from `simulations/scoring_sim.py`: personas, 91-day history, challenge series, seed 20261124 and config `R14_approved_D042` (m 2.0, h 0.75, threshold 0.8, days-par floor).
+- Par, caps, ranking and days-par come **only** from the production engine (`ARENA_SEED` = arena part of `sv-1.1.0`).
+- Uncalibrated participants pick the honest starter level, as the simulator assumes.
+- Scale matches `results.json`: 20,000 baseline crews and 8,000 sandbag crews.
+- The draws use fresh RNGs (seed, seed + 1), so the population is equivalent to the simulator's but not the identical draws.
+- All data is synthetic. Run time is about 27 s.
+
+**Result: 3 of 4 anchors are outside tolerance.** The test is marked `xfail(strict=True)` until the decision below.
+
+| Anchor | TEST_MATRIX §4 | Production engine (A-3 as built) | In tolerance? |
+|---|---|---|---|
+| Par fairness spread | 0.040 ± 0.02 | **0.078** | No |
+| Par tie rate | 0.812 ± 0.03 | 0.805 | Yes |
+| Sandbag member-0 win (Par) | 0.367 ± 0.02 | **0.343** | No (lower = better for honest members) |
+| Consistency (days-par) spread | 0.035 ± 0.02 | **0.075** | No |
+
+Win rates by persona, Par baseline (production): walker 0.275, weekend 0.272, runner 0.261, cyclist 0.255, pilates 0.246, strength 0.245, **returner 0.197**.
+
+**Cause, isolated by switching one rule at a time (8,000/4,000-crew diagnostics, then confirmed at full scale):**
+
+1. **Calibration gate A-3** (≥ 4 active days in the last 14) drives both spread failures.
+   - It treats 34 % of `returner` and 44 % of `weekend` participants as uncalibrated, even though they have 13 weeks of history. They then get starter par.
+   - A returner's honest level is below the lowest starter value (60 min), so they are pushed up to it and win less (0.197).
+   - Weekend participants round down to 120 min and win more.
+   - Without the gate: Par spread 0.049, Consistency spread 0.042.
+2. **S-1 (D1 restore)** lowers the sandbag win from 0.370 to 0.343.
+   - The simulator's R14 run has no D1 rule, so the 0.367 anchor predates S-1.
+   - 0.343 is +0.093 over the fair 0.25, inside the D-044 accepted residual (+0.08 to +0.13).
+   - This change is intended, not a defect.
+
+**Options tested at full scale:**
+
+| Calibration rule | Par spread | Tie | Sandbag m0 | Cons. spread |
+|---|---|---|---|---|
+| A-3 as built: 4 active days in last 14 | 0.078 | 0.805 | 0.343 | 0.075 |
+| **4 active days in last 28 (the par base window)** | **0.053** | 0.798 | 0.332 | **0.041** |
+| 3 active days in last 14 | 0.063 | 0.798 | 0.338 | 0.054 |
+| 2 active days in last 14 | 0.054 | 0.798 | 0.334 | 0.043 |
+
+**(a) Decision for governance (CD-045, proposed):**
+
+- **Option 1 (recommended):**
+  - Change A-3 to "≥ 14 days since first data **and ≥ 4 active days in the last 28**". This is the 4-week window the par median uses, so it matches PAR §1's reason ("with fewer than 4 active days, the median is mostly zeros").
+  - Re-pin the sandbag anchor to the production value with S-1 (0.332 ± 0.02) and keep the other three anchors.
+  - Under this rule, Par spread 0.053 and Consistency spread 0.041 are inside tolerance, and the tie rate is 0.798.
+  - C changes `par.is_calibrated`: a new constant `calibration_active_window_days = 28`, and `calibration_days` stays 14 for the span. The unit test is updated too, and removes the `xfail`. `sv-1.1.0` is released, and the change gives different outcomes for identical inputs, so it needs a **MAJOR** scoring row (`sv-2.0.0`, R-VER-2, R-16). Running and pinned challenges keep `sv-1.1.0` (R-VER-1).
+- **Option 2:**
+  - Keep A-3 and re-pin all four anchors to the production values (0.078 / 0.805 / 0.343 / 0.075).
+  - This accepts that 2–3-day-a-week participants with long histories get starter par, and that the returner persona wins about 0.20 against a fair 0.25.
+- **Option 3:** "2 active days in last 14". The spread is similar to Option 1, but it calibrates people with very sparse recent data. Not recommended.
+
+**Anti-cheat cost: "dropout sandbag"** (8,000 crews each, synthetic). Member 0 records nothing for the days before join, and once uncalibrated picks the lowest starter level. Fair win share is 0.25.
+
+| Calibration rule | 14 inactive days | 28 inactive days |
+|---|---|---|
+| A-3 as built (4 in 14) | **0.376** | 0.371 |
+| Option 1 (4 in 28) | **0.299** | 0.375 |
+
+- Under A-3, two inactive weeks are enough to skip D1 (S-1) and take a low starter par. That is the same gain as the residual sandbag accepted in D-044, and it bypasses S-1.
+- Option 1 doubles the effort needed: four inactive weeks. It cuts the 14-day exploit to +0.05.
+- Option 2 keeps the A-3 exploit.
+- Option 3 (2 in 14) was not run for this scenario. Like A-3, it uses a 14-day window.
+
+In every option, the returner's honest weekly level can sit below the lowest starter value (60 min/week). This is a separate placeholder `[C2]` that real beta data should recalibrate. No fairness claim is made for real users until then.
+
+**Unrelated test found during the full run:** `test_arena_schema.py::test_m4_…` uses `date.today()` (machine local time) for a participant in `UTC`. It fails between 00:00 and 03:00 local time (+03). Fix: use `datetime.now(UTC).date()`. This is an E2 test, and the trigger is correct.
+
+## 8. Rule check: a manual entry retried after the G-7 daily limit (2026-11-28)
+
+Brand's question: an entry rejected by the daily create limit is kept on the device and retried after local midnight with its original date. What happens if that date falls in a challenge window that has since closed?
+
+The reading proposed by governance and Brand is **partly correct**. The correct reading:
+
+1. **Server time counts, not the queue time.** The server treats the retry as a new manual entry. `created_at` is the server time of the accepted retry. The time the entry was first queued on the device is client-supplied and is never used. So R-ACT-3 / D-059 apply from the retry: the original start may be at most 48 h before the retry, and never before the participant's window start. Otherwise the retry is rejected as backdating.
+2. **The cutoff is grace end, not PROVISIONAL.** Under R-GRACE-2 a manual entry for a start inside the window counts only if it arrives **before grace end** (48 h after the latest window end, R-GRACE-1), within R-ACT-3 (R-GRACE-3). At grace end the contribution set is snapshotted (R-GRACE-4, R-ACT-5). An entry that arrives in `PROVISIONAL` or `FINAL` is kept in the personal log but **never** changes the challenge result, provisional or final. The only post-grace change is an owner removal in a dispute (R-DISP-5).
+3. **No late-sync marker.** "Late sync" (ANTI_CHEAT Part 5, ADV-28) is for **device** records whose `first_seen_at − started_at` > 72 h. A retried manual entry is `SELF_REPORTED`. It gets the normal manual-entry rules: P-1…P-6 holds and the same-workout question (O-5). It does not get the late-sync marker.
+4. **The limit applies again.** The retry counts toward the new day's G-7 limit (10 creates per day).
+
+In practice, a queued entry still counts if it is retried within 48 h of its start and before grace ends. Brand copy should not promise more than that.

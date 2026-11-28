@@ -34,6 +34,11 @@ NumberFormat appDecimal1(String? loc) => NumberFormat.decimalPatternDigits(
 NumberFormat appPercent(String? loc) =>
     NumberFormat.percentPattern(_numLocale(loc));
 
+/// True in a right-to-left layout (ar). For files that import all of `intl`, whose TextDirection shadows
+/// Flutter's.
+bool isRtl(BuildContext context) =>
+    Directionality.of(context) == TextDirection.rtl;
+
 /// Wraps a pre-formatted value (number, number + unit) in an LTR isolate when the surrounding
 /// text is RTL, so "41,912 / 55,800" never reorders inside an Arabic sentence (DD-032).
 String bidi(BuildContext context, String value) =>

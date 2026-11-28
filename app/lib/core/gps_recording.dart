@@ -69,7 +69,7 @@ class GpsRules {
   const GpsRules({
     required this.maxSpeed,
     required this.autoPauseBelow,
-    this.maxAccuracy = 30,
+    this.maxAccuracy = 25,
     this.autoPauseAfter = const Duration(seconds: 8),
   });
 
@@ -83,10 +83,12 @@ class GpsRules {
   final double maxAccuracy;
   final Duration autoPauseAfter;
 
+  /// Challenge GPS_RECORDING.md §7 (Q4 ruling, [C3] placeholders until measured on a real iPhone, OQ-G4):
+  /// segment ceilings walk/hike 4, run 8, ride 25 m/s; auto-pause below 0.5 m/s (ride 1.0); G-P1 h_acc ≤ 25 m.
   static GpsRules forSport(String sport) => switch (sport) {
-    'WALK' || 'HIKE' => const GpsRules(maxSpeed: 4, autoPauseBelow: 0.3),
+    'WALK' || 'HIKE' => const GpsRules(maxSpeed: 4, autoPauseBelow: 0.5),
     'RIDE' => const GpsRules(maxSpeed: 25, autoPauseBelow: 1.0),
-    _ => const GpsRules(maxSpeed: 12, autoPauseBelow: 0.6), // RUN
+    _ => const GpsRules(maxSpeed: 8, autoPauseBelow: 0.5), // RUN
   };
 }
 

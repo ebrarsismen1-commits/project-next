@@ -74,6 +74,8 @@ Test types: **U** unit · **P** property-based · **I** integration (API + DB) �
 >
 > Phase 5 audit of every ID here, plus the ANTI_CHEAT and R-MIN-* rules, against the built system, with gaps and pre-beta items: `PHASE5_AUDIT.md`.
 >
+> In-app GPS recording (D-076): source, plausibility, counting and privacy rules with test IDs GPS-01…GPS-42 are in `GPS_RECORDING.md` (Proposed).
+>
 > Phase 3 fixtures with exact expected values for time-union (TU-1…9), overlap precedence (OV-1…12) and the XP ledger (XP-1…13): `PHASE3_TEST_REVIEW.md`.
 
 ## 4. Simulation regression anchors (synthetic)
