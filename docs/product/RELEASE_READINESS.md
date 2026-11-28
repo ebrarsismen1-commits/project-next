@@ -33,7 +33,7 @@ Status values: **Done** · **In progress** · **Not started** · **Founder** (ne
 | T-4 | **App icon and launch screen**, a figurative Pist lap mark with no letters (docs/design/brand/app-icon-v1). **Provisional for internal and TestFlight builds only:** D-032 counts a figurative mark as a logo, so F-2's clearance must cover it (or the Founder accepts it) before public release | Brand → E2 | Done, provisional (220b102) |
 | T-5 | **Server deploy package**: Dockerfile, production settings (no DEV auth, secrets from env), migrations on deploy, health check, a backup plan; tested locally | E2 | Done (752d083); the image build waits on the Founder download OK |
 | T-6 | **Error and crash visibility** without a paid vendor: structured server logs; an on-device crash log in the app, opt-in to send | E2 | Done (757ad91) |
-| T-7 | Store listing v2 leading with cross-sport + Crews (from MARKET_SCAN_2026-11-29); screenshots from the Pist captures | Brand | Draft done; E2 to re-capture S-221 with a mixed-sport demo, plus EN captures and S-321 |
+| T-7 | Store listing v2 leading with cross-sport + Crews (from MARKET_SCAN_2026-11-29); screenshots from the Pist captures | Brand | Done: TR + US EN listing and both 6-shot screenshot sets approved by Brand |
 | T-8 | App Store review notes: a demo account, how HealthKit and location are used, the minors policy | Governance + Brand | Draft done (APP_REVIEW_NOTES_DRAFT); needs T-11, F-4, F-1 |
 | T-11 | **Review seed**: a reviewer account with a Crew, an active mixed-sport challenge and an invite code, creatable on prod by a one-off command | E2 | Done (b806bb0, TR/EN) |
 | T-9 | Phase 5 audit leftovers: G-5 fairness harness (the anchor result is open), G-9 after F-3 | Challenge + E2 | In progress |

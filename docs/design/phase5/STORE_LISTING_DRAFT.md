@@ -96,7 +96,7 @@ Source: the Pist captures in `docs/engineering/screenshots/v2` (the TR store use
 - **Calories:** shown as **"cal"** (US food-label convention): `unitKcal` reads "{value} cal" and `createFoodEnergy` reads "Energy (cal)". TR stays "kcal". en_GB comes later with the EU.
 - **Imperial GPS keys:** `recPaceValueMi` "{pace} /mi", `recSpeedValueMph` "{speed} mph", `recSplitAnnounceMi`, plus TR equivalents. Splits run per mile when units are imperial.
 
-**EN screenshots: ✅ ready (reviewed 2026-11-29),** with one re-capture left.
+**EN screenshots: ✅ ready (reviewed 2026-11-29).**
 - **Files:** E2's US captures in `screenshots/v2` (`*__dark_en_1.0`), made with the US region, imperial units, the store seed (Morning Crew: Sam, Lena, Ana, Marco) and no review account.
 - **Set:** S-100, S-221_mixed, S-321-live, S-251_crew, S-230_final, S-400_entries.
 - **Checked:**
@@ -104,7 +104,7 @@ Source: the Pist captures in `docs/engineering/screenshots/v2` (the TR store use
   - **Board:** no equal rounded % on it.
   - **Fuel:** calories shown as "cal", with everyday foods (Rolled oats, Plain yogurt, Red lentil soup).
   - **Dates:** en_US.
-- **Left:** **re-capture S-100 in the morning**, so the kicker reads "GOOD MORNING". "GOOD EVENING" next to the fixed 09:41 status bar reads wrong.
+- **Left:** ✅ S-100 is re-captured with the morning greeting: EN "GOOD MORNING · Sam", TR "GÜNAYDIN · Deniz" (store account). **The 6-shot EN and TR sets are complete.**
 - **TR set:** S-221_mixed is re-captured from the same seed.
 
 The checklist below is kept as the record of what was required:
