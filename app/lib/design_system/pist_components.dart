@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
-import '../core/format.dart' show upperFor;
+import '../core/format.dart';
+import '../l10n/gen/app_localizations.dart';
+import 'level_components.dart'
+    show WeekDayValue, WeekReference, WeekReferenceKind;
 import 'level_theme.dart';
 import 'tokens.g.dart';
 
@@ -331,6 +335,257 @@ class _LaneTrack extends StatelessWidget {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+/// D-075 Pist week (replaces the v1.2 bar chart behind [LvWeekChart]).
+/// - rows (Home): one lane per day with an 8 px bar, the amber par tick, and the value at the end;
+/// - cells (Track): the week as seven lane cells (day, value, a small bar with the par tick), today outlined.
+/// Above 1.35× text the cells become rows. Amber appears only for a par reference; days are never coloured
+/// by success or failure, and there are no streaks.
+class LvLaneWeek extends StatelessWidget {
+  const LvLaneWeek({
+    required this.days,
+    required this.semanticFor,
+    required this.scale,
+    this.reference,
+    this.rows = false,
+    this.showRest = true,
+    super.key,
+  });
+  final List<WeekDayValue> days;
+  final String Function(WeekDayValue d) semanticFor;
+  final WeekReference? reference;
+
+  /// Value at the end of a lane (a "nice" maximum above the week and the reference).
+  final double scale;
+  final bool rows, showRest;
+
+  @override
+  Widget build(BuildContext context) {
+    final big = MediaQuery.textScalerOf(context).scale(1) > LvLaneRow.stackAt;
+    return rows || big ? _rows(context) : _cells(context);
+  }
+
+  bool get _hasRef => reference != null && reference!.value > 0;
+  bool get _isPar => reference?.kind == WeekReferenceKind.par;
+
+  Color _tickColor(BuildContext context) => _isPar
+      ? LevelPistColors.of(context).finishLine
+      : LevelColors.of(context).inkTertiary;
+
+  String _day(BuildContext context, WeekDayValue d) {
+    final locale = Localizations.localeOf(context);
+    return upperFor(
+      locale,
+      appDigits(DateFormat.E(locale.toLanguageTag())).format(d.date),
+    );
+  }
+
+  /// "–" for a future or unknown day, "Rest" for a past zero day, else the value.
+  String _value(BuildContext context, WeekDayValue d, NumberFormat fmt) {
+    final l = AppLocalizations.of(context);
+    if (d.isFuture) return '–';
+    if (d.value <= 0) return showRest && !d.isToday ? l.chartRest : '–';
+    return bidi(context, fmt.format(d.value.round()));
+  }
+
+  Widget _lane(
+    BuildContext context,
+    WeekDayValue d,
+    double barH,
+    double tickH,
+  ) {
+    final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final w = box.maxWidth;
+        final fill = d.isFuture ? 0.0 : (d.value / scale).clamp(0.0, 1.0) * w;
+        final tickX = _hasRef
+            ? (reference!.value / scale).clamp(0.0, 1.0) * w
+            : null;
+        return SizedBox(
+          height: tickH,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              PositionedDirectional(
+                start: 0,
+                end: 0,
+                top: (tickH - barH) / 2,
+                height: barH,
+                child: ColoredBox(color: p.laneTrack),
+              ),
+              if (fill > 0)
+                PositionedDirectional(
+                  start: 0,
+                  width: fill,
+                  top: (tickH - barH) / 2,
+                  height: barH,
+                  child: ColoredBox(
+                    color: d.isToday ? c.chartBarToday : p.laneFillOther,
+                  ),
+                ),
+              if (tickX != null)
+                PositionedDirectional(
+                  start: tickX - LevelPistSize.weekParTick / 2,
+                  top: 0,
+                  bottom: 0,
+                  width: LevelPistSize.weekParTick,
+                  child: ColoredBox(color: _tickColor(context)),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _rows(BuildContext context) {
+    final c = LevelColors.of(context);
+    final l = AppLocalizations.of(context);
+    final loc = Localizations.localeOf(context);
+    final full = appDecimal(loc.toLanguageTag());
+    final label = pistStyle(LevelTypePist.label, color: c.inkSecondary);
+    // AX5: like the v1.2 chart, week text caps at 1.5× (each day keeps its full VoiceOver label).
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.5,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_hasRef)
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Text(
+                upperFor(
+                  loc,
+                  (_isPar ? l.chartParPerDay : l.chartAvgPerDay)(
+                    bidi(
+                      context,
+                      full.format((reference!.value / 10).round() * 10),
+                    ),
+                  ),
+                ),
+                style: label.copyWith(color: _tickColor(context)),
+              ),
+            ),
+          for (final d in days)
+            Semantics(
+              label: semanticFor(d),
+              excludeSemantics: true,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 28),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 52,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          _day(context, d),
+                          maxLines: 1,
+                          style: label.copyWith(
+                            color: d.isToday ? c.inkPrimary : c.inkSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: _lane(context, d, LevelPistSize.weekBar, 18),
+                    ),
+                    SizedBox(
+                      width: 72,
+                      child: Text(
+                        _value(context, d, full),
+                        maxLines: 1,
+                        textAlign: TextAlign.end,
+                        style: pistStyle(
+                          LevelTypePist.dayValue,
+                          color: d.value > 0 && !d.isFuture
+                              ? c.inkPrimary
+                              : c.inkTertiary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _cells(BuildContext context) {
+    final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
+    final loc = Localizations.localeOf(context).toLanguageTag();
+    final compact = appCompact(loc);
+    // Cells only render up to the stack threshold, so a definite height (scaled with text) keeps them equal.
+    final h =
+        LevelPistSize.dayCell *
+        MediaQuery.textScalerOf(context).scale(1).clamp(1.0, LvLaneRow.stackAt);
+    return SizedBox(
+      height: h,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < days.length; i++)
+            Expanded(
+              child: Semantics(
+                label: semanticFor(days[i]),
+                excludeSemantics: true,
+                child: Container(
+                  constraints: const BoxConstraints(
+                    minHeight: LevelPistSize.dayCell,
+                  ),
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 8),
+                  decoration: BoxDecoration(
+                    border: days[i].isToday
+                        ? Border.all(color: p.todayOutline, width: 1.5)
+                        : BorderDirectional(
+                            start: i == 0
+                                ? BorderSide.none
+                                : BorderSide(color: p.laneSeparator),
+                          ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        _day(context, days[i]),
+                        maxLines: 1,
+                        style: pistStyle(
+                          LevelTypePist.label,
+                          color: days[i].isToday
+                              ? c.inkPrimary
+                              : c.inkSecondary,
+                        ).copyWith(letterSpacing: 0.5),
+                      ),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          _value(context, days[i], compact),
+                          maxLines: 1,
+                          style: pistStyle(
+                            LevelTypePist.dayCell,
+                            color: days[i].value > 0 && !days[i].isFuture
+                                ? c.inkPrimary
+                                : c.inkTertiary,
+                          ),
+                        ),
+                      ),
+                      _lane(context, days[i], 3, 10),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
