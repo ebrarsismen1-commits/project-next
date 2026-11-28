@@ -18,7 +18,7 @@ from project_next_api.modules.arena.router import internal_router as arena_inter
 from project_next_api.modules.arena.router import router as arena_router
 from project_next_api.modules.fuel.router import router as fuel_router
 from project_next_api.modules.home.router import router as home_router
-from project_next_api.modules.identity.router import dev_auth_router
+from project_next_api.modules.identity.router import dev_auth_router, provider_auth_router
 from project_next_api.modules.identity.router import router as identity_router
 from project_next_api.modules.progression.router import router as progression_router
 from project_next_api.modules.social.router import router as social_router
@@ -81,6 +81,8 @@ def create_app() -> FastAPI:
 
     for r in (identity_router, track_router, fuel_router, progression_router, home_router, social_router, arena_router):
         app.include_router(r, prefix=API)
+    if settings.auth_apple_enabled or settings.auth_google_enabled:  # ADR-0006, off until F-1 / F-5
+        app.include_router(provider_auth_router, prefix=API)
     if settings.dev_auth_enabled:  # DEV-ONLY: never mounted outside local/test (Settings guard)
         app.include_router(dev_auth_router, prefix=API)
         app.include_router(arena_internal_router, prefix=API)

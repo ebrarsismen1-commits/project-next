@@ -3,13 +3,14 @@ API_DIR := services/api
 APP_DIR := app
 COMPOSE := docker compose -f infra/local/docker-compose.yml
 
-.PHONY: help setup db-up db-down db-reset migrate api dev test lint seed-demo app-get app-test app-run
+.PHONY: help setup db-up db-down db-reset migrate api dev test lint seed-demo app-get app-test app-run app-ipa
 
 help:
 	@echo "make dev        # Postgres + migrations + API on http://127.0.0.1:8000"
 	@echo "make test       # backend tests (needs Docker)"
 	@echo "make seed-demo  # demo user + sample data via the running API"
 	@echo "make app-run    # Flutter app on the booted iOS simulator"
+	@echo "make app-ipa    # unsigned release build (FLAVOR=prod|staging) + DEV-stub check"
 
 setup:
 	@test -f $(API_DIR)/.env || cp $(API_DIR)/.env.example $(API_DIR)/.env
@@ -48,4 +49,10 @@ app-test:
 	cd $(APP_DIR) && flutter analyze && flutter test
 
 app-run:
-	cd $(APP_DIR) && flutter run -d "$${SIMULATOR:-iPhone 18 Pro}" --dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1 --dart-define=DEV_AUTH=true
+	cd $(APP_DIR) && flutter run -d "$${SIMULATOR:-iPhone 18 Pro}" --dart-define-from-file=config/dev.json
+
+# T-2 release smoke: unsigned build for a flavor (default prod: https API, no DEV stub), then check that the
+# DEV sign-in endpoint is not in the compiled app.
+app-ipa:
+	cd $(APP_DIR) && flutter build ipa --no-codesign --dart-define-from-file=config/$${FLAVOR:-prod}.json
+	cd $(APP_DIR) && ! strings build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app/Frameworks/App.framework/App | grep -q "/auth/dev" && echo "OK: release binary has no /auth/dev"

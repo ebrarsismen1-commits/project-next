@@ -2,20 +2,27 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import 'env.dart';
 import 'format.dart';
 
-/// Local backend by default (`make app-run` passes it explicitly).
-const apiBaseUrl = String.fromEnvironment(
-  'API_BASE_URL',
-  defaultValue: 'http://127.0.0.1:8000/api/v1',
-);
+export 'env.dart' show apiBaseUrl, devAuthEnabled;
 
-/// DEV-ONLY sign-in stub (stands in for Apple/Google until ADR-0006 + console setup). Off unless set.
-const devAuthEnabled = bool.fromEnvironment('DEV_AUTH');
+/// DEV-ONLY sign-in stub subject (stands in for Apple/Google until ADR-0006 + console setup).
 const devSubject = String.fromEnvironment(
   'DEV_SUBJECT',
   defaultValue: 'demo-founder',
 );
+
+/// The only call to the DEV stub endpoint. [devAuthEnabled] is a compile-time `false` in release builds, so
+/// this body is unreachable there, and the server refuses the stub outside local/test (core/config.py).
+Future<Map<String, dynamic>> devSignIn(
+  Api api, [
+  Map<String, dynamic> extra = const {},
+]) async {
+  if (!devAuthEnabled) throw StateError('DEV sign-in is not available');
+  return (await api.post('/auth/dev', {'subject': devSubject, ...extra}))
+      as Map<String, dynamic>;
+}
 
 /// Feature flags (Arena and Crews are Phase 4; S-431 stays off until RK-026).
 const flagArena = bool.fromEnvironment('FLAG_ARENA');
@@ -231,7 +238,7 @@ final apiProvider = Provider<Api>((ref) {
     // instead of leaving screens stuck on 401s.
     if (devAuthEnabled) {
       try {
-        final r = await Api(null).post('/auth/dev', {'subject': devSubject});
+        final r = await devSignIn(Api(null));
         final token = r['access_token'] as String;
         await session.setToken(token, newAccount: false);
         return token;

@@ -19,6 +19,12 @@ class Settings(BaseSettings):
     access_token_minutes: int = 15
     # DEV-ONLY sign-in stub (ADR-0006 is pending; Apple/Google setup is a Founder action).
     dev_auth_enabled: bool = False
+    # ADR-0006 real sign-in (T-3). Off until the Founder's Apple / Google setup exists (F-1, F-5). Audiences: the
+    # bundle ID / Services ID for Apple, the OAuth client IDs for Google (JSON lists in the environment).
+    auth_apple_enabled: bool = False
+    auth_apple_audiences: list[str] = []
+    auth_google_enabled: bool = False
+    auth_google_audiences: list[str] = []
     # S-431 optional adult nutrition reference: OFF until the RK-026 review sets the minimum (D-059, RV-2).
     feature_fuel_reference: bool = False
     # Arena scheduler: seconds between ticks (0 = off; tests drive `arena.service.tick` directly).
@@ -28,6 +34,10 @@ class Settings(BaseSettings):
     def _guard_dev_auth(self) -> Settings:
         if self.dev_auth_enabled and self.environment not in ("local", "test"):
             raise ValueError("dev auth stub may only be enabled in local or test environments")
+        if self.auth_apple_enabled and not self.auth_apple_audiences:
+            raise ValueError("auth_apple_enabled needs auth_apple_audiences")
+        if self.auth_google_enabled and not self.auth_google_audiences:
+            raise ValueError("auth_google_enabled needs auth_google_audiences")
         if len(self.jwt_secret) < 32:
             raise ValueError("jwt_secret must be at least 32 characters")
         return self

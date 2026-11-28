@@ -1,4 +1,6 @@
+import AuthenticationServices
 import CoreLocation
+import CryptoKit
 import Flutter
 import UIKit
 
@@ -31,6 +33,175 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ProjectNextLocation") {
       location = LocationBridge(messenger: registrar.messenger())
     }
+    // ADR-0006 / T-3 sign-in (lib/core/auth_providers.dart): system sheets, no SDK. Used only by builds that
+    // turn AUTH_APPLE / AUTH_GOOGLE on.
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ProjectNextAuth") {
+      auth = AuthBridge(messenger: registrar.messenger())
+    }
+  }
+
+  private var auth: AuthBridge?
+}
+
+/// ADR-0006: Sign in with Apple (AuthenticationServices) and Google (OAuth 2.0 authorization code + PKCE in an
+/// ASWebAuthenticationSession, no Google SDK). Returns the provider's ID token; the server verifies it.
+/// The raw nonce from our server is hashed here (SHA-256, hex) and given to the provider, so the token's
+/// `nonce` claim is that hash.
+/// Release setup (Founder, F-1/F-5): the "Sign in with Apple" capability in Runner.entitlements, and an iOS
+/// OAuth client ID for Google (GOOGLE_IOS_CLIENT_ID). Neither exists yet, so both buttons stay off.
+final class AuthBridge: NSObject, ASAuthorizationControllerDelegate,
+  ASAuthorizationControllerPresentationContextProviding, ASWebAuthenticationPresentationContextProviding
+{
+  private var pending: FlutterResult?
+  private var webSession: ASWebAuthenticationSession?
+
+  init(messenger: FlutterBinaryMessenger) {
+    super.init()
+    FlutterMethodChannel(name: "project_next/auth", binaryMessenger: messenger)
+      .setMethodCallHandler { [weak self] call, result in
+        guard call.method == "signIn", let self,
+          let args = call.arguments as? [String: Any],
+          let provider = args["provider"] as? String,
+          let nonce = args["nonce"] as? String
+        else {
+          result(FlutterMethodNotImplemented)
+          return
+        }
+        if self.pending != nil {
+          result(FlutterError(code: "busy", message: nil, details: nil))
+          return
+        }
+        self.pending = result
+        switch provider {
+        case "apple": self.apple(nonce: nonce)
+        case "google": self.google(nonce: nonce, clientId: args["clientId"] as? String ?? "")
+        default: self.finish(error: "unknown_provider")
+        }
+      }
+  }
+
+  static func sha256Hex(_ s: String) -> String {
+    SHA256.hash(data: Data(s.utf8)).map { String(format: "%02x", $0) }.joined()
+  }
+
+  private func finish(token: String) {
+    pending?(["id_token": token])
+    pending = nil
+  }
+
+  private func finish(error code: String) {
+    pending?(FlutterError(code: code, message: nil, details: nil))
+    pending = nil
+  }
+
+  // MARK: Apple
+
+  private func apple(nonce: String) {
+    let request = ASAuthorizationAppleIDProvider().createRequest()
+    request.requestedScopes = []  // identity only; no name or email requested (PRIVACY_BY_DEFAULT)
+    request.nonce = Self.sha256Hex(nonce)
+    let controller = ASAuthorizationController(authorizationRequests: [request])
+    controller.delegate = self
+    controller.presentationContextProvider = self
+    controller.performRequests()
+  }
+
+  func authorizationController(
+    controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization
+  ) {
+    guard let cred = authorization.credential as? ASAuthorizationAppleIDCredential,
+      let data = cred.identityToken, let token = String(data: data, encoding: .utf8)
+    else { return finish(error: "no_token") }
+    finish(token: token)
+  }
+
+  func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+    let canceled = (error as? ASAuthorizationError)?.code == .canceled
+    finish(error: canceled ? "cancelled" : "failed")
+  }
+
+  func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+    keyWindow()
+  }
+
+  // MARK: Google (authorization code + PKCE; the iOS client has no secret)
+
+  private func google(nonce: String, clientId: String) {
+    let suffix = ".apps.googleusercontent.com"
+    guard clientId.hasSuffix(suffix) else { return finish(error: "not_configured") }
+    let scheme = "com.googleusercontent.apps." + clientId.dropLast(suffix.count)
+    let redirect = "\(scheme):/oauth2redirect"
+    let verifier = Self.randomURLSafe(48)
+    let challenge = Self.base64url(Data(SHA256.hash(data: Data(verifier.utf8))))
+    var c = URLComponents(string: "https://accounts.google.com/o/oauth2/v2/auth")!
+    c.queryItems = [
+      URLQueryItem(name: "client_id", value: clientId),
+      URLQueryItem(name: "redirect_uri", value: redirect),
+      URLQueryItem(name: "response_type", value: "code"),
+      URLQueryItem(name: "scope", value: "openid"),
+      URLQueryItem(name: "code_challenge", value: challenge),
+      URLQueryItem(name: "code_challenge_method", value: "S256"),
+      URLQueryItem(name: "nonce", value: Self.sha256Hex(nonce)),
+    ]
+    let session = ASWebAuthenticationSession(url: c.url!, callbackURLScheme: scheme) { [weak self] url, error in
+      guard let self else { return }
+      if let error = error as? ASWebAuthenticationSessionError, error.code == .canceledLogin {
+        return self.finish(error: "cancelled")
+      }
+      guard let url, let code = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+        .queryItems?.first(where: { $0.name == "code" })?.value
+      else { return self.finish(error: "failed") }
+      self.exchange(code: code, clientId: clientId, redirect: redirect, verifier: verifier)
+    }
+    session.presentationContextProvider = self
+    session.prefersEphemeralWebBrowserSession = true
+    webSession = session
+    session.start()
+  }
+
+  private func exchange(code: String, clientId: String, redirect: String, verifier: String) {
+    var req = URLRequest(url: URL(string: "https://oauth2.googleapis.com/token")!)
+    req.httpMethod = "POST"
+    req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+    var form = URLComponents()
+    form.queryItems = [
+      URLQueryItem(name: "code", value: code),
+      URLQueryItem(name: "client_id", value: clientId),
+      URLQueryItem(name: "redirect_uri", value: redirect),
+      URLQueryItem(name: "code_verifier", value: verifier),
+      URLQueryItem(name: "grant_type", value: "authorization_code"),
+    ]
+    req.httpBody = form.percentEncodedQuery?.data(using: .utf8)
+    URLSession.shared.dataTask(with: req) { [weak self] data, _, _ in
+      let json = data.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+      DispatchQueue.main.async {
+        if let token = json?["id_token"] as? String {
+          self?.finish(token: token)
+        } else {
+          self?.finish(error: "failed")
+        }
+      }
+    }.resume()
+  }
+
+  func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+    keyWindow()
+  }
+
+  private func keyWindow() -> UIWindow {
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    return scenes.flatMap(\.windows).first(where: \.isKeyWindow) ?? UIWindow()
+  }
+
+  static func randomURLSafe(_ count: Int) -> String {
+    var bytes = [UInt8](repeating: 0, count: count)
+    _ = SecRandomCopyBytes(kSecRandomDefault, count, &bytes)
+    return base64url(Data(bytes))
+  }
+
+  static func base64url(_ d: Data) -> String {
+    d.base64EncodedString().replacingOccurrences(of: "+", with: "-")
+      .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
   }
 }
 

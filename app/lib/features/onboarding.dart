@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../core/format.dart';
 
 import '../core/api.dart';
+import '../core/auth_providers.dart';
 import '../core/device_timezone.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
@@ -154,15 +155,20 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   bool busy = false;
   String? error;
 
-  Future<void> _devSignIn() async {
+  Future<void> _devSignIn() => _signIn(() => devSignIn(ref.read(apiProvider)));
+
+  /// ADR-0006 (T-3): Apple / Google, only in builds that turn them on (AUTH_APPLE / AUTH_GOOGLE).
+  Future<void> _providerSignIn(String provider) => _signIn(
+    () => providerSignIn(ref.read(apiProvider), const AuthChannel(), provider),
+  );
+
+  Future<void> _signIn(Future<Map<String, dynamic>> Function() attempt) async {
     setState(() {
       busy = true;
       error = null;
     });
     try {
-      final r = await ref.read(apiProvider).post('/auth/dev', {
-        'subject': devSubject,
-      });
+      final r = await attempt();
       await ref
           .read(sessionProvider.notifier)
           .setToken(r['access_token'] as String, newAccount: false);
@@ -174,6 +180,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           '/region',
         ); // new account: region → age gate → account creation
       } else {
+        setState(() => error = AppLocalizations.of(context).signInFailed);
+      }
+    } on ProviderSignInCancelled {
+      // The user closed the Apple / Google sheet: stay here without an error.
+    } catch (_) {
+      if (mounted) {
         setState(() => error = AppLocalizations.of(context).signInFailed);
       }
     } finally {
@@ -204,17 +216,25 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               const SizedBox(height: LevelSpace.s12),
             ],
             LvButton.outline(
+              key: const Key('appleSignIn'),
               label: l.signInApple,
               icon: LvIcons.apple,
               fullWidth: true,
-              disabledReason: pending,
+              disabledReason: authAppleEnabled ? null : pending,
+              onPressed: authAppleEnabled && !busy
+                  ? () => _providerSignIn('apple')
+                  : null,
             ),
             const SizedBox(height: LevelSpace.s12),
             LvButton.outline(
+              key: const Key('googleSignIn'),
               label: l.signInGoogle,
               icon: LvIcons.google,
               fullWidth: true,
-              disabledReason: pending,
+              disabledReason: authGoogleEnabled ? null : pending,
+              onPressed: authGoogleEnabled && !busy
+                  ? () => _providerSignIn('google')
+                  : null,
             ),
             if (devAuthEnabled) ...[
               const SizedBox(height: LevelSpace.s24),
@@ -310,14 +330,24 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
     final region = ref.read(sessionProvider).region ?? 'TR';
     final locale = Localizations.localeOf(context).languageCode;
     final tz = await deviceTimezone();
+    final account = {
+      'birth_year_month': value!.iso,
+      'region': region,
+      'locale': locale,
+      'timezone': tz,
+    };
     try {
-      final r = await ref.read(apiProvider).post('/auth/dev', {
-        'subject': devSubject,
-        'birth_year_month': value!.iso,
-        'region': region,
-        'locale': locale,
-        'timezone': tz,
-      });
+      // A new account continues with the provider that asked for the age gate (ADR-0006 §3); DEV builds use
+      // the stub.
+      final provider = pendingSignInProvider;
+      final r = provider != null
+          ? await providerSignIn(
+              ref.read(apiProvider),
+              const AuthChannel(),
+              provider,
+              account,
+            )
+          : await devSignIn(ref.read(apiProvider), account);
       await ref
           .read(sessionProvider.notifier)
           .setToken(r['access_token'] as String, newAccount: true);

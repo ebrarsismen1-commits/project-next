@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import '../core/format.dart';
 
 import '../core/api.dart';
+import '../core/auth_providers.dart';
 import '../core/pending_logs.dart' show pendingLogsProvider;
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
@@ -379,9 +380,26 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     );
     if (ok != true) return;
     setState(() => busy = true);
-    final r = await ref.read(apiProvider).post('/me/deletion', {
-      'reauth_subject': devSubject,
-    });
+    // ADR-0006 §5: re-authentication is a fresh provider sign-in. DEV builds use the stub subject (the server
+    // accepts it only when its own DEV stub is on).
+    final Map<String, Object?> reauth;
+    if (devAuthEnabled) {
+      reauth = {'reauth_subject': devSubject};
+    } else {
+      final provider = await lastSignInProvider() ?? 'apple';
+      try {
+        reauth = await providerCredential(
+          ref.read(apiProvider),
+          const AuthChannel(),
+          provider,
+        );
+      } on ProviderSignInCancelled {
+        if (mounted) setState(() => busy = false);
+        return;
+      }
+    }
+    final r = await ref.read(apiProvider).post('/me/deletion', reauth);
+    if (!mounted) return;
     setState(() {
       busy = false;
       purgeDate = _fmt(DateTime.parse(r['purge_after'] as String).toLocal());
