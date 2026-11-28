@@ -430,6 +430,101 @@ extension LevelNumericRoles on LevelNumerics {
   TextStyle get inlineSmall => inline.copyWith(fontSize: 11);
 }
 
+/// D-075 Pist colours (tokens v2.0 color.*.pist): lanes, runners, the amber finish line, positions.
+class LevelPistColors {
+  const LevelPistColors({
+    required this.laneLine,
+    required this.laneSeparator,
+    required this.laneTrack,
+    required this.laneFillYou,
+    required this.laneFillOther,
+    required this.runnerYou,
+    required this.onRunnerYou,
+    required this.runnerOther,
+    required this.onRunnerOther,
+    required this.finishLine,
+    required this.position,
+    required this.positionYou,
+    required this.laneNumberIdle,
+    required this.laneNumberActive,
+    required this.tabEdgeActive,
+    required this.todayOutline,
+    required this.dashed,
+  });
+  final Color laneLine,
+      laneSeparator,
+      laneTrack,
+      laneFillYou,
+      laneFillOther,
+      runnerYou,
+      onRunnerYou,
+      runnerOther,
+      onRunnerOther,
+      finishLine,
+      position,
+      positionYou,
+      laneNumberIdle,
+      laneNumberActive,
+      tabEdgeActive,
+      todayOutline,
+      dashed;
+
+  static const dark = LevelPistColors(
+    laneLine: LevelPistDark.laneLine,
+    laneSeparator: LevelPistDark.laneSeparator,
+    laneTrack: LevelPistDark.laneTrack,
+    laneFillYou: LevelPistDark.laneFillYou,
+    laneFillOther: LevelPistDark.laneFillOther,
+    runnerYou: LevelPistDark.runnerYou,
+    onRunnerYou: LevelPistDark.onRunnerYou,
+    runnerOther: LevelPistDark.runnerOther,
+    onRunnerOther: LevelPistDark.onRunnerOther,
+    finishLine: LevelPistDark.finishLine,
+    position: LevelPistDark.position,
+    positionYou: LevelPistDark.positionYou,
+    laneNumberIdle: LevelPistDark.laneNumberIdle,
+    laneNumberActive: LevelPistDark.laneNumberActive,
+    tabEdgeActive: LevelPistDark.tabEdgeActive,
+    todayOutline: LevelPistDark.todayOutline,
+    dashed: LevelPistDark.dashed,
+  );
+  static const light = LevelPistColors(
+    laneLine: LevelPistLight.laneLine,
+    laneSeparator: LevelPistLight.laneSeparator,
+    laneTrack: LevelPistLight.laneTrack,
+    laneFillYou: LevelPistLight.laneFillYou,
+    laneFillOther: LevelPistLight.laneFillOther,
+    runnerYou: LevelPistLight.runnerYou,
+    onRunnerYou: LevelPistLight.onRunnerYou,
+    runnerOther: LevelPistLight.runnerOther,
+    onRunnerOther: LevelPistLight.onRunnerOther,
+    finishLine: LevelPistLight.finishLine,
+    position: LevelPistLight.position,
+    positionYou: LevelPistLight.positionYou,
+    laneNumberIdle: LevelPistLight.laneNumberIdle,
+    laneNumberActive: LevelPistLight.laneNumberActive,
+    tabEdgeActive: LevelPistLight.tabEdgeActive,
+    todayOutline: LevelPistLight.todayOutline,
+    dashed: LevelPistLight.dashed,
+  );
+
+  static LevelPistColors of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? dark : light;
+}
+
+/// A Pist display style (tokens v2.0 typography.pist, Big Shoulders Display). The variable font defaults to
+/// wght 100, so the weight is always set; glyphs it lacks (Arabic) fall back to IBM Plex Sans Arabic.
+TextStyle pistStyle(LevelTypeSpec s, {required Color color}) => TextStyle(
+  fontFamily: 'BigShouldersDisplay',
+  fontFamilyFallback: const ['IBMPlexSansArabic', 'IBMPlexSans'],
+  fontSize: s.size,
+  height: s.height,
+  letterSpacing: s.letterSpacingEm * s.size,
+  fontWeight: _w(s.weight),
+  fontVariations: [FontVariation('wght', s.weight.toDouble())],
+  color: color,
+);
+
 abstract final class LevelSpace {
   static const s2 = 2.0,
       s4 = 4.0,

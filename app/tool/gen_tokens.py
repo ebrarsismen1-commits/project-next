@@ -96,6 +96,28 @@ for script in ("latin", "arabic", "numeric"):
                      f"{float(str(v['fontSize']).replace('px', ''))}, {float(v['lineHeight'])}, {ls});")
     lines.append("}")
     lines.append("")
+# v2.0 Pist (D-075): lane, runner and finish-line colours per mode, board/lap/week sizes, display type.
+for mode in ("light", "dark"):
+    lines.append(f"abstract final class LevelPist{mode.capitalize()} {{")
+    for name, v in tokens["color"][mode]["pist"].items():
+        lines.append(f"  static const {name} = {color(resolve(v['$value']))};")
+    lines.append("}")
+    lines.append("")
+lines.append("abstract final class LevelPistSize {")
+for name, v in tokens["size"]["pist"].items():
+    val = float(str(v["$value"]).replace("px", ""))
+    lines.append(f"  static const {name} = {val};")
+lines.append("}")
+lines.append("")
+lines.append("abstract final class LevelTypePist {")
+for name, spec in tokens["typography"]["pist"].items():
+    v = spec["$value"]
+    fam = v["fontFamily"].replace(" ", "")
+    ls = float(str(v.get("letterSpacing", "0em")).replace("em", "") or 0)
+    lines.append(f"  static const {name} = LevelTypeSpec('{fam}', {v['fontWeight']}, "
+                 f"{float(str(v['fontSize']).replace('px', ''))}, {float(v['lineHeight'])}, {ls});")
+lines.append("}")
+lines.append("")
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text("\n".join(lines))
 print(f"wrote {OUT.relative_to(ROOT)}")

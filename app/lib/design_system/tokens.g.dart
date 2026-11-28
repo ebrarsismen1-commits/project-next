@@ -214,12 +214,155 @@ abstract final class LevelTypeArabic {
 }
 
 abstract final class LevelTypeNumeric {
-  static const mega = LevelTypeSpec('IBMPlexSans', 700, 88.0, 0.95, -0.04);
-  static const hero = LevelTypeSpec('IBMPlexSans', 700, 72.0, 1.0, -0.035);
-  static const display = LevelTypeSpec('IBMPlexSans', 700, 48.0, 1.05, -0.02);
-  static const score = LevelTypeSpec('IBMPlexSans', 700, 28.0, 1.1, -0.01);
+  static const mega = LevelTypeSpec(
+    'BigShouldersDisplay',
+    900,
+    88.0,
+    0.95,
+    0.0,
+  );
+  static const hero = LevelTypeSpec('BigShouldersDisplay', 800, 72.0, 1.0, 0.0);
+  static const display = LevelTypeSpec(
+    'BigShouldersDisplay',
+    800,
+    48.0,
+    1.05,
+    0.0,
+  );
+  static const score = LevelTypeSpec(
+    'BigShouldersDisplay',
+    800,
+    28.0,
+    1.1,
+    0.0,
+  );
   static const row = LevelTypeSpec('IBMPlexSans', 600, 17.0, 1.3, 0.0);
   static const inline = LevelTypeSpec('IBMPlexSans', 500, 15.0, 1.33, 0.0);
   static const unit = LevelTypeSpec('IBMPlexSans', 500, 13.0, 1.23, 0.0);
   static const meta = LevelTypeSpec('IBMPlexMono', 500, 12.0, 1.33, 0.0);
+}
+
+abstract final class LevelPistLight {
+  static const laneLine = Color(0x1F0A0A0A);
+  static const laneSeparator = Color(0xFFE4E5E8);
+  static const laneTrack = Color(0xFFF2F3F4);
+  static const laneFillYou = Color(0xFF0A0A0A);
+  static const laneFillOther = Color(0xFF8F9599);
+  static const runnerYou = Color(0xFF0A0A0A);
+  static const onRunnerYou = Color(0xFFC6F432);
+  static const runnerOther = Color(0xFFF2F3F4);
+  static const onRunnerOther = Color(0xFF0A0A0A);
+  static const finishLine = Color(0xFFA87400);
+  static const position = Color(0xFF6B7075);
+  static const positionYou = Color(0xFF0A0A0A);
+  static const laneNumberIdle = Color(0xFF80868D);
+  static const laneNumberActive = Color(0xFF0A0A0A);
+  static const tabEdgeActive = Color(0xFF0A0A0A);
+  static const todayOutline = Color(0xFF0A0A0A);
+  static const dashed = Color(0xFFD6D8DA);
+}
+
+abstract final class LevelPistDark {
+  static const laneLine = Color(0x29F4F5F2);
+  static const laneSeparator = Color(0xFF2A302C);
+  static const laneTrack = Color(0xFF1F2421);
+  static const laneFillYou = Color(0xFFC6F432);
+  static const laneFillOther = Color(0xFF5B625D);
+  static const runnerYou = Color(0xFFC6F432);
+  static const onRunnerYou = Color(0xFF0B0D0C);
+  static const runnerOther = Color(0xFF2C322E);
+  static const onRunnerOther = Color(0xFFF4F5F2);
+  static const finishLine = Color(0xFFFFC233);
+  static const position = Color(0xFF6E7671);
+  static const positionYou = Color(0xFFC6F432);
+  static const laneNumberIdle = Color(0xFF666D68);
+  static const laneNumberActive = Color(0xFFC6F432);
+  static const tabEdgeActive = Color(0xFFC6F432);
+  static const todayOutline = Color(0xFFC6F432);
+  static const dashed = Color(0xFF3A403C);
+}
+
+abstract final class LevelPistSize {
+  static const laneRow = 74.0;
+  static const laneTrack = 2.0;
+  static const laneTrackYou = 4.0;
+  static const runnerDot = 24.0;
+  static const finishLine = 2.0;
+  static const finishLineHero = 3.0;
+  static const lapStroke = 7.0;
+  static const lapLaneInset = 12.0;
+  static const lapAspect = 1.7;
+  static const tabBar = 56.0;
+  static const tabEdge = 3.0;
+  static const dayCell = 64.0;
+  static const weekBar = 8.0;
+  static const weekParTick = 2.0;
+  static const activityIcon = 26.0;
+  static const positionColumn = 30.0;
+  static const pctColumn = 58.0;
+}
+
+abstract final class LevelTypePist {
+  static const lap = LevelTypeSpec('BigShouldersDisplay', 900, 92.0, 1.0, 0.0);
+  static const hero = LevelTypeSpec('BigShouldersDisplay', 900, 72.0, 1.0, 0.0);
+  static const pageTitle = LevelTypeSpec(
+    'BigShouldersDisplay',
+    800,
+    40.0,
+    0.95,
+    0.01,
+  );
+  static const sectionTitle = LevelTypeSpec(
+    'BigShouldersDisplay',
+    800,
+    28.0,
+    1.0,
+    0.01,
+  );
+  static const position = LevelTypeSpec(
+    'BigShouldersDisplay',
+    900,
+    34.0,
+    1.0,
+    0.0,
+  );
+  static const pct = LevelTypeSpec('BigShouldersDisplay', 800, 26.0, 1.0, 0.0);
+  static const stat = LevelTypeSpec('BigShouldersDisplay', 800, 34.0, 1.0, 0.0);
+  static const rowValue = LevelTypeSpec(
+    'BigShouldersDisplay',
+    800,
+    24.0,
+    1.0,
+    0.0,
+  );
+  static const dayCell = LevelTypeSpec(
+    'BigShouldersDisplay',
+    800,
+    19.0,
+    1.0,
+    0.0,
+  );
+  static const dayValue = LevelTypeSpec(
+    'BigShouldersDisplay',
+    700,
+    16.0,
+    1.0,
+    0.0,
+  );
+  static const label = LevelTypeSpec(
+    'BigShouldersDisplay',
+    700,
+    13.0,
+    1.0,
+    0.14,
+  );
+  static const tab = LevelTypeSpec('BigShouldersDisplay', 700, 12.0, 1.0, 0.08);
+  static const laneNumber = LevelTypeSpec(
+    'BigShouldersDisplay',
+    700,
+    10.0,
+    1.0,
+    0.0,
+  );
+  static const chip = LevelTypeSpec('IBMPlexSans', 600, 10.0, 1.6, 0.0);
 }

@@ -67,3 +67,12 @@ String healthPlatformName(AppLocalizations l) =>
     defaultTargetPlatform == TargetPlatform.android
     ? l.sourceHealthConnect
     : l.sourceAppleHealth;
+
+/// Locale-aware uppercase for the Pist UPPER type roles (Brand tokens v2): Dart's toUpperCase maps
+/// i→I, but Turkish and Azerbaijani need i→İ and ı→I.
+String upperFor(Locale locale, String s) {
+  if (locale.languageCode == 'tr' || locale.languageCode == 'az') {
+    s = s.replaceAll('i', 'İ').replaceAll('ı', 'I');
+  }
+  return s.toUpperCase();
+}

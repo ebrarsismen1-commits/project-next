@@ -434,9 +434,10 @@ class _Board extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        LvListGroup(
-          indent: 0,
-          children: [
+        // D-075 Pist: one amber finish line (the par) across every lane.
+        LvLaneBoard(
+          finishLabel: l.parLabel,
+          lanes: [
             for (final e in ranked)
               BoardRow(c: c, e: e, shared: (ties[e['rank_group']] ?? 0) > 1),
           ],
@@ -444,9 +445,8 @@ class _Board extends ConsumerWidget {
         if (unranked.isNotEmpty) ...[
           const SizedBox(height: LevelSpace.s16),
           Text(l.boardNotRanked, style: LevelNumerics.of(context).label),
-          LvListGroup(
-            indent: 0,
-            children: [for (final e in unranked) BoardRow(c: c, e: e)],
+          LvLaneBoard(
+            lanes: [for (final e in unranked) BoardRow(c: c, e: e)],
           ),
         ],
       ],
@@ -467,14 +467,10 @@ class BoardRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final n = LevelNumerics.of(context);
-    final t = Theme.of(context).textTheme;
-    final cl = LevelColors.of(context);
     final loc = Localizations.localeOf(context).toLanguageTag();
     final me = e['is_me'] == true;
     final frac = ((e['completion'] ?? 0) as num).toDouble();
     final rank = e['rank_group'] as int?;
-    final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.35;
     // "Dakika · haftada 197 dk" (Brand R1 P2); omitted when the viewer may not see it (API §4).
     String? parLine;
     if (e['par_week'] != null) {
@@ -490,101 +486,31 @@ class BoardRow extends ConsumerWidget {
     final name = (e['display_name'] as String?)?.isNotEmpty == true
         ? e['display_name'] as String
         : '—';
-    return LvTapArea(
+    return LvLaneRow(
+      position: rank == null
+          ? '–'
+          : bidi(context, appDecimal(loc).format(rank)),
+      sharedLabel: shared ? l.boardShared : null,
+      name: name,
+      initials: initialsOf(name),
+      me: me,
+      fraction: frac,
+      pctText: bidi(context, pct(loc, frac)),
+      unitLine: parLine,
+      chips: [
+        if (me) LvMarkerChip(label: l.boardYou, tone: MarkerTone.you),
+        ...markerChips(l, e),
+      ],
+      footer: [
+        if (frac >= 1)
+          LvMarkerChip(
+            label: l.boardOnPar,
+            tone: MarkerTone.you,
+            icon: LvIcons.check,
+          ),
+      ],
       onTap: () => _breakdown(context, ref),
       onLongPress: me ? null : () => _react(context, ref),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 64),
-        child: Padding(
-          padding: const EdgeInsetsDirectional.symmetric(
-            vertical: LevelSpace.s12,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 28,
-                child: Text(
-                  rank == null ? '–' : appDecimal(loc).format(rank),
-                  style: n.row.copyWith(color: cl.inkPrimary),
-                ),
-              ),
-              LvAvatar(name: name, me: me),
-              const SizedBox(width: LevelSpace.s12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (stacked) ...[
-                      // Above 1.35× text: the full name gets its own line; chips and % follow (Brand AX5).
-                      Text(name, style: t.rowName),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          if (me)
-                            LvMarkerChip(
-                              label: l.boardYou,
-                              tone: MarkerTone.you,
-                            ),
-                          if (shared) LvMarkerChip(label: l.boardShared),
-                          Text(bidi(context, pct(loc, frac)), style: n.row),
-                        ],
-                      ),
-                    ] else
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Row(
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    name,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: t.rowName,
-                                  ),
-                                ),
-                                if (me) ...[
-                                  const SizedBox(width: 6),
-                                  LvMarkerChip(
-                                    label: l.boardYou,
-                                    tone: MarkerTone.you,
-                                  ),
-                                ],
-                                if (shared) ...[
-                                  const SizedBox(width: 6),
-                                  LvMarkerChip(label: l.boardShared),
-                                ],
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: LevelSpace.s8),
-                          Text(bidi(context, pct(loc, frac)), style: n.row),
-                        ],
-                      ),
-                    if (parLine != null) Text(parLine, style: t.bodySmall),
-                    LvBoardBar(fraction: frac, me: me),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 4,
-                      children: [
-                        if (frac >= 1)
-                          LvMarkerChip(
-                            label: l.boardOnPar,
-                            tone: MarkerTone.you,
-                            icon: LvIcons.check,
-                          ),
-                        ...markerChips(l, e),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 

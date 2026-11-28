@@ -242,8 +242,10 @@ class LvParHero extends StatelessWidget {
       ].join(', ');
       // The % sign is smaller and tinted, placed where the locale puts it (TR "%64", EN "64%").
       final mega = n.mega.copyWith(color: c.heroInk);
+      // D-075: the sign is half the numeral (as in the Pist board); a fixed 40 px read too small next to the
+      // stadium-paint lap number.
       final sign = mega.copyWith(
-        fontSize: 40,
+        fontSize: mega.fontSize! * 0.5,
         color: c.isDark ? c.brandPrimary : c.heroInkMuted,
       );
       final parts = RegExp(r'[\d.,\s ]+|[^\d.,\s ]+')
@@ -1188,9 +1190,17 @@ class _LapPainter extends CustomPainter {
     return Path()
       ..moveTo(cx, bottom)
       ..lineTo(right, bottom)
-      ..arcToPoint(Offset(right, top), radius: Radius.circular(r), clockwise: false)
+      ..arcToPoint(
+        Offset(right, top),
+        radius: Radius.circular(r),
+        clockwise: false,
+      )
       ..lineTo(left, top)
-      ..arcToPoint(Offset(left, bottom), radius: Radius.circular(r), clockwise: false)
+      ..arcToPoint(
+        Offset(left, bottom),
+        radius: Radius.circular(r),
+        clockwise: false,
+      )
       ..lineTo(cx, bottom);
   }
 
@@ -1228,7 +1238,11 @@ class _LapPainter extends CustomPainter {
       canvas.drawPath(metric.extractPath(0, len), arc);
       final pos = metric.getTangentForOffset(len)!.position;
       canvas.drawCircle(pos, _w * 0.75, Paint()..color = fill);
-      canvas.drawCircle(pos, _w * 0.3, Paint()..color = const Color(0xFF0B0D0C));
+      canvas.drawCircle(
+        pos,
+        _w * 0.3,
+        Paint()..color = const Color(0xFF0B0D0C),
+      );
     }
     // The finish line (par): one amber tick across the track at the start/finish point.
     final start = metric.getTangentForOffset(0)!.position;

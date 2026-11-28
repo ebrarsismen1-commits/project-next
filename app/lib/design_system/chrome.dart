@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'level_theme.dart';
+
 /// Stock Material chrome behind design-system names (D-074 prep). Each class is today's Material widget
 /// with the same parameters, so screens look identical; when the Founder picks a direction, the restyle
 /// replaces these definitions only. Screens must not use the Material widgets directly (guard test).
@@ -240,7 +242,10 @@ class _Lane extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       fontSize: 13,
                       height: 1,
-                      color: on ? edge : line,
+                      // Idle lanes use the Pist lane-number token (Brand v2.0), not the divider colour.
+                      color: on
+                          ? edge
+                          : LevelPistColors.of(context).laneNumberIdle,
                     ),
                   ),
                 ),
