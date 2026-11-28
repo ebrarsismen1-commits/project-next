@@ -22,7 +22,7 @@ The D-074 constraints still apply:
 
 **P-2 One hero numeral per screen** (amended 2026-11-28, review round 1). A screen gets at most one hero-size Big Shoulders figure (≥ 48 pt: `pist.lap`, `pist.hero`, `numeric.mega` / `hero` / `display`). Data-size Big Shoulders (≤ 34 pt: `pist.stat`, `position`, `pct`, `rowValue`, `dayCell`) is allowed in strips, boards and rows. **Fuel never has a hero numeral** (review round 2, D-017): its daily total is data-size at most. A screen with no hero (Profile, for example) marks its key figure by placement and a label, not by size: on Profile, the par block sits first with the amber glyph, and the stat strip follows.
 
-**P-3 Painted labels.** Section kickers use `typography.pist.label`: uppercase, +0.14em, `ink.tertiary`. Screen titles use `pageTitle`, uppercase. Uppercasing must be locale-aware (tr: i→İ).
+**P-3 Painted labels.** Section kickers use `typography.pist.label`: uppercase, +0.14em, `ink.tertiary`. Screen titles use `pageTitle`, uppercase. Uppercasing must be locale-aware (tr: i→İ). **User-entered text is never uppercased** (governance, 2026-11-29): challenge, Crew and person names keep the case the user typed, in the `pageTitle` face. The Home greeting uses two lines: a `pist.label` kicker ("İYİ AKŞAMLAR"), then the name in `pageTitle` as typed.
 
 **P-4 Bare icons.** Icons are 24 pt (26 pt in activity rows), in `ink.primary`, with no tile behind them.
 
