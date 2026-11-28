@@ -111,6 +111,8 @@ class _HarnessState extends State<_Harness> {
                   ? null
                   : () async {
                       final done = await _rec!.stop();
+                      // DEV: no upload exists yet, so discard the kept file now.
+                      await _rec!.uploadAcknowledged();
                       setState(
                         () => _status =
                             'stopped: ${(done!.distanceMetres / 1000).toStringAsFixed(3)} km, '

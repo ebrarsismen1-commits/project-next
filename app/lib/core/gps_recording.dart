@@ -15,7 +15,12 @@ class GpsFix {
     required this.time,
     this.speed = -1,
     this.altitude = 0,
+    this.simulated,
+    this.accessory,
   });
+
+  /// CLLocationSourceInformation (iOS 15+), Challenge §2.1 / G-P3. Null = unknown, never treated as false.
+  final bool? simulated, accessory;
 
   /// Degrees (WGS84).
   final double lat, lon;
@@ -34,19 +39,23 @@ class GpsFix {
     accuracy: (m['acc'] as num).toDouble(),
     speed: (m['speed'] as num? ?? -1).toDouble(),
     altitude: (m['alt'] as num? ?? 0).toDouble(),
+    simulated: m['simulated'] as bool?,
+    accessory: m['accessory'] as bool?,
     time: DateTime.fromMillisecondsSinceEpoch(
       (m['ts'] as num).toInt(),
       isUtc: true,
     ),
   );
 
-  Map<String, Object> toJson() => {
+  Map<String, Object?> toJson() => {
     'lat': lat,
     'lon': lon,
     'acc': accuracy,
     'speed': speed,
     'alt': altitude,
     'ts': time.millisecondsSinceEpoch,
+    'simulated': simulated,
+    'accessory': accessory,
   };
   factory GpsFix.fromJson(Map<String, dynamic> j) => GpsFix.fromChannel(j);
 }
@@ -98,9 +107,16 @@ enum RecordingState { recording, paused, autoPaused, stopped }
 enum FixRejection { inaccurate, outOfOrder, jump }
 
 class GpsRecording {
-  GpsRecording({required this.sport, required this.startedAt, GpsRules? rules})
-    : rules = rules ?? GpsRules.forSport(sport);
+  GpsRecording({
+    required this.sport,
+    required this.startedAt,
+    String? id,
+    GpsRules? rules,
+  }) : id = id ?? newRecordingId(),
+       rules = rules ?? GpsRules.forSport(sport);
 
+  /// The recording's UUID: Challenge §2.1 source_id and the upload's idempotency key.
+  final String id;
   final String sport;
   final DateTime startedAt;
   final GpsRules rules;
@@ -206,8 +222,9 @@ class GpsRecording {
 
   void stop() => state = RecordingState.stopped;
 
-  /// D-076: start and end are trimmed before the route is stored or drawn anywhere but the live screen, so
-  /// a home or work address is not revealed. Distance and time are unaffected.
+  /// D-076: start and end trimmed, for DISPLAY on this device only (summary map). Challenge §2.1/§4.3: the
+  /// upload is the untrimmed raw points; the server computes distance and runs G-P3 first, then trims
+  /// before storing. Never use this (or its polyline) as a scoring input.
   List<GpsFix> trimmedRoute({double metres = 200}) {
     final pts = points;
     if (pts.length < 2) return const [];
@@ -229,6 +246,7 @@ class GpsRecording {
 
   Map<String, Object?> toJson() => {
     'v': 1,
+    'id': id,
     'sport': sport,
     'started_at': startedAt.toUtc().toIso8601String(),
     'state': state.name,
@@ -242,6 +260,7 @@ class GpsRecording {
   /// continue or finish.
   factory GpsRecording.fromJson(Map<String, dynamic> j) {
     final r = GpsRecording(
+      id: j['id'] as String?,
       sport: j['sport'] as String,
       startedAt: DateTime.parse(j['started_at'] as String),
     );
@@ -263,7 +282,19 @@ class GpsRecording {
   }
 }
 
-/// Encoded polyline (Google's algorithm, 1e-5 precision): the compressed route for the API.
+/// Random UUID v4 (no package).
+String newRecordingId() {
+  final r = math.Random.secure();
+  final b = List<int>.generate(16, (_) => r.nextInt(256));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  final h = b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
+  return '${h.substring(0, 8)}-${h.substring(8, 12)}-${h.substring(12, 16)}-'
+      '${h.substring(16, 20)}-${h.substring(20)}';
+}
+
+/// Encoded polyline (Google's algorithm, 1e-5 precision). DISPLAY only (Challenge §2.1): never a scoring
+/// input; the upload carries the raw points.
 String encodePolyline(List<GpsFix> pts) {
   final out = StringBuffer();
   var pLat = 0, pLon = 0;

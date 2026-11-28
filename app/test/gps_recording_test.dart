@@ -266,8 +266,45 @@ void main() {
         final done = (await rec.stop())!;
         expect(done.distanceMetres, closeTo(100, 1));
         expect(calls.last, 'stop');
+        // Kept, stopped, until the server acknowledges the upload (Challenge §3.3).
+        final pending = (await store.load())!;
+        expect(pending.state, RecordingState.stopped);
+        expect(pending.id, done.id);
+        await rec.uploadAcknowledged();
         expect(store.value, isNull);
       },
     );
   });
+
+  test(
+    'source flags: null stays null (never false), and survive persistence',
+    () async {
+      final f = GpsFix.fromChannel({
+        'lat': 40.99,
+        'lon': 29.03,
+        'acc': 5.0,
+        'speed': 3.0,
+        'ts': 0,
+        'simulated': true,
+        'accessory': null,
+      });
+      expect(f.simulated, isTrue);
+      expect(f.accessory, isNull);
+      final r = GpsRecording(sport: 'RUN', startedAt: _t0)..add(f);
+      final store = MemoryRecordingStore();
+      await store.save(r);
+      final back = (await store.load())!;
+      expect(back.id, r.id);
+      expect(back.points.single.simulated, isTrue);
+      expect(back.points.single.accessory, isNull);
+      expect(
+        r.id,
+        matches(
+          RegExp(
+            r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+          ),
+        ),
+      );
+    },
+  );
 }

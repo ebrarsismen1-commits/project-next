@@ -145,6 +145,9 @@ final class LocationBridge: NSObject, CLLocationManagerDelegate, FlutterStreamHa
   func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
     guard recording, let sink else { return }
     for l in locations {
+      // Challenge GPS_RECORDING.md §2.1 (G-P3): per-point source flags. nil sourceInformation is sent as
+      // null (NSNull), never false: an unknown is not a signal.
+      let info = l.sourceInformation
       sink([
         "lat": l.coordinate.latitude,
         "lon": l.coordinate.longitude,
@@ -153,6 +156,8 @@ final class LocationBridge: NSObject, CLLocationManagerDelegate, FlutterStreamHa
         "speed": l.speed,
         "course": l.course,
         "ts": Int64(l.timestamp.timeIntervalSince1970 * 1000),
+        "simulated": info.map { $0.isSimulatedBySoftware as Any } ?? NSNull(),
+        "accessory": info.map { $0.isProducedByAccessory as Any } ?? NSNull(),
       ])
     }
   }

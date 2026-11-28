@@ -1,12 +1,12 @@
 # GPS activity API: design draft (D-076)
 
-**Status:** DRAFT by Engineering 2, 2026-11-28. **Not built.** It waits for Challenge's `GPS_RECORDING.md` (trust, plausibility, spoofing) and Brand's screens and copy. Field names and limits below are proposals, to be aligned with that spec before any migration.
+**Status:** DRAFT by Engineering 2, 2026-11-28, aligned with Challenge `docs/challenge/GPS_RECORDING.md` §2.1, §3.3 and §4.3 (Proposed). **Not built.** It waits for governance. Where this draft and that spec differ, the spec wins.
 
 ## Scope
 
 - One new endpoint creates an activity from an in-app GPS recording: run, walk or ride (D-076).
 - It reuses `track.activities`, so par, challenges and Crew totals keep reading one table. It adds:
-  - a new `source` value, `GPS`;
+  - source `APP:gps` (trust DEVICE_SOURCED), with `source_id` = the client's recording UUID, which is also the `Idempotency-Key`;
   - an owner-only route table.
 - Manual logs (`POST /track/activities`, D-073 limits) and HealthKit imports are unchanged.
 
@@ -26,18 +26,17 @@
     "elapsed_s": 1872,
     "pause_count": 2
   },
-  "route": {                           // omitted for minors (the client also never sends it)
-    "encoding": "polyline5",           // Google polyline, 1e-5 precision (lib/core/gps_recording.dart)
-    "segments": ["_p~iF~ps|U…", "…"],  // one string per moving segment (pauses are gaps)
-    "timestamps_ms": [[0, 3000, …], …],// per point, relative to started_at, for speed checks
-    "accuracy_m": [[5, 6, …], …],      // per point, rounded to whole metres
-    "trimmed_m": 200                   // the client already cut 200 m at each end (D-076)
-  },
+  "recording_id": "0f26ce9d-…",        // = source_id = Idempotency-Key
+  "points": [                          // UNTRIMMED raw points, §2.1 format (the server computes, then trims)
+    {"lat": 40.99, "lon": 29.03, "acc": 5, "alt": 12.0, "speed": 3.1, "ts": 1795849200000,
+     "simulated": false, "accessory": null}   // null = unknown, never a signal (G-P3)
+  ],
+  "pauses": [[t0_ms, t1_ms]],          // manual and auto pauses
   "client": { "rejected": {"inaccurate": 3, "out_of_order": 0, "jump": 1} } // diagnostics only
 }
 ```
 
-**Response:** the activity as `GET /track/activities` returns it (`source: "GPS"`), plus `route_stored: true|false`.
+**Response:** the activity as `GET /track/activities` returns it (`source: "APP:gps"`), plus `route_stored: true|false`.
 
 **Errors**, one code each:
 
@@ -50,13 +49,15 @@
 
 ## Storage
 
-- `track.activities`: a new row with `source='GPS'` and `distance_m` / `duration_s` from the server's own recomputation, not the client's summary.
+- `track.activities`: a new row with `source='APP:gps'` and `distance_m` / `duration_s` from the server's own recomputation, not the client's summary.
 - `track.gps_routes(activity_id PK FK, user_id, segments jsonb, point_count, bbox, created_at)`:
   - **Owner-only.**
   - Never joined into Crew, board, feed or challenge reads. The Arena modules get no grant on this table, enforced at the DB role level like `fuel.*` (PRIVACY_BY_DEFAULT).
   - Deleted with the activity and with the account (D-066 purge).
   - Included in the data export (S-535).
-- **Minors (D-069, D-076):** the route is never stored, even if sent. The server drops `route` before insert and returns `route_stored: false`. Only totals are kept.
+- **Order on the server (§4.3):** compute distance and moving time from the raw points, run G-P1 to G-P3, and only then trim 200 m at each end before storing the route.
+- **Minors (D-069, D-076):** points are processed in memory only and never persisted. The response says `route_stored: false`, and only totals are kept.
+- **Client:** the on-device trim and polyline are display-only and never scoring inputs. The crash-safe file stays on the phone until the server acknowledges the upload (§3.3, late uploads).
 - **Size cap (proposed):**
   - 20,000 points in total and 1 MB of request body;
   - the client thins to 1 point per 2–3 s at steady pace before upload.

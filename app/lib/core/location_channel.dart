@@ -103,14 +103,18 @@ class GpsRecorder {
 
   void resume() => recording?.resume();
 
-  /// Ends the session: location off, the result is returned, the in-progress file is removed.
+  /// Ends the session: location off, the result is returned. The file stays (now `stopped`) until the server
+  /// acknowledges the upload (Challenge §3.3: late uploads must survive a crash or no network).
   Future<GpsRecording?> stop() async {
     await _sub?.cancel();
     _sub = null;
     await channel.stop();
     final r = recording?..stop();
     recording = null;
-    await store.clear();
+    if (r != null) await store.save(r);
     return r;
   }
+
+  /// The server accepted the upload (or the user discarded the recording): now the file can go.
+  Future<void> uploadAcknowledged() => store.clear();
 }
