@@ -26,7 +26,7 @@ Status values: **Done** · **In progress** · **Not started** · **Founder** (ne
 | # | Item | Owner | Status |
 |---|---|---|---|
 | T-1 | GPS recording: simulator demo record → summary → save; Live Activity | E2 | In progress |
-| T-2 | **Production configuration**: API base URL via `--dart-define` per flavor; no DEV stub in release (compile-time guard + test); release build smoke (`flutter build ipa --no-codesign`) | E2 | Not started |
+| T-2 | **Production configuration**: API base URL via `--dart-define` per flavor; no DEV stub in release (compile-time guard + test); release build smoke (`flutter build ipa --no-codesign`) | E2 | Done (29e98cd) |
 | T-3 | **Real Sign in with Apple / Google code path** behind config (ADR-0006), tested against local doubles; switched on once F-1/F-5 exist | E2 | Not started |
 | T-4 | **App icon and launch screen**, a figurative Pist lap mark with no letters (docs/design/brand/app-icon-v1). **Provisional for internal and TestFlight builds only:** D-032 counts a figurative mark as a logo, so F-2's clearance must cover it (or the Founder accepts it) before public release | Brand → E2 | Brand done; E2 to wire |
 | T-5 | **Server deploy package**: Dockerfile, production settings (no DEV auth, secrets from env), migrations on deploy, health check, a backup plan; tested locally | E2 | Not started |
@@ -35,7 +35,7 @@ Status values: **Done** · **In progress** · **Not started** · **Founder** (ne
 | T-8 | App Store review notes: a demo account, how HealthKit and location are used, the minors policy | Governance + Brand | Draft done (APP_REVIEW_NOTES_DRAFT); needs T-11, F-4, F-1 |
 | T-11 | **Review seed**: a reviewer account with a Crew, an active mixed-sport challenge and an invite code, creatable on prod by a one-off command | E2 | Not started |
 | T-9 | Phase 5 audit leftovers: G-5 fairness harness (the anchor result is open), G-9 after F-3 | Challenge + E2 | In progress |
-| T-10 | Full regression on a **real iPhone** (HealthKit + GPS outdoors) | Founder holds the device; E2 runs it | Not started |
+| T-10 | Full regression on a **real iPhone** (HealthKit + GPS outdoors), per [DEVICE_CHECKLIST_T10.md](../engineering/DEVICE_CHECKLIST_T10.md) | Founder holds the device; E2 runs it | Checklist ready; run pending |
 
 ## C. Done (evidence in the git history)
 
