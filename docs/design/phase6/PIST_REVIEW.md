@@ -93,3 +93,26 @@ Reviewer: Brand/Design. Source: `docs/engineering/screenshots/v2`, newest set (N
 ## Sign-off
 
 **Pist is signed off for the build** once R2-P1-1 is fixed and dark S-100, S-221 and S-016 are re-captured. The P2s can follow in a normal sweep.
+
+---
+
+# Round 3: sign-off (re-captures from Nov 28, 04:16–04:17)
+
+**Verified:**
+- **R2-P1-1:** Fuel shows "DÜN · 1.260 kcal" at `pist.stat` 34. It is no longer a hero numeral.
+- **P2-1:** the % is ink2 on dark S-100 and S-221.
+- **S-016:** chips are outlines with an ink border and a check.
+- **S-017:** checks are ink, and the heart is bare with "Apple Health" in text.
+- **S-018:** rule numerals are ink.
+- **S-310:** the limit banner is a full-bleed strip.
+- **S-222:** "days left" appears once.
+- **ar:** the RTL-safe fallbacks work.
+
+**Copy fix from E2's note:** `fuelSplitNote` is now day-neutral ("Gram bazında dağılım" / "Split by grams"), because the LvDayTotal kicker already names the day. New key `fuelEmptyTitleOtherDay` ("Bu tarihte kayıt yok" / "Nothing logged on this day") replaces "Bugün kayıt yok" on any day other than today. The ARBs now have 572 keys.
+
+**Remaining (not blocking):**
+- Date ranges in ar (AR_COPYWRITER_LIST §1).
+- Official Apple and Google sign-in buttons for release.
+- Captures of "too old" (test-covered) and of badges with data.
+
+## ✅ Pist (D-075) is signed off by Brand/Design: no P0, no P1.

@@ -12,6 +12,8 @@ This file collects the keys and rules the copywriter must handle specially, beyo
 | "N days left" strings (Home, Arena) | "{n} days left" | The EN fallback shows as "days left 6" | Use an ICU plural (Arabic: zero/one/two/few/many/other). |
 | Questions such as "How is this scored?" | — | The EN fallback shows the "?" on the wrong side | Use the Arabic question mark "؟". |
 | Every string with `{value}` plus a unit | — | Numbers and units must stay together | Keep the unit inside the placeholder (the app formats it). |
+| Board subtitles ("165 min a week · Active minutes") | two keys joined with " · " in code | In RTL the segment order mirrors (the first segment sits on the right). That is correct reading order for Arabic, so by default nothing changes. | If the copywriter wants a different order or a different separator, E2 adds one key, e.g. `"{amount} · {metric}"`, and the copywriter orders it. Decide this at copy time. |
+| Date ranges ("22 Kas – 5 Ara") | built from parts in code | **The order scrambles in ar** (S-221_rtlsafe: "نوفمبر – 5 ديسمبر 22"). Arabic month names and digits around an en dash reorder. | E2: format the whole range as one string with intl `DateFormat` (day + month) for each end, joined inside a single FSI…PDI, or use one ICU key `{start} – {end}` with each end isolated. The copywriter confirms the separator ("–" or "إلى"). |
 
 ## 2. Rules
 
@@ -23,9 +25,11 @@ This file collects the keys and rules the copywriter must handle specially, beyo
 
 ## 3. Interim: RTL-safe fallbacks (test-only placeholder ARB)
 
+Applied by E2 via `tool/gen_ar_fallback.py`: 571 EN strings wrapped in LRI…PDI, and homeHeroProgress as an isolated "{done} / {par}". Verified on S-100 and S-221 rtlsafe captures (2026-11-28). The copywriter's strings override these through the script's REAL map.
+
 Until the copywriter delivers, a missing ar key must not show English that reorders in RTL:
 
-1. **`homeHeroProgress`** in `app_ar.arb` (placeholder): `"⁨{done}⁩ / ⁨{par}⁩"`. It contains no English word, the slash is language-neutral, and each value is an isolate. In RTL it reads `{done}` on the right, then `/`, then `{par}`, which is the correct Arabic reading order.
-2. **Any other missing key** that falls back to EN: wrap the whole EN string in LRI…PDI (`⁦…⁩`). The English sentence then keeps its own left-to-right order inside the RTL layout ("0 of 55,500 steps", "6 days left", "How is this scored?"), aligned to the start (right) edge.
+1. **`homeHeroProgress`** in `app_ar.arb` (placeholder): `"\u2068{done}\u2069 / \u2068{par}\u2069"`. It contains no English word, the slash is language-neutral, and each value is an isolate. In RTL it reads `{done}` on the right, then `/`, then `{par}`, which is the correct Arabic reading order.
+2. **Any other missing key** that falls back to EN: wrap the whole EN string in LRI…PDI (`\u2066…\u2069`). The English sentence then keeps its own left-to-right order inside the RTL layout ("0 of 55,500 steps", "6 days left", "How is this scored?"), aligned to the start (right) edge.
 
 These fallbacks are for test captures only. ar doesn't ship until the copy is native (A-4).
