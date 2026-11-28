@@ -785,7 +785,7 @@ class _CrewJoinState extends ConsumerState<CrewJoinScreen> {
             ),
             if (error != null) ...[
               const SizedBox(height: LevelSpace.s8),
-              LvBanner.info(message: error!),
+              LvBanner.error(message: error!),
             ],
             if (p != null) ...[
               const SizedBox(height: LevelSpace.s16),
@@ -879,7 +879,7 @@ class _CrewCreateState extends ConsumerState<CrewCreateScreen> {
               ),
               onChanged: (_) => setState(() {}),
             ),
-            if (error != null) LvBanner.info(message: error!),
+            if (error != null) LvBanner.error(message: error!),
             const SizedBox(height: LevelSpace.s16),
             LvButton.primary(
               label: l.crewCreate,

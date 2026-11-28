@@ -13,6 +13,7 @@ import 'package:project_next/core/device_timezone.dart';
 import 'package:project_next/core/pending_logs.dart';
 import 'package:project_next/design_system/level_components.dart'
     show LvNotSyncedBadge;
+import 'package:project_next/design_system/icons.dart';
 import 'package:project_next/design_system/level_theme.dart';
 import 'package:project_next/features/track.dart' show LogActivitySheet;
 import 'package:project_next/l10n/gen/app_localizations.dart';
@@ -233,7 +234,12 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text(l.logTooOldBadge), findsOneWidget);
       expect(find.text(l.logNotSyncedBadge), findsNothing);
-      expect(find.byIcon(Icons.error_outline_rounded), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is LvIcon && w.icon == LvIcons.errorOutline,
+        ),
+        findsOneWidget,
+      );
     },
   );
 }

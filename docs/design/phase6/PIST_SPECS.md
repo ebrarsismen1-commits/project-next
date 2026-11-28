@@ -28,7 +28,7 @@ The D-074 constraints still apply:
 
 **P-5 Square corners for data, round for actions.** Chips use radius 3. Buttons are pill-shaped. Sheets use 20 at the top. Lanes and cells are square.
 
-**P-6 Grain** appears only on the dark `bg` of top-level screens. It is never used on sheets, in Fuel, on consent, age or deletion steps, behind text under 17 px, or in light mode.
+**P-6 Grain** is used **only inside the Home lap**, clipped to the stadium shape, which E2 built as the approved placement. The lap holds only the 92 pt numeral and the 12 pt label above it, so the label sits inside the clip at ≥ 3.5:1 against the grain, which is fine. Grain is never full-bleed, and never used on sheets, in Fuel, on consent, age or deletion steps, behind other text under 17 px, or in light mode. The par-step lap in onboarding (§4.3) reuses the same clipped grain.
 
 ---
 

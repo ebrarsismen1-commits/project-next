@@ -573,6 +573,9 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
   final c = brightness == Brightness.dark
       ? LevelColors.dark
       : LevelColors.light;
+  final pist = brightness == Brightness.dark
+      ? LevelPistColors.dark
+      : LevelPistColors.light;
   final ar = locale.languageCode == 'ar';
   final sans = ar ? 'IBMPlexSansArabic' : 'IBMPlexSans';
   LevelTypeSpec pick(LevelTypeSpec latin, LevelTypeSpec arabic) =>
@@ -771,34 +774,40 @@ ThemeData levelTheme(Brightness brightness, Locale locale) {
         textStyle: text.labelLarge,
       ),
     ),
+    // Pist §3.4 filter chips: square-ish (radius 3), lane-line border; selected = ink text + 1.5 ink border,
+    // no fill, no check. Volt never marks a chip selection.
     chipTheme: ChipThemeData(
-      backgroundColor: c.bg,
-      selectedColor: c.primaryContainer,
-      checkmarkColor: c.onPrimaryContainer,
-      side: BorderSide(color: c.lineStrong),
-      labelStyle: text.bodyMedium,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(LevelRadius.md),
+      backgroundColor: Colors.transparent,
+      selectedColor: Colors.transparent,
+      showCheckmark: false,
+      side: WidgetStateBorderSide.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? BorderSide(color: c.inkPrimary, width: 1.5)
+            : BorderSide(color: pist.laneLine),
       ),
+      labelStyle: text.bodyMedium!.copyWith(
+        color: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? c.inkPrimary
+              : c.inkSecondary,
+        ),
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(3)),
     ),
+    // Pist §4.5 / §4.1: fields are underlines, not boxes. Focus is ink (never volt; Fuel shares this theme).
     inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: c.surfaceSunken,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(LevelRadius.md),
+      filled: false,
+      border: UnderlineInputBorder(borderSide: BorderSide(color: c.lineStrong)),
+      enabledBorder: UnderlineInputBorder(
         borderSide: BorderSide(color: c.lineStrong),
       ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(LevelRadius.md),
-        borderSide: BorderSide(color: c.lineStrong),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(LevelRadius.md),
-        borderSide: BorderSide(color: c.brandPrimary, width: 2),
+      focusedBorder: UnderlineInputBorder(
+        borderSide: BorderSide(color: c.inkPrimary, width: 2),
       ),
     ),
+    // Pist §3.2: sheets sit on `surface` (no grain), radius 20 at the top, 36×4 grabber in line.strong.
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: c.surfaceRaised,
+      backgroundColor: c.surface,
       surfaceTintColor: Colors.transparent,
       modalBarrierColor: c.scrim,
       elevation: 0,

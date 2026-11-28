@@ -686,7 +686,7 @@ class _CreateState extends ConsumerState<CreateChallengeScreen> {
                         },
                         if (error != null) ...[
                           const SizedBox(height: LevelSpace.s12),
-                          LvBanner.info(message: error!),
+                          LvBanner.error(message: error!),
                         ],
                       ],
                     ),
@@ -1252,7 +1252,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
                   // Brand S-245: the error sits at the top of the step and is scrolled to, so at AX5 it
                   // never lands below the fold (LvBanner is a live region, so VoiceOver reads it).
                   if (error != null) ...[
-                    LvBanner.info(message: error!),
+                    LvBanner.error(message: error!),
                     if (consentNeeded) ...[
                       const SizedBox(height: LevelSpace.s8),
                       LvButton.outline(

@@ -570,7 +570,7 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
             if (limitError != null) ...[
               const LvNotSyncedBadge(),
               const SizedBox(height: LevelSpace.s8),
-              LvBanner.info(
+              LvBanner.error(
                 key: const Key('logLimitBanner'),
                 message: limitError!,
               ),

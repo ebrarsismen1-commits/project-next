@@ -355,7 +355,7 @@ class _Hero extends StatelessWidget {
                 if (frac >= 1)
                   LvMarkerChip(
                     label: l.boardOnPar,
-                    tone: MarkerTone.you,
+                    tone: MarkerTone.status,
                     icon: LvIcons.check,
                   ),
                 ...markerChips(l, e),
@@ -505,7 +505,7 @@ class BoardRow extends ConsumerWidget {
         if (frac >= 1)
           LvMarkerChip(
             label: l.boardOnPar,
-            tone: MarkerTone.you,
+            tone: MarkerTone.status,
             icon: LvIcons.check,
           ),
       ],
@@ -987,7 +987,7 @@ Future<void> showPauseSheet(BuildContext context, WidgetRef ref, Map c) async {
               Text(l.pauseHelp, style: Theme.of(ctx).textTheme.bodySmall),
               if (error != null) ...[
                 const SizedBox(height: 8),
-                LvBanner.info(message: error!),
+                LvBanner.error(message: error!),
               ],
               const SizedBox(height: LevelSpace.s16),
               LvButton.primary(

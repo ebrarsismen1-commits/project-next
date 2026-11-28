@@ -7,6 +7,7 @@ import '../core/format.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'icons.dart';
 import 'level_theme.dart';
+import 'tokens.g.dart';
 
 /// A stable KIT colour for a Crew, from its id (only on crests).
 Color crewKit(LevelColors c, String crewId) =>
@@ -87,11 +88,7 @@ class LvAvatar extends StatelessWidget {
           border: me ? Border.all(color: c.brandPrimary, width: 2) : null,
         ),
         child: ini.isEmpty
-            ? Icon(
-                Icons.person_rounded,
-                size: size * 0.55,
-                color: c.inkSecondary,
-              )
+            ? LvIcon(LvIcons.person, size: size * 0.55, color: c.inkSecondary)
             : Text(
                 ini,
                 textScaler: TextScaler.noScaling,
@@ -210,7 +207,9 @@ class LvCrewGoalMeter extends StatelessWidget {
   }
 }
 
-enum MarkerTone { par, neutral, you }
+/// Pist §3.4 chip kinds. par is the only amber chip; status ("Par hedefinde") is an outline and never volt;
+/// you is the one volt-tinted chip ("Sen").
+enum MarkerTone { par, neutral, you, status }
 
 /// Marker chip: STARTER/COMEBACK use the par container; others neutral; "you"/"on par" brand container.
 class LvMarkerChip extends StatelessWidget {
@@ -227,32 +226,39 @@ class LvMarkerChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
-    final (bg, fg) = switch (tone) {
-      MarkerTone.par => (c.parContainer, c.onParContainer),
-      MarkerTone.you => (c.primaryContainer, c.onPrimaryContainer),
-      MarkerTone.neutral => (c.surfaceSunken, c.inkSecondary),
+    final (Color bg, Color fg, Color? border) = switch (tone) {
+      MarkerTone.par => (c.parContainer, c.onParContainer, null),
+      MarkerTone.you => (c.primaryContainer, c.onPrimaryContainer, null),
+      MarkerTone.neutral => (c.actionTonal, c.inkSecondary, null),
+      MarkerTone.status => (Colors.transparent, c.inkPrimary, c.inkSecondary),
     };
+    // Radius 3, 6 pt side padding, min 16 high; never truncated (the row grows instead).
     return Container(
+      constraints: const BoxConstraints(minHeight: 16),
       padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: 8,
-        vertical: 3,
+        horizontal: 6,
+        vertical: 2,
       ),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(LevelRadius.pill),
+        borderRadius: BorderRadius.circular(3),
+        border: border == null ? null : Border.all(color: border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            LvIcon(icon!, size: 13 * iconScale(context), color: fg),
+            LvIcon(icon!, size: 12 * iconScale(context), color: fg),
             const SizedBox(width: 4),
           ],
           Flexible(
             child: Text(
               label,
-              style: Theme.of(context).textTheme.labelSmall!
-                  .copyWith(color: fg, fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.labelSmall!.copyWith(
+                color: fg,
+                fontSize: LevelTypePist.chip.size,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -261,7 +267,9 @@ class LvMarkerChip extends StatelessWidget {
   }
 }
 
-/// Two-option segmented control (neutral selection, never volt).
+/// Pist §3.3 segmented control: a strip of lane cells like the tab bar. The active cell gets a 3 px top edge
+/// (volt; ink in Fuel through FuelScope's primary) that slides between cells. Above 1.35× text it becomes a
+/// vertical list with a leading check. Each option is a "button, selected" with a 44 hit area.
 class LvSegmented extends StatelessWidget {
   const LvSegmented({
     required this.labels,
@@ -276,49 +284,130 @@ class LvSegmented extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
-    final t = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: c.surfaceSunken,
-        borderRadius: BorderRadius.circular(LevelRadius.pill),
-      ),
-      child: Row(
-        children: [
-          for (var i = 0; i < labels.length; i++)
-            Expanded(
-              child: Semantics(
+    final p = LevelPistColors.of(context);
+    final edge = Theme.of(context).colorScheme.primary;
+    final locale = Localizations.localeOf(context);
+    final reduce = MediaQuery.of(context).disableAnimations;
+    if (MediaQuery.textScalerOf(context).scale(1) > 1.35) {
+      return DecoratedBox(
+        decoration: BoxDecoration(border: Border.all(color: p.laneLine)),
+        child: Column(
+          children: [
+            for (var i = 0; i < labels.length; i++)
+              Semantics(
                 button: true,
                 selected: i == index,
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(LevelRadius.pill),
                   onTap: () => onChanged(i),
                   child: Container(
-                    constraints: const BoxConstraints(minHeight: 40),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: i == index ? c.surfaceRaised : null,
-                      borderRadius: BorderRadius.circular(LevelRadius.pill),
+                    constraints: const BoxConstraints(minHeight: 44),
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
                     ),
-                    child: MediaQuery.withClampedTextScaling(
-                      maxScaleFactor: 1.3,
-                      child: Text(
-                        labels[i],
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: t.labelLarge!.copyWith(
-                          color: i == index ? c.inkPrimary : c.inkSecondary,
-                          fontWeight: i == index
-                              ? FontWeight.w700
-                              : FontWeight.w500,
+                    decoration: BoxDecoration(
+                      border: i == 0
+                          ? null
+                          : Border(top: BorderSide(color: p.laneLine)),
+                    ),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 28,
+                          child: i == index
+                              ? LvIcon(
+                                  LvIcons.check,
+                                  size: 20,
+                                  color: c.inkPrimary,
+                                )
+                              : null,
                         ),
-                      ),
+                        Expanded(
+                          child: Text(
+                            labels[i],
+                            style: Theme.of(context).textTheme.bodyLarge!
+                                .copyWith(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                  color: i == index
+                                      ? c.inkPrimary
+                                      : c.inkTertiary,
+                                ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
+      );
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(border: Border.all(color: p.laneLine)),
+      child: SizedBox(
+        height: 40,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final w = box.maxWidth / labels.length;
+            return Stack(
+              children: [
+                Row(
+                  children: [
+                    for (var i = 0; i < labels.length; i++)
+                      Expanded(
+                        child: Semantics(
+                          button: true,
+                          selected: i == index,
+                          label: labels[i],
+                          child: InkWell(
+                            onTap: () => onChanged(i),
+                            child: Container(
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                border: i == 0
+                                    ? null
+                                    : BorderDirectional(
+                                        start: BorderSide(color: p.laneLine),
+                                      ),
+                              ),
+                              child: ExcludeSemantics(
+                                child: MediaQuery.withClampedTextScaling(
+                                  maxScaleFactor: 1.3,
+                                  child: Text(
+                                    upperFor(locale, labels[i]),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.fade,
+                                    softWrap: false,
+                                    style: pistStyle(
+                                      LevelTypePist.tab,
+                                      color: i == index
+                                          ? c.inkPrimary
+                                          : c.inkTertiary,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                AnimatedPositionedDirectional(
+                  duration: reduce ? Duration.zero : LevelMotion.base,
+                  curve: Curves.easeOut,
+                  top: 0,
+                  start: w * index,
+                  width: w,
+                  height: LevelPistSize.tabEdge,
+                  child: IgnorePointer(child: ColoredBox(color: edge)),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

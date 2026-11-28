@@ -7,6 +7,7 @@ import '../core/format.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'icons.dart';
 import 'level_components.dart';
+import 'tokens.g.dart';
 import 'level_theme.dart';
 
 export 'chrome.dart';
@@ -153,6 +154,8 @@ class LvButton extends StatelessWidget {
     final c = LevelColors.of(context);
     final t = Theme.of(context).textTheme;
     final enabled = onPressed != null && !loading;
+    // D-075 Pist §3.1: every button is a pill. Secondary is an ink outline, tertiary an underlined ink
+    // link, destructive an error outline (never filled red). Primary is volt; FuelScope makes it ink.
     final (Color bg, Color fg, BorderSide? side) = switch (kind) {
       LvButtonKind.primary => (c.brandPrimary, c.onBrandPrimary, null),
       LvButtonKind.neutral => (c.actionNeutral, c.onActionNeutral, null),
@@ -160,52 +163,76 @@ class LvButton extends StatelessWidget {
       LvButtonKind.outline => (
         Colors.transparent,
         c.inkPrimary,
-        BorderSide(color: c.lineStrong, width: 1.5),
+        BorderSide(color: c.inkPrimary, width: 1.5),
       ),
-      // Text: volt in dark, ink in light; FuelScope turns it into ink in Fuel.
-      LvButtonKind.text => (
+      LvButtonKind.text => (Colors.transparent, c.inkPrimary, null),
+      LvButtonKind.destructive => (
         Colors.transparent,
-        c.isDark ? c.brandPrimary : c.inkPrimary,
-        null,
+        c.error,
+        BorderSide(color: c.error, width: 1.5),
       ),
-      LvButtonKind.destructive => (c.error, c.onError, null),
     };
-    final height = compact ? 36.0 : 52.0;
+    final small = compact || kind == LvButtonKind.text;
+    final height = small ? 44.0 : 52.0;
+    final labelStyle = t.labelLarge!.copyWith(
+      fontSize: small ? 15 : 17,
+      fontWeight: FontWeight.w600,
+      color: fg,
+      decoration: kind == LvButtonKind.text ? TextDecoration.underline : null,
+      decorationColor: fg,
+      decorationThickness: 1.5,
+    );
     final child = loading
-        ? SizedBox.square(
-            dimension: 20,
-            child: CircularProgressIndicator(strokeWidth: 2, color: fg),
-          )
+        ? _LoadingSquares(color: fg)
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[
-                LvIcon(icon!, size: 20),
+                LvIcon(icon!, size: 20, color: fg),
                 const SizedBox(width: LevelSpace.s8),
               ],
-              Flexible(child: Text(label, textAlign: TextAlign.center)),
+              // AX5: the label wraps; the pill grows (min 52) and stays a pill.
+              Flexible(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: labelStyle,
+                ),
+              ),
             ],
           );
     final button = Opacity(
       opacity: enabled || loading ? 1 : 0.38,
-      child: TextButton(
-        onPressed: enabled ? onPressed : null,
-        style: TextButton.styleFrom(
-          backgroundColor: bg,
-          foregroundColor: fg,
-          disabledBackgroundColor: bg,
-          disabledForegroundColor: fg,
-          minimumSize: Size(compact ? 64 : 88, height),
-          tapTargetSize: compact
-              ? MaterialTapTargetSize.padded
-              : MaterialTapTargetSize.shrinkWrap,
-          padding: EdgeInsetsDirectional.symmetric(
-            horizontal: kind == LvButtonKind.text ? 12 : 24,
+      child: _Pressable(
+        enabled: enabled,
+        child: TextButton(
+          onPressed: enabled ? onPressed : null,
+          style: ButtonStyle(
+            backgroundColor: WidgetStatePropertyAll(bg),
+            foregroundColor: WidgetStatePropertyAll(fg),
+            overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+            minimumSize: WidgetStatePropertyAll(Size(small ? 64 : 88, height)),
+            tapTargetSize: small
+                ? MaterialTapTargetSize.padded
+                : MaterialTapTargetSize.shrinkWrap,
+            padding: WidgetStatePropertyAll(
+              EdgeInsetsDirectional.symmetric(
+                horizontal: kind == LvButtonKind.text ? 8 : 24,
+                vertical: 10,
+              ),
+            ),
+            // Focus: 2 px focus ring (keyboard / switch control).
+            shape: WidgetStateProperty.resolveWith(
+              (states) => StadiumBorder(
+                side: states.contains(WidgetState.focused)
+                    ? BorderSide(color: c.focus, width: 2)
+                    : side ?? BorderSide.none,
+              ),
+            ),
+            textStyle: WidgetStatePropertyAll(labelStyle),
           ),
-          shape: StadiumBorder(side: side ?? BorderSide.none),
-          textStyle: t.labelLarge,
+          child: child,
         ),
-        child: child,
       ),
     );
     final showReason =
@@ -230,6 +257,101 @@ class LvButton extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Pist §3.1 pressed state: opacity 0.85 and scale 0.98 over motion.duration.fast.
+class _Pressable extends StatefulWidget {
+  const _Pressable({required this.enabled, required this.child});
+  final bool enabled;
+  final Widget child;
+  @override
+  State<_Pressable> createState() => _PressableState();
+}
+
+class _PressableState extends State<_Pressable> {
+  bool _down = false;
+  void _set(bool v) {
+    if (widget.enabled && v != _down) setState(() => _down = v);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = MediaQuery.of(context).disableAnimations;
+    return Listener(
+      onPointerDown: (_) => _set(true),
+      onPointerUp: (_) => _set(false),
+      onPointerCancel: (_) => _set(false),
+      child: AnimatedOpacity(
+        opacity: _down ? 0.85 : 1,
+        duration: LevelMotion.fast,
+        child: AnimatedScale(
+          scale: _down && !reduce ? 0.98 : 1,
+          duration: LevelMotion.fast,
+          child: widget.child,
+        ),
+      ),
+    );
+  }
+}
+
+/// Pist §3.1 loading: three 4 px squares pulsing in sequence; static under Reduce Motion.
+class _LoadingSquares extends StatefulWidget {
+  const _LoadingSquares({required this.color});
+  final Color color;
+  @override
+  State<_LoadingSquares> createState() => _LoadingSquaresState();
+}
+
+class _LoadingSquaresState extends State<_LoadingSquares>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.of(context).disableAnimations) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 20,
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < 3; i++) ...[
+              if (i > 0) const SizedBox(width: 4),
+              Opacity(
+                opacity: _c.isAnimating
+                    ? 0.35 +
+                          0.65 * (1 - ((_c.value * 3 - i) % 3).clamp(0.0, 1.0))
+                    : 1,
+                child: SizedBox.square(
+                  dimension: 4,
+                  child: ColoredBox(color: widget.color),
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -297,10 +419,20 @@ class LvSection extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: 24),
             child: Row(
               children: [
+                // Pist P-3: painted kicker — uppercase (locale-aware), +0.14em, ink.tertiary.
                 Expanded(
                   child: Semantics(
                     header: true,
-                    child: Text(title, style: LevelNumerics.of(context).label),
+                    label: title,
+                    child: ExcludeSemantics(
+                      child: Text(
+                        upperFor(Localizations.localeOf(context), title),
+                        style: pistStyle(
+                          LevelTypePist.label,
+                          color: LevelColors.of(context).inkTertiary,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 if (trailing != null) Flexible(child: trailing!),
@@ -830,7 +962,7 @@ class LvNeutralNotice extends StatelessWidget {
   const LvNeutralNotice({
     required this.title,
     required this.body,
-    this.icon = const LvIconData.material(Icons.info_outline),
+    this.icon = LvIcons.info,
     this.primary,
     this.secondary,
     super.key,
@@ -990,20 +1122,36 @@ class LvTimeline extends StatelessWidget {
   }
 }
 
+enum LvBannerKind { info, error, sync, success }
+
+/// Pist §3.5 banner: a strip, not a box — 3 px leading edge bar, 20 pt icon, Plex 15 text, lane lines above
+/// and below. Never amber (par only), never volt (not "you"). Announced (live region); errors stay until fixed.
 class LvBanner extends StatelessWidget {
-  const LvBanner.error({
-    required this.message,
-    this.actionLabel,
-    this.onAction,
-    super.key,
-  }) : info = false;
   const LvBanner.info({
     required this.message,
     this.actionLabel,
     this.onAction,
     super.key,
-  }) : info = true;
-  final bool info;
+  }) : kind = LvBannerKind.info;
+  const LvBanner.error({
+    required this.message,
+    this.actionLabel,
+    this.onAction,
+    super.key,
+  }) : kind = LvBannerKind.error;
+  const LvBanner.sync({
+    required this.message,
+    this.actionLabel,
+    this.onAction,
+    super.key,
+  }) : kind = LvBannerKind.sync;
+  const LvBanner.success({
+    required this.message,
+    this.actionLabel,
+    this.onAction,
+    super.key,
+  }) : kind = LvBannerKind.success;
+  final LvBannerKind kind;
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
@@ -1011,31 +1159,62 @@ class LvBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
+    final (Color edge, LvIconData icon) = switch (kind) {
+      LvBannerKind.info => (c.inkSecondary, LvIcons.info),
+      LvBannerKind.error => (c.error, LvIcons.errorOutline),
+      LvBannerKind.sync => (c.inkSecondary, LvIcons.syncOff),
+      LvBannerKind.success => (c.inkPrimary, LvIcons.checkCircle),
+    };
+    final big = MediaQuery.textScalerOf(context).scale(1) > 1.35;
+    final text = Text(
+      message,
+      style: Theme.of(context).textTheme.bodyMedium!
+          .copyWith(fontSize: 15, color: c.inkPrimary),
+    );
+    final action = actionLabel == null
+        ? null
+        : LvButton.text(label: actionLabel!, onPressed: onAction);
     return Semantics(
       liveRegion: true,
-      child: Container(
-        padding: const EdgeInsetsDirectional.all(LevelSpace.s12),
+      container: true,
+      child: DecoratedBox(
         decoration: BoxDecoration(
-          color: info ? c.surfaceRaised : c.errorContainer,
-          borderRadius: BorderRadius.circular(LevelRadius.md),
+          color: c.bg,
+          border: Border.symmetric(horizontal: BorderSide(color: p.laneLine)),
         ),
-        child: Row(
-          children: [
-            if (info) ...[
-              Icon(Icons.info_outline, size: 20, color: c.inkSecondary),
-              const SizedBox(width: LevelSpace.s8),
-            ],
-            Expanded(
-              child: Text(
-                message,
-                style: TextStyle(
-                  color: info ? c.inkPrimary : c.onErrorContainer,
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(width: 3, child: ColoredBox(color: edge)),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 16, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          LvIcon(icon, size: 20, color: edge),
+                          const SizedBox(width: LevelSpace.s8),
+                          Expanded(child: text),
+                          if (action != null && !big) action,
+                        ],
+                      ),
+                      // AX3+: the action moves below the text.
+                      if (action != null && big)
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(start: 28),
+                          child: action,
+                        ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            if (actionLabel != null)
-              TextButton(onPressed: onAction, child: Text(actionLabel!)),
-          ],
+            ],
+          ),
         ),
       ),
     );

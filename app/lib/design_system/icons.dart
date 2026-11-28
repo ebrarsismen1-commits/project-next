@@ -22,6 +22,8 @@ abstract final class LvIcons {
   static const consents = LvIconData.drawn(_consents);
   static const crew = LvIconData.drawn(_crew);
   static const download = LvIconData.drawn(_download);
+  static const edit = LvIconData.drawn(_edit);
+  static const errorOutline = LvIconData.drawn(_errorOutline);
   static const event = LvIconData.drawn(_event);
   static const forward = LvIconData.drawn(_forward, matchTextDirection: true);
   static const fuel = LvIconData.drawn(_fuel);
@@ -30,11 +32,14 @@ abstract final class LvIcons {
   static const health = LvIconData.drawn(_health);
   static const home = LvIconData.drawn(_home);
   static const homeOutline = LvIconData.drawn(_homeOutline);
+  static const info = LvIconData.drawn(_info);
   static const intensity = LvIconData.drawn(_intensity);
   static const invite = LvIconData.drawn(_invite);
+  static const link = LvIconData.drawn(_link);
   static const minus = LvIconData.drawn(_minus);
   static const minutes = LvIconData.drawn(_minutes);
   static const more = LvIconData.drawn(_more);
+  static const person = LvIconData.drawn(_person);
   static const private = LvIconData.drawn(_private);
   static const profile = LvIconData.drawn(_profile);
   static const profileOutline = LvIconData.drawn(_profileOutline);
@@ -52,6 +57,7 @@ abstract final class LvIcons {
   static const sportWalk = LvIconData.drawn(_sportWalk);
   static const stepDown = LvIconData.drawn(_stepDown);
   static const stepUp = LvIconData.drawn(_stepUp);
+  static const syncOff = LvIconData.drawn(_syncOff);
   static const timezone = LvIconData.drawn(_timezone);
   static const trackOutline = LvIconData.drawn(_trackOutline);
 }
@@ -233,6 +239,36 @@ void _download(Canvas c, Paint stroke, Paint fill) {
   c.drawPath(p1, stroke);
 }
 
+void _edit(Canvas c, Paint stroke, Paint fill) {
+  final p1 = Path();
+  p1.moveTo(4, 20);
+  p1.lineTo(8, 20);
+  p1.lineTo(19, 9);
+  p1.lineTo(15, 5);
+  p1.lineTo(4, 16);
+  p1.close();
+  c.drawPath(p1, stroke);
+  final p2 = Path();
+  p2.moveTo(13, 7);
+  p2.lineTo(17, 11);
+  c.drawPath(p2, stroke);
+}
+
+void _errorOutline(Canvas c, Paint stroke, Paint fill) {
+  c.drawCircle(const Offset(12, 12), 9, stroke);
+  final p2 = Path();
+  p2.moveTo(12, 7);
+  p2.lineTo(12, 13);
+  c.drawPath(p2, stroke);
+  c.drawRRect(
+    RRect.fromRectAndRadius(
+      Rect.fromLTWH(11.1, 15.3, 1.8, 1.8),
+      const Radius.circular(0),
+    ),
+    fill,
+  );
+}
+
 void _event(Canvas c, Paint stroke, Paint fill) {
   c.drawRRect(
     RRect.fromRectAndRadius(
@@ -373,6 +409,21 @@ void _homeOutline(Canvas c, Paint stroke, Paint fill) {
   );
 }
 
+void _info(Canvas c, Paint stroke, Paint fill) {
+  c.drawCircle(const Offset(12, 12), 9, stroke);
+  final p2 = Path();
+  p2.moveTo(12, 11);
+  p2.lineTo(12, 17);
+  c.drawPath(p2, stroke);
+  c.drawRRect(
+    RRect.fromRectAndRadius(
+      Rect.fromLTWH(11.1, 6.9, 1.8, 1.8),
+      const Radius.circular(0),
+    ),
+    fill,
+  );
+}
+
 void _intensity(Canvas c, Paint stroke, Paint fill) {
   final p1 = Path();
   p1.moveTo(4, 17);
@@ -414,6 +465,35 @@ void _invite(Canvas c, Paint stroke, Paint fill) {
   c.drawPath(p2, stroke);
 }
 
+void _link(Canvas c, Paint stroke, Paint fill) {
+  final p1 = Path();
+  p1.moveTo(10, 14);
+  p1.lineTo(14, 10);
+  c.drawPath(p1, stroke);
+  final p2 = Path();
+  p2.moveTo(8.5, 11.5);
+  p2.lineTo(6, 14);
+  p2.arcToPoint(
+    const Offset(11, 19),
+    radius: const Radius.elliptical(3.5, 3.5),
+    rotation: 0,
+    largeArc: false,
+    clockwise: false,
+  );
+  p2.lineTo(13.5, 16.5);
+  p2.moveTo(15.5, 12.5);
+  p2.lineTo(18, 10);
+  p2.arcToPoint(
+    const Offset(13, 5),
+    radius: const Radius.elliptical(3.5, 3.5),
+    rotation: 0,
+    largeArc: false,
+    clockwise: false,
+  );
+  p2.lineTo(10.5, 7.5);
+  c.drawPath(p2, stroke);
+}
+
 void _minus(Canvas c, Paint stroke, Paint fill) {
   final p1 = Path();
   p1.moveTo(5, 12);
@@ -452,6 +532,20 @@ void _more(Canvas c, Paint stroke, Paint fill) {
     ),
     fill,
   );
+}
+
+void _person(Canvas c, Paint stroke, Paint fill) {
+  c.drawCircle(const Offset(12, 8), 3.75, stroke);
+  final p2 = Path();
+  p2.moveTo(5, 20.5);
+  p2.arcToPoint(
+    const Offset(19, 20.5),
+    radius: const Radius.elliptical(7, 7),
+    rotation: 0,
+    largeArc: false,
+    clockwise: true,
+  );
+  c.drawPath(p2, stroke);
 }
 
 void _private(Canvas c, Paint stroke, Paint fill) {
@@ -732,6 +826,39 @@ void _stepUp(Canvas c, Paint stroke, Paint fill) {
   p2.moveTo(12, 8);
   p2.lineTo(12, 16);
   c.drawPath(p2, stroke);
+}
+
+void _syncOff(Canvas c, Paint stroke, Paint fill) {
+  final p1 = Path();
+  p1.moveTo(19.5, 12);
+  p1.arcToPoint(
+    const Offset(6.7, 6.7),
+    radius: const Radius.elliptical(7.5, 7.5),
+    rotation: 0,
+    largeArc: false,
+    clockwise: false,
+  );
+  p1.moveTo(4.5, 12);
+  p1.arcToPoint(
+    const Offset(17.3, 17.3),
+    radius: const Radius.elliptical(7.5, 7.5),
+    rotation: 0,
+    largeArc: false,
+    clockwise: false,
+  );
+  c.drawPath(p1, stroke);
+  final p2 = Path();
+  p2.moveTo(6.5, 3.5);
+  p2.lineTo(6.5, 6.9);
+  p2.lineTo(9.9, 6.9);
+  p2.moveTo(17.5, 20.5);
+  p2.lineTo(17.5, 17.1);
+  p2.lineTo(14.1, 17.1);
+  c.drawPath(p2, stroke);
+  final p3 = Path();
+  p3.moveTo(3.5, 3.5);
+  p3.lineTo(20.5, 20.5);
+  c.drawPath(p3, stroke);
 }
 
 void _timezone(Canvas c, Paint stroke, Paint fill) {

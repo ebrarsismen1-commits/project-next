@@ -255,7 +255,7 @@ abstract final class LevelPistLight {
   static const finishLine = Color(0xFFA87400);
   static const position = Color(0xFF6B7075);
   static const positionYou = Color(0xFF0A0A0A);
-  static const laneNumberIdle = Color(0xFF80868D);
+  static const laneNumberIdle = Color(0xFF686C73);
   static const laneNumberActive = Color(0xFF0A0A0A);
   static const tabEdgeActive = Color(0xFF0A0A0A);
   static const todayOutline = Color(0xFF0A0A0A);
@@ -275,7 +275,7 @@ abstract final class LevelPistDark {
   static const finishLine = Color(0xFFFFC233);
   static const position = Color(0xFF6E7671);
   static const positionYou = Color(0xFFC6F432);
-  static const laneNumberIdle = Color(0xFF666D68);
+  static const laneNumberIdle = Color(0xFF8A918C);
   static const laneNumberActive = Color(0xFFC6F432);
   static const tabEdgeActive = Color(0xFFC6F432);
   static const todayOutline = Color(0xFFC6F432);

@@ -392,7 +392,7 @@ class LvParHero extends StatelessWidget {
               if (onInfo != null)
                 LvIconButton(
                   key: const Key('heroInfo'),
-                  icon: const LvIconData.material(Icons.info_outline_rounded),
+                  icon: LvIcons.info,
                   iconSize: 20,
                   tooltip: l.homeHeroTitle,
                   color: c.heroInkMuted,
@@ -717,11 +717,7 @@ class LvActivityRow extends StatelessWidget {
                         Flexible(child: Text(subtitle, style: t.bodySmall)),
                         if (merged) ...[
                           const SizedBox(width: 4),
-                          Icon(
-                            Icons.link_rounded,
-                            size: 14,
-                            color: c.inkSecondary,
-                          ),
+                          LvIcon(LvIcons.link, size: 14, color: c.inkSecondary),
                         ],
                       ],
                     ),
@@ -789,11 +785,7 @@ class LvProfileHeader extends StatelessWidget {
               color: c.primaryContainer,
             ),
             child: initials == null
-                ? Icon(
-                    Icons.person_rounded,
-                    size: 34,
-                    color: c.onPrimaryContainer,
-                  )
+                ? LvIcon(LvIcons.person, size: 34, color: c.onPrimaryContainer)
                 : Text(
                     initials!,
                     style: t.titleLarge!.copyWith(
@@ -820,7 +812,7 @@ class LvProfileHeader extends StatelessWidget {
         ),
         if (onEdit != null)
           LvIconButton(
-            icon: const LvIconData.material(Icons.edit_rounded),
+            icon: LvIcons.edit,
             tooltip: l.profileEdit,
             onPressed: onEdit,
           ),
@@ -845,8 +837,8 @@ class LvNotSyncedBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            tooOld ? Icons.error_outline_rounded : Icons.sync_disabled_rounded,
+          LvIcon(
+            tooOld ? LvIcons.errorOutline : LvIcons.syncOff,
             size: 14,
             color: c.inkSecondary,
           ),

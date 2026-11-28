@@ -319,6 +319,10 @@ Future<T?> showLvSheet<T>({
   builder: builder,
   isScrollControlled: isScrollControlled,
   useSafeArea: useSafeArea,
+  // Pist §3.2: slides up normally; under Reduce Motion it appears without the slide.
+  sheetAnimationStyle: MediaQuery.of(context).disableAnimations
+      ? AnimationStyle.noAnimation
+      : null,
 );
 
 Future<T?> showLvDialog<T>({
