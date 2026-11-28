@@ -1,4 +1,6 @@
-# EU launch (D-078): copy that is TR- or KVKK-specific, and its GDPR equivalent
+# EU launch: copy that is TR- or KVKK-specific, and its GDPR equivalent
+
+> **DEFERRED (D-079, 2026-11-29):** v1 launches in Turkey and the USA. EU localisation comes later, so this list is parked until then. B-1 (export includes routes) is done and applies everywhere. For the US see [US_COPY_FLAGS.md](US_COPY_FLAGS.md).
 
 - **Owner:** Brand.
 - **For:** governance, then the Founder and counsel (F-3).

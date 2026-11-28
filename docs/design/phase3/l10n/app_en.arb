@@ -672,9 +672,9 @@
       }
     }
   },
-  "unitKcal": "{value} kcal",
+  "unitKcal": "{value} cal",
   "@unitKcal": {
-    "description": "[units]",
+    "description": "[units] US English: 'cal' (food-label convention). TR stays 'kcal'. en_GB later may use 'kcal'.",
     "placeholders": {
       "value": {
         "type": "String"
@@ -978,7 +978,7 @@
   "@fuelEmptyTitle": {
     "description": "[S-400]"
   },
-  "fuelEmptyBody": "Add what you eat when it suits you. No targets, no judgement.",
+  "fuelEmptyBody": "Add what you eat when it suits you. No targets, no judgment.",
   "@fuelEmptyBody": {
     "description": "[S-400]"
   },
@@ -1003,7 +1003,7 @@
   "@foodSearchRecents": {
     "description": "[S-410]"
   },
-  "foodSearchFavourites": "Favourites",
+  "foodSearchFavourites": "Favorites",
   "@foodSearchFavourites": {
     "description": "[S-410]"
   },
@@ -1092,7 +1092,7 @@
   "@createFoodServing": {
     "description": "[S-421]"
   },
-  "createFoodEnergy": "Energy (kcal)",
+  "createFoodEnergy": "Energy (cal)",
   "@createFoodEnergy": {
     "description": "[S-421]"
   },
@@ -2463,7 +2463,7 @@
   "@crewNameLabel": {
     "description": "[S-252] Phase 4."
   },
-  "crewColorLabel": "Crest colour",
+  "crewColorLabel": "Crest color",
   "@crewColorLabel": {
     "description": "[S-252] Phase 4."
   },
@@ -3042,9 +3042,9 @@
   "@consentPurposeLocationBody": {
     "description": "[GPS] D-076. PENDING COUNSEL"
   },
-  "recSplitAnnounce": "{km, plural, =1{1 kilometre} other{{km} kilometres}}. Pace {pace} per kilometre.",
+  "recSplitAnnounce": "{km, plural, =1{1 kilometer} other{{km} kilometers}}. Pace {pace} per kilometer.",
   "@recSplitAnnounce": {
-    "description": "[GPS] D-076. Pre-formatted, isolated number",
+    "description": "[GPS] D-076. Pre-formatted, isolated number Metric only; imperial uses the *Mi/*Mph key (units from S-015).",
     "placeholders": {
       "km": {
         "type": "int"
@@ -3056,7 +3056,7 @@
   },
   "recPaceValue": "{pace} /km",
   "@recPaceValue": {
-    "description": "[GPS] D-076. Pre-formatted, isolated number",
+    "description": "[GPS] D-076. Pre-formatted, isolated number Metric only; imperial uses the *Mi/*Mph key (units from S-015).",
     "placeholders": {
       "pace": {
         "type": "String"
@@ -3065,7 +3065,7 @@
   },
   "recSpeedValue": "{speed} km/h",
   "@recSpeedValue": {
-    "description": "[GPS] D-076. Pre-formatted, isolated number",
+    "description": "[GPS] D-076. Pre-formatted, isolated number Metric only; imperial uses the *Mi/*Mph key (units from S-015).",
     "placeholders": {
       "speed": {
         "type": "String"
@@ -3095,5 +3095,35 @@
   "greetingEveningLabel": "Good evening",
   "@greetingEveningLabel": {
     "description": "[S-100] Two-line greeting kicker (pist.label, uppercased by the app, tr-aware). The name follows on its own line in pageTitle, as typed. Never joined with the name in one string."
+  },
+  "recPaceValueMi": "{pace} /mi",
+  "@recPaceValueMi": {
+    "description": "[GPS] D-076/D-079. Pace when units = imperial. Pre-formatted, isolated.",
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "recSpeedValueMph": "{speed} mph",
+  "@recSpeedValueMph": {
+    "description": "[GPS] Speed (Ride) when imperial.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "recSplitAnnounceMi": "{mi, plural, =1{1 mile} other{{mi} miles}}. Pace {pace} per mile.",
+  "@recSplitAnnounceMi": {
+    "description": "[GPS] VoiceOver split announcement when imperial; splits are per mile.",
+    "placeholders": {
+      "mi": {
+        "type": "int"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
   }
 }
