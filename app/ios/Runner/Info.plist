@@ -39,6 +39,8 @@
 	</dict>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Reads your steps, workouts and distance so they count in your history and in the challenges you join. Read-only: nothing is written to Health. Never used for ads or sold.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>PLACEHOLDER (D-076, pending Brand copy): Uses your location only while you record a run, walk or ride, to measure distance and pace and draw your route. Your route stays private.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -62,6 +64,10 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
