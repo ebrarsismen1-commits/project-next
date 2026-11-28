@@ -9,6 +9,7 @@ import '../core/format.dart';
 
 import '../core/api.dart';
 import '../core/auth_providers.dart';
+import '../core/crash_log.dart';
 import '../core/pending_logs.dart' show pendingLogsProvider;
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
@@ -213,10 +214,14 @@ class ConsentsSettingsScreen extends ConsumerStatefulWidget {
 class _ConsentsSettingsScreenState
     extends ConsumerState<ConsentsSettingsScreen> {
   Map<String, bool> values = {};
+  bool crashReports = false;
 
   @override
   void initState() {
     super.initState();
+    crashLog.optedIn().then((v) {
+      if (mounted) setState(() => crashReports = v);
+    });
     ref.read(apiProvider).get('/me/consents').then((r) {
       if (mounted) {
         setState(
@@ -258,6 +263,23 @@ class _ConsentsSettingsScreenState
                   ..invalidate(fuelProvider);
               },
             ),
+          // T-6: crash reports stay on the phone unless this is on (default off). A device preference, not
+          // a server consent purpose; turning it off deletes the kept reports.
+          LvToggleRow(
+            key: const Key('crashReports'),
+            title: l.settingsCrashReports,
+            subtitle: l.settingsCrashReportsBody,
+            value: crashReports,
+            onChanged: (v) async {
+              setState(() => crashReports = v);
+              await crashLog.setOptIn(v);
+              if (v) {
+                crashLog
+                    .sendIfOptedIn(ref.read(apiProvider))
+                    .catchError((_) => false);
+              }
+            },
+          ),
         ],
       ),
     );

@@ -934,6 +934,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPrivacy => 'Privacy & visibility';
 
   @override
+  String get settingsCrashReports => 'Send crash reports';
+
+  @override
+  String get settingsCrashReportsBody =>
+      'Off by default. When on, the app sends what went wrong (error type and where in the app; no health data) so we can fix it. Turning it off deletes the reports kept on this phone.';
+
+  @override
   String get settingsConsents => 'Your consents';
 
   @override

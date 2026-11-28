@@ -265,6 +265,8 @@
   "badgeEarnedOn": "⁦Earned {date}⁩",
   "settingsTitle": "⁦Settings⁩",
   "settingsPrivacy": "⁦Privacy & visibility⁩",
+  "settingsCrashReports": "⁦Send crash reports⁩",
+  "settingsCrashReportsBody": "⁦Off by default. When on, the app sends what went wrong (error type and where in the app; no health data) so we can fix it. Turning it off deletes the reports kept on this phone.⁩",
   "settingsConsents": "⁦Your consents⁩",
   "settingsSafety": "⁦Safety⁩",
   "settingsNotifications": "⁦Notifications⁩",

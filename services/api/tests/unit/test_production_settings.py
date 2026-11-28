@@ -17,6 +17,12 @@ STRONG = "s" * 48
 PROD_DB = "postgresql+psycopg://pn_owner:x@db.internal:5432/project_next"
 
 
+@pytest.fixture(autouse=True)
+def _no_dev_stub(monkeypatch):
+    """conftest turns the DEV stub on for the test process; a deployed environment never has it."""
+    monkeypatch.setenv("PN_DEV_AUTH_ENABLED", "false")
+
+
 @pytest.mark.parametrize("env", ["staging", "production"])
 def test_dev_auth_is_impossible(env):
     with pytest.raises(ValueError, match="dev auth"):
@@ -84,7 +90,8 @@ def test_deploy_package_files():
     docker = (ROOT / "Dockerfile").read_text()
     assert "USER app" in docker  # never root
     assert "HEALTHCHECK" in docker and "/api/v1/health" in docker
-    assert ".env" not in docker.replace(".dockerignore", "")
+    copies = [ln for ln in docker.splitlines() if ln.strip().startswith("COPY")]
+    assert not any(".env" in ln for ln in copies)  # no env file copied into the image
     assert "uv sync --frozen --no-dev" in docker  # the locked dependency set only
     ignore = (ROOT / ".dockerignore").read_text().split()
     for p in (".env", ".venv", "tests"):

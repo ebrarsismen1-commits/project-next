@@ -1,0 +1,19 @@
+# T-5: run the API container against the local Postgres, as a deployed server would run (staging mode).
+# Local only; nothing here is a production deployment.
+#   PN_JWT_SECRET=$(openssl rand -hex 32) docker compose -f infra/local/docker-compose.yml \
+#     -f infra/local/docker-compose.api.yml up --build
+#   curl http://127.0.0.1:8080/api/v1/health/ready
+services:
+  api:
+    build: ../../services/api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PN_ENVIRONMENT: staging
+      PN_DATABASE_URL: postgresql+psycopg://pn:${PN_DB_PASSWORD:-pn_local_only}@postgres:5432/project_next
+      PN_JWT_SECRET: ${PN_JWT_SECRET:?generate one, e.g. openssl rand -hex 32}
+      PN_MIGRATE_ON_START: "true"
+      WEB_CONCURRENCY: "2"
+    ports:
+      - "127.0.0.1:8080:8000"

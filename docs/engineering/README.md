@@ -17,6 +17,8 @@ Engineering decision IDs use the `ED-` prefix so they don't collide with shared 
 | [HEALTH_PLATFORM_INTEGRATION.md](HEALTH_PLATFORM_INTEGRATION.md) | HealthKit / Health Connect design and feasibility scope (D-019) | Proposed |
 | [ENGINEERING_DECISION_LOG.md](ENGINEERING_DECISION_LOG.md) | ED- decisions, proposed shared-doc changes, engineering risks | Proposed |
 | [E1_IMPLEMENTATION_PLAN.md](E1_IMPLEMENTATION_PLAN.md) | Step plan to execute once the Phase 2 gate opens | Proposed |
+| [DEPLOY.md](DEPLOY.md) | API container, production settings, environment, health, local run (T-5) | Local only |
+| [BACKUP_AND_RESTORE.md](BACKUP_AND_RESTORE.md) | Backup plan, restore steps, purge-list gap (T-5) | Notes |
 
 | [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) | Data model v1 (Phase 2 deliverable 1; C review: docs/challenge/DATA_MODEL.md) | Proposed |
 | [openapi/openapi-v1.draft.yaml](openapi/openapi-v1.draft.yaml) | OpenAPI 3.1 draft (deliverable 2; validated with openapi-spec-validator) | Proposed |

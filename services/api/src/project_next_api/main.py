@@ -9,13 +9,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from sqlalchemy import text
 
-from project_next_api.core import errors
+from project_next_api.core import errors, logs
 from project_next_api.core.config import get_settings
 from project_next_api.core.db import session_scope
 from project_next_api.core.errors import ApiError
 from project_next_api.modules.arena import service as arena_service
 from project_next_api.modules.arena.router import internal_router as arena_internal_router
 from project_next_api.modules.arena.router import router as arena_router
+from project_next_api.modules.diagnostics.router import router as diagnostics_router
 from project_next_api.modules.fuel.router import router as fuel_router
 from project_next_api.modules.home.router import router as home_router
 from project_next_api.modules.identity.router import dev_auth_router, provider_auth_router
@@ -55,8 +56,13 @@ def create_app() -> FastAPI:
             with contextlib.suppress(asyncio.CancelledError):
                 await task
 
-    app = FastAPI(title="Project Next API", version="0.2.0-arena", lifespan=lifespan)
+    # T-5: no interactive API docs or schema on a deployed server.
+    docs = {} if not settings.deployed else {"docs_url": None, "redoc_url": None, "openapi_url": None}
+    app = FastAPI(title="Project Next API", version="0.2.0-arena", lifespan=lifespan, **docs)
     errors.install(app)
+    if settings.deployed:
+        logs.configure()  # T-6: JSON lines on stdout
+    logs.install(app)  # before the request-id middleware, which then wraps it and sets the id first
 
     @app.middleware("http")
     async def request_id(request: Request, call_next):
@@ -79,7 +85,16 @@ def create_app() -> FastAPI:
             raise ApiError(503, "database_unavailable", "Database unavailable") from e
         return {"status": "ok", "database": "ok"}
 
-    for r in (identity_router, track_router, fuel_router, progression_router, home_router, social_router, arena_router):
+    for r in (
+        identity_router,
+        track_router,
+        fuel_router,
+        progression_router,
+        home_router,
+        social_router,
+        arena_router,
+        diagnostics_router,
+    ):
         app.include_router(r, prefix=API)
     if settings.auth_apple_enabled or settings.auth_google_enabled:  # ADR-0006, off until F-1 / F-5
         app.include_router(provider_auth_router, prefix=API)

@@ -924,6 +924,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPrivacy => 'Gizlilik ve görünürlük';
 
   @override
+  String get settingsCrashReports => 'Çökme raporlarını gönder';
+
+  @override
+  String get settingsCrashReportsBody =>
+      'Varsayılan olarak kapalı. Açıksa uygulama neyin ters gittiğini (hata türü ve uygulamada nerede olduğu; sağlık verisi yok) gönderir, böylece düzeltebiliriz. Kapatınca bu telefonda tutulan raporlar silinir.';
+
+  @override
   String get settingsConsents => 'Onayların';
 
   @override

@@ -264,6 +264,8 @@
   "badgeEarnedOn": "Kazanıldı: {date}",
   "settingsTitle": "Ayarlar",
   "settingsPrivacy": "Gizlilik ve görünürlük",
+  "settingsCrashReports": "Çökme raporlarını gönder",
+  "settingsCrashReportsBody": "Varsayılan olarak kapalı. Açıksa uygulama neyin ters gittiğini (hata türü ve uygulamada nerede olduğu; sağlık verisi yok) gönderir, böylece düzeltebiliriz. Kapatınca bu telefonda tutulan raporlar silinir.",
   "settingsConsents": "Onayların",
   "settingsSafety": "Güvenlik",
   "settingsNotifications": "Bildirimler",

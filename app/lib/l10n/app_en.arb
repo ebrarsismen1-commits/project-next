@@ -1231,6 +1231,14 @@
   "@settingsPrivacy": {
     "description": "[S-520]"
   },
+  "settingsCrashReports": "Send crash reports",
+  "@settingsCrashReports": {
+    "description": "[T-6] Privacy choices toggle, default off. Provisional E2 copy, pending Brand and counsel."
+  },
+  "settingsCrashReportsBody": "Off by default. When on, the app sends what went wrong (error type and where in the app; no health data) so we can fix it. Turning it off deletes the reports kept on this phone.",
+  "@settingsCrashReportsBody": {
+    "description": "[T-6] Subtitle of the crash-report toggle. Provisional E2 copy, pending Brand and counsel."
+  },
   "settingsConsents": "Your consents",
   "@settingsConsents": {
     "description": "[S-520]"

@@ -1684,6 +1684,18 @@ abstract class AppLocalizations {
   /// **'Privacy & visibility'**
   String get settingsPrivacy;
 
+  /// [T-6] Privacy choices toggle, default off. Provisional E2 copy, pending Brand and counsel.
+  ///
+  /// In en, this message translates to:
+  /// **'Send crash reports'**
+  String get settingsCrashReports;
+
+  /// [T-6] Subtitle of the crash-report toggle. Provisional E2 copy, pending Brand and counsel.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default. When on, the app sends what went wrong (error type and where in the app; no health data) so we can fix it. Turning it off deletes the reports kept on this phone.'**
+  String get settingsCrashReportsBody;
+
   /// [S-520]
   ///
   /// In en, this message translates to:

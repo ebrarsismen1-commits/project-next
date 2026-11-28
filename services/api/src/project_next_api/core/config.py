@@ -1,7 +1,9 @@
 """Settings from environment variables (prefix PN_). No secrets in code or git."""
 
+import os
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -40,7 +42,19 @@ class Settings(BaseSettings):
             raise ValueError("auth_google_enabled needs auth_google_audiences")
         if len(self.jwt_secret) < 32:
             raise ValueError("jwt_secret must be at least 32 characters")
+        if self.deployed:
+            # T-5: a deployed server never runs with a local or test secret, or against a local database.
+            low = self.jwt_secret.lower()
+            if any(w in low for w in ("local", "test", "change-me", "changeme", "example")):
+                raise ValueError("jwt_secret looks like a local/test value; set a generated secret in the environment")
+            host = urlsplit(self.database_url).hostname or ""
+            if host in ("127.0.0.1", "localhost", "::1"):
+                raise ValueError("database_url points at a local database")
         return self
+
+    @property
+    def deployed(self) -> bool:
+        return self.environment in ("staging", "production")
 
     @property
     def async_database_url(self) -> str:
@@ -49,4 +63,6 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()  # type: ignore[call-arg]
+    # T-5: staging/production take secrets only from the process environment, never from a .env file.
+    env = os.environ.get("PN_ENVIRONMENT", "local")
+    return Settings(_env_file=None if env in ("staging", "production") else ".env")  # type: ignore[call-arg]
