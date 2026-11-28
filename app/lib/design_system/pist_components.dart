@@ -590,3 +590,39 @@ class LvLaneWeek extends StatelessWidget {
     );
   }
 }
+
+/// D-075 Pist grain (tokens v2.0 pist.grain): the baked 140 px tile (tool/gen_grain.py) at 3.5 % alpha.
+/// Dark only, never animated, and only behind large display figures: never behind text under 17 px, never in
+/// Fuel (Brand). Today it sits behind the Home lap.
+class LvGrain extends StatelessWidget {
+  const LvGrain({
+    required this.child,
+    this.shape = const RoundedRectangleBorder(),
+    super.key,
+  });
+  final Widget child;
+
+  /// The grain's outline; the lap uses a stadium so the texture never shows as a box.
+  final ShapeBorder shape;
+
+  static const _asset = 'assets/textures/pist_grain@3x.png';
+  static const opacityDark = 0.035;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Theme.of(context).brightness != Brightness.dark) return child;
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        shape: shape,
+        image: const DecorationImage(
+          image: AssetImage(_asset),
+          repeat: ImageRepeat.repeat,
+          scale: 3,
+          opacity: opacityDark,
+          alignment: Alignment.topLeft,
+        ),
+      ),
+      child: child,
+    );
+  }
+}

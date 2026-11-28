@@ -275,14 +275,21 @@ class LvParHero extends StatelessWidget {
       body = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          LvLapTrack(
-            fraction: fraction,
-            track: c.heroTrack,
-            fill: c.heroFill,
-            par: c.heroPar,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 36),
-              child: number,
+          // Pist grain sits behind the lap only (large numeral; no small text), dark only.
+          LvGrain(
+            shape: const StadiumBorder(),
+            child: LvLapTrack(
+              fraction: fraction,
+              track: c.heroTrack,
+              fill: c.heroFill,
+              par: c.heroPar,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 48,
+                  vertical: 36,
+                ),
+                child: number,
+              ),
             ),
           ),
           const SizedBox(height: LevelSpace.s16),
@@ -292,6 +299,8 @@ class LvParHero extends StatelessWidget {
             width: double.infinity,
             child: Wrap(
               alignment: WrapAlignment.spaceBetween,
+              spacing: LevelSpace
+                  .s12, // AX5: the two facts touched ("1 gün kaldı5 aktif gün")
               runSpacing: LevelSpace.s4,
               children: [
                 Text(l.homeHeroDaysLeft(daysLeft), style: muted),
