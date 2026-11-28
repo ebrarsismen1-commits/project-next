@@ -454,21 +454,25 @@ class _ParIntroScreenState extends ConsumerState<ParIntroScreen> {
         onPressed: _finish,
       ),
       children: [
-        // Example bar: par content, so the amber line is allowed (D-036). Ink block in light.
+        // Pist §4.3: the lap's first appearance, empty, with the amber finish line (par). The lane draws
+        // itself once ("this is your lane"); static under Reduce Motion. Grain as on Home (P-6).
         Semantics(
           image: true,
           label: l.welcomeParIllustration,
-          child: Container(
-            padding: EdgeInsetsDirectional.all(c.isDark ? 0 : LevelSpace.s16),
-            decoration: BoxDecoration(
-              color: c.heroSurface,
-              borderRadius: BorderRadius.circular(LevelRadius.md),
+          child: LvGrain(
+            shape: const StadiumBorder(),
+            child: LvLapTrack(
+              fraction: 0,
+              reveal: true,
+              track: c.heroTrack,
+              fill: c.heroFill,
+              par: c.heroPar,
+              child: const SizedBox.shrink(),
             ),
-            child: const LvParBar(fraction: 0.7, onHero: true),
           ),
         ),
         const SizedBox(height: LevelSpace.s32),
-        Text(l.parHowTitle, style: n.label),
+        LvKicker(l.parHowTitle),
         const SizedBox(height: LevelSpace.s16),
         step(1, l.parHowStep1),
         step(2, l.parHowStep2),

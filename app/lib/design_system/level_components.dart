@@ -272,26 +272,39 @@ class LvParHero extends StatelessWidget {
           ),
         ),
       );
+      // Pist §4 AX5: at the largest sizes the numeral cannot fit inside the lap, so the lap becomes a ring
+      // above it. The ring has no text inside, so it carries no grain (P-6).
+      final ringMode = MediaQuery.textScalerOf(context).scale(10) > 20;
       body = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Pist grain sits behind the lap only (large numeral; no small text), dark only.
-          LvGrain(
-            shape: const StadiumBorder(),
-            child: LvLapTrack(
+          if (ringMode) ...[
+            LvLapRing(
               fraction: fraction,
               track: c.heroTrack,
               fill: c.heroFill,
               par: c.heroPar,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 48,
-                  vertical: 36,
+            ),
+            const SizedBox(height: LevelSpace.s12),
+            number,
+          ] else
+            // Pist grain sits behind the lap only (large numeral; no small text), dark only.
+            LvGrain(
+              shape: const StadiumBorder(),
+              child: LvLapTrack(
+                fraction: fraction,
+                track: c.heroTrack,
+                fill: c.heroFill,
+                par: c.heroPar,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 48,
+                    vertical: 36,
+                  ),
+                  child: number,
                 ),
-                child: number,
               ),
             ),
-          ),
           const SizedBox(height: LevelSpace.s16),
           Text(progress, style: muted.copyWith(fontSize: 15)),
           const SizedBox(height: LevelSpace.s12),
@@ -876,24 +889,37 @@ class LvLapTrack extends StatelessWidget {
     required this.fill,
     required this.par,
     required this.child,
+    this.reveal = false,
     super.key,
   });
   final double fraction;
   final Color track, fill, par;
   final Widget child;
 
+  /// Pist §4.3 lapTrace: the lane itself draws once from the finish line (used on the par step).
+  final bool reveal;
+
   @override
   Widget build(BuildContext context) {
-    final target = fraction.clamp(0.0, 1.0);
+    final target = reveal ? 1.0 : fraction.clamp(0.0, 1.0);
     final still = MediaQuery.of(context).disableAnimations;
     return AspectRatio(
       aspectRatio: 1.75,
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: still ? target : 0, end: target),
-        duration: still ? Duration.zero : const Duration(milliseconds: 900),
+        duration: still
+            ? Duration.zero
+            : Duration(milliseconds: reveal ? 1200 : 900),
         curve: Curves.easeOutCubic,
         builder: (context, v, inner) => CustomPaint(
-          painter: _LapPainter(v, track, fill, par),
+          painter: _LapPainter(
+            reveal ? 0 : v,
+            track,
+            fill,
+            par,
+            rtl: Directionality.of(context) == TextDirection.rtl,
+            trackLength: reveal ? v : 1,
+          ),
           child: inner,
         ),
         child: Center(child: child),
@@ -903,9 +929,22 @@ class LvLapTrack extends StatelessWidget {
 }
 
 class _LapPainter extends CustomPainter {
-  _LapPainter(this.f, this.track, this.fill, this.par);
+  _LapPainter(
+    this.f,
+    this.track,
+    this.fill,
+    this.par, {
+    this.rtl = false,
+    this.trackLength = 1,
+  });
+
+  /// How much of the lane is drawn (1 = whole lap); below 1 only during the par-step reveal.
+  final double trackLength;
   final double f;
   final Color track, fill, par;
+
+  /// Pist RTL: laps mirror, so the runner heads the other way round.
+  final bool rtl;
 
   static const _w = 14.0;
 
@@ -935,28 +974,34 @@ class _LapPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (rtl) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
+    }
     final lap = _lap(size);
+    final metric = lap.computeMetrics().first;
+    final drawn = trackLength >= 1
+        ? lap
+        : metric.extractPath(0, metric.length * trackLength);
     final base = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = _w
       ..color = track;
-    canvas.drawPath(lap, base);
+    canvas.drawPath(drawn, base);
     // Inner lane line.
     final inner = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
       ..color = track.withValues(alpha: 0.9);
-    final insetLap = _lap(Size(size.width, size.height));
     canvas.save();
     canvas.translate(_w * 1.6, _w * 1.6);
     canvas.scale(
       (size.width - _w * 3.2) / size.width,
       (size.height - _w * 3.2) / size.height,
     );
-    canvas.drawPath(insetLap, inner);
+    canvas.drawPath(drawn, inner);
     canvas.restore();
 
-    final metric = lap.computeMetrics().first;
     final len = metric.length * f;
     if (len > 0) {
       final arc = Paint()
@@ -988,5 +1033,109 @@ class _LapPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_LapPainter old) =>
-      old.f != f || old.track != track || old.fill != fill || old.par != par;
+      old.f != f ||
+      old.track != track ||
+      old.fill != fill ||
+      old.par != par ||
+      old.rtl != rtl ||
+      old.trackLength != trackLength;
+}
+
+/// Pist §4 AX5: the lap as a ring, shown above the numeral when text is too large to sit inside the lap.
+/// Same rules as the lap: one amber finish line (par) at the start, a fill arc and the runner dot.
+class LvLapRing extends StatelessWidget {
+  const LvLapRing({
+    required this.fraction,
+    required this.track,
+    required this.fill,
+    required this.par,
+    this.size = 120,
+    super.key,
+  });
+  final double fraction, size;
+  final Color track, fill, par;
+
+  @override
+  Widget build(BuildContext context) {
+    final target = fraction.clamp(0.0, 1.0);
+    final still = MediaQuery.of(context).disableAnimations;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: size,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: still ? target : 0, end: target),
+          duration: still ? Duration.zero : const Duration(milliseconds: 900),
+          curve: Curves.easeOutCubic,
+          builder: (context, v, _) =>
+              CustomPaint(painter: _RingPainter(v, track, fill, par, rtl)),
+        ),
+      ),
+    );
+  }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter(this.f, this.track, this.fill, this.par, this.rtl);
+  final double f;
+  final Color track, fill, par;
+  final bool rtl;
+
+  static const _w = 12.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centre = size.center(Offset.zero);
+    final r = size.shortestSide / 2 - _w;
+    final rect = Rect.fromCircle(center: centre, radius: r);
+    canvas.drawCircle(
+      centre,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = _w
+        ..color = track,
+    );
+    // Starts at the bottom like the lap and runs the same way round (mirrored in RTL).
+    const start = math.pi / 2;
+    final sweep = (rtl ? 1 : -1) * 2 * math.pi * f;
+    if (f > 0) {
+      canvas.drawArc(
+        rect,
+        start,
+        sweep,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = _w
+          ..strokeCap = StrokeCap.round
+          ..color = fill,
+      );
+      final a = start + sweep;
+      final pos = centre + Offset(math.cos(a), math.sin(a)) * r;
+      canvas.drawCircle(pos, _w * 0.75, Paint()..color = fill);
+      canvas.drawCircle(
+        pos,
+        _w * 0.3,
+        Paint()..color = const Color(0xFF0B0D0C),
+      );
+    }
+    final bottom = centre + Offset(0, r);
+    canvas.drawLine(
+      Offset(bottom.dx, bottom.dy - _w * 1.1),
+      Offset(bottom.dx, bottom.dy + _w * 0.6),
+      Paint()
+        ..color = par
+        ..strokeWidth = 4
+        ..strokeCap = StrokeCap.square,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) =>
+      old.f != f ||
+      old.track != track ||
+      old.fill != fill ||
+      old.par != par ||
+      old.rtl != rtl;
 }

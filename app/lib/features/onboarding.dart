@@ -247,6 +247,7 @@ class RegionScreen extends ConsumerWidget {
       'AMERICAS': l.regionAmericas,
       'ARAB': l.regionArab,
     };
+    final selected = ref.watch(sessionProvider).region;
     return Scaffold(
       appBar: LvAppBar(),
       body: SafeArea(
@@ -265,14 +266,26 @@ class RegionScreen extends ConsumerWidget {
             const SizedBox(height: LevelSpace.s8),
             Text(l.regionBody, style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: LevelSpace.s16),
+            // Pist §4.3: pickers are settings rows; the chosen one shows radioOn (no volt fill).
             for (final e in regions.entries)
-              LvListRow(
-                key: Key('region-${e.key}'),
-                title: e.value,
-                onTap: () {
-                  ref.read(sessionProvider.notifier).setRegion(e.key);
-                  context.push('/age');
-                },
+              Semantics(
+                selected: e.key == selected,
+                inMutuallyExclusiveGroup: true,
+                child: LvListRow(
+                  key: Key('region-${e.key}'),
+                  title: e.value,
+                  showChevron: false,
+                  trailing: LvIcon(
+                    e.key == selected ? LvIcons.radioOn : LvIcons.radioOff,
+                    color: e.key == selected
+                        ? LevelColors.of(context).inkPrimary
+                        : LevelColors.of(context).inkTertiary,
+                  ),
+                  onTap: () {
+                    ref.read(sessionProvider.notifier).setRegion(e.key);
+                    context.push('/age');
+                  },
+                ),
               ),
           ],
         ),

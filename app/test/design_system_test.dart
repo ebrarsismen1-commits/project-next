@@ -339,7 +339,8 @@ void main() {
     for (final n in ['1', '2', '3']) {
       expect(find.text(n), findsOneWidget);
     }
-    expect(paintedColors(t), contains(LevelColors.dark.heroPar));
+    // Pist §4.3: the par example is the empty lap; its finish line is the amber par.
+    expect(find.byWidgetPredicate((w) => w is LvLapTrack && w.par == LevelColors.dark.heroPar), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
