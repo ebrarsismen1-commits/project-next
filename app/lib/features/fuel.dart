@@ -297,7 +297,10 @@ class _FuelDay extends StatelessWidget {
         if (empty) ...[
           LvEmptyState(
             icon: LvIcons.fuel,
-            title: l.fuelEmptyTitle,
+            // Brand (Pist R3): "Bugün kayıt yok" only for today; any other day is day-neutral.
+            title: isoDate(day) == isoDate(DateTime.now())
+                ? l.fuelEmptyTitle
+                : l.fuelEmptyTitleOtherDay,
             body: l.fuelEmptyBody,
           ),
         ] else ...[

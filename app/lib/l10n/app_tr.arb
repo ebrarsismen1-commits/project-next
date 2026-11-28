@@ -207,7 +207,7 @@
   "macroProtein": "Protein {grams} g",
   "macroCarbs": "Karbonhidrat {grams} g",
   "macroFat": "Yağ {grams} g",
-  "fuelSplitNote": "Bugünün gram bazında dağılımı",
+  "fuelSplitNote": "Gram bazında dağılım",
   "fuelEmptyTitle": "Bugün kayıt yok",
   "fuelEmptyBody": "Ne yediğini istediğin zaman ekle. Hedef yok, yargı yok.",
   "fuelDailyReference": "Günlük referansın: {kcal}",
@@ -573,5 +573,6 @@
   "logNotSyncedLimitBody": "Bu aktivite telefonuna kaydedildi ama bugünkü kayıt sınırını aştı. Yarın yeniden deneyeceğiz. O zamana kadar par hedefine sayılmaz.",
   "logNotSyncedDelete": "Bu kaydı sil",
   "logTooOldBadge": "Eklenemedi",
-  "logTooOldBody": "Bu aktivite artık eklenemeyecek kadar eski. İstersen silebilirsin."
+  "logTooOldBody": "Bu aktivite artık eklenemeyecek kadar eski. İstersen silebilirsin.",
+  "fuelEmptyTitleOtherDay": "Bu tarihte kayıt yok"
 }

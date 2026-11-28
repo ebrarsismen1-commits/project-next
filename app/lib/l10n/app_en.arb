@@ -970,9 +970,9 @@
       }
     }
   },
-  "fuelSplitNote": "Today's split by grams",
+  "fuelSplitNote": "Split by grams",
   "@fuelSplitNote": {
-    "description": "[S-400] Never 'progress'"
+    "description": "[S-400] Never 'progress' Day-neutral (2026-11-28): the LvDayTotal kicker (BUGÜN/DÜN/date) already names the day."
   },
   "fuelEmptyTitle": "Nothing logged today",
   "@fuelEmptyTitle": {
@@ -2765,5 +2765,9 @@
   },
   "@logTooOldBody": {
     "description": "[S-310 detail] D-059 backdate: unsynced entry can no longer be added; no retry, never auto-deleted. Pair with logNotSyncedDelete. No number."
+  },
+  "fuelEmptyTitleOtherDay": "Nothing logged on this day",
+  "@fuelEmptyTitleOtherDay": {
+    "description": "[S-400] Empty state when the selected day is not today (fuelEmptyTitle says 'today'). No judgement."
   }
 }

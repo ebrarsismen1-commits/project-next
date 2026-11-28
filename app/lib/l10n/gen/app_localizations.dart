@@ -1342,10 +1342,10 @@ abstract class AppLocalizations {
   /// **'Fat {grams} g'**
   String macroFat(String grams);
 
-  /// [S-400] Never 'progress'
+  /// [S-400] Never 'progress' Day-neutral (2026-11-28): the LvDayTotal kicker (BUGÜN/DÜN/date) already names the day.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s split by grams'**
+  /// **'Split by grams'**
   String get fuelSplitNote;
 
   /// [S-400]
@@ -3543,6 +3543,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This activity is too old to be added now. You can delete it.'**
   String get logTooOldBody;
+
+  /// [S-400] Empty state when the selected day is not today (fuelEmptyTitle says 'today'). No judgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged on this day'**
+  String get fuelEmptyTitleOtherDay;
 }
 
 class _AppLocalizationsDelegate

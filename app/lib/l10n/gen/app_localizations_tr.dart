@@ -736,7 +736,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get fuelSplitNote => 'Bugünün gram bazında dağılımı';
+  String get fuelSplitNote => 'Gram bazında dağılım';
 
   @override
   String get fuelEmptyTitle => 'Bugün kayıt yok';
@@ -2067,4 +2067,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get logTooOldBody =>
       'Bu aktivite artık eklenemeyecek kadar eski. İstersen silebilirsin.';
+
+  @override
+  String get fuelEmptyTitleOtherDay => 'Bu tarihte kayıt yok';
 }

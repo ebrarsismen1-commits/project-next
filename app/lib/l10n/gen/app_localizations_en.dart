@@ -745,7 +745,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fuelSplitNote => 'Today\'s split by grams';
+  String get fuelSplitNote => 'Split by grams';
 
   @override
   String get fuelEmptyTitle => 'Nothing logged today';
@@ -2091,4 +2091,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get logTooOldBody =>
       'This activity is too old to be added now. You can delete it.';
+
+  @override
+  String get fuelEmptyTitleOtherDay => 'Nothing logged on this day';
 }

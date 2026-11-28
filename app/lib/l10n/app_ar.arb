@@ -208,7 +208,7 @@
   "macroProtein": "⁦Protein {grams} g⁩",
   "macroCarbs": "⁦Carbs {grams} g⁩",
   "macroFat": "⁦Fat {grams} g⁩",
-  "fuelSplitNote": "⁦Today's split by grams⁩",
+  "fuelSplitNote": "⁦Split by grams⁩",
   "fuelEmptyTitle": "⁦Nothing logged today⁩",
   "fuelEmptyBody": "⁦Add what you eat when it suits you. No targets, no judgement.⁩",
   "fuelDailyReference": "⁦Your daily reference: {kcal}⁩",
@@ -574,5 +574,6 @@
   "logNotSyncedLimitBody": "⁦This activity is saved on your phone, but it went over today's logging limit. We'll try again tomorrow. Until then it doesn't count toward your par.⁩",
   "logNotSyncedDelete": "⁦Delete this entry⁩",
   "logTooOldBadge": "⁦Couldn't add⁩",
-  "logTooOldBody": "⁦This activity is too old to be added now. You can delete it.⁩"
+  "logTooOldBody": "⁦This activity is too old to be added now. You can delete it.⁩",
+  "fuelEmptyTitleOtherDay": "⁦Nothing logged on this day⁩"
 }
