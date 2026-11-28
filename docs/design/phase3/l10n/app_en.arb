@@ -3071,5 +3071,9 @@
         "type": "String"
       }
     }
+  },
+  "sourceGpsRecording": "Live recording",
+  "@sourceGpsRecording": {
+    "description": "[S-300 row meta] D-076. Source label for an in-app GPS recording; sits like 'Apple Health' / 'Added by you' before ' · date'. Matches the entry name recEntryLive."
   }
 }
