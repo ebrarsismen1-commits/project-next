@@ -1351,7 +1351,7 @@
   "@exportTitle": {
     "description": "[S-535]"
   },
-  "exportBody": "We'll prepare a file (JSON) with your account, activity, food logs, challenges, crews and settings.",
+  "exportBody": "We'll prepare a file (JSON) with your account, activity, recorded routes (GPX), food logs, challenges, crews and settings.",
   "@exportBody": {
     "description": "[S-535]"
   },

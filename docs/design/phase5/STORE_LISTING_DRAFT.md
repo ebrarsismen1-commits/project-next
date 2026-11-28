@@ -1,6 +1,7 @@
 # Store listing draft v2: App Store (text and screenshot plan, unpublished)
 
 > **D-071: v1 is iOS only.** The Play lines are kept for a later Android release only.
+> **D-078: launch markets are Turkey and the EU together.** The TR listing serves Turkey. The EN listing is the **primary language, set as English (UK)**: it serves every EU storefront whose language we don't localise, and the UK and Ireland. ar stays hidden.
 > **v2 (2026-11-29, T-7)** replaces v1. Following MARKET_SCAN_2026-11-29, it **leads with cross-sport par and Crews**: Motion and MoveTogether already claim "fair through personal goals", so "fair" is now a supporting point, not the headline. It adds live GPS recording (D-076).
 
 - **Status:** **Draft. Not to be published or submitted.**
@@ -78,6 +79,27 @@ Source: the Pist captures in `docs/engineering/screenshots/v2` (the TR store use
 - no DEV sign-in;
 - no placeholder legal text;
 - demo names only (no real people).
+
+
+## EU storefronts (D-078): what is production-ready and what isn't
+
+**Text:**
+- The EN fields above are final for the EU. They use UK/EU-neutral spelling and metric units, and make no US-only claims.
+- Set **English (UK) as the primary localisation** and Turkish as an extra one. EU users with other device languages then see EN.
+- No DE, FR, ES or IT metadata in v1; that's an option after launch.
+- **Before EU submission (Founder, F-7):** declare **DSA trader status** in App Store Connect. EU storefronts show a trader's address, phone and email on the listing. Without the declaration the app can't be distributed in the EU.
+
+**EN screenshots: not ready yet.** I reviewed the existing `__dark_en` captures (S-100, S-221_mixed, S-321-live, S-400_entries, S-251_crew, S-230_final). They have three problems:
+1. **The demo seed is not store-safe.**
+   - S-221_mixed shows a member named **"App Review"** in a **"Review Crew"**, which is the review account.
+   - S-251, the challenge titles and the Fuel foods are Turkish ("Sabah Ekibi", "Birlikte dakikalar", "Simit").
+   - **Fix:** an EN store seed with plain English demo names (e.g. crew "Morning Crew", challenge "Mixed-sport week", members Sam, Lena, Marco, Ana) and everyday foods (porridge, yoghurt, lentil soup). The review crew stays separate and never appears in screenshots.
+2. **The dates are US-format** ("Sunday, November 29", "Nov 25 – Dec 8"). For the EU the captures should use **en_GB** ("Sunday 29 November", "25 Nov – 8 Dec").
+   - Capture with the device region set to the UK.
+   - Check that the app formats dates from the device locale (`en_GB`), not `en_US`.
+3. **Apparent tie on the board.** S-221_mixed shows ranks 1 and 2 both at "27%" (TR shows 3 and 4 both at "%20"). To a visitor that looks like a bug, since equal numbers should be "Tied". This is a Challenge or E2 rule question: either break the display tie with one decimal when the rounded % match, or rank equal *displayed* values as a tie. Until it's decided, the store capture must not show equal % with different ranks.
+
+The TR set stays as listed. Re-capture S-221 TR from the same store seed (no review account), which also clears the tie.
 
 ## Notes for review
 

@@ -292,7 +292,7 @@
   "accountSignOut": "Çıkış yap",
   "accountDelete": "Hesabı sil",
   "exportTitle": "Verilerini indir",
-  "exportBody": "Hesabın, aktivitelerin, beslenme kayıtların, mücadelelerin, ekiplerin ve ayarlarınla bir dosya (JSON) hazırlarız.",
+  "exportBody": "Hesabın, aktivitelerin, kaydedilen rotaların (GPX), beslenme kayıtların, mücadelelerin, ekiplerin ve ayarlarınla bir dosya (JSON) hazırlarız.",
   "exportRequest": "Dosyamı hazırla",
   "exportPending": "Dosyanı hazırlıyoruz. Bu ekrandan çıkabilirsin.",
   "exportReady": "Dosyan hazır. Bağlantı {date} tarihine kadar geçerli.",
