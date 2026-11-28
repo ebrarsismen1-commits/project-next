@@ -35,6 +35,8 @@ In `staging` and `production`:
 | `PORT`, `WEB_CONCURRENCY`, `FORWARDED_ALLOW_IPS` | no | Defaults `8000`, `2`, `127.0.0.1`. Set `FORWARDED_ALLOW_IPS` to the load balancer's address range |
 | `PN_AUTH_APPLE_ENABLED` / `PN_AUTH_APPLE_AUDIENCES` | after F-1 | Audiences as a JSON list: the bundle ID and Services ID |
 | `PN_AUTH_GOOGLE_ENABLED` / `PN_AUTH_GOOGLE_AUDIENCES` | after F-5 | The OAuth client IDs |
+| `PN_PURGE_LEDGER_KEY` | yes (deployed) | 32+ characters, its own secret (D-077). HMAC key for the purge ledger |
+| `PN_PURGE_LEDGER_FILE` | yes (production) | Path outside the DB and its backups (a separate volume or bucket). Every purge appends to it; the entrypoint re-applies it before serving |
 | `PN_ARENA_TICK_SECONDS` | no | Default `60`. Run the scheduler in one replica only |
 
 ## Health
@@ -45,7 +47,7 @@ In `staging` and `production`:
 ## Local run
 
 ```
-PN_JWT_SECRET=$(openssl rand -hex 32) docker compose -f infra/local/docker-compose.yml -f infra/local/docker-compose.api.yml up --build
+PN_JWT_SECRET=$(openssl rand -hex 32) PN_PURGE_LEDGER_KEY=$(openssl rand -hex 32) docker compose -f infra/local/docker-compose.yml -f infra/local/docker-compose.api.yml up --build
 curl http://127.0.0.1:8080/api/v1/health/ready
 ```
 

@@ -566,7 +566,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sourceHealthConnect => 'Health Connect';
 
   @override
-  String get sourceGpsRecording => 'GPS ile kaydedildi';
+  String get sourceGpsRecording => 'Canlı kayıt';
 
   @override
   String get sourceManual => 'Senin eklediğin';

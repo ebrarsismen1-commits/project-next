@@ -19,6 +19,8 @@ MAX_H_ACC_M = 25.0
 JUMP_CEILING_MPS = {"walk": 4.0, "run": 8.0, "ride": 25.0}
 AUTO_PAUSE_BELOW_MPS = {"walk": 0.5, "run": 0.5, "ride": 1.0}
 AUTO_PAUSE_AFTER_S = 10
+STATIONARY_WINDOW_S = 300  # §2.4: < 50 m displacement in any 5-minute window → paused
+STATIONARY_RADIUS_M = 50
 SHORT_GAP_MAX_S = 120
 MIN_POINTS = 60
 BAD_RECORDING_SHARE = 0.5
@@ -147,6 +149,14 @@ def compute(points: list[dict], activity_type: str, pauses: list[list[int | None
                 segs[k] = (segs[k][0], 0.0, "auto_paused")
         i = j
 
+    # §2.4 stationary recording (GPS-15, Challenge GB-1): GPS drift on a phone lying still can look like 1–3 m/s,
+    # which the speed rule counts as moving. Any 5-minute window whose points all stay within 50 m of its first
+    # point counts as paused. Measured from the window start (not start-to-end), so laps of a small loop still
+    # count as moving.
+    for k in _stationary_segments(acc):
+        if segs[k][2] in ("move", "slow"):
+            segs[k] = (segs[k][0], 0.0, "auto_paused")
+
     counted = [s for s in segs if s[2] in ("move", "slow")]
     res.distance_m = sum(s[1] for s in counted)
     res.moving_s = round(sum(s[0] for s in counted))
@@ -186,6 +196,33 @@ def compute(points: list[dict], activity_type: str, pauses: list[list[int | None
     ):
         res.hold = "P-2"
     return res
+
+
+def _stationary_segments(acc: list[dict]) -> set[int]:
+    """Indexes of segments (acc[k] → acc[k+1]) inside a stationary window (§2.4)."""
+    n = len(acc)
+    if n < 2:
+        return set()
+    k_lon = math.cos(math.radians(acc[0]["lat"])) * 111_320
+    xy = [((p["lon"] - acc[0]["lon"]) * k_lon, (p["lat"] - acc[0]["lat"]) * 110_540) for p in acc]
+    window_ms = STATIONARY_WINDOW_S * 1000
+    r2 = STATIONARY_RADIUS_M**2
+    out: set[int] = set()
+    j = 0
+    i = 0
+    while i < n:
+        j = max(j, i)
+        while j + 1 < n and acc[j + 1]["t"] - acc[i]["t"] <= window_ms:
+            j += 1
+        if acc[j]["t"] - acc[i]["t"] < window_ms - 5000:  # not a full 5-minute window
+            break
+        x0, y0 = xy[i]
+        if all((xy[m][0] - x0) ** 2 + (xy[m][1] - y0) ** 2 < r2 for m in range(i + 1, j + 1)):
+            out.update(range(i, j))
+            i += max(1, (j - i) // 10)  # overlapping windows; stride keeps 6 h at 1 Hz fast
+        else:
+            i += 1
+    return out
 
 
 def _straight_km(acc: list[dict]) -> bool:

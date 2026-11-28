@@ -502,7 +502,7 @@ async def daily_summary(
 
 # --- D-076 in-app GPS recording (GPS_API_DESIGN.md, Challenge GPS_RECORDING.md) --------------------------
 
-GPS_MAX_POINTS = 20_000  # [C3] size cap (GPS_API_DESIGN §Storage)
+GPS_MAX_POINTS = 21_600  # [C3] 6 h at 1 Hz (Challenge GB-2); GPS_API_DESIGN §Storage
 _GPS_TYPES = {"RUN": "running", "WALK": "walking", "HIKE": "hiking", "RIDE": "cycling"}
 
 

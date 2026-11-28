@@ -29,6 +29,7 @@ class LvButton extends StatelessWidget {
     this.loading = false,
     this.fullWidth = false,
     this.compact = false,
+    this.tall = false,
     this.icon,
     super.key,
   }) : assert(
@@ -43,6 +44,9 @@ class LvButton extends StatelessWidget {
     bool loading = false,
     bool fullWidth = false,
     bool compact = false,
+
+    /// 64 pt: the one primary action of a full-screen moment (S-320 Start, GPS_RECORDING §1).
+    bool tall = false,
     LvIconData? icon,
     Key? key,
   }) : this._(
@@ -53,6 +57,7 @@ class LvButton extends StatelessWidget {
          loading: loading,
          fullWidth: fullWidth,
          compact: compact,
+         tall: tall,
          icon: icon,
          key: key,
        );
@@ -147,7 +152,7 @@ class LvButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final String? disabledReason;
-  final bool loading, fullWidth, compact;
+  final bool loading, fullWidth, compact, tall;
   final LvIconData? icon;
 
   @override
@@ -174,7 +179,7 @@ class LvButton extends StatelessWidget {
       ),
     };
     final small = compact || kind == LvButtonKind.text;
-    final height = small ? 44.0 : 52.0;
+    final height = small ? 44.0 : (tall ? 64.0 : 52.0);
     final labelStyle = t.labelLarge!.copyWith(
       fontSize: small ? 15 : 17,
       fontWeight: FontWeight.w600,

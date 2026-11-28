@@ -11,6 +11,12 @@ if [ "${PN_MIGRATE_ON_START:-true}" = "true" ]; then
   alembic upgrade head
 fi
 
+# D-077: before serving, purge again any account in the purge ledger file (kept outside the DB and its backups).
+# After a restore this removes accounts that were purged after the backup was taken; otherwise it changes nothing.
+if [ -n "${PN_PURGE_LEDGER_FILE:-}" ] && [ -f "${PN_PURGE_LEDGER_FILE}" ]; then
+  python -m project_next_api.modules.identity.purge_ledger apply "${PN_PURGE_LEDGER_FILE}"
+fi
+
 exec uvicorn --factory project_next_api.main:create_app \
   --host 0.0.0.0 --port "${PORT:-8000}" \
   --workers "${WEB_CONCURRENCY:-2}" \

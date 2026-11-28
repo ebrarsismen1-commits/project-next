@@ -1,5 +1,6 @@
 """Settings from environment variables (prefix PN_). No secrets in code or git."""
 
+import hashlib
 import os
 from functools import lru_cache
 from typing import Literal
@@ -31,6 +32,10 @@ class Settings(BaseSettings):
     feature_fuel_reference: bool = False
     # Arena scheduler: seconds between ticks (0 = off; tests drive `arena.service.tick` directly).
     arena_tick_seconds: int = 60
+    # D-077 purge ledger: HMAC key for user ids (required when deployed; never the JWT secret there), and an
+    # optional file outside the database that every purge appends to (restored backups re-apply it).
+    purge_ledger_key: str | None = None
+    purge_ledger_file: str | None = None
 
     @model_validator(mode="after")
     def _guard_dev_auth(self) -> Settings:
@@ -50,11 +55,22 @@ class Settings(BaseSettings):
             host = urlsplit(self.database_url).hostname or ""
             if host in ("127.0.0.1", "localhost", "::1"):
                 raise ValueError("database_url points at a local database")
+            if not self.purge_ledger_key or len(self.purge_ledger_key) < 32:
+                raise ValueError("purge_ledger_key (32+ characters) is required on a deployed server (D-077)")
+            if self.environment == "production" and not self.purge_ledger_file:
+                raise ValueError("purge_ledger_file (outside the database and its backups) is required in production")
         return self
 
     @property
     def deployed(self) -> bool:
         return self.environment in ("staging", "production")
+
+    @property
+    def purge_key(self) -> str:
+        """D-077 HMAC key. Local/test derive one from the JWT secret; deployed servers must set their own."""
+        if self.purge_ledger_key:
+            return self.purge_ledger_key
+        return hashlib.sha256(f"purge-ledger:{self.jwt_secret}".encode()).hexdigest()
 
     @property
     def async_database_url(self) -> str:

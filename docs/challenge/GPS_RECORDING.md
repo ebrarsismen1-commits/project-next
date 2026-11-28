@@ -96,7 +96,7 @@ The distance is the sum of the haversine distances between consecutive accepted 
 |---|---|
 | Auto-pause starts | Speed derived from points < 0.5 m/s (walk, run, hike) or < 1.0 m/s (ride) for ≥ 10 s |
 | Auto-pause ends | Speed above the same value for ≥ 3 s |
-| Stationary recording | Total displacement < 50 m within any 5-minute window → that window counts as paused |
+| Stationary recording | Every point of a 5-minute window stays within 50 m of the window's first point → that window counts as paused (measured from the first point, not start-to-end, so laps of a small loop are not paused) |
 | Manual pause button | Always counts as paused |
 | Moving time | Elapsed time − paused time − jump segments. This is the `duration_min` used for `ACTIVE_MINUTES` and `SESSIONS`. |
 
@@ -341,8 +341,8 @@ Read-only review of `services/api/.../track/gps.py`, `overlap.py`, `service.py` 
 
 | Gap | Spec | Built | Severity | Proposed fix |
 |---|---|---|---|---|
-| GB-1 | §2.4 stationary rule: < 50 m displacement in 5 min counts as paused | Missing; only the speed-based auto-pause | **Medium.** Drift on a still phone often makes 1–3 m/s segments that count as moving, so `ACTIVE_MINUTES` can be collected (GPS-15) | Add the 5-minute displacement window to `gps.compute`, plus a test with jittered stationary points |
-| GB-2 | §2.1: up to 6 h × 3,600 = 21,600 points | `GPS_MAX_POINTS = 20_000` → 413 | Low. A 5 h 34 min+ recording at 1 Hz is rejected and its data is lost | Raise to 21,600, or downsample on the client to ≤ 20,000 before upload |
+| GB-1 **fixed** (E2, uncommitted; 15 unit tests pass, re-run by C) | §2.4 stationary rule: < 50 m displacement in 5 min counts as paused | Missing; only the speed-based auto-pause | **Medium.** Drift on a still phone often makes 1–3 m/s segments that count as moving, so `ACTIVE_MINUTES` can be collected (GPS-15) | Add the 5-minute displacement window to `gps.compute`, plus a test with jittered stationary points |
+| GB-2 **fixed** (`GPS_MAX_POINTS = 21_600`) | §2.1: up to 6 h × 3,600 = 21,600 points | `GPS_MAX_POINTS = 20_000` → 413 | Low. A 5 h 34 min+ recording at 1 Hz is rejected and its data is lost | Raise to 21,600, or downsample on the client to ≤ 20,000 before upload |
 | GB-3 | §2.2 coverage < 50 % of moving time → hold | Missing (only the 60-point minimum) | Low | Add, or drop it from the spec as covered by GB-4 |
 | GB-4 | §2.3 `GPS_GAPS` marker (owner only) | Missing | Low (marker only) | Add later |
 | GB-5 | §2.6 S-TELEPORT | Missing | Low (weak signal) | Add later |

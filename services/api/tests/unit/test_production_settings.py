@@ -21,6 +21,8 @@ PROD_DB = "postgresql+psycopg://pn_owner:x@db.internal:5432/project_next"
 def _no_dev_stub(monkeypatch):
     """conftest turns the DEV stub on for the test process; a deployed environment never has it."""
     monkeypatch.setenv("PN_DEV_AUTH_ENABLED", "false")
+    monkeypatch.setenv("PN_PURGE_LEDGER_KEY", "k" * 48)  # D-077: required when deployed
+    monkeypatch.setenv("PN_PURGE_LEDGER_FILE", "/var/lib/pn-ledger/purge_ledger.jsonl")  # D-077
 
 
 @pytest.mark.parametrize("env", ["staging", "production"])

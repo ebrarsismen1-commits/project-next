@@ -229,36 +229,42 @@ async def purge_due(s: AsyncSession, now: datetime | None = None) -> int:
         .scalars()
         .all()
     )
+    for uid in ids:
+        await purge_user(s, uid)
+    return len(ids)
+
+
+async def purge_user(s: AsyncSession, uid, record_ledger: bool = True) -> None:
+    """Hard-delete one account. D-077: the purge ledger records HMAC(id) first, so a restore can purge it again."""
+    from project_next_api.modules.identity import purge_ledger
     from project_next_api.modules.social import service as social
 
-    for uid in ids:
-        # E-CREW-5 / P-T17: leave every Crew first, so owners hand over and open challenges see a LEFT
-        # participant. Finished results keep an unlinked row ("Former member", OD-10) via ON DELETE SET NULL.
-        crews = (
-            (
-                await s.execute(
-                    text(
-                        "select m.crew_id from social.crew_members m join social.crews c on c.id = m.crew_id"
-                        " where m.user_id = :u and m.left_at is null and c.hidden_at is null"
-                    ),
-                    {"u": uid},
-                )
-            )
-            .scalars()
-            .all()
-        )
-        for crew_id in crews:
-            await social.leave_crew(s, crew_id, uid, "ACCOUNT_DELETED")
-        # Each participation gets its own random pseudonym (never derived from the user id), so rows from
-        # different challenges can't be linked back together once the user link is gone (OD-10).
-        parts = (
-            (await s.execute(text("select id from arena.participants where user_id = :u"), {"u": uid})).scalars().all()
-        )
-        for pid in parts:
+    if record_ledger:
+        await purge_ledger.record(s, uid)
+    # E-CREW-5 / P-T17: leave every Crew first, so owners hand over and open challenges see a LEFT
+    # participant. Finished results keep an unlinked row ("Former member", OD-10) via ON DELETE SET NULL.
+    crews = (
+        (
             await s.execute(
-                text("update arena.participants set pseudonym = :n where id = :p and pseudonym is null"),
-                {"n": f"former-{secrets.token_hex(8)}", "p": pid},
+                text(
+                    "select m.crew_id from social.crew_members m join social.crews c on c.id = m.crew_id"
+                    " where m.user_id = :u and m.left_at is null and c.hidden_at is null"
+                ),
+                {"u": uid},
             )
-        # Apple/Google grant revocation happens at request time (ADR-0006 §5); the DEV stub has nothing to revoke.
-        await s.execute(text("delete from identity.users where id=:u"), {"u": uid})
-    return len(ids)
+        )
+        .scalars()
+        .all()
+    )
+    for crew_id in crews:
+        await social.leave_crew(s, crew_id, uid, "ACCOUNT_DELETED")
+    # Each participation gets its own random pseudonym (never derived from the user id), so rows from
+    # different challenges can't be linked back together once the user link is gone (OD-10).
+    parts = (await s.execute(text("select id from arena.participants where user_id = :u"), {"u": uid})).scalars().all()
+    for pid in parts:
+        await s.execute(
+            text("update arena.participants set pseudonym = :n where id = :p and pseudonym is null"),
+            {"n": f"former-{secrets.token_hex(8)}", "p": pid},
+        )
+    # Apple/Google grant revocation happens at request time (ADR-0006 §5); the DEV stub has nothing to revoke.
+    await s.execute(text("delete from identity.users where id=:u"), {"u": uid})

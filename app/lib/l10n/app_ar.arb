@@ -165,7 +165,7 @@
   "logErrorDuration": "⁦Enter a duration⁩",
   "sourceAppleHealth": "⁦Apple Health⁩",
   "sourceHealthConnect": "⁦Health Connect⁩",
-  "sourceGpsRecording": "⁦Recorded with GPS⁩",
+  "sourceGpsRecording": "⁦Live recording⁩",
   "sourceManual": "⁦Added by you⁩",
   "activityCountedIn": "⁦{count, plural, =0{Not counted in a challenge} =1{Counted in 1 challenge} other{Counted in {count} challenges}}⁩",
   "activityMerged": "⁦Merged with a matching Health workout, so it isn't counted twice.⁩",

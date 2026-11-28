@@ -126,6 +126,7 @@ Future<void> _flow(WidgetTester t, _Api api) async {
 
   // S-320 → Start.
   expect(find.text('GPS ready'), findsOneWidget);
+  expect(t.getSize(find.byKey(const Key('recStart'))).height, 64); // Brand §1
   await t.tap(find.byKey(const Key('recStart')));
   await t.pump(const Duration(seconds: 2));
   expect(find.byKey(const Key('recFinish')), findsOneWidget);
@@ -149,6 +150,23 @@ void main() {
       expect(t.takeException(), isNull);
     },
   );
+
+  testWidgets('touch lock: the live screen ignores taps until a hold unlocks it', (t) async {
+    final api = _Api(minor: false);
+    await _flow(t, api);
+    await t.tap(find.byKey(const Key('recLock')));
+    await t.pump();
+    expect(find.byKey(const Key('recLock')), findsNothing);
+    expect(find.text('Hold to unlock'), findsOneWidget);
+    // Finish (and every other control) takes no touches while locked.
+    await t.tap(find.byKey(const Key('recFinish')), warnIfMissed: false);
+    await t.pump();
+    expect(find.text('Finish recording?'), findsNothing);
+    await t.longPress(find.byKey(const Key('recUnlock')));
+    await t.pump();
+    expect(find.byKey(const Key('recLock')), findsOneWidget);
+    expect(find.text('Hold to unlock'), findsNothing);
+  });
 
   testWidgets('the route lane never mirrors in RTL', (t) async {
     await t.pumpWidget(

@@ -103,6 +103,9 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
   bool interrupted = false;
   bool timeOnly = false;
 
+  /// Brand GPS_RECORDING §2.4: in-app touch lock for a phone in a pocket or on a bar mount.
+  bool _locked = false;
+
   // Live clock: whole seconds counted by the 1 s tick while recording; stops while paused (Brand §2.4).
   int _seconds = 0;
   Timer? _tick;
@@ -458,6 +461,15 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: () => context.pop(),
               ),
+        actions: [
+          if (phase == _Phase.live && !_locked)
+            LvIconButton(
+              key: const Key('recLock'),
+              icon: LvIcons.private,
+              tooltip: l.recLock,
+              onPressed: () => setState(() => _locked = true),
+            ),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -465,9 +477,62 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
           _Phase.loading => const LvSkeleton(rows: 3),
           _Phase.primer => _primer(l),
           _Phase.preStart => _preStart(l),
-          _Phase.live => _live(l),
+          _Phase.live => Stack(
+            children: [
+              // While locked, the live screen keeps updating but takes no touches.
+              AbsorbPointer(absorbing: _locked, child: _live(l)),
+              if (_locked) _unlockLayer(l),
+            ],
+          ),
           _Phase.summary => _summary(l),
         },
+      ),
+    );
+  }
+
+  /// Hold to unlock. Holds are not accessible gestures, so with VoiceOver, Switch Control or Full Keyboard
+  /// Access a single activation unlocks (as the Finish hold does).
+  Widget _unlockLayer(AppLocalizations l) {
+    final c = LevelColors.of(context);
+    final t = Theme.of(context).textTheme;
+    final assistive = MediaQuery.of(context).accessibleNavigation;
+    void unlock() => setState(() => _locked = false);
+    return Align(
+      alignment: AlignmentDirectional.bottomCenter,
+      child: Padding(
+        // Above the Pause/Finish row (64 pt + its padding), so it never covers the controls it locks.
+        padding: const EdgeInsetsDirectional.only(bottom: 120),
+        child: Semantics(
+          button: true,
+          label: l.recUnlockHold,
+          onTap: unlock,
+          excludeSemantics: true,
+          child: GestureDetector(
+            key: const Key('recUnlock'),
+            onLongPress: unlock,
+            onTap: assistive ? unlock : null,
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                color: c.surface,
+                shape: StadiumBorder(side: BorderSide(color: c.lineStrong)),
+              ),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: LevelSpace.s24,
+                  vertical: LevelSpace.s16,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    LvIcon(LvIcons.private, size: 20, color: c.inkPrimary),
+                    const SizedBox(width: LevelSpace.s8),
+                    Text(l.recUnlockHold, style: t.labelLarge),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -599,6 +664,7 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
           key: const Key('recStart'),
           label: l.recStart,
           fullWidth: true,
+          tall: true, // Brand §1: Start is 64 tall
           onPressed: denied ? null : () => _start(),
           disabledReason: l.recPermDeniedTitle,
         ),

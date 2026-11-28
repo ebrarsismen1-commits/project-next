@@ -24,17 +24,25 @@ Data exports are regenerated on request, and the planned object storage (ADR-000
 1. Stop writes by scaling the API to zero.
 2. Restore the snapshot or PITR target into a new database.
 3. Point `PN_DATABASE_URL` at it. Start one replica with `PN_MIGRATE_ON_START=true`, so migrations newer than the backup are applied.
-4. **Re-apply deletions made after the backup's time (privacy requirement).** Accounts purged after that time come back with a restore. See the gap below.
+4. **Re-apply deletions made after the backup's time (privacy requirement).** The entrypoint does this from the purge ledger file before serving (D-077, below).
 5. Check `/api/v1/health/ready` and spot-check one user's data. Then scale up.
 
-## Gap: the purge list does not exist yet
+## Purge ledger (D-077, built)
 
-PRIVACY_BY_DEFAULT §11 and DATABASE_SCHEMA both say that "a restored backup re-applies the purge list". **No such list is stored today.** `identity.service.purge_due` hard-deletes the account and keeps no record. So a restore would bring back accounts deleted after the backup was taken.
+PRIVACY_BY_DEFAULT §11 and DATABASE_SCHEMA require that "a restored backup re-applies the purge list". This is now built:
 
-Proposed fix (not built; needs a privacy check):
-- A minimal `identity.purge_ledger(user_id uuid, purged_at timestamptz)` that keeps only the id and the date. It needs to be stored outside the restored database too: for example, a copy in the logical-backup location written on every purge.
-- A restore step that deletes those ids again before the API goes live.
-- The same applies to accounts in `PENDING_DELETION`: their 30-day window must keep running from the original request date.
+- **What is kept:** `identity.purge_ledger(user_hmac, purged_at)`, and nothing else.
+  - `user_hmac` is HMAC-SHA256 of the user id, keyed with `PN_PURGE_LEDGER_KEY`.
+  - It can't be turned back into an id or any personal data.
+  - Deployed servers must set their own 32+ character key, or Settings refuses to start.
+- **When it is written:** every purge (`identity.service.purge_user`) writes the row before deleting the account. When `PN_PURGE_LEDGER_FILE` is set, it also appends the line to that file.
+  - The file must live **outside the database and its backups**: a separate volume or bucket, with its own retention that is at least as long as the backup retention.
+- **Export:** `python -m project_next_api.modules.identity.purge_ledger export FILE` writes the whole table as JSON lines.
+- **Restore:** the container entrypoint runs `… purge_ledger apply $PN_PURGE_LEDGER_FILE` after migrations and before serving. It loads the file into the table and purges again every account whose HMAC is listed. Running it again changes nothing.
+- **Key:** keep `PN_PURGE_LEDGER_KEY` in the secret store. Losing it makes the ledger unusable after a restore, so back it up with the other secrets.
+- **Tests:** `tests/integration/test_purge_ledger.py`. Purge → export → restore the old rows → apply → the purged user is gone, and the other user stays.
+
+**Still to decide (privacy):** accounts in `PENDING_DELETION` at restore time must keep their original 30-day window. Their `purge_after` is in the restored rows, so this already holds. Only deletions *requested* after the backup are lost, and the user would need to ask again. Counsel should confirm that this is acceptable or ask for a request log too.
 
 ## Not covered here
 

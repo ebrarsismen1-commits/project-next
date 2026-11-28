@@ -64,6 +64,18 @@ const _families = <String, String>{
   'other': 'sportOther',
 };
 
+/// Distance in km (two decimals, like the S-322 summary) for a live GPS recording of run, walk, hike or ride;
+/// null for every other row, which keeps minutes as its value.
+String? _gpsKm(Map<String, dynamic> a, String loc) {
+  if (a['source'] != 'APP:gps' || a['distance_m'] == null) return null;
+  const sports = {'running', 'walking', 'hiking', 'cycling'};
+  if (!sports.contains(a['activity_type'])) return null;
+  final f = appDecimal(loc)
+    ..minimumFractionDigits = 2
+    ..maximumFractionDigits = 2;
+  return f.format((a['distance_m'] as num) / 1000);
+}
+
 LvIconData sportIcon(String type) => switch (type) {
   'walking' || 'hiking' => LvIcons.sportWalk,
   'running' || 'treadmill' => LvIcons.sportRun,
@@ -374,11 +386,16 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                                       'APP:gps' => l.sourceGpsRecording,
                                       _ => l.sourceAppleHealth,
                                     }} · '
-                                    '${appDigits(DateFormat.MMMd(loc)).add_Hm().format(DateTime.parse(a['started_at'] as String).toLocal())}',
-                                valueText: l.unitMinutes(
-                                  ((a['duration_s'] as num) / 60).round(),
-                                ),
+                                    '${appDigits(DateFormat.MMMd(loc)).add_Hm().format(DateTime.parse(a['started_at'] as String).toLocal())}'
+                                    // Brand: a live recording shows distance as the value, its time in the meta.
+                                    '${_gpsKm(a, loc) != null ? ' · ${l.unitMinutes(((a['duration_s'] as num) / 60).round())}' : ''}',
+                                valueText: _gpsKm(a, loc) != null
+                                    ? l.unitKm(_gpsKm(a, loc)!)
+                                    : l.unitMinutes(
+                                        ((a['duration_s'] as num) / 60).round(),
+                                      ),
                                 valueNumber:
+                                    _gpsKm(a, loc) ??
                                     '${((a['duration_s'] as num) / 60).round()}',
                                 merged: mergedInto.contains(a['id']),
                               ),
