@@ -73,7 +73,7 @@ String modeDesc(AppLocalizations l, String? mode) => switch (mode) {
   _ => l.modeParDesc,
 };
 
-IconData modeIcon(String? mode) => switch (mode) {
+LvIconData modeIcon(String? mode) => switch (mode) {
   'CONSISTENCY' => LvIcons.recurring,
   'CREW_GOAL' => LvIcons.crew,
   _ => LvIcons.challenge,
@@ -1023,7 +1023,7 @@ class RadioRow extends StatelessWidget {
         title: title,
         subtitle: subtitle,
         onTap: onTap,
-        trailing: Icon(
+        trailing: LvIcon(
           selected ? LvIcons.radioOn : LvIcons.radioOff,
           color: selected ? c.brandPrimary : c.inkTertiary,
           size: 24 * iconScale(context),
@@ -1393,7 +1393,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
     _ => unitWord(l, m),
   };
 
-  IconData _unitIcon(String m) => switch (m) {
+  LvIconData _unitIcon(String m) => switch (m) {
     'STEPS' => LvIcons.sportWalk,
     'SESSIONS' => LvIcons.sportStrength,
     'DISTANCE_WALK_RUN' => LvIcons.sportRun,
@@ -1527,7 +1527,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
               for (final m in metrics)
                 LvChoiceChip(
                   // The check replaces the unit icon when selected; both at once overlapped (Brand sweep).
-                  avatar: metric == m ? null : Icon(_unitIcon(m), size: 18),
+                  avatar: metric == m ? null : LvIcon(_unitIcon(m), size: 18),
                   label: Text(_unitLabel(l, m)),
                   selected: metric == m,
                   onSelected: (_) => setState(() => metric = m),

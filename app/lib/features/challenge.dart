@@ -706,7 +706,7 @@ class _CrewGoal extends StatelessWidget {
         Row(
           children: [
             if (progress >= 1) ...[
-              Icon(LvIcons.checkCircle, size: 18, color: cl.inkPrimary),
+              LvIcon(LvIcons.checkCircle, size: 18, color: cl.inkPrimary),
               const SizedBox(width: 6),
             ],
             Expanded(
@@ -817,7 +817,7 @@ class _Menu extends ConsumerWidget {
         c['is_creator'] == true && const {'DRAFT', 'SCHEDULED'}.contains(state);
     return PopupMenuButton<String>(
       tooltip: MaterialLocalizations.of(context).showMenuTooltip,
-      icon: const Icon(LvIcons.more),
+      icon: const LvIcon(LvIcons.more),
       onSelected: (v) async {
         switch (v) {
           case 'rules':

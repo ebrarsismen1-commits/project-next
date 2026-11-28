@@ -8,6 +8,7 @@ import '../core/format.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import 'level_theme.dart';
+import 'tokens.g.dart';
 import 'widgets.dart';
 
 /// Splits a localized string around its number so the number and the unit are two spans (§2):
@@ -60,20 +61,21 @@ String templateUnit(String Function(String) template) {
 /// 40 × 40 leading tile on `surfaceSunken`, radius 6, 22 px icon (v1.2 §4).
 class LvIconTile extends StatelessWidget {
   const LvIconTile({required this.icon, this.color, super.key});
-  final IconData icon;
+  final LvIconData icon;
   final Color? color;
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
+    // D-075 Pist: rows carry a bare monoline icon, never a grey rounded square.
     return ExcludeSemantics(
-      child: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: c.surfaceSunken,
-          borderRadius: BorderRadius.circular(LevelRadius.bar),
+      child: SizedBox(
+        width: 32,
+        height: 32,
+        child: LvIcon(
+          icon,
+          size: LevelPistSize.activityIcon,
+          color: color ?? c.inkPrimary,
         ),
-        child: Icon(icon, size: 22, color: color ?? c.inkPrimary),
       ),
     );
   }
@@ -89,7 +91,7 @@ class LvIconButton extends StatelessWidget {
     this.iconSize = 24,
     super.key,
   });
-  final IconData icon;
+  final LvIconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
   final Color? color;
@@ -111,7 +113,7 @@ class LvIconButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(LevelRadius.md),
         ),
       ),
-      icon: Icon(icon),
+      icon: LvIcon(icon),
     );
   }
 }
@@ -381,7 +383,7 @@ class LvParHero extends StatelessWidget {
               if (onInfo != null)
                 LvIconButton(
                   key: const Key('heroInfo'),
-                  icon: Icons.info_outline_rounded,
+                  icon: const LvIconData.material(Icons.info_outline_rounded),
                   iconSize: 20,
                   tooltip: l.homeHeroTitle,
                   color: c.heroInkMuted,
@@ -609,10 +611,7 @@ class LvSourceRow extends StatelessWidget {
     }
     final head = Row(
       children: [
-        LvIconTile(
-          icon: connected ? Icons.favorite : Icons.favorite_border,
-          color: c.inkPrimary,
-        ),
+        LvIconTile(icon: LvIcons.health, color: c.inkPrimary),
         const SizedBox(width: LevelSpace.s12),
         Expanded(
           child: Column(
@@ -667,7 +666,7 @@ class LvActivityRow extends StatelessWidget {
     this.onTap,
     super.key,
   });
-  final IconData icon;
+  final LvIconData icon;
   final String title, subtitle, valueText, valueNumber;
   final bool merged;
 
@@ -722,10 +721,25 @@ class LvActivityRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: LevelSpace.s8),
-              LvValue(
-                text: valueText,
-                number: valueNumber,
-                style: LevelNumerics.of(context).row,
+              // Pist: the split as a stadium-paint numeral with its unit underneath.
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    bidi(context, valueNumber),
+                    maxLines: 1,
+                    style: pistStyle(
+                      LevelTypePist.rowValue,
+                      color: c.inkPrimary,
+                    ),
+                  ),
+                  if (valueText.replaceFirst(valueNumber, '').trim().isNotEmpty)
+                    Text(
+                      valueText.replaceFirst(valueNumber, '').trim(),
+                      maxLines: 1,
+                      style: t.bodySmall,
+                    ),
+                ],
               ),
             ],
           ),
@@ -797,7 +811,7 @@ class LvProfileHeader extends StatelessWidget {
         ),
         if (onEdit != null)
           LvIconButton(
-            icon: Icons.edit_rounded,
+            icon: const LvIconData.material(Icons.edit_rounded),
             tooltip: l.profileEdit,
             onPressed: onEdit,
           ),

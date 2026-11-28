@@ -134,7 +134,7 @@ class _Chip extends StatelessWidget {
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final IconData? icon;
+  final LvIconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -146,7 +146,7 @@ class _Chip extends StatelessWidget {
       child: LvFilterChip(
         label: Text(label),
         avatar: !selected && icon != null
-            ? Icon(icon, size: 18, color: c.inkPrimary)
+            ? LvIcon(icon!, size: 18, color: c.inkPrimary)
             : null,
         selected: selected,
         showCheckmark: true,

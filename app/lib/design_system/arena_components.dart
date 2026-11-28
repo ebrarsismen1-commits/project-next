@@ -5,6 +5,7 @@ import 'package:intl/intl.dart' show NumberFormat;
 
 import '../core/format.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'icons.dart';
 import 'level_theme.dart';
 
 /// A stable KIT colour for a Crew, from its id (only on crests).
@@ -221,7 +222,7 @@ class LvMarkerChip extends StatelessWidget {
   });
   final String label;
   final MarkerTone tone;
-  final IconData? icon;
+  final LvIconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -244,7 +245,7 @@ class LvMarkerChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 13 * iconScale(context), color: fg),
+            LvIcon(icon!, size: 13 * iconScale(context), color: fg),
             const SizedBox(width: 4),
           ],
           Flexible(
@@ -410,8 +411,8 @@ class LvLockedRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(
-              Icons.lock_outline_rounded,
+            LvIcon(
+              LvIcons.private,
               size: 20 * iconScale(context),
               color: c.inkTertiary,
             ),

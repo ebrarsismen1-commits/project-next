@@ -51,7 +51,7 @@ const _families = <String, String>{
   'other': 'sportOther',
 };
 
-IconData sportIcon(String type) => switch (type) {
+LvIconData sportIcon(String type) => switch (type) {
   'walking' || 'hiking' => LvIcons.sportWalk,
   'running' || 'treadmill' => LvIcons.sportRun,
   'cycling' || 'biking' => LvIcons.sportCycle,
@@ -514,7 +514,7 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
         LvStepButton(
           tooltip: '−',
           onPressed: dec,
-          icon: const Icon(LvIcons.stepDown),
+          icon: const LvIcon(LvIcons.stepDown),
         ),
         // LTR isolate so "30 min" never reorders to "min 30" in RTL (DD-032, Phase 5 sweep).
         Flexible(
@@ -526,7 +526,7 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
         LvStepButton(
           tooltip: '+',
           onPressed: inc,
-          icon: const Icon(LvIcons.stepUp),
+          icon: const LvIcon(LvIcons.stepUp),
         ),
       ];
       final labelText = Text(

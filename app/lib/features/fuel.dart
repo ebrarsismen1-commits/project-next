@@ -491,13 +491,13 @@ class _FoodSearchSheetState extends ConsumerState<FoodSearchSheet> {
           LvStepButton(
             tooltip: '−',
             onPressed: () => setState(() => qty = (qty - 0.5).clamp(0.5, 20)),
-            icon: const Icon(LvIcons.stepDown),
+            icon: const LvIcon(LvIcons.stepDown),
           ),
           Text(qty.toString(), style: LevelNumerics.of(context).row),
           LvStepButton(
             tooltip: '+',
             onPressed: () => setState(() => qty = (qty + 0.5).clamp(0.5, 20)),
-            icon: const Icon(LvIcons.stepUp),
+            icon: const LvIcon(LvIcons.stepUp),
           ),
         ],
       );
@@ -561,7 +561,7 @@ class _FoodSearchSheetState extends ConsumerState<FoodSearchSheet> {
           LvTextField(
             key: const Key('foodSearch'),
             decoration: InputDecoration(
-              prefixIcon: const Icon(LvIcons.search),
+              prefixIcon: const LvIcon(LvIcons.search),
               hintText: l.foodSearchHint,
             ),
             textInputAction: TextInputAction.search,

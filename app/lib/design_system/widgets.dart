@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../core/format.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import 'icons.dart';
 import 'level_components.dart';
 import 'level_theme.dart';
 
@@ -40,7 +41,7 @@ class LvButton extends StatelessWidget {
     bool loading = false,
     bool fullWidth = false,
     bool compact = false,
-    IconData? icon,
+    LvIconData? icon,
     Key? key,
   }) : this._(
          LvButtonKind.primary,
@@ -60,7 +61,7 @@ class LvButton extends StatelessWidget {
     bool loading = false,
     bool fullWidth = false,
     bool compact = false,
-    IconData? icon,
+    LvIconData? icon,
     Key? key,
   }) : this._(
          LvButtonKind.neutral,
@@ -78,7 +79,7 @@ class LvButton extends StatelessWidget {
     VoidCallback? onPressed,
     String? disabledReason,
     bool fullWidth = false,
-    IconData? icon,
+    LvIconData? icon,
     Key? key,
   }) : this._(
          LvButtonKind.tonal,
@@ -95,7 +96,7 @@ class LvButton extends StatelessWidget {
     String? disabledReason,
     bool loading = false,
     bool fullWidth = false,
-    IconData? icon,
+    LvIconData? icon,
     Key? key,
   }) : this._(
          LvButtonKind.outline,
@@ -112,7 +113,7 @@ class LvButton extends StatelessWidget {
     VoidCallback? onPressed,
     bool fullWidth = false,
     bool compact = false,
-    IconData? icon,
+    LvIconData? icon,
     Key? key,
   }) : this._(
          LvButtonKind.text,
@@ -145,7 +146,7 @@ class LvButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String? disabledReason;
   final bool loading, fullWidth, compact;
-  final IconData? icon;
+  final LvIconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -179,7 +180,7 @@ class LvButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 20),
+                LvIcon(icon!, size: 20),
                 const SizedBox(width: LevelSpace.s8),
               ],
               Flexible(child: Text(label, textAlign: TextAlign.center)),
@@ -322,7 +323,7 @@ class LvSection extends StatelessWidget {
 
 /// Rows on `bg` separated by hairlines; no outer border, no fill (v1.2 §4).
 class LvListGroup extends StatelessWidget {
-  const LvListGroup({required this.children, this.indent = 52, super.key});
+  const LvListGroup({required this.children, this.indent = 44, super.key});
   final List<Widget> children;
 
   /// Divider start inset: 52 aligns with the text after a 40 px tile.
@@ -401,11 +402,10 @@ class LvListRow extends StatelessWidget {
               ),
               if (!stackTrailing) ?trailing,
               if (onTap != null && trailing == null && showChevron)
-                Icon(
-                  Icons.chevron_right_rounded,
+                LvIcon(
+                  LvIcons.forward,
                   size: 24 * iconScale(context),
                   color: c.inkTertiary,
-                  textDirection: Directionality.of(context),
                 ),
             ],
           ),
@@ -578,8 +578,8 @@ class LvPrivacyLine extends StatelessWidget {
     final c = LevelColors.of(context);
     return Row(
       children: [
-        Icon(
-          Icons.lock_outline_rounded,
+        LvIcon(
+          LvIcons.private,
           size: 16 * iconScale(context),
           color: c.inkSecondary,
         ),
@@ -757,7 +757,7 @@ class LvEmptyState extends StatelessWidget {
     this.tonalAction = false,
     super.key,
   });
-  final IconData icon;
+  final LvIconData icon;
   final String title, body;
   final String? actionLabel;
   final VoidCallback? onAction;
@@ -789,7 +789,7 @@ class LvEmptyState extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: c.surfaceSunken,
                 ),
-                child: Icon(icon, size: 28, color: c.inkSecondary),
+                child: LvIcon(icon, size: 28, color: c.inkSecondary),
               ),
               const SizedBox(height: LevelSpace.s16),
               Text(
@@ -830,13 +830,13 @@ class LvNeutralNotice extends StatelessWidget {
   const LvNeutralNotice({
     required this.title,
     required this.body,
-    this.icon = Icons.info_outline,
+    this.icon = const LvIconData.material(Icons.info_outline),
     this.primary,
     this.secondary,
     super.key,
   });
   final String title, body;
-  final IconData icon;
+  final LvIconData icon;
   final Widget? primary, secondary;
 
   @override
@@ -858,7 +858,7 @@ class LvNeutralNotice extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Icon(icon, size: 48, color: c.inkSecondary),
+                        LvIcon(icon, size: 48, color: c.inkSecondary),
                         const SizedBox(height: LevelSpace.s16),
                         Semantics(
                           header: true,

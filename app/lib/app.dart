@@ -185,8 +185,8 @@ class _TabShell extends StatelessWidget {
             destinations: [
               for (final (outline, filled, label) in tabs)
                 LvNavDestination(
-                  icon: Icon(outline),
-                  selectedIcon: Icon(filled),
+                  icon: LvIcon(outline),
+                  selectedIcon: LvIcon(filled),
                   label: label,
                 ),
             ],

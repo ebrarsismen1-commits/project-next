@@ -59,7 +59,7 @@ class HealthPrimerView extends StatelessWidget {
       padding: const EdgeInsetsDirectional.symmetric(vertical: 6),
       child: Row(
         children: [
-          Icon(
+          LvIcon(
             read ? LvIcons.check : LvIcons.minus,
             size: 22,
             color: read ? c.brandPrimary : c.inkTertiary,
@@ -114,7 +114,7 @@ class HealthPrimerView extends StatelessWidget {
                         shape: BoxShape.circle,
                         color: c.surfaceSunken,
                       ),
-                      child: Icon(
+                      child: LvIcon(
                         LvIcons.health,
                         size: 28,
                         color: c.inkPrimary,

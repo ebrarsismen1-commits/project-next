@@ -374,7 +374,7 @@ class _MemberMenu extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     return PopupMenuButton<String>(
       tooltip: MaterialLocalizations.of(context).showMenuTooltip,
-      icon: const Icon(LvIcons.more),
+      icon: const LvIcon(LvIcons.more),
       onSelected: (v) async {
         final api = ref.read(apiProvider);
         switch (v) {

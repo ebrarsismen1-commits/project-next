@@ -20,7 +20,7 @@ class WelcomeScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final t = Theme.of(context).textTheme;
     final c = LevelColors.of(context);
-    Widget row(String title, String body, IconData icon) => Padding(
+    Widget row(String title, String body, LvIconData icon) => Padding(
       padding: const EdgeInsetsDirectional.symmetric(vertical: LevelSpace.s12),
       child: MergeSemantics(
         child: Row(
