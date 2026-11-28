@@ -645,5 +645,8 @@
   "consentPurposeLocationBody": "⁦Used only while you record an activity, to measure distance and draw your route. Only you see your route. For under-18s, routes aren't stored.⁩",
   "recSplitAnnounce": "⁦{km, plural, =1{1 kilometre} other{{km} kilometres}}. Pace {pace} per kilometre.⁩",
   "recPaceValue": "⁦{pace} /km⁩",
-  "recSpeedValue": "⁦{speed} km/h⁩"
+  "recSpeedValue": "⁦{speed} km/h⁩",
+  "greetingMorningLabel": "⁦Good morning⁩",
+  "greetingAfternoonLabel": "⁦Good afternoon⁩",
+  "greetingEveningLabel": "⁦Good evening⁩"
 }

@@ -68,7 +68,9 @@ def par_days_left(daily: dict[date, int], first_day: date | None, day: date) -> 
 
 
 @router.get("/summary")
-async def home_summary(day: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def home_summary(
+    day: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     track = (await daily_summary(day, day, u, s))[0]
     from project_next_api.core.consent import has_consent
 

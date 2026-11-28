@@ -68,7 +68,7 @@ async def _sign_in_or_create(s: AsyncSession, response: Response, provider: str,
 
 
 @dev_auth_router.post("/auth/dev")
-async def dev_sign_in(body: DevSignIn, response: Response, s: AsyncSession = Depends(get_session)):
+async def dev_sign_in(body: DevSignIn, response: Response, s: AsyncSession = Depends(get_session, scope="function")):
     return await _sign_in_or_create(s, response, "DEV", body.subject, body)
 
 
@@ -95,7 +95,7 @@ class ProviderSignIn(BaseModel):
 
 
 @provider_auth_router.post("/auth/nonce", status_code=201)
-async def issue_nonce(s: AsyncSession = Depends(get_session)):
+async def issue_nonce(s: AsyncSession = Depends(get_session, scope="function")):
     """Single-use, 10 minutes. The app passes SHA-256(nonce) to Apple / Google; only that hash is stored."""
     raw = secrets.token_urlsafe(32)
     await s.execute(
@@ -117,7 +117,7 @@ async def _provider_sign_in(provider: str, body: ProviderSignIn, response: Respo
 async def apple_sign_in(
     body: ProviderSignIn,
     response: Response,
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
     verifier: providers.IdTokenVerifier = Depends(providers.get_verifier),
 ):
     return await _provider_sign_in("apple", body, response, s, verifier)
@@ -127,7 +127,7 @@ async def apple_sign_in(
 async def google_sign_in(
     body: ProviderSignIn,
     response: Response,
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
     verifier: providers.IdTokenVerifier = Depends(providers.get_verifier),
 ):
     return await _provider_sign_in("google", body, response, s, verifier)
@@ -166,7 +166,7 @@ async def verify_provider_token(
 
 
 @router.get("/me")
-async def get_me(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def get_me(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")):
     r = (await s.execute(text("select * from identity.users where id=:u"), {"u": u.id})).one()
     name = (r.display_name or "").strip()
     initials = "".join(w[0] for w in name.split()[:2]).upper() or None
@@ -211,7 +211,9 @@ class MeUpdate(BaseModel):
 
 
 @router.patch("/me")
-async def update_me(body: MeUpdate, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def update_me(
+    body: MeUpdate, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     fields = body.model_dump(exclude_none=True)
     for k, v in fields.items():
         if k == "sport_shortcuts":
@@ -228,7 +230,9 @@ class ConsentChange(BaseModel):
 
 
 @router.get("/me/consents")
-async def list_consents(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def list_consents(
+    u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     rows = (
         await s.execute(
             text(
@@ -251,7 +255,9 @@ async def list_consents(u: CurrentUser = Depends(current_user), s: AsyncSession 
 
 @router.post("/me/consents", status_code=201)
 async def record_consent(
-    body: ConsentChange, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    body: ConsentChange,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     region = (await s.execute(text("select data_region from identity.users where id=:u"), {"u": u.id})).scalar_one()
     await s.execute(
@@ -265,7 +271,7 @@ async def record_consent(
 
 
 @router.post("/me/exports")
-async def export(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def export(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")):
     return await svc.export_user(s, u.id)
 
 
@@ -283,7 +289,7 @@ class DeletionRequest(BaseModel):
 async def request_deletion(
     body: DeletionRequest,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
     verifier: providers.IdTokenVerifier = Depends(providers.get_verifier),
 ):
     if body.provider and body.id_token and body.nonce:
@@ -317,7 +323,9 @@ async def request_deletion(
 
 
 @router.delete("/me/deletion", status_code=204)
-async def cancel_deletion(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def cancel_deletion(
+    u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     if u.status != "PENDING_DELETION":
         raise ApiError(409, "invalid_state", "No deletion in progress")
     await s.execute(

@@ -49,7 +49,7 @@ def is_minor(birth_year_month, today=None) -> bool:
     return months < 18 * 12
 
 
-async def current_user(request: Request, s: AsyncSession = Depends(get_session)) -> CurrentUser:
+async def current_user(request: Request, s: AsyncSession = Depends(get_session, scope="function")) -> CurrentUser:
     auth = request.headers.get("authorization", "")
     if not auth.lower().startswith("bearer "):
         raise ApiError(401, "unauthenticated", "Authentication required")

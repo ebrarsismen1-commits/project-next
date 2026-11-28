@@ -15,7 +15,7 @@ def level_for(total: int) -> int:
 
 
 @router.get("/xp")
-async def get_xp(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def get_xp(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")):
     rows = (
         await s.execute(
             text(

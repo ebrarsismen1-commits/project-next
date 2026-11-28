@@ -181,7 +181,9 @@ async def _challenge_out(s: AsyncSession, row, u: CurrentUser) -> dict:
 
 
 @router.get("/arena/templates")
-async def list_templates(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def list_templates(
+    u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     region = (await s.execute(text("select data_region from identity.users where id=:u"), {"u": u.id})).scalar()
     rows = await s.execute(
         text(
@@ -254,7 +256,7 @@ async def create_challenge(
     crew_id: uuid.UUID,
     body: ChallengeIn,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     await social.require_member(s, crew_id, u.id)
     tpl = await _validate_input(s, body, crew_id)
@@ -331,7 +333,7 @@ async def _add_participant(s: AsyncSession, cid, u: CurrentUser, joined_on_day: 
 
 @router.get("/crews/{crew_id}/challenges")
 async def list_crew_challenges(
-    crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
 ):
     await social.require_member(s, crew_id, u.id)
     rows = await s.execute(
@@ -346,7 +348,9 @@ async def list_crew_challenges(
 
 
 @router.get("/arena/me/challenges")
-async def list_my_challenges(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def list_my_challenges(
+    u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     """Arena tab: challenges in all my Crews that I'm in or invited to (extension, OpenAPI 0.5.0 proposal)."""
     rows = await s.execute(
         text(
@@ -365,7 +369,9 @@ async def list_my_challenges(u: CurrentUser = Depends(current_user), s: AsyncSes
 
 @router.get("/arena/challenges/{challenge_id}")
 async def get_challenge(
-    challenge_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    challenge_id: uuid.UUID,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     return await _challenge_out(s, await _visible_challenge(s, challenge_id, u), u)
 
@@ -375,7 +381,7 @@ async def update_draft(
     challenge_id: uuid.UUID,
     body: ChallengeIn,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u, lock=True)
     if row.created_by != u.id:
@@ -410,7 +416,9 @@ async def update_draft(
 
 @router.post("/arena/challenges/{challenge_id}/publish")
 async def publish(
-    challenge_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    challenge_id: uuid.UUID,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u, lock=True)
     if row.created_by != u.id:
@@ -443,7 +451,7 @@ async def cancel(
     challenge_id: uuid.UUID,
     body: CancelIn | None = None,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u, lock=True)
     if row.created_by != u.id:
@@ -512,14 +520,18 @@ async def accept_challenge(s: AsyncSession, challenge_id, u: CurrentUser) -> dic
 
 @router.post("/arena/challenges/{challenge_id}/invitation/accept")
 async def accept_invitation(
-    challenge_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    challenge_id: uuid.UUID,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     return await accept_challenge(s, challenge_id, u)
 
 
 @router.post("/arena/challenges/{challenge_id}/invitation/decline", status_code=204)
 async def decline_invitation(
-    challenge_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    challenge_id: uuid.UUID,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u)
     inv = await _my_invitation(s, challenge_id, u)
@@ -596,7 +608,7 @@ async def preview_par(
     starter_level: str | None = None,
     comeback: bool = False,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u)
     p = await _me(s, challenge_id, u)
@@ -670,7 +682,7 @@ async def setup_participation(
     challenge_id: uuid.UUID,
     body: SetupIn,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u, lock=True)
     p = await _me(s, challenge_id, u, lock=True)
@@ -784,7 +796,7 @@ async def complete_setup(
     challenge_id: uuid.UUID,
     body: CompleteIn,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u, lock=True)
     p = await _me(s, challenge_id, u, lock=True)
@@ -843,7 +855,7 @@ async def leave(
     challenge_id: uuid.UUID,
     body: LeaveIn | None = None,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u, lock=True)
     parts = await svc.participant_rows(s, challenge_id, lock=True)
@@ -873,7 +885,7 @@ async def remove_participant(
     challenge_id: uuid.UUID,
     participant_id: uuid.UUID,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u, lock=True)
     if row.created_by != u.id:
@@ -900,7 +912,7 @@ async def add_pauses(
     challenge_id: uuid.UUID,
     body: PausesIn,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u, lock=True)
     p = await _me(s, challenge_id, u, lock=True)
@@ -945,7 +957,10 @@ async def add_pauses(
 
 @router.delete("/arena/challenges/{challenge_id}/me/pauses/{day}", status_code=204)
 async def cancel_pause(
-    challenge_id: uuid.UUID, day: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    challenge_id: uuid.UUID,
+    day: date,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u, lock=True)
     p = await _me(s, challenge_id, u, lock=True)
@@ -968,7 +983,7 @@ async def update_sharing(
     challenge_id: uuid.UUID,
     body: SharingIn,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u)
     p = await _me(s, challenge_id, u, lock=True)
@@ -986,7 +1001,9 @@ async def update_sharing(
 
 @router.get("/arena/challenges/{challenge_id}/me/days")
 async def my_days(
-    challenge_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    challenge_id: uuid.UUID,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u)
     p = await _me(s, challenge_id, u)
@@ -1102,7 +1119,9 @@ async def _live_individual(s, row, parts, c):
 
 @router.get("/arena/challenges/{challenge_id}/board")
 async def board(
-    challenge_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    challenge_id: uuid.UUID,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u)
     parts = await svc.participant_rows(s, challenge_id)
@@ -1264,7 +1283,7 @@ async def results(
     challenge_id: uuid.UUID,
     version: int | None = None,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u)
     if row.state not in ("PROVISIONAL", "FINAL"):
@@ -1281,7 +1300,9 @@ async def results(
 
 @router.get("/arena/challenges/{challenge_id}/scoring-rules")
 async def scoring_rules(
-    challenge_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    challenge_id: uuid.UUID,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u)
     c = await svc.consts(s, row.scoring_version)
@@ -1322,7 +1343,7 @@ async def open_dispute(
     body: DisputeIn,
     response: Response,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u, lock=True)
     me = await _me(s, challenge_id, u, lock=True)
@@ -1413,7 +1434,9 @@ async def open_dispute(
 
 @router.get("/arena/challenges/{challenge_id}/disputes")
 async def list_disputes(
-    challenge_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    challenge_id: uuid.UUID,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     row = await _visible_challenge(s, challenge_id, u)
     me = await _me(s, challenge_id, u)
@@ -1468,7 +1491,7 @@ async def respond(
     dispute_id: uuid.UUID,
     body: RespondIn,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     d = (await s.execute(text("select * from arena.disputes where id=:i"), {"i": dispute_id})).one_or_none()
     if d is None:
@@ -1512,7 +1535,9 @@ async def respond(
 
 @router.post("/arena/disputes/{dispute_id}/withdraw")
 async def withdraw(
-    dispute_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    dispute_id: uuid.UUID,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     d = (await s.execute(text("select * from arena.disputes where id=:i"), {"i": dispute_id})).one_or_none()
     if d is None:
@@ -1536,7 +1561,7 @@ HOLD_COPY = {"O-5": "hold.same_workout"}
 
 
 @router.get("/arena/me/holds")
-async def my_holds(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def my_holds(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")):
     rows = await s.execute(
         text("select * from arena.activity_holds where user_id=:u and state='OPEN' order by opened_at"), {"u": u.id}
     )
@@ -1555,7 +1580,7 @@ async def my_holds(u: CurrentUser = Depends(current_user), s: AsyncSession = Dep
 
 @router.post("/arena/me/holds/{hold_id}/confirm")
 async def confirm_hold(
-    hold_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    hold_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
 ):
     h = (
         await s.execute(
@@ -1607,7 +1632,9 @@ class AppealIn(BaseModel):
 
 
 @router.post("/arena/appeals", status_code=201)
-async def create_appeal(body: AppealIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def create_appeal(
+    body: AppealIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     if body.object_type == "HOLD":
         own = (
             await s.execute(
@@ -1637,6 +1664,6 @@ class TickIn(BaseModel):
 
 
 @internal_router.post("/tick")
-async def dev_tick(body: TickIn | None = None, s: AsyncSession = Depends(get_session)):
+async def dev_tick(body: TickIn | None = None, s: AsyncSession = Depends(get_session, scope="function")):
     body = body or TickIn()
     return await svc.tick(s, body.now, body.challenge_id)

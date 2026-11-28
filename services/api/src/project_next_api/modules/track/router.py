@@ -125,7 +125,9 @@ async def _get(s, user_id, aid):
 
 
 @router.get("/config")
-async def track_config(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def track_config(
+    u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     """Values the app needs for manual entries; read from the scoring constants, never duplicated in the app."""
     c = await xp_constants(s)
     return {"backdate_hours": int(c["backdate_hours"])}
@@ -136,7 +138,7 @@ async def list_activities(
     frm: datetime | None = None,
     to: datetime | None = None,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     rows = (
         await s.execute(
@@ -157,7 +159,7 @@ async def create_manual(
     response: Response,
     idempotency_key: str | None = Header(default=None, max_length=100),
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     now = _now()
     if idempotency_key:  # ADV-24: a replay returns the original entry; one activity, one XP transaction
@@ -222,7 +224,10 @@ async def create_manual(
 
 @router.patch("/activities/{aid}")
 async def update_activity(
-    aid: str, body: ActivityInput, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    aid: str,
+    body: ActivityInput,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     """updateActivity (ANTI_CHEAT Part 5): a manual entry gets a new version, the previous one is kept in
     track.activity_versions, and the arena recomputes the affected days on its next pass (R-ACT-4)."""
@@ -284,7 +289,9 @@ async def update_activity(
 
 
 @router.delete("/activities/{aid}", status_code=204)
-async def delete_activity(aid: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def delete_activity(
+    aid: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     r = await _get(s, u.id, aid)
     await s.execute(text("update track.activities set deleted_at=now() where id=:i"), {"i": r.id})
     # D-076 / GPS_RECORDING §4.3: deleting the activity hard-deletes its route.
@@ -298,7 +305,10 @@ async def delete_activity(aid: str, u: CurrentUser = Depends(current_user), s: A
 
 @router.post("/activities/{aid}/same-workout")
 async def answer_same_workout(
-    aid: str, body: dict, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    aid: str,
+    body: dict,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     if not isinstance(body.get("same"), bool):
         raise ApiError(422, "validation_failed", "`same` must be a boolean")
@@ -314,7 +324,7 @@ async def answer_same_workout(
 
 @router.post("/device-activities/batch")
 async def import_device_activities(
-    body: dict, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    body: dict, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
 ):
     items = [DeviceActivityInput.model_validate(i) for i in body.get("items", [])][:500]
     if items:
@@ -387,7 +397,7 @@ async def import_device_activities(
 
 @router.post("/step-samples/batch")
 async def import_step_samples(
-    body: dict, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    body: dict, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
 ):
     items = [StepSampleInput.model_validate(i) for i in body.get("items", [])][:5000]
     if items:
@@ -454,7 +464,10 @@ async def import_step_samples(
 
 @router.get("/daily-steps")
 async def daily_steps(
-    from_date: date, to_date: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    from_date: date,
+    to_date: date,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     await require_consent(s, u.id, "HEALTH_STEPS")
     rows = (
@@ -480,7 +493,10 @@ async def daily_steps(
 
 @router.get("/daily-summary")
 async def daily_summary(
-    from_date: date, to_date: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    from_date: date,
+    to_date: date,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     if (to_date - from_date).days > 62:
         raise ApiError(422, "range_too_large", "At most 62 days")
@@ -557,7 +573,7 @@ async def create_gps_activity(
     body: GpsActivityInput,
     idempotency_key: str | None = Header(default=None, max_length=100),
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     """A recording is not a manual create: no D-073 daily limit (GPS_RECORDING §9 Q3). It counts toward
     distance and minutes, never steps (Q1)."""
@@ -630,7 +646,9 @@ async def create_gps_activity(
 
 
 @router.get("/gps-activities/{aid}/route")
-async def gps_route(aid: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def gps_route(
+    aid: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     """Owner only. Anyone else gets 404, so a route's existence never leaks (GPS_API_DESIGN §Read)."""
     try:
         uuid.UUID(aid)

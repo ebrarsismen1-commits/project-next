@@ -66,7 +66,9 @@ async def _crew_out(s: AsyncSession, crew_id, viewer: uuid.UUID) -> dict:
 
 
 @router.get("/crews")
-async def list_my_crews(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def list_my_crews(
+    u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     rows = await s.execute(
         text(
             "select c.id from social.crews c join social.crew_members m on m.crew_id = c.id"
@@ -78,7 +80,9 @@ async def list_my_crews(u: CurrentUser = Depends(current_user), s: AsyncSession 
 
 
 @router.post("/crews", status_code=201)
-async def create_crew(body: CrewIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def create_crew(
+    body: CrewIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     cid = uuid.uuid7()
     await s.execute(
         text("insert into social.crews (id, name, created_by) values (:i, :n, :u)"),
@@ -92,13 +96,18 @@ async def create_crew(body: CrewIn, u: CurrentUser = Depends(current_user), s: A
 
 
 @router.get("/crews/{crew_id}")
-async def get_crew(crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def get_crew(
+    crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     return await _crew_out(s, crew_id, u.id)
 
 
 @router.patch("/crews/{crew_id}")
 async def rename_crew(
-    crew_id: uuid.UUID, body: CrewIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    crew_id: uuid.UUID,
+    body: CrewIn,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     if await svc.require_member(s, crew_id, u.id) != "OWNER":
         raise ApiError(403, "not_owner", "Only the Crew owner can do this")
@@ -110,7 +119,7 @@ async def rename_crew(
 
 @router.get("/crews/{crew_id}/members")
 async def list_crew_members(
-    crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
 ):
     await svc.require_member(s, crew_id, u.id)
     hidden = await svc.hidden_ids_for(s, u.id)
@@ -141,7 +150,7 @@ async def list_crew_members(
 
 @router.post("/crews/{crew_id}/leave", status_code=204)
 async def leave_crew(
-    crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
 ):
     await svc.leave_crew(s, crew_id, u.id, "LEFT")
     return Response(status_code=204)
@@ -152,7 +161,7 @@ async def remove_member(
     crew_id: uuid.UUID,
     user_id: uuid.UUID,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     if await svc.require_member(s, crew_id, u.id) != "OWNER":
         raise ApiError(403, "not_owner", "Only the Crew owner can do this")
@@ -168,7 +177,10 @@ class OwnerIn(BaseModel):
 
 @router.post("/crews/{crew_id}/owner")
 async def transfer_owner(
-    crew_id: uuid.UUID, body: OwnerIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    crew_id: uuid.UUID,
+    body: OwnerIn,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     if await svc.require_member(s, crew_id, u.id) != "OWNER":
         raise ApiError(403, "not_owner", "Only the Crew owner can do this")
@@ -195,7 +207,7 @@ async def create_invitation(
     crew_id: uuid.UUID,
     body: InviteIn | None = None,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     """A code / link any member can share privately. The code is shown once and stored only as a hash."""
     await svc.require_member(s, crew_id, u.id)
@@ -244,7 +256,9 @@ async def _crew_invite_by_code(s: AsyncSession, code: str):
 
 
 @router.get("/invitations/{code}")
-async def preview_invitation(code: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def preview_invitation(
+    code: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     """What the joiner sees before accepting: Crew name and size only."""
     inv = await _crew_invite_by_code(s, code)
     n = len(await svc.active_member_ids(s, inv.crew_id))
@@ -254,7 +268,7 @@ async def preview_invitation(code: str, u: CurrentUser = Depends(current_user), 
 
 @router.post("/invitations/{code}/accept")
 async def accept_crew_invitation(
-    code: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    code: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
 ):
     """`acceptInvitation`: a Crew code, or a challenge invitation id (uuid) from the Arena list."""
     try:
@@ -306,7 +320,7 @@ async def revoke_invitation(
     crew_id: uuid.UUID,
     invitation_id: uuid.UUID,
     u: CurrentUser = Depends(current_user),
-    s: AsyncSession = Depends(get_session),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     role = await svc.require_member(s, crew_id, u.id)
     res = await s.execute(
@@ -333,7 +347,9 @@ FEED_NS = uuid.UUID("6f1b7c1e-4a0e-4b8e-9a51-2a3f0c4d5e60")
 
 
 @router.get("/crews/{crew_id}/feed")
-async def crew_feed(crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def crew_feed(
+    crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     """System events only (Brand §6, R-022): joined, challenge started/ended, reached par, Crew Goal reached.
     Derived from existing rows; there is no compose endpoint. Each item carries fixed-set reaction counts."""
     await svc.require_member(s, crew_id, u.id)
@@ -404,7 +420,10 @@ async def crew_feed(crew_id: uuid.UUID, u: CurrentUser = Depends(current_user), 
 
 @router.post("/crews/{crew_id}/reactions", status_code=201)
 async def add_reaction(
-    crew_id: uuid.UUID, body: ReactionIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    crew_id: uuid.UUID,
+    body: ReactionIn,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     await svc.require_member(s, crew_id, u.id)
     await s.execute(
@@ -423,7 +442,9 @@ class BlockIn(BaseModel):
 
 
 @router.post("/blocks", status_code=204)
-async def block_user(body: BlockIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def block_user(
+    body: BlockIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     if body.user_id == u.id:
         raise ApiError(422, "invalid_target", "Cannot block yourself")
     await s.execute(
@@ -435,7 +456,7 @@ async def block_user(body: BlockIn, u: CurrentUser = Depends(current_user), s: A
 
 @router.delete("/blocks/{user_id}", status_code=204)
 async def unblock_user(
-    user_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    user_id: uuid.UUID, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
 ):
     await s.execute(
         text("delete from social.blocks where blocker_id = :a and blocked_id = :b"), {"a": u.id, "b": user_id}
@@ -444,7 +465,7 @@ async def unblock_user(
 
 
 @router.get("/blocks")
-async def list_blocks(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def list_blocks(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")):
     rows = await s.execute(
         text(
             "select b.blocked_id, u.display_name from social.blocks b join identity.users u on u.id = b.blocked_id"
@@ -464,7 +485,9 @@ class ReportIn(BaseModel):
 
 
 @router.post("/reports", status_code=202)
-async def create_report(body: ReportIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def create_report(
+    body: ReportIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     """Fixed reasons only, no free text. A repeated report on the same target is a no-op (202 either way)."""
     if body.target_type == "CREW_NAME":
         await svc.require_member(s, body.target_id, u.id)

@@ -2313,4 +2313,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String recSpeedValue(String speed) {
     return '$speed km/sa';
   }
+
+  @override
+  String get greetingMorningLabel => 'Günaydın';
+
+  @override
+  String get greetingAfternoonLabel => 'İyi günler';
+
+  @override
+  String get greetingEveningLabel => 'İyi akşamlar';
 }

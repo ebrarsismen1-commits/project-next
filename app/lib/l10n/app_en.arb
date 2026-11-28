@@ -3095,5 +3095,17 @@
         "type": "String"
       }
     }
+  },
+  "greetingMorningLabel": "Good morning",
+  "@greetingMorningLabel": {
+    "description": "[S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name."
+  },
+  "greetingAfternoonLabel": "Good afternoon",
+  "@greetingAfternoonLabel": {
+    "description": "[S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name."
+  },
+  "greetingEveningLabel": "Good evening",
+  "@greetingEveningLabel": {
+    "description": "[S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name."
   }
 }

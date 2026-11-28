@@ -90,7 +90,9 @@ void main() {
     expect(sent, isNot(contains('deniz')));
     expect(sent, isNot(contains('Deniz')));
     expect(sent, isNot(contains('Sabah')));
-    expect(sent, isNot(contains('81')));
+    // Not the whole payload: its timestamp can contain "81" by chance (e.g. ...:12.381Z).
+    final sentEntry = ((api.posts.single.$2 as Map)['entries'] as List).single as Map;
+    expect(jsonEncode([sentEntry['message'], sentEntry['stack'], sentEntry['type']]), isNot(contains('81.5')));
     final entry = ((api.posts.single.$2 as Map)['entries'] as List).single as Map;
     expect(entry['message'], ''); // free text never leaves the phone
     expect(entry['stack'], ['Record._save (package:project_next/features/record.dart:300:5)']);

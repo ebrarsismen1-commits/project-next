@@ -25,7 +25,9 @@ def _f(v):
 
 
 @router.get("/foods")
-async def search_foods(q: str = "", u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def search_foods(
+    q: str = "", u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     rows = (
         await s.execute(
             text(
@@ -89,7 +91,7 @@ def _log_out(r) -> dict:
 
 @router.post("/logs", status_code=201)
 async def create_log(
-    body: FoodLogInput, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    body: FoodLogInput, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
 ):
     await require_consent(s, u.id, "SENSITIVE_DATA_PROCESSING")
     food = (await s.execute(text("select * from fuel.foods where id=:f"), {"f": body.food_id})).one_or_none()
@@ -139,7 +141,9 @@ async def create_log(
 
 
 @router.get("/logs")
-async def list_logs(date: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def list_logs(
+    date: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     await require_consent(s, u.id, "SENSITIVE_DATA_PROCESSING")
     rows = (
         await s.execute(
@@ -151,7 +155,9 @@ async def list_logs(date: date, u: CurrentUser = Depends(current_user), s: Async
 
 
 @router.delete("/logs/{log_id}", status_code=204)
-async def delete_log(log_id: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def delete_log(
+    log_id: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     r = (
         await s.execute(
             text("delete from fuel.food_logs where id=:i and user_id=:u returning local_date"), {"i": log_id, "u": u.id}
@@ -177,7 +183,10 @@ async def delete_log(log_id: str, u: CurrentUser = Depends(current_user), s: Asy
 
 @router.get("/summary")
 async def summary(
-    from_date: date, to_date: date, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)
+    from_date: date,
+    to_date: date,
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session, scope="function"),
 ):
     await require_consent(s, u.id, "SENSITIVE_DATA_PROCESSING")
     rows = {
@@ -227,7 +236,7 @@ class TargetIn(BaseModel):
 
 
 @router.get("/targets")
-async def get_target(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def get_target(u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")):
     r = (await s.execute(text("select * from fuel.nutrition_targets where user_id=:u"), {"u": u.id})).one_or_none()
     if r is None:
         return {"enabled": False, "kcal": None, "protein_g": None, "carb_g": None, "fat_g": None}
@@ -241,7 +250,9 @@ async def get_target(u: CurrentUser = Depends(current_user), s: AsyncSession = D
 
 
 @router.put("/targets")
-async def set_target(body: TargetIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+async def set_target(
+    body: TargetIn, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
+):
     if not get_settings().feature_fuel_reference:
         raise ApiError(404, "feature_disabled", "Not available yet")
     if u.is_minor:

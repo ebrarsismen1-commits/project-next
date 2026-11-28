@@ -3969,6 +3969,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{speed} km/h'**
   String recSpeedValue(String speed);
+
+  /// [S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorningLabel;
+
+  /// [S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoonLabel;
+
+  /// [S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEveningLabel;
 }
 
 class _AppLocalizationsDelegate

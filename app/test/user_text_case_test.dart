@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:project_next/design_system/level_theme.dart';
+import 'package:project_next/features/home.dart' show greetingLabel;
 import 'package:project_next/design_system/widgets.dart';
 import 'package:project_next/l10n/gen/app_localizations.dart';
 
@@ -46,6 +47,14 @@ void main() {
     expect(find.text('Sabah ekibi'), findsOneWidget);
     await t.pumpWidget(_app(const LvKicker('Bu hafta'), const Locale('tr')));
     expect(find.text('BU HAFTA'), findsOneWidget);
+  });
+
+  test('two-line Home greeting: the label has no name in it (PIST_SPECS P-3)', () {
+    final tr = lookupAppLocalizations(const Locale('tr'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    expect(greetingLabel(tr, DateTime(2026, 11, 29, 20)), 'İyi akşamlar');
+    expect(greetingLabel(en, DateTime(2026, 11, 29, 8)), 'Good morning');
+    expect(greetingLabel(en, DateTime(2026, 11, 29, 14)), 'Good afternoon');
   });
 
   test('screens pass challenge, crew and person names as asTyped', () {

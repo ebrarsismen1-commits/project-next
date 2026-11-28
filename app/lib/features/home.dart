@@ -7,6 +7,7 @@ import '../core/format.dart';
 
 import '../core/api.dart';
 import '../design_system/level_theme.dart';
+import '../design_system/tokens.g.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'track.dart' show LogActivitySheet, trackProvider;
@@ -143,6 +144,14 @@ String greeting(AppLocalizations l, String name, DateTime now) {
   return l.greetingEvening(name);
 }
 
+/// The greeting without the name: the kicker line of the two-line Home greeting (PIST_SPECS P-3).
+String greetingLabel(AppLocalizations l, DateTime now) {
+  final h = now.hour;
+  if (h >= 5 && h < 12) return l.greetingMorningLabel;
+  if (h >= 12 && h < 18) return l.greetingAfternoonLabel;
+  return l.greetingEveningLabel;
+}
+
 /// S-100 Home (REDESIGN_V1_1 §4.1).
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -261,13 +270,36 @@ class _HomeBody extends ConsumerWidget {
                     // R2-2: screen titles clamp at 1.6× (words never break mid-word).
                     MediaQuery.withClampedTextScaling(
                       maxScaleFactor: 1.6,
-                      child: Semantics(
-                        header: true,
-                        child: LvPageTitle(
-                          name.isEmpty ? l.homeTitle : greeting(l, name, now),
-                          asTyped: [name], // the person's name, as typed
-                        ),
-                      ),
+                      child: name.isEmpty
+                          ? Semantics(
+                              header: true,
+                              child: LvPageTitle(l.homeTitle),
+                            )
+                          // PIST_SPECS P-3: two lines. The greeting is our label (painted kicker, upper); the
+                          // name is user text, so it stays as typed in the pageTitle face.
+                          : Semantics(
+                              header: true,
+                              label: greeting(l, name, now),
+                              excludeSemantics: true,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    key: const Key('greetingLabel'),
+                                    upperFor(
+                                      Localizations.localeOf(context),
+                                      greetingLabel(l, now),
+                                    ),
+                                    style: pistStyle(
+                                      LevelTypePist.label,
+                                      color: LevelColors.of(context)
+                                          .inkTertiary,
+                                    ),
+                                  ),
+                                  LvPageTitle(name, asTyped: [name]),
+                                ],
+                              ),
+                            ),
                     ),
                     const SizedBox(height: 2),
                     Text(

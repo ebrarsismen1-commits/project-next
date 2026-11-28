@@ -644,5 +644,8 @@
   "consentPurposeLocationBody": "Yalnızca bir aktivite kaydederken, mesafeyi ölçmek ve rotanı çizmek için kullanılır. Rotanı yalnızca sen görürsün. 18 yaş altındakilerin rotası saklanmaz.",
   "recSplitAnnounce": "{km} kilometre. Kilometre başına tempo {pace}.",
   "recPaceValue": "{pace} /km",
-  "recSpeedValue": "{speed} km/sa"
+  "recSpeedValue": "{speed} km/sa",
+  "greetingMorningLabel": "Günaydın",
+  "greetingAfternoonLabel": "İyi günler",
+  "greetingEveningLabel": "İyi akşamlar"
 }
