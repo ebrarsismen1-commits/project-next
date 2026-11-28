@@ -20,7 +20,7 @@ Status values: **Done** · **In progress** · **Not started** · **Founder** (ne
 | F-7 | **App Store Connect answers**: privacy "nutrition label", age rating, Health/Fitness category, export compliance | Submission form; the drafts come from PrivacyInfo.xcprivacy and the compliance matrix | Founder (governance drafts) |
 | F-8 | **E1 evidence** or a waiver before the public beta (D-070) | Product validation gate | Founder |
 | F-10 | ~~EU DSA trader status~~. Not needed: the markets are Turkey + USA (D-079) | — | Not required |
-| F-11 | **US privacy review** (state consumer health-data laws, e.g. Washington MHMDA; US privacy notice) and a hosting DPA, counsel to confirm (D-079). The EU Art. 27 representative is not needed | Required for the US storefront | Founder |
+| F-11 | **US privacy review** (state consumer health-data laws, e.g. Washington MHMDA; US privacy notice) and a hosting DPA, counsel to confirm (D-079), plus US minors' social-feature laws (Utah/Texas-type) for 16–17 Crews. The EU Art. 27 representative is not needed | Required for the US storefront | Founder |
 | F-9 | Arabic copywriter (optional for a TR/EN beta; ar is hidden in release, A-4) | Arabic launch | Founder (can defer) |
 
 ## B. Team work (no Founder action needed)
@@ -37,6 +37,7 @@ Status values: **Done** · **In progress** · **Not started** · **Founder** (ne
 | T-8 | App Store review notes: a demo account, how HealthKit and location are used, the minors policy | Governance + Brand | Draft done (APP_REVIEW_NOTES_DRAFT); needs T-11, F-4, F-1 |
 | T-11 | **Review seed**: a reviewer account with a Crew, an active mixed-sport challenge and an invite code, creatable on prod by a one-off command | E2 | Done (b806bb0, TR/EN) |
 | T-9 | Phase 5 audit leftovers: G-5 fairness harness (the anchor result is open), G-9 after F-3 | Challenge + E2 | In progress |
+| T-12 | **Breach notification runbook** (FTC Health Breach Notification Rule, KVKK 72 h): who decides, timelines, templates (D-079) | Governance + E2 | Not started |
 | T-10 | Full regression on a **real iPhone** (HealthKit + GPS outdoors), per [DEVICE_CHECKLIST_T10.md](../engineering/DEVICE_CHECKLIST_T10.md) | Founder holds the device; E2 runs it | Checklist ready; run pending |
 
 ## C. Done (evidence in the git history)
