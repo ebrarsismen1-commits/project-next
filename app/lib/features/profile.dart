@@ -15,7 +15,7 @@ import '../l10n/gen/app_localizations.dart';
 import 'fuel.dart' show fuelProvider;
 import 'home.dart' show activeDaysBetween, homeProvider, xpBetween;
 import 'track.dart' show trackProvider;
-import 'onboarding.dart' show consentLabel, consentPurposes;
+import 'onboarding.dart' show consentLabel, settingsConsentPurposes;
 
 final profileProvider = FutureProvider.autoDispose<Map<String, dynamic>>((
   ref,
@@ -238,7 +238,7 @@ class _ConsentsSettingsScreenState
         children: [
           const LvLegalSlot(),
           const SizedBox(height: 8),
-          for (final p in consentPurposes)
+          for (final p in settingsConsentPurposes)
             LvToggleRow(
               title: consentLabel(l, p),
               subtitle: (values[p] ?? false) ? l.consentsOn : l.consentsOff,

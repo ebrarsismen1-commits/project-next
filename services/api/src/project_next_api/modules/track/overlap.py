@@ -54,9 +54,17 @@ class Rec:
     has_summary: bool
     first_seen_at: datetime
     distance_m: float | None = None
+    app_gps: bool = False  # D-076 in-app GPS recording (Challenge GPS_RECORDING O-3(a′))
+    moving_s: float | None = None  # APP:gps counts moving time, not elapsed (GPS_RECORDING §4.1)
 
     @property
     def minutes(self) -> float:
+        if self.moving_s is not None:
+            return self.moving_s / 60
+        return self.span_minutes
+
+    @property
+    def span_minutes(self) -> float:
         return (self.end - self.start).total_seconds() / 60
 
 
@@ -73,12 +81,13 @@ def _overlap_min(a: Rec, b: Rec) -> float:
 
 
 def _same_workout(a: Rec, b: Rec) -> bool:
-    return a.family == b.family and _overlap_min(a, b) >= MERGE_THRESHOLD * min(a.minutes, b.minutes)
+    return a.family == b.family and _overlap_min(a, b) >= MERGE_THRESHOLD * min(a.span_minutes, b.span_minutes)
 
 
 def canonical_key(r: Rec):
-    # O-3: DEVICE over manual → workout summary → earliest first_seen_at → lowest id
-    return (not r.device, not r.has_summary, r.first_seen_at, r.id)
+    # O-3: DEVICE over manual → (O-3(a′)) APP:gps over DEVICE:* → workout summary → earliest first_seen_at
+    # → lowest id
+    return (not r.device, not r.app_gps, not r.has_summary, r.first_seen_at, r.id)
 
 
 def group(recs: list[Rec], answers: dict[str, bool] | None = None) -> dict[str, Decision]:

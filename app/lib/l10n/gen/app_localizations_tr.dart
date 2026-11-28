@@ -2070,4 +2070,237 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fuelEmptyTitleOtherDay => 'Bu tarihte kayıt yok';
+
+  @override
+  String get recEntryLive => 'Canlı kayıt (GPS)';
+
+  @override
+  String get recEntryLiveSub => 'Hareket ederken süre, mesafe ve rota';
+
+  @override
+  String get recEntryManual => 'Elle ekle';
+
+  @override
+  String get recKicker => 'CANLI KAYIT';
+
+  @override
+  String get recStart => 'Başla';
+
+  @override
+  String get recGpsSearching => 'GPS aranıyor…';
+
+  @override
+  String get recGpsReady => 'GPS hazır';
+
+  @override
+  String get recGpsWeak => 'GPS sinyali zayıf. Mesafe eksik ölçülebilir.';
+
+  @override
+  String get recGpsLost =>
+      'GPS bağlantısı koptu. Süre devam ediyor; sinyal gelince mesafe de devam eder.';
+
+  @override
+  String get recStartWithoutGps => 'GPS olmadan başla (yalnızca süre)';
+
+  @override
+  String get recPrivacyLine => 'Rotanı yalnızca sen görürsün.';
+
+  @override
+  String get recPrivacyLineMinor =>
+      'Rotan kaydedilmez. Yalnızca süre ve mesafe saklanır.';
+
+  @override
+  String get recLabelDistance => 'MESAFE';
+
+  @override
+  String get recLabelTime => 'SÜRE';
+
+  @override
+  String get recLabelPace => 'TEMPO';
+
+  @override
+  String get recLabelSpeed => 'HIZ';
+
+  @override
+  String recParProgress(String done, String cap) {
+    return 'Bugünkü par payı: $done / $cap';
+  }
+
+  @override
+  String get recParCapped =>
+      'Bugünkü pay doldu. Fazlası kişisel kaydında kalır.';
+
+  @override
+  String get recParAfterSave => 'Kaydettiğinde par hedefine eklenir.';
+
+  @override
+  String get recPause => 'Duraklat';
+
+  @override
+  String get recResume => 'Devam et';
+
+  @override
+  String get recPausedBanner => 'Duraklatıldı';
+
+  @override
+  String get recFinish => 'Bitir';
+
+  @override
+  String get recFinishHold => 'Bitirmek için basılı tut';
+
+  @override
+  String get recFinishConfirmTitle => 'Kaydı bitirelim mi?';
+
+  @override
+  String get recFinishConfirmBody =>
+      'Bir şey kaydedilmeden önce özeti göreceksin.';
+
+  @override
+  String get recCancel => 'Vazgeç';
+
+  @override
+  String get recLock => 'Ekranı kilitle';
+
+  @override
+  String get recUnlockHold => 'Kilidi açmak için basılı tut';
+
+  @override
+  String get recKeepAwake => 'Kayıt sırasında ekranı açık tut';
+
+  @override
+  String get recShowRoute => 'Rotayı göster';
+
+  @override
+  String recLiveActivityTitle(String sport) {
+    return 'Kayıt: $sport';
+  }
+
+  @override
+  String get recSummaryTitle => 'Kayıt bitti';
+
+  @override
+  String get recSplitsTitle => 'ARA SÜRELER';
+
+  @override
+  String get recRoutePrivateNote =>
+      'Bu rotayı yalnızca sen görürsün. Ekipler ve mücadeleler yalnızca toplamları görür.';
+
+  @override
+  String get recRouteMinorNote =>
+      'Rotan kaydedilmedi. Yalnızca süre ve mesafe saklandı.';
+
+  @override
+  String recCountedTowardPar(String amount) {
+    return 'Par hedefine sayılır: $amount';
+  }
+
+  @override
+  String recCountedCapped(String cap) {
+    return 'Bugün en fazla $cap sayılır. Fazlası kişisel kaydında kalır.';
+  }
+
+  @override
+  String recCountsForChallenge(String challenge) {
+    return '$challenge için sayılır';
+  }
+
+  @override
+  String get recSpeedFiltered =>
+      'Bazı bölümler bu aktivite için alışılmadık derecede hızlıydı, bu yüzden mesafeye eklenmedi.';
+
+  @override
+  String get recSave => 'Kaydet';
+
+  @override
+  String get recDiscard => 'Sil';
+
+  @override
+  String get recDiscardConfirmTitle => 'Bu kayıt silinsin mi?';
+
+  @override
+  String get recDiscardConfirmBody =>
+      'Süre, mesafe ve rota silinir. Bu geri alınamaz.';
+
+  @override
+  String get recRouteDelete => 'Yalnızca rotayı sil';
+
+  @override
+  String get recTooShort => 'Bu kayıt kaydetmek için çok kısa.';
+
+  @override
+  String get recPrimerTitle => 'Hareket ederken rotanı kaydet';
+
+  @override
+  String get recPrimerBody =>
+      'Konumunu yalnızca bir kayıt sürerken, mesafeyi ölçmek ve rotanı çizmek için kullanırız.';
+
+  @override
+  String get recPrimerPoint1 =>
+      'Yalnızca senin başlattığın bir kayıt sırasında';
+
+  @override
+  String get recPrimerPoint2 => 'Rotanı yalnızca sen görürsün';
+
+  @override
+  String get recPrimerPoint2Minor => 'Rotan kaydedilmez';
+
+  @override
+  String get recPrimerPoint3 =>
+      'Asla reklam için kullanılmaz; Ayarlar\'dan istediğin zaman kapatabilirsin';
+
+  @override
+  String get recPermDeniedTitle => 'Konum kapalı';
+
+  @override
+  String get recPermDeniedBody =>
+      'Mesafeyi ölçmek için Ayarlar\'da konuma \"Uygulamayı Kullanırken\" izni ver. Konum olmadan da süreni kaydedebilirsin.';
+
+  @override
+  String get recPermOpenSettings => 'Ayarlar\'ı aç';
+
+  @override
+  String get recPreciseOffBody =>
+      'Kesin Konum kapalı, bu yüzden mesafe epey sapabilir.';
+
+  @override
+  String get recPreciseAllowOnce => 'Bu kayıt için kesin konumu kullan';
+
+  @override
+  String get recConsentOff => 'Canlı kayıt onaylarında kapalı.';
+
+  @override
+  String get recLowBattery => 'Pil azaldı. Kayıt sürüyor; GPS ek güç harcar.';
+
+  @override
+  String get recErrorInterrupted =>
+      'Kayıt beklenmedik şekilde durdu. Son konuma kadar her şeyi sakladık.';
+
+  @override
+  String get recResumeAfterCrash => 'Kayda devam et';
+
+  @override
+  String get recErrorSaveFailed =>
+      'Kaydedilemedi. Kaydın bu telefonda duruyor; yeniden deneyeceğiz.';
+
+  @override
+  String get consentPurposeLocation => 'Canlı kayıt sırasında konum';
+
+  @override
+  String get consentPurposeLocationBody =>
+      'Yalnızca bir aktivite kaydederken, mesafeyi ölçmek ve rotanı çizmek için kullanılır. Rotanı yalnızca sen görürsün. 18 yaş altındakilerin rotası saklanmaz.';
+
+  @override
+  String recSplitAnnounce(int km, String pace) {
+    return '$km kilometre. Kilometre başına tempo $pace.';
+  }
+
+  @override
+  String recPaceValue(String pace) {
+    return '$pace /km';
+  }
+
+  @override
+  String recSpeedValue(String speed) {
+    return '$speed km/sa';
+  }
 }

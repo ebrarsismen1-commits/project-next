@@ -419,11 +419,16 @@ const consentPurposes = [
   'ANALYTICS',
 ];
 
+/// D-076: asked in context by the recording primer (S-323), never during onboarding, so it is only in the
+/// privacy choices. Default off; the legal text is pending counsel.
+const settingsConsentPurposes = [...consentPurposes, 'LOCATION_RECORDING'];
+
 String consentLabel(AppLocalizations l, String p) => switch (p) {
   'SENSITIVE_DATA_PROCESSING' => l.consentPurposeSensitive,
   'HEALTH_STEPS' => l.consentPurposeHealthSteps(healthPlatformName(l)),
   'HEALTH_WORKOUTS' => l.consentPurposeHealthWorkouts,
   'HEALTH_DISTANCE' => l.consentPurposeHealthDistance,
+  'LOCATION_RECORDING' => l.consentPurposeLocation,
   _ => l.consentPurposeAnalytics,
 };
 

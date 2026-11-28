@@ -1,5 +1,7 @@
 """Track API (openapi-v1.draft.yaml §Track)."""
 
+import json
+import uuid
 from datetime import UTC, date, datetime, timedelta
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -14,7 +16,7 @@ from project_next_api.core.db import get_session
 from project_next_api.core.errors import ApiError
 from project_next_api.core.security import CurrentUser, current_user
 from project_next_api.modules.progression.service import constants as xp_constants
-from project_next_api.modules.track import overlap
+from project_next_api.modules.track import gps, overlap
 from project_next_api.modules.track import service as svc
 
 router = APIRouter(prefix="/track", tags=["Track"])
@@ -285,6 +287,8 @@ async def update_activity(
 async def delete_activity(aid: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
     r = await _get(s, u.id, aid)
     await s.execute(text("update track.activities set deleted_at=now() where id=:i"), {"i": r.id})
+    # D-076 / GPS_RECORDING §4.3: deleting the activity hard-deletes its route.
+    await s.execute(text("delete from track.gps_routes where activity_id=:i"), {"i": r.id})
     from project_next_api.modules.arena import service as arena  # the engine owns holds (ANTI_CHEAT Part 2)
 
     await arena.on_activity_deleted(s, r.id)
@@ -494,3 +498,153 @@ async def daily_summary(
         out.append({"local_date": d.isoformat(), "steps": int(steps) if steps_ok else None, **stats})
         d += timedelta(days=1)
     return out
+
+
+# --- D-076 in-app GPS recording (GPS_API_DESIGN.md, Challenge GPS_RECORDING.md) --------------------------
+
+GPS_MAX_POINTS = 20_000  # [C3] size cap (GPS_API_DESIGN §Storage)
+_GPS_TYPES = {"RUN": "running", "WALK": "walking", "HIKE": "hiking", "RIDE": "cycling"}
+
+
+class GpsSummary(BaseModel):
+    distance_m: float = Field(ge=0)
+    moving_s: int = Field(ge=0)
+    elapsed_s: int = Field(ge=0)
+    pause_count: int = Field(default=0, ge=0)
+
+
+class GpsActivityInput(BaseModel):
+    recording_id: str = Field(min_length=1, max_length=100)
+    activity_type: str = Field(min_length=1, max_length=60)
+    started_at: datetime
+    ended_at: datetime
+    timezone: str
+    summary: GpsSummary  # the client's display totals; diagnostics only, the server recomputes
+    points: list[dict] = Field(default_factory=list)
+    pauses: list[list[int | None]] = Field(default_factory=list)
+    keep_route: bool = True
+
+
+def _norm_point(p: dict) -> dict | None:
+    """§2.1 point; accepts the app's channel names (ts, acc) and the spec's (t, h_acc)."""
+    try:
+        t = p.get("t", p.get("ts"))
+        acc = p.get("h_acc", p.get("acc"))
+        return {
+            "t": int(t),
+            "lat": float(p["lat"]),
+            "lon": float(p["lon"]),
+            "h_acc": float(acc) if acc is not None else -1.0,
+            "alt": float(p["alt"]) if p.get("alt") is not None else None,
+            "speed": float(p["speed"]) if p.get("speed") is not None else None,
+            "simulated": p.get("simulated") if isinstance(p.get("simulated"), bool) else None,
+            "accessory": p.get("accessory") if isinstance(p.get("accessory"), bool) else None,
+        }
+    except KeyError, TypeError, ValueError:
+        return None
+
+
+async def _gps_out(s, user_id, aid) -> dict:
+    out = _out(await _get(s, user_id, aid))
+    stored = (
+        await s.execute(text("select 1 from track.gps_routes where activity_id=:i"), {"i": aid})
+    ).scalar_one_or_none()
+    return {**out, "route_stored": stored is not None}
+
+
+@router.post("/gps-activities", status_code=201)
+async def create_gps_activity(
+    body: GpsActivityInput,
+    idempotency_key: str | None = Header(default=None, max_length=100),
+    u: CurrentUser = Depends(current_user),
+    s: AsyncSession = Depends(get_session),
+):
+    """A recording is not a manual create: no D-073 daily limit (GPS_RECORDING §9 Q3). It counts toward
+    distance and minutes, never steps (Q1)."""
+    await require_consent(s, u.id, "LOCATION_RECORDING")
+    if idempotency_key is not None and idempotency_key != body.recording_id:
+        raise ApiError(422, "idempotency_key_reused", "The key must be the recording id")
+    if len(body.points) > GPS_MAX_POINTS:
+        raise ApiError(413, "route_too_large", "This route is too large to save")
+    prev = (
+        await s.execute(
+            text("select id from track.activities where user_id=:u and source=:src and source_id=:sid"),
+            {"u": u.id, "src": svc.GPS_SOURCE, "sid": body.recording_id},
+        )
+    ).scalar_one_or_none()
+    if prev is not None:  # ADV-24 / §3.3: a late or repeated upload returns the original
+        return await _gps_out(s, u.id, prev)
+
+    activity_type = _GPS_TYPES.get(body.activity_type.upper(), body.activity_type.lower())
+    pts = [q for q in (_norm_point(p) for p in body.points) if q is not None]
+    res = gps.compute(pts, activity_type, body.pauses)
+    started = res.started_at or body.started_at
+    ended = res.ended_at if res.ended_at and res.ended_at > started else max(body.ended_at, started)
+    if ended <= started:
+        ended = started + timedelta(seconds=1)
+    if started > _now() + timedelta(minutes=5):
+        raise ApiError(422, "activity_in_future", "This starts in the future")
+
+    aid = svc.new_id()
+    await s.execute(
+        text(
+            "insert into track.activities (id, user_id, source, source_id, activity_type, activity_family,"
+            " family_rule_version, started_at, ended_at, timezone, duration_s, distance_m, has_workout_summary,"
+            " trust, hold_reason) values (:i,:u,:src,:sid,:t,:fam,:rv,:s,:e,:tz,:dur,:dist,true,'DEVICE_SOURCED',:h)"
+        ),
+        {
+            "i": aid,
+            "u": u.id,
+            "src": svc.GPS_SOURCE,
+            "sid": body.recording_id,
+            "t": activity_type,
+            "fam": overlap.family_of(activity_type),
+            "rv": overlap.RULE_VERSION,
+            "s": started,
+            "e": ended,
+            "tz": body.timezone,
+            # Too short (§2.5): stored, contributes nothing.
+            "dur": res.counted_moving_s,
+            "dist": round(res.counted_distance_m, 1),
+            "h": res.hold,
+        },
+    )
+    # §4.3: trim only after computing. Minors (D-069): points stay in memory, never persisted.
+    if body.keep_route and not u.is_minor:
+        kept = gps.trim(res.accepted_points)
+        if kept:
+            await s.execute(
+                text(
+                    "insert into track.gps_routes (activity_id, user_id, points, point_count)"
+                    " values (:i, :u, cast(:p as jsonb), :n)"
+                ),
+                {
+                    "i": aid,
+                    "u": u.id,
+                    "p": json.dumps([{k: q[k] for k in ("t", "lat", "lon")} for q in kept]),
+                    "n": len(kept),
+                },
+            )
+    await svc.regroup(s, u.id, started, ended, u.timezone, u.is_minor)
+    return await _gps_out(s, u.id, aid)
+
+
+@router.get("/gps-activities/{aid}/route")
+async def gps_route(aid: str, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session)):
+    """Owner only. Anyone else gets 404, so a route's existence never leaks (GPS_API_DESIGN §Read)."""
+    try:
+        uuid.UUID(aid)
+    except ValueError as e:
+        raise ApiError(404, "not_found", "Route not found") from e
+    row = (
+        await s.execute(
+            text(
+                "select g.points from track.gps_routes g join track.activities a on a.id = g.activity_id"
+                " where g.activity_id=:i and g.user_id=:u and a.deleted_at is null"
+            ),
+            {"i": aid, "u": u.id},
+        )
+    ).one_or_none()
+    if row is None:
+        raise ApiError(404, "not_found", "Route not found")
+    return {"points": row.points}

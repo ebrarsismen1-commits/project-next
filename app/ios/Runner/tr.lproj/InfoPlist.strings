@@ -1,2 +1,6 @@
 /* HealthKit purpose string (Brand A-2, Phase 5). */
 "NSHealthShareUsageDescription" = "Adımlarını, antrenmanlarını ve mesafeni okur; böylece geçmişinde ve katıldığın mücadelelerde sayılırlar. Yalnızca okur, Sağlık'a hiçbir şey yazmaz. Reklam için kullanılmaz, satılmaz.";
+
+/* D-076 live GPS recording (Brand GPS_RECORDING.md §8). When In Use only; no Always key. */
+"NSLocationWhenInUseUsageDescription" = "Konumun yalnızca bir aktivite kaydederken, mesafeyi ölçmek ve rotanı çizmek için kullanılır. Rotanı yalnızca sen görebilirsin.";
+"PreciseRoute" = "Kesin konum, bu kaydın mesafesini ve rotasını doğru ölçer.";

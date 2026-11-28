@@ -74,6 +74,20 @@ final class LocationBridge: NSObject, CLLocationManagerDelegate, FlutterStreamHa
     case "stop":
       stop()
       result(nil)
+    case "openSettings":
+      // Permission denied (Brand §7): the app's own Settings page.
+      if let url = URL(string: UIApplication.openSettingsURLString) {
+        UIApplication.shared.open(url)
+      }
+      result(nil)
+    case "accuracy":
+      // Precise Location switch (Brand §7): "full" or "reduced".
+      result(manager.accuracyAuthorization == .fullAccuracy ? "full" : "reduced")
+    case "requestPrecise":
+      // One-time full accuracy for this recording; purpose key PreciseRoute (InfoPlist).
+      manager.requestTemporaryFullAccuracyAuthorization(withPurposeKey: "PreciseRoute") { [weak self] _ in
+        result(self?.manager.accuracyAuthorization == .fullAccuracy ? "full" : "reduced")
+      }
     case "storageDir":
       // Where the Dart side keeps the in-progress recording (crash-safe, app-private).
       let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first

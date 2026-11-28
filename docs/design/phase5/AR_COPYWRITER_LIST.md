@@ -13,7 +13,7 @@ This file collects the keys and rules the copywriter must handle specially, beyo
 | Questions such as "How is this scored?" | — | The EN fallback shows the "?" on the wrong side | Use the Arabic question mark "؟". |
 | Every string with `{value}` plus a unit | — | Numbers and units must stay together | Keep the unit inside the placeholder (the app formats it). |
 | Board subtitles ("165 min a week · Active minutes") | two keys joined with " · " in code | In RTL the segment order mirrors (the first segment sits on the right). That is correct reading order for Arabic, so by default nothing changes. | If the copywriter wants a different order or a different separator, E2 adds one key, e.g. `"{amount} · {metric}"`, and the copywriter orders it. Decide this at copy time. |
-| Date ranges ("22 Kas – 5 Ara") | built from parts in code | **The order scrambles in ar** (S-221_rtlsafe: "نوفمبر – 5 ديسمبر 22"). Arabic month names and digits around an en dash reorder. | E2: format the whole range as one string with intl `DateFormat` (day + month) for each end, joined inside a single FSI…PDI, or use one ICU key `{start} – {end}` with each end isolated. The copywriter confirms the separator ("–" or "إلى"). |
+| Date ranges ("22 Kas – 5 Ara") | built from parts in code | **The order scrambles in ar** (S-221_rtlsafe: "نوفمبر – 5 ديسمبر 22"). Arabic month names and digits around an en dash reorder. | E2: format the whole range as one string with intl `DateFormat` (day + month) for each end, joined inside a single FSI…PDI, or use one ICU key `{start} – {end}` with each end isolated. ✅ Fixed by E2 (dateRange(): RLI + isolated ends, verified on S-221_daterange, 2026-11-28). The copywriter confirms the separator ("–" or "إلى"). |
 
 ## 2. Rules
 

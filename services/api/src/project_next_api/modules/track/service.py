@@ -39,7 +39,18 @@ def _to_rec(r) -> overlap.Rec:
         has_summary=r.has_workout_summary,
         first_seen_at=r.first_seen_at,
         distance_m=float(r.distance_m) if r.distance_m is not None else None,
+        app_gps=r.source == GPS_SOURCE,
+        moving_s=float(r.duration_s) if r.source == GPS_SOURCE and r.duration_s is not None else None,
     )
+
+
+GPS_SOURCE = "APP:gps"
+# Holds the GPS computation sets on its own row (Challenge GPS_RECORDING §2.6, §3.2); regrouping keeps them.
+GPS_HOLDS = ("GPS_SIMULATED", "GPS_PATTERN", "GPS_LOW_QUALITY", "P-1", "P-2")
+
+
+def _gps_hold(r) -> str | None:
+    return r.hold_reason if r.source == GPS_SOURCE and r.hold_reason in GPS_HOLDS else None
 
 
 async def regroup(s: AsyncSession, user_id, start: datetime, end: datetime, user_tz: str, is_minor: bool) -> None:
@@ -57,7 +68,7 @@ async def regroup(s: AsyncSession, user_id, start: datetime, end: datetime, user
                 "update track.activities set merged_into_id=:m, hold_reason=:h, overlap_flags=:f, updated_at=now()"
                 " where id=:i"
             ),
-            {"m": d.merged_into, "h": d.hold, "f": sorted(d.flags), "i": r.id},
+            {"m": d.merged_into, "h": d.hold or _gps_hold(r), "f": sorted(d.flags), "i": r.id},
         )
     days = {_local_date(r.started_at, user_tz) for r in rows} | {_local_date(start, user_tz)}
     for day in days:

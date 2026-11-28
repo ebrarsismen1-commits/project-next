@@ -94,6 +94,14 @@ class GpsRules {
 
   /// Challenge GPS_RECORDING.md §7 (Q4 ruling, [C3] placeholders until measured on a real iPhone, OQ-G4):
   /// segment ceilings walk/hike 4, run 8, ride 25 m/s; auto-pause below 0.5 m/s (ride 1.0); G-P1 h_acc ≤ 25 m.
+  /// The same limits without client auto-pause (Brand §2.4: no auto-pause in v1; the server does its own).
+  GpsRules get withoutAutoPause => GpsRules(
+    maxSpeed: maxSpeed,
+    autoPauseBelow: 0,
+    maxAccuracy: maxAccuracy,
+    autoPauseAfter: autoPauseAfter,
+  );
+
   static GpsRules forSport(String sport) => switch (sport) {
     'WALK' || 'HIKE' => const GpsRules(maxSpeed: 4, autoPauseBelow: 0.5),
     'RIDE' => const GpsRules(maxSpeed: 25, autoPauseBelow: 1.0),
@@ -123,6 +131,13 @@ class GpsRecording {
 
   /// Accepted fixes, in order. A `null` entry marks a pause break (the route has a gap there).
   final List<GpsFix?> route = [];
+
+  /// Every fix received while not manually paused, including the ones this client dropped. Challenge §2.1:
+  /// the upload is the raw, untrimmed points; the server applies its own filters.
+  final List<GpsFix> raw = [];
+
+  /// Manual pauses as [start, end) (end null while paused). Sent with the upload.
+  final List<(DateTime, DateTime?)> pauses = [];
   double distanceMetres = 0;
   Duration moving = Duration.zero;
   RecordingState state = RecordingState.recording;
@@ -148,6 +163,7 @@ class GpsRecording {
     if (state == RecordingState.stopped || state == RecordingState.paused) {
       return null; // manual pause: the stream may still deliver; nothing is counted
     }
+    raw.add(f);
     if (f.accuracy < 0 || f.accuracy > rules.maxAccuracy) {
       return _reject(FixRejection.inaccurate);
     }
@@ -204,20 +220,40 @@ class GpsRecording {
   }
 
   /// Manual pause / resume (Start/Stop screen). A resume never bridges distance across the pause.
-  void pause() {
+  void pause({DateTime? at}) {
     if (state == RecordingState.recording ||
         state == RecordingState.autoPaused) {
       if (state == RecordingState.recording) route.add(null);
       state = RecordingState.paused;
+      pauses.add((at ?? _last?.time ?? DateTime.now().toUtc(), null));
     }
   }
 
-  void resume() {
+  void resume({DateTime? at}) {
     if (state == RecordingState.paused) {
       state = RecordingState.recording;
       _last = null;
       _slowSince = null;
+      if (pauses.isNotEmpty && pauses.last.$2 == null) {
+        pauses.last = (pauses.last.$1, at ?? DateTime.now().toUtc());
+      }
     }
+  }
+
+  /// The drawn route as segments (pause and GPS gaps split it), for LvRouteLane.
+  List<List<GpsFix>> get segments {
+    final out = <List<GpsFix>>[[]];
+    for (final p in route) {
+      if (p == null) {
+        if (out.last.isNotEmpty) out.add([]);
+      } else {
+        out.last.add(p);
+      }
+    }
+    return [
+      for (final s in out)
+        if (s.isNotEmpty) s,
+    ];
   }
 
   void stop() => state = RecordingState.stopped;
@@ -244,7 +280,9 @@ class GpsRecording {
     return pts.sublist(from, to + 1);
   }
 
-  Map<String, Object?> toJson() => {
+  /// [points] false: totals only (minors, Brand §6: coordinates are never written anywhere, not even the
+  /// phone's crash file).
+  Map<String, Object?> toJson({bool points = true}) => {
     'v': 1,
     'id': id,
     'sport': sport,
@@ -252,7 +290,12 @@ class GpsRecording {
     'state': state.name,
     'distance_m': distanceMetres,
     'moving_ms': moving.inMilliseconds,
-    'route': [for (final p in route) p?.toJson()],
+    'route': points ? [for (final p in route) p?.toJson()] : const [],
+    'raw': points ? [for (final p in raw) p.toJson()] : const [],
+    'pauses': [
+      for (final (a, b) in pauses)
+        [a.millisecondsSinceEpoch, b?.millisecondsSinceEpoch],
+    ],
     'rejected': {for (final e in rejected.entries) e.key.name: e.value},
   };
 
@@ -273,6 +316,18 @@ class GpsRecording {
       r.route.add(
         p == null ? null : GpsFix.fromJson(Map<String, dynamic>.from(p as Map)),
       );
+    }
+    for (final p in (j['raw'] as List?) ?? const []) {
+      r.raw.add(GpsFix.fromJson(Map<String, dynamic>.from(p as Map)));
+    }
+    for (final p in (j['pauses'] as List?) ?? const []) {
+      final l = p as List;
+      r.pauses.add((
+        DateTime.fromMillisecondsSinceEpoch(l[0] as int, isUtc: true),
+        l[1] == null
+            ? null
+            : DateTime.fromMillisecondsSinceEpoch(l[1] as int, isUtc: true),
+      ));
     }
     final rej = Map<String, dynamic>.from(j['rejected'] as Map? ?? const {});
     for (final f in FixRejection.values) {
@@ -319,7 +374,8 @@ String encodePolyline(List<GpsFix> pts) {
 
 /// Where the in-progress recording lives, so a crash or a killed app does not lose it.
 abstract class RecordingStore {
-  Future<void> save(GpsRecording r);
+  /// [points] false for minors (totals only).
+  Future<void> save(GpsRecording r, {bool points = true});
   Future<GpsRecording?> load();
   Future<void> clear();
 }
@@ -331,10 +387,10 @@ class FileRecordingStore implements RecordingStore {
   final File _file;
 
   @override
-  Future<void> save(GpsRecording r) async {
+  Future<void> save(GpsRecording r, {bool points = true}) async {
     // Write then rename, so a crash mid-write never leaves a torn file.
     final tmp = File('${_file.path}.tmp');
-    await tmp.writeAsString(jsonEncode(r.toJson()), flush: true);
+    await tmp.writeAsString(jsonEncode(r.toJson(points: points)), flush: true);
     await tmp.rename(_file.path);
   }
 
@@ -359,7 +415,8 @@ class FileRecordingStore implements RecordingStore {
 class MemoryRecordingStore implements RecordingStore {
   String? value;
   @override
-  Future<void> save(GpsRecording r) async => value = jsonEncode(r.toJson());
+  Future<void> save(GpsRecording r, {bool points = true}) async =>
+      value = jsonEncode(r.toJson(points: points));
   @override
   Future<GpsRecording?> load() async => value == null
       ? null

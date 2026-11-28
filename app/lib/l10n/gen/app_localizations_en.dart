@@ -2094,4 +2094,243 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fuelEmptyTitleOtherDay => 'Nothing logged on this day';
+
+  @override
+  String get recEntryLive => 'Record live (GPS)';
+
+  @override
+  String get recEntryLiveSub => 'Time, distance and route as you move';
+
+  @override
+  String get recEntryManual => 'Add manually';
+
+  @override
+  String get recKicker => 'LIVE RECORDING';
+
+  @override
+  String get recStart => 'Start';
+
+  @override
+  String get recGpsSearching => 'Finding GPS…';
+
+  @override
+  String get recGpsReady => 'GPS ready';
+
+  @override
+  String get recGpsWeak => 'Weak GPS. Distance may come out short.';
+
+  @override
+  String get recGpsLost =>
+      'GPS lost. Time keeps running, and distance picks up when the signal returns.';
+
+  @override
+  String get recStartWithoutGps => 'Start without GPS (time only)';
+
+  @override
+  String get recPrivacyLine => 'Only you see your route.';
+
+  @override
+  String get recPrivacyLineMinor =>
+      'Your route isn\'t saved. Only time and distance are kept.';
+
+  @override
+  String get recLabelDistance => 'DISTANCE';
+
+  @override
+  String get recLabelTime => 'TIME';
+
+  @override
+  String get recLabelPace => 'PACE';
+
+  @override
+  String get recLabelSpeed => 'SPEED';
+
+  @override
+  String recParProgress(String done, String cap) {
+    return 'Today\'s par share: $done of $cap';
+  }
+
+  @override
+  String get recParCapped =>
+      'Today\'s share is full. The rest stays in your log.';
+
+  @override
+  String get recParAfterSave => 'Counts toward your par when you save.';
+
+  @override
+  String get recPause => 'Pause';
+
+  @override
+  String get recResume => 'Resume';
+
+  @override
+  String get recPausedBanner => 'Paused';
+
+  @override
+  String get recFinish => 'Finish';
+
+  @override
+  String get recFinishHold => 'Hold to finish';
+
+  @override
+  String get recFinishConfirmTitle => 'Finish recording?';
+
+  @override
+  String get recFinishConfirmBody =>
+      'You\'ll see a summary before anything is saved.';
+
+  @override
+  String get recCancel => 'Cancel';
+
+  @override
+  String get recLock => 'Lock screen';
+
+  @override
+  String get recUnlockHold => 'Hold to unlock';
+
+  @override
+  String get recKeepAwake => 'Keep screen on while recording';
+
+  @override
+  String get recShowRoute => 'Show route';
+
+  @override
+  String recLiveActivityTitle(String sport) {
+    return 'Recording: $sport';
+  }
+
+  @override
+  String get recSummaryTitle => 'Recording finished';
+
+  @override
+  String get recSplitsTitle => 'SPLITS';
+
+  @override
+  String get recRoutePrivateNote =>
+      'Only you see this route. Crews and challenges only see the totals.';
+
+  @override
+  String get recRouteMinorNote =>
+      'Your route wasn\'t saved. Only time and distance are kept.';
+
+  @override
+  String recCountedTowardPar(String amount) {
+    return 'Counts toward your par: $amount';
+  }
+
+  @override
+  String recCountedCapped(String cap) {
+    return 'Up to $cap counts today. The rest stays in your log.';
+  }
+
+  @override
+  String recCountsForChallenge(String challenge) {
+    return 'Counts for $challenge';
+  }
+
+  @override
+  String get recSpeedFiltered =>
+      'Some parts were unusually fast for this activity, so they weren\'t added to the distance.';
+
+  @override
+  String get recSave => 'Save';
+
+  @override
+  String get recDiscard => 'Discard';
+
+  @override
+  String get recDiscardConfirmTitle => 'Discard this recording?';
+
+  @override
+  String get recDiscardConfirmBody =>
+      'Time, distance and route will be deleted. This can\'t be undone.';
+
+  @override
+  String get recRouteDelete => 'Delete route only';
+
+  @override
+  String get recTooShort => 'This recording is too short to save.';
+
+  @override
+  String get recPrimerTitle => 'Record your route while you move';
+
+  @override
+  String get recPrimerBody =>
+      'We use your location only while a recording is running, to measure distance and draw your route.';
+
+  @override
+  String get recPrimerPoint1 => 'Only during a recording you start';
+
+  @override
+  String get recPrimerPoint2 => 'Only you see your route';
+
+  @override
+  String get recPrimerPoint2Minor => 'Your route isn\'t saved';
+
+  @override
+  String get recPrimerPoint3 =>
+      'Never used for ads, and you can turn it off in Settings';
+
+  @override
+  String get recPermDeniedTitle => 'Location is off';
+
+  @override
+  String get recPermDeniedBody =>
+      'To measure distance, allow location \"While Using the App\" in Settings. You can still record time without it.';
+
+  @override
+  String get recPermOpenSettings => 'Open Settings';
+
+  @override
+  String get recPreciseOffBody =>
+      'Precise Location is off, so distance can be far off.';
+
+  @override
+  String get recPreciseAllowOnce => 'Use precise location for this recording';
+
+  @override
+  String get recConsentOff => 'Live recording is off in your consents.';
+
+  @override
+  String get recLowBattery =>
+      'Battery is low. Recording continues, and GPS uses extra power.';
+
+  @override
+  String get recErrorInterrupted =>
+      'The recording stopped unexpectedly. We kept everything up to the last location.';
+
+  @override
+  String get recResumeAfterCrash => 'Resume recording';
+
+  @override
+  String get recErrorSaveFailed =>
+      'Couldn\'t save. Your recording is kept on this phone and we\'ll try again.';
+
+  @override
+  String get consentPurposeLocation => 'Location during live recordings';
+
+  @override
+  String get consentPurposeLocationBody =>
+      'Used only while you record an activity, to measure distance and draw your route. Only you see your route. For under-18s, routes aren\'t stored.';
+
+  @override
+  String recSplitAnnounce(int km, String pace) {
+    String _temp0 = intl.Intl.pluralLogic(
+      km,
+      locale: localeName,
+      other: '$km kilometres',
+      one: '1 kilometre',
+    );
+    return '$_temp0. Pace $pace per kilometre.';
+  }
+
+  @override
+  String recPaceValue(String pace) {
+    return '$pace /km';
+  }
+
+  @override
+  String recSpeedValue(String speed) {
+    return '$speed km/h';
+  }
 }

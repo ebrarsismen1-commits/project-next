@@ -14,6 +14,7 @@ from project_next_api.modules.track.router import daily_summary
 
 router = APIRouter(prefix="/home", tags=["Home"])
 
+
 def par_week_bounds(day: date) -> tuple[date, date]:
     """The par week is the server's week, the same in every language: ISO Monday..Sunday around `day`.
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:health/health.dart';
 import 'package:intl/intl.dart';
 
@@ -12,6 +13,7 @@ import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'consent_sheets.dart';
+import 'record.dart' show showRecordEntrySheet;
 import 'home.dart'
     show
         daySemantic,
@@ -267,6 +269,17 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                         icon: LvIcons.add,
                         tooltip: l.logTitle,
                         onPressed: () async {
+                          // D-076 (Brand §1): live recording first, then the manual sheet.
+                          final choice = await showRecordEntrySheet(
+                            context,
+                            ref.read(apiProvider),
+                          );
+                          if (!context.mounted || choice == null) return;
+                          if (choice == 'live') {
+                            final saved = await context.push<bool>('/record');
+                            if (saved == true) ref.invalidate(trackProvider);
+                            return;
+                          }
                           final saved = await showLvSheet<bool>(
                             context: context,
                             isScrollControlled: true,

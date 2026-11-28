@@ -37,6 +37,17 @@ class LocationChannel {
 
   Future<void> stop() => _methods.invokeMethod<void>('stop');
 
+  /// The app's page in iOS Settings (permission denied, Brand §7).
+  Future<void> openSettings() => _methods.invokeMethod<void>('openSettings');
+
+  /// Precise Location (Brand §7): true when full accuracy is on.
+  Future<bool> preciseOn() async =>
+      await _methods.invokeMethod<String>('accuracy') == 'full';
+
+  /// Asks for one-time full accuracy (purpose key PreciseRoute). True when granted.
+  Future<bool> requestPrecise() async =>
+      await _methods.invokeMethod<String>('requestPrecise') == 'full';
+
   /// Application Support path for the crash-safe in-progress file.
   Future<String?> storageDir() => _methods.invokeMethod<String>('storageDir');
 
@@ -53,8 +64,16 @@ class GpsRecorder {
     required this.store,
     this.channel = const LocationChannel(),
     this.saveEvery = const Duration(seconds: 5),
+    this.minor = false,
+    this.autoPause = false,
     DateTime Function()? clock,
   }) : _now = clock ?? DateTime.now;
+
+  /// 16–17: the crash file holds totals only (Brand §6).
+  final bool minor;
+
+  /// Brand §2.4: no client auto-pause in v1.
+  final bool autoPause;
 
   final RecordingStore store;
   final LocationChannel channel;
@@ -76,11 +95,17 @@ class GpsRecorder {
     if (p != LocationPermission.whenInUse && p != LocationPermission.always) {
       return false;
     }
-    recording ??= GpsRecording(sport: sport, startedAt: _now().toUtc());
+    recording ??= GpsRecording(
+      sport: sport,
+      startedAt: _now().toUtc(),
+      rules: autoPause
+          ? GpsRules.forSport(sport)
+          : GpsRules.forSport(sport).withoutAutoPause,
+    );
     recording!.resume(); // continuing a recording restored after a crash
     if (!await channel.start(sport)) return false;
     _sub = channel.fixes().listen(feed, onError: (_) => pause());
-    await store.save(recording!);
+    await store.save(recording!, points: !minor);
     return true;
   }
 
@@ -92,26 +117,32 @@ class GpsRecorder {
     final now = _now();
     if (_lastSave == null || now.difference(_lastSave!) >= saveEvery) {
       _lastSave = now;
-      await store.save(r);
+      await store.save(r, points: !minor);
     }
   }
 
   Future<void> pause() async {
-    recording?.pause();
-    if (recording != null) await store.save(recording!);
+    recording?.pause(at: _now().toUtc());
+    if (recording != null) await store.save(recording!, points: !minor);
   }
 
-  void resume() => recording?.resume();
+  void resume() => recording?.resume(at: _now().toUtc());
 
   /// Ends the session: location off, the result is returned. The file stays (now `stopped`) until the server
   /// acknowledges the upload (Challenge §3.3: late uploads must survive a crash or no network).
   Future<GpsRecording?> stop() async {
-    await _sub?.cancel();
+    // Finishing must never fail because the platform side is already gone (permission revoked, a
+    // torn-down stream): the recording still ends and is kept.
+    try {
+      await _sub?.cancel().timeout(const Duration(seconds: 2));
+    } catch (_) {}
     _sub = null;
-    await channel.stop();
+    try {
+      await channel.stop();
+    } catch (_) {}
     final r = recording?..stop();
     recording = null;
-    if (r != null) await store.save(r);
+    if (r != null) await store.save(r, points: !minor);
     return r;
   }
 

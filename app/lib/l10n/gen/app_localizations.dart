@@ -3549,6 +3549,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing logged on this day'**
   String get fuelEmptyTitleOtherDay;
+
+  /// [GPS] D-076. [Track + sheet] D-076
+  ///
+  /// In en, this message translates to:
+  /// **'Record live (GPS)'**
+  String get recEntryLive;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Time, distance and route as you move'**
+  String get recEntryLiveSub;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Add manually'**
+  String get recEntryManual;
+
+  /// [GPS] D-076. [S-320/321] pist.label; already uppercase (tr-safe)
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE RECORDING'**
+  String get recKicker;
+
+  /// [GPS] D-076. [S-320] volt pill 64
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get recStart;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding GPS…'**
+  String get recGpsSearching;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS ready'**
+  String get recGpsReady;
+
+  /// [GPS] D-076. neutral info strip
+  ///
+  /// In en, this message translates to:
+  /// **'Weak GPS. Distance may come out short.'**
+  String get recGpsWeak;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS lost. Time keeps running, and distance picks up when the signal returns.'**
+  String get recGpsLost;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Start without GPS (time only)'**
+  String get recStartWithoutGps;
+
+  /// [GPS] D-076. adults
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see your route.'**
+  String get recPrivacyLine;
+
+  /// [GPS] D-076. 16–17 (R-MIN)
+  ///
+  /// In en, this message translates to:
+  /// **'Your route isn\'t saved. Only time and distance are kept.'**
+  String get recPrivacyLineMinor;
+
+  /// [GPS] D-076. pist.label
+  ///
+  /// In en, this message translates to:
+  /// **'DISTANCE'**
+  String get recLabelDistance;
+
+  /// [GPS] D-076. pist.label
+  ///
+  /// In en, this message translates to:
+  /// **'TIME'**
+  String get recLabelTime;
+
+  /// [GPS] D-076. pist.label
+  ///
+  /// In en, this message translates to:
+  /// **'PACE'**
+  String get recLabelPace;
+
+  /// [GPS] D-076. pist.label, Bisiklet
+  ///
+  /// In en, this message translates to:
+  /// **'SPEED'**
+  String get recLabelSpeed;
+
+  /// [GPS] D-076. [S-321] values pre-formatted with unit, isolated
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s par share: {done} of {cap}'**
+  String recParProgress(String done, String cap);
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s share is full. The rest stays in your log.'**
+  String get recParCapped;
+
+  /// [GPS] D-076. when unit cannot be shown live (GPS_RECORDING Q1)
+  ///
+  /// In en, this message translates to:
+  /// **'Counts toward your par when you save.'**
+  String get recParAfterSave;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get recPause;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get recResume;
+
+  /// [GPS] D-076. also Live Activity
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get recPausedBanner;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get recFinish;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to finish'**
+  String get recFinishHold;
+
+  /// [GPS] D-076. assistive-tech path instead of hold
+  ///
+  /// In en, this message translates to:
+  /// **'Finish recording?'**
+  String get recFinishConfirmTitle;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll see a summary before anything is saved.'**
+  String get recFinishConfirmBody;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get recCancel;
+
+  /// [GPS] D-076. in-app touch lock
+  ///
+  /// In en, this message translates to:
+  /// **'Lock screen'**
+  String get recLock;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to unlock'**
+  String get recUnlockHold;
+
+  /// [GPS] D-076. recording setting, default off
+  ///
+  /// In en, this message translates to:
+  /// **'Keep screen on while recording'**
+  String get recKeepAwake;
+
+  /// [GPS] D-076. AX3+ collapsed route
+  ///
+  /// In en, this message translates to:
+  /// **'Show route'**
+  String get recShowRoute;
+
+  /// [GPS] D-076. Live Activity. No suffix on {sport} (DD-036)
+  ///
+  /// In en, this message translates to:
+  /// **'Recording: {sport}'**
+  String recLiveActivityTitle(String sport);
+
+  /// [GPS] D-076. [S-322] neutral, no praise
+  ///
+  /// In en, this message translates to:
+  /// **'Recording finished'**
+  String get recSummaryTitle;
+
+  /// [GPS] D-076. pist.label
+  ///
+  /// In en, this message translates to:
+  /// **'SPLITS'**
+  String get recSplitsTitle;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see this route. Crews and challenges only see the totals.'**
+  String get recRoutePrivateNote;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Your route wasn\'t saved. Only time and distance are kept.'**
+  String get recRouteMinorNote;
+
+  /// [GPS] D-076. server-computed, unit included
+  ///
+  /// In en, this message translates to:
+  /// **'Counts toward your par: {amount}'**
+  String recCountedTowardPar(String amount);
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {cap} counts today. The rest stays in your log.'**
+  String recCountedCapped(String cap);
+
+  /// [GPS] D-076. no suffix on variable
+  ///
+  /// In en, this message translates to:
+  /// **'Counts for {challenge}'**
+  String recCountsForChallenge(String challenge);
+
+  /// [GPS] D-076. ANTI_CHEAT; neutral, no numbers
+  ///
+  /// In en, this message translates to:
+  /// **'Some parts were unusually fast for this activity, so they weren\'t added to the distance.'**
+  String get recSpeedFiltered;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get recSave;
+
+  /// [GPS] D-076. destructive text
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get recDiscard;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this recording?'**
+  String get recDiscardConfirmTitle;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Time, distance and route will be deleted. This can\'t be undone.'**
+  String get recDiscardConfirmBody;
+
+  /// [GPS] D-076. adults; keeps the activity
+  ///
+  /// In en, this message translates to:
+  /// **'Delete route only'**
+  String get recRouteDelete;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'This recording is too short to save.'**
+  String get recTooShort;
+
+  /// [GPS] D-076. [S-323] location primer, before the OS prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Record your route while you move'**
+  String get recPrimerTitle;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'We use your location only while a recording is running, to measure distance and draw your route.'**
+  String get recPrimerBody;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Only during a recording you start'**
+  String get recPrimerPoint1;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see your route'**
+  String get recPrimerPoint2;
+
+  /// [GPS] D-076. 16–17
+  ///
+  /// In en, this message translates to:
+  /// **'Your route isn\'t saved'**
+  String get recPrimerPoint2Minor;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Never used for ads, and you can turn it off in Settings'**
+  String get recPrimerPoint3;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off'**
+  String get recPermDeniedTitle;
+
+  /// [GPS] D-076. iOS label wording must match the system
+  ///
+  /// In en, this message translates to:
+  /// **'To measure distance, allow location \"While Using the App\" in Settings. You can still record time without it.'**
+  String get recPermDeniedBody;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get recPermOpenSettings;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Precise Location is off, so distance can be far off.'**
+  String get recPreciseOffBody;
+
+  /// [GPS] D-076. requests temporary full accuracy (PreciseRoute)
+  ///
+  /// In en, this message translates to:
+  /// **'Use precise location for this recording'**
+  String get recPreciseAllowOnce;
+
+  /// [GPS] D-076. links to Onaylarım
+  ///
+  /// In en, this message translates to:
+  /// **'Live recording is off in your consents.'**
+  String get recConsentOff;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery is low. Recording continues, and GPS uses extra power.'**
+  String get recLowBattery;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording stopped unexpectedly. We kept everything up to the last location.'**
+  String get recErrorInterrupted;
+
+  /// [GPS] D-076.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume recording'**
+  String get recResumeAfterCrash;
+
+  /// [GPS] D-076. then Not-synced states (D-073)
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Your recording is kept on this phone and we\'ll try again.'**
+  String get recErrorSaveFailed;
+
+  /// [GPS] D-076. [S-014] PENDING COUNSEL (D-053/D-054). Default off.
+  ///
+  /// In en, this message translates to:
+  /// **'Location during live recordings'**
+  String get consentPurposeLocation;
+
+  /// [GPS] D-076. PENDING COUNSEL
+  ///
+  /// In en, this message translates to:
+  /// **'Used only while you record an activity, to measure distance and draw your route. Only you see your route. For under-18s, routes aren\'t stored.'**
+  String get consentPurposeLocationBody;
+
+  /// [GPS] D-076. Pre-formatted, isolated number
+  ///
+  /// In en, this message translates to:
+  /// **'{km, plural, =1{1 kilometre} other{{km} kilometres}}. Pace {pace} per kilometre.'**
+  String recSplitAnnounce(int km, String pace);
+
+  /// [GPS] D-076. Pre-formatted, isolated number
+  ///
+  /// In en, this message translates to:
+  /// **'{pace} /km'**
+  String recPaceValue(String pace);
+
+  /// [GPS] D-076. Pre-formatted, isolated number
+  ///
+  /// In en, this message translates to:
+  /// **'{speed} km/h'**
+  String recSpeedValue(String speed);
 }
 
 class _AppLocalizationsDelegate

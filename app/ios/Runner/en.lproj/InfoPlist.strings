@@ -1,2 +1,6 @@
 /* HealthKit purpose string (Brand A-2, Phase 5). */
 "NSHealthShareUsageDescription" = "Reads your steps, workouts and distance so they count in your history and in the challenges you join. Read-only: nothing is written to Health. Never used for ads or sold.";
+
+/* D-076 live GPS recording (Brand GPS_RECORDING.md §8). When In Use only; no Always key. */
+"NSLocationWhenInUseUsageDescription" = "Your location is used only while you record an activity, to measure distance and draw your route. Only you can see your route.";
+"PreciseRoute" = "Precise location makes this recording's distance and route accurate.";

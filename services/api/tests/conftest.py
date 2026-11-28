@@ -76,7 +76,7 @@ def migrated_db():
 
 TRUNCATE = """
 TRUNCATE identity.users, identity.user_identities, identity.consents, identity.sessions,
- track.activities, track.step_samples, track.daily_steps,
+ track.activities, track.gps_routes, track.step_samples, track.daily_steps,
  fuel.food_logs, fuel.nutrition_log_days, fuel.nutrition_targets,
  progression.xp_ledger, progression.xp_daily,
  social.crews, social.crew_members, social.invitations, social.reactions, social.blocks,

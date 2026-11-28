@@ -17,6 +17,7 @@ import 'features/home.dart';
 import 'features/onboarding.dart';
 import 'features/onboarding_profile.dart';
 import 'features/profile.dart';
+import 'features/record.dart';
 import 'features/track.dart';
 import 'l10n/gen/app_localizations.dart';
 
@@ -82,6 +83,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/arena/join/:id',
         builder: (_, s) => JoinChallengeScreen(id: s.pathParameters['id']!),
       ),
+      // D-076 live recording: a focused full-screen flow outside the tab shell (Brand GPS_RECORDING §1).
+      GoRoute(path: '/record', builder: (_, _) => const RecordScreen()),
       GoRoute(
         path: '/crew/create',
         builder: (_, _) => const CrewCreateScreen(),
