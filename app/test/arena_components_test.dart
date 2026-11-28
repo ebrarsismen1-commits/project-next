@@ -20,11 +20,14 @@ Widget _app(Widget child, Brightness b) => MaterialApp(
   home: Scaffold(body: SizedBox(width: 300, child: child)),
 );
 
-Set<Color> _fills(WidgetTester t) => t
-    .widgetList<Container>(find.byType(Container))
-    .map((c) => (c.decoration as BoxDecoration?)?.color)
-    .whereType<Color>()
-    .toSet();
+// Pist draws lanes as ColoredBox; older bars use Container decorations. Read both.
+Set<Color> _fills(WidgetTester t) => {
+  ...t
+      .widgetList<Container>(find.byType(Container))
+      .map((c) => (c.decoration as BoxDecoration?)?.color)
+      .whereType<Color>(),
+  ...t.widgetList<ColoredBox>(find.byType(ColoredBox)).map((c) => c.color),
+};
 
 void main() {
   for (final b in Brightness.values) {

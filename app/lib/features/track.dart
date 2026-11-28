@@ -245,7 +245,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                           maxScaleFactor: 1.6,
                           child: Semantics(
                             header: true,
-                            child: Text(l.trackTitle, style: t.headlineMedium),
+                            child: LvPageTitle(l.trackTitle),
                           ),
                         ),
                       ),

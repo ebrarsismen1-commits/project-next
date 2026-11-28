@@ -780,19 +780,24 @@ class LvProfileHeader extends StatelessWidget {
             width: 72,
             height: 72,
             alignment: Alignment.center,
+            // Pist §4.2: a runner-dot avatar (runnerOther) with Big Shoulders 28 initials.
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: c.primaryContainer,
+              color: LevelPistColors.of(context).runnerOther,
             ),
             child: initials == null
-                ? LvIcon(LvIcons.person, size: 34, color: c.onPrimaryContainer)
+                ? LvIcon(
+                    LvIcons.person,
+                    size: 34,
+                    color: LevelPistColors.of(context).onRunnerOther,
+                  )
                 : Text(
                     initials!,
-                    style: t.titleLarge!.copyWith(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w700,
-                      color: c.onPrimaryContainer,
-                    ),
+                    textScaler: TextScaler.noScaling,
+                    style: pistStyle(
+                      LevelTypePist.position,
+                      color: LevelPistColors.of(context).onRunnerOther,
+                    ).copyWith(fontSize: 28),
                   ),
           ),
         ),
@@ -801,12 +806,15 @@ class LvProfileHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Semantics(
-                header: true,
-                child: Text(name, style: t.titleLarge!.copyWith(fontSize: 24)),
-              ),
+              Semantics(header: true, child: LvPageTitle(name)),
               if (memberSince != null)
-                Text(memberSince!, style: LevelNumerics.of(context).label),
+                Text(
+                  memberSince!,
+                  style: t.bodyMedium!.copyWith(
+                    fontSize: 15,
+                    color: c.inkSecondary,
+                  ),
+                ),
             ],
           ),
         ),

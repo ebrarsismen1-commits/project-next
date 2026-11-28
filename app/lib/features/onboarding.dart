@@ -142,36 +142,6 @@ class WelcomeScreen extends StatelessWidget {
   }
 }
 
-/// LvStepHeader (v1.2 §5.1): "Adım 2/3" label + a 3 px progress line.
-class LvStepHeader extends StatelessWidget {
-  const LvStepHeader({required this.step, required this.total, super.key});
-  final int step, total;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = LevelColors.of(context);
-    final l = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(l.stepOf(step, total), style: LevelNumerics.of(context).label),
-        const SizedBox(height: LevelSpace.s8),
-        ExcludeSemantics(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(1.5),
-            child: LvProgressBar(
-              value: step / total,
-              minHeight: 3,
-              color: c.brandPrimary,
-              backgroundColor: c.lineDefault,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 /// S-002 Sign-in. Apple/Google stay disabled with a visible reason until ADR-0006 and the
 /// provider setup; the DEV stub button exists only in local builds (DEV_AUTH).
 class SignInScreen extends ConsumerStatefulWidget {
@@ -225,7 +195,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               header: true,
               child: LvFitTitle(
                 l.signInTitle,
-                style: Theme.of(context).textTheme.headlineMedium,
+                style: Theme.of(context).textTheme.questionTitle,
               ),
             ),
             const SizedBox(height: LevelSpace.s24),
@@ -289,7 +259,7 @@ class RegionScreen extends ConsumerWidget {
               header: true,
               child: LvFitTitle(
                 l.regionTitle,
-                style: Theme.of(context).textTheme.headlineMedium,
+                style: Theme.of(context).textTheme.questionTitle,
               ),
             ),
             const SizedBox(height: LevelSpace.s8),
@@ -374,7 +344,7 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
                         header: true,
                         child: LvFitTitle(
                           l.ageGateTitle,
-                          style: Theme.of(context).textTheme.headlineMedium,
+                          style: Theme.of(context).textTheme.questionTitle,
                         ),
                       ),
                       const SizedBox(height: LevelSpace.s8),
@@ -488,7 +458,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
                 header: true,
                 child: LvFitTitle(
                   l.consentTitle,
-                  style: Theme.of(context).textTheme.headlineMedium,
+                  style: Theme.of(context).textTheme.questionTitle,
                 ),
               ),
               const SizedBox(height: LevelSpace.s8),

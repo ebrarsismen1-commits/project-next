@@ -334,7 +334,7 @@ void main() {
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     await t.pumpWidget(harness(const ParIntroScreen(), b: Brightness.dark));
-    expect(find.text('Step 7 of 7'), findsOneWidget);
+    expect(find.bySemanticsLabel('Step 7 of 7'), findsOneWidget);
     expect(find.byWidgetPredicate((w) => w is LvIcon && w.icon == LvIcons.back), findsOneWidget); // R7-1: back on 5/7–7/7
     for (final n in ['1', '2', '3']) {
       expect(find.text(n), findsOneWidget);

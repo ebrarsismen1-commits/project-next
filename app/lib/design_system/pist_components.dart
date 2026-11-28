@@ -626,3 +626,336 @@ class LvGrain extends StatelessWidget {
     );
   }
 }
+
+/// Pist P-3 kicker: a painted label (uppercase, locale-aware, +0.14em, ink.tertiary) followed by a dashed day
+/// rule (border.dashed 6/4). Used for meal groups (Fuel) and activity day groups (Track).
+class LvKicker extends StatelessWidget {
+  const LvKicker(this.label, {this.trailing, super.key});
+  final String label;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
+    return Semantics(
+      header: true,
+      label: label,
+      child: Row(
+        children: [
+          ExcludeSemantics(
+            child: Text(
+              upperFor(Localizations.localeOf(context), label),
+              style: pistStyle(LevelTypePist.label, color: c.inkTertiary),
+            ),
+          ),
+          const SizedBox(width: LevelSpace.s8),
+          Expanded(
+            child: SizedBox(
+              height: 1,
+              child: CustomPaint(painter: _DashedRule(p.dashed)),
+            ),
+          ),
+          if (trailing != null) ...[
+            const SizedBox(width: LevelSpace.s8),
+            trailing!,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _DashedRule extends CustomPainter {
+  _DashedRule(this.color);
+  final Color color;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1;
+    for (double x = 0; x < size.width; x += 10) {
+      canvas.drawLine(
+        Offset(x, 0.5),
+        Offset((x + 6).clamp(0, size.width), 0.5),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedRule old) => old.color != color;
+}
+
+/// Pist §4.1 date strip: seven day cells in the Track cell grammar. Today gets a 1.5 px outline in the theme's
+/// primary (ink inside FuelScope, so Fuel stays volt-free); the selected day gets a 3 px base bar. Future days
+/// are disabled. Each cell is a "button, selected" with its full date as the label.
+class LvDayStrip extends StatelessWidget {
+  const LvDayStrip({
+    required this.days,
+    required this.selected,
+    required this.today,
+    required this.onSelect,
+    super.key,
+  });
+  final List<DateTime> days;
+  final DateTime selected, today;
+  final ValueChanged<DateTime> onSelect;
+
+  static bool _same(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
+    final mark = Theme.of(context).colorScheme.primary;
+    final locale = Localizations.localeOf(context);
+    final tag = locale.toLanguageTag();
+    final big = MediaQuery.textScalerOf(context).scale(1) > LvLaneRow.stackAt;
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.5,
+      child: Row(
+        children: [
+          for (var i = 0; i < days.length; i++)
+            Expanded(
+              child: Builder(
+                builder: (context) {
+                  final d = days[i];
+                  final isToday = _same(d, today);
+                  final isSel = _same(d, selected);
+                  final future = d.isAfter(today) && !isToday;
+                  return Semantics(
+                    button: true,
+                    selected: isSel,
+                    enabled: !future,
+                    label: DateFormat.MMMMEEEEd(tag).format(d),
+                    excludeSemantics: true,
+                    child: InkWell(
+                      onTap: future ? null : () => onSelect(d),
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 52),
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          border: isToday
+                              ? Border.all(color: mark, width: 1.5)
+                              : BorderDirectional(
+                                  start: i == 0
+                                      ? BorderSide.none
+                                      : BorderSide(color: p.laneSeparator),
+                                ),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              upperFor(
+                                locale,
+                                appDigits(DateFormat.E(tag)).format(d),
+                              ),
+                              maxLines: 1,
+                              style: pistStyle(
+                                LevelTypePist.label,
+                                color: future ? c.inkTertiary : c.inkSecondary,
+                              ).copyWith(letterSpacing: big ? 0 : 0.5),
+                            ),
+                            Text(
+                              appDigits(DateFormat.d(tag)).format(d),
+                              style: pistStyle(
+                                LevelTypePist.dayValue,
+                                color: future ? c.inkTertiary : c.inkPrimary,
+                              ),
+                            ),
+                            SizedBox(
+                              height: LevelPistSize.tabEdge,
+                              width: double.infinity,
+                              child: isSel
+                                  ? ColoredBox(color: c.inkPrimary)
+                                  : null,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Pist §3.6 trailing row value: the figure in pist.rowValue (Big Shoulders) with its unit underneath in
+/// Plex. Numbers are isolated for RTL by the caller (bidi).
+class LvRowValue extends StatelessWidget {
+  const LvRowValue({required this.number, this.unit, super.key});
+  final String number;
+  final String? unit;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LevelColors.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Text(
+          number,
+          maxLines: 1,
+          style: pistStyle(LevelTypePist.rowValue, color: c.inkPrimary),
+        ),
+        if (unit != null && unit!.isNotEmpty)
+          Text(
+            unit!,
+            maxLines: 1,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+      ],
+    );
+  }
+}
+
+/// Pist P-3 screen title: pageTitle (Big Shoulders), uppercased for the locale (tr: i→İ). Screen readers get
+/// the original casing. Sheets, onboarding questions and calm flows (deletion, consent) don't use it.
+class LvPageTitle extends StatelessWidget {
+  const LvPageTitle(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    upperFor(Localizations.localeOf(context), text),
+    semanticsLabel: text,
+    style: Theme.of(context).textTheme.headlineMedium,
+  );
+}
+
+/// Pist §4.5 Arena list trailing: the % in pist.pct over a 60×2 mini lane with a finish tick. A par challenge
+/// shows your fill (volt) stopping at the amber tick; a Crew Goal shows an ink fill with an ink.secondary
+/// mark, never amber (DD-039). The fill never passes the tick.
+class LvLaneSummary extends StatelessWidget {
+  const LvLaneSummary({
+    required this.pctText,
+    required this.fraction,
+    this.crewGoal = false,
+    super.key,
+  });
+  final String pctText;
+  final double fraction;
+  final bool crewGoal;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
+    const w = 60.0;
+    final f = fraction.clamp(0.0, 1.0);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 2,
+          child: Text(
+            pctText,
+            maxLines: 1,
+            style: pistStyle(LevelTypePist.pct, color: c.inkPrimary),
+          ),
+        ),
+        const SizedBox(height: 4),
+        ExcludeSemantics(
+          child: SizedBox(
+            width: w,
+            height: 10,
+            child: Stack(
+              children: [
+                PositionedDirectional(
+                  start: 0,
+                  end: 0,
+                  top: 4,
+                  height: LevelPistSize.laneTrack,
+                  child: ColoredBox(color: p.laneTrack),
+                ),
+                PositionedDirectional(
+                  start: 0,
+                  width: (w - LevelPistSize.finishLine) * f,
+                  top: 4,
+                  height: LevelPistSize.laneTrack,
+                  child: ColoredBox(
+                    color: crewGoal ? c.inkPrimary : p.laneFillYou,
+                  ),
+                ),
+                PositionedDirectional(
+                  end: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: LevelPistSize.finishLine,
+                  child: ColoredBox(
+                    color: crewGoal ? c.inkSecondary : p.finishLine,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Pist §4.3 step indicator (moved from onboarding.dart): a lane strip under a painted "ADIM 2/7" kicker.
+class LvStepHeader extends StatelessWidget {
+  const LvStepHeader({required this.step, required this.total, super.key});
+  final int step, total;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
+    final l = AppLocalizations.of(context);
+    final label = l.stepOf(step, total);
+    // Pist §4.3: the step indicator is a lane strip — done cells filled ink.secondary, the current one with a
+    // volt top edge — under a painted kicker ("ADIM 2/7").
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          upperFor(Localizations.localeOf(context), label),
+          semanticsLabel: label,
+          style: pistStyle(LevelTypePist.label, color: c.inkTertiary),
+        ),
+        const SizedBox(height: LevelSpace.s8),
+        ExcludeSemantics(
+          child: SizedBox(
+            height: 10,
+            child: Row(
+              children: [
+                for (var i = 1; i <= total; i++) ...[
+                  if (i > 1) const SizedBox(width: 2),
+                  Expanded(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: i < step ? c.inkSecondary : Colors.transparent,
+                        border: Border(
+                          top: i == step
+                              ? BorderSide(
+                                  color: c.brandPrimary,
+                                  width: LevelPistSize.tabEdge,
+                                )
+                              : BorderSide(color: p.laneLine),
+                          bottom: BorderSide(color: p.laneLine),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

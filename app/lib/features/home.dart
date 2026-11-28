@@ -174,7 +174,6 @@ class _HomeBody extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final c = LevelColors.of(context);
     final n = LevelNumerics.of(context);
-    final t = Theme.of(context).textTheme;
     final loc = Localizations.localeOf(context).toLanguageTag();
     final nf = appDecimal(loc);
     final now = DateTime.now();
@@ -255,9 +254,8 @@ class _HomeBody extends ConsumerWidget {
                       maxScaleFactor: 1.6,
                       child: Semantics(
                         header: true,
-                        child: Text(
+                        child: LvPageTitle(
                           name.isEmpty ? l.homeTitle : greeting(l, name, now),
-                          style: t.headlineMedium,
                         ),
                       ),
                     ),

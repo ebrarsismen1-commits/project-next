@@ -179,28 +179,42 @@ class LvCrewGoalMeter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
     final f = fraction.clamp(0.0, 1.0);
+    // Pist §4.4 / DD-039: a single lane in ink (a shared result, not "you"), the end mark in ink.secondary —
+    // never amber, because a Crew Goal is not a par. The fill never passes the end mark.
     return ExcludeSemantics(
-      child: LayoutBuilder(
-        builder: (context, box) => Stack(
-          children: [
-            Container(
-              height: 12,
-              width: box.maxWidth,
-              decoration: BoxDecoration(
-                color: c.lineDefault,
-                borderRadius: BorderRadius.circular(LevelRadius.sm),
-              ),
-            ),
-            Container(
-              height: 12,
-              width: box.maxWidth * f,
-              decoration: BoxDecoration(
-                color: c.inkPrimary,
-                borderRadius: BorderRadius.circular(LevelRadius.sm),
-              ),
-            ),
-          ],
+      child: SizedBox(
+        height: 16,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final w = box.maxWidth - LevelPistSize.finishLine;
+            return Stack(
+              children: [
+                PositionedDirectional(
+                  start: 0,
+                  end: LevelPistSize.finishLine,
+                  top: 6,
+                  height: 4,
+                  child: ColoredBox(color: p.laneTrack),
+                ),
+                PositionedDirectional(
+                  start: 0,
+                  width: w * f,
+                  top: 6,
+                  height: 4,
+                  child: ColoredBox(color: c.inkPrimary),
+                ),
+                PositionedDirectional(
+                  end: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: LevelPistSize.finishLine,
+                  child: ColoredBox(color: c.inkSecondary),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

@@ -734,7 +734,8 @@ class LvMacroSplitBar extends StatelessWidget {
     required this.protein,
     required this.carbs,
     required this.fat,
-    this.height = 12,
+    this.height =
+        8, // Pist §4.1: one full-width categorical bar, 8 tall, no end mark
     super.key,
   });
   final double protein, carbs, fat;
@@ -914,15 +915,8 @@ class LvEmptyState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: c.surfaceSunken,
-                ),
-                child: LvIcon(icon, size: 28, color: c.inkSecondary),
-              ),
+              // Pist §4.5: one bare 48 pt icon in ink.tertiary; no tile, no illustration.
+              LvIcon(icon, size: 48, color: c.inkTertiary),
               const SizedBox(height: LevelSpace.s16),
               Text(
                 title,

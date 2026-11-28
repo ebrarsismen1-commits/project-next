@@ -11,7 +11,6 @@ import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'consent_sheets.dart';
-import 'onboarding.dart' show LvStepHeader;
 import 'track.dart' show sportIcon, sportLabel;
 
 /// Real total: region, age, consents, about you, activities, Health, par (P1-9).

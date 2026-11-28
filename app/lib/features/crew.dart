@@ -112,10 +112,7 @@ class CrewDetailScreen extends ConsumerWidget {
                             maxScaleFactor: 1.6,
                             child: Semantics(
                               header: true,
-                              child: Text(
-                                crew['name'] as String,
-                                style: t.headlineMedium,
-                              ),
+                              child: LvPageTitle(crew['name'] as String),
                             ),
                           ),
                           Text(

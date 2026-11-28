@@ -84,7 +84,6 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
     final data = ref.watch(fuelProvider(isoDate(day)));
     return FuelScope(
       child: Scaffold(
@@ -107,7 +106,7 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
                         maxScaleFactor: 1.6,
                         child: Semantics(
                           header: true,
-                          child: Text(l.fuelTitle, style: t.headlineMedium),
+                          child: LvPageTitle(l.fuelTitle),
                         ),
                       ),
                     ),
@@ -164,6 +163,8 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
                       _FuelDay(
                         summary: d['summary'] as Map,
                         empty: logs.isEmpty,
+                        day: day,
+                        onSelect: (picked) => setState(() => day = picked),
                         dayLabel: _dayLabel(context),
                         canGoForward: !_isToday,
                         onBack: () => setState(
@@ -223,6 +224,8 @@ class _FuelDay extends StatelessWidget {
   const _FuelDay({
     required this.summary,
     required this.empty,
+    required this.day,
+    required this.onSelect,
     required this.dayLabel,
     required this.canGoForward,
     required this.onBack,
@@ -230,8 +233,25 @@ class _FuelDay extends StatelessWidget {
   });
   final Map summary;
   final bool empty, canGoForward;
+  final DateTime day;
+  final ValueChanged<DateTime> onSelect;
   final String dayLabel;
   final VoidCallback onBack, onForward;
+
+  /// The 7 days up to the selected one (or a few after it), never past today.
+  Widget _strip() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final sel = DateTime(day.year, day.month, day.day);
+    var end = sel.add(const Duration(days: 3));
+    if (end.isAfter(today)) end = today;
+    return LvDayStrip(
+      days: [for (var i = 6; i >= 0; i--) end.subtract(Duration(days: i))],
+      selected: sel,
+      today: today,
+      onSelect: onSelect,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -255,13 +275,8 @@ class _FuelDay extends StatelessWidget {
               color: c.inkSecondary,
               onPressed: onBack,
             ),
-            Expanded(
-              child: Text(
-                dayLabel,
-                textAlign: TextAlign.center,
-                style: n.dayLabel.copyWith(color: c.inkPrimary),
-              ),
-            ),
+            // Pist §4.1: the date strip (7 cells, Track grammar); today outlined in ink, never volt.
+            Expanded(child: _strip()),
             LvIconButton(
               icon: LvIcons.forward,
               tooltip: l.fuelToday,
@@ -337,28 +352,27 @@ class _MealGroup extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(mealLabel(l, meal), style: t.sectionTitle),
+        // Pist §4.1: meal kicker ("KAHVALTI") + dashed rule; total and add trail.
+        LvKicker(
+          mealLabel(l, meal),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (entries.isNotEmpty)
+                Text(
+                  l.unitKcal(nf.format(total.round())),
+                  style: n.inline.copyWith(color: c.inkSecondary),
+                ),
+              const SizedBox(width: 4),
+              LvButton.text(
+                key: Key('add_$meal'),
+                compact: true,
+                label: l.fuelAdd,
+                icon: LvIcons.add,
+                onPressed: onAdd,
               ),
-            ),
-            if (entries.isNotEmpty)
-              Text(
-                l.unitKcal(nf.format(total.round())),
-                style: n.inline.copyWith(color: c.inkSecondary),
-              ),
-            const SizedBox(width: 4),
-            LvButton.text(
-              key: Key('add_$meal'),
-              compact: true,
-              label: l.fuelAdd,
-              icon: LvIcons.add,
-              onPressed: onAdd,
-            ),
-          ],
+            ],
+          ),
         ),
         if (entries.isEmpty)
           Padding(
@@ -416,12 +430,13 @@ class _MealGroup extends StatelessWidget {
                             ],
                           ),
                         ),
-                        LvValue(
-                          text: l.unitKcal(
+                        // Energy as the row's painted value, unit underneath (Pist §4.1).
+                        LvRowValue(
+                          number: bidi(
+                            context,
                             nf.format((e['kcal'] as num).round()),
                           ),
-                          number: nf.format((e['kcal'] as num).round()),
-                          style: n.row,
+                          unit: l.unitKcal('').trim(),
                         ),
                       ],
                     ),

@@ -410,6 +410,13 @@ extension LevelTextRoles on TextTheme {
   TextStyle get sectionTitle =>
       titleMedium!.copyWith(fontSize: 18, fontWeight: FontWeight.w700);
 
+  /// Onboarding / flow question (Pist §4.3): Plex 600 28, sentence case — calm, never Big Shoulders.
+  TextStyle get questionTitle => titleLarge!.copyWith(
+    fontSize: 28,
+    fontWeight: FontWeight.w600,
+    height: 1.15,
+  );
+
   /// Text-button label (e.g. account delete row).
   TextStyle get actionLabel =>
       bodyMedium!.copyWith(fontSize: 15, fontWeight: FontWeight.w600);

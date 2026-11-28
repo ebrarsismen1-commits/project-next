@@ -5,7 +5,10 @@ import 'package:project_next/core/format.dart';
 
 void main() {
   test('Turkish uppercase keeps the dot on i', () {
-    expect(upperFor(const Locale('tr'), 'Sıralama · Takip · Şimdi değil'), 'SIRALAMA · TAKİP · ŞİMDİ DEĞİL');
+    expect(
+      upperFor(const Locale('tr'), 'Sıralama · Takip · Şimdi değil'),
+      'SIRALAMA · TAKİP · ŞİMDİ DEĞİL',
+    );
     expect(upperFor(const Locale('tr'), 'ilk ısınma'), 'İLK ISINMA');
   });
   test('other locales use the plain uppercase', () {

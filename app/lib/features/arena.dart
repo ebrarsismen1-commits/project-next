@@ -13,7 +13,6 @@ import '../design_system/arena_components.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
-import 'onboarding.dart' show LvStepHeader;
 import 'profile.dart' show ConsentsSettingsScreen;
 
 // ------------------------------------------------------------------ data
@@ -132,7 +131,6 @@ class _ArenaScreenState extends ConsumerState<ArenaScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
     final data = ref.watch(arenaHomeProvider);
     return Scaffold(
       body: SafeArea(
@@ -180,7 +178,7 @@ class _ArenaScreenState extends ConsumerState<ArenaScreen> {
                           maxScaleFactor: 1.6,
                           child: Semantics(
                             header: true,
-                            child: Text(l.tabArena, style: t.headlineMedium),
+                            child: LvPageTitle(l.tabArena),
                           ),
                         ),
                       ),
@@ -491,14 +489,11 @@ class ChallengeRow extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(
-              bidi(context, pct(loc, frac)),
-              maxLines: 1,
-              style: n.scoreSmall,
+            LvLaneSummary(
+              pctText: bidi(context, pct(loc, frac)),
+              fraction: frac,
+              crewGoal: crewGoal,
             ),
-            crewGoal
-                ? LvCrewGoalMeter(fraction: frac)
-                : LvBoardBar(fraction: frac, me: true, height: 6),
             if (!crewGoal && e?['rank_group'] != null)
               Text(
                 bidi(
