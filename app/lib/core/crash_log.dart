@@ -45,26 +45,20 @@ class CrashLog {
     }
   }
 
+  /// Kept only after opt-in (Brand: nothing is stored while the toggle is off), already scrubbed.
   Future<void> record(Object error, StackTrace stack) async {
     try {
+      if (!await optedIn()) return;
       final f = await _file();
       if (f == null) return;
-      final msg = error.toString();
       final list = [
         ...await entries(),
-        {
+        scrubEntry({
           'at': DateTime.now().toUtc().toIso8601String(),
           'type': error.runtimeType.toString(),
-          'message': msg.length > maxMessage
-              ? msg.substring(0, maxMessage)
-              : msg,
-          'stack': stack
-              .toString()
-              .split('\n')
-              .where((l) => l.trim().isNotEmpty)
-              .take(maxFrames)
-              .toList(),
-        },
+          'message': error.toString(),
+          'stack': stack.toString().split('\n'),
+        }),
       ];
       final kept = list.length > maxEntries
           ? list.sublist(list.length - maxEntries)
@@ -101,11 +95,49 @@ class CrashLog {
       'platform': os.length > 40
           ? os.substring(0, 40)
           : os, // OS and version only
-      'entries': e,
+      // Scrubbed again on the way out (entries written by an older build), and once more on the server.
+      'entries': [for (final x in e) scrubEntry(x)],
     });
     await clear();
     return true;
   }
+}
+
+// Device-side scrub (Brand/governance: nothing identifying leaves the phone; the server repeats it).
+final _email = RegExp(r'[\w.+-]+@[\w-]+(\.[\w-]+)+');
+final _digits = RegExp(r'\d+(?:[.,]\d+)?');
+final _ownFrame = RegExp(r'\(?(package:project_next/[^\s)]*)\)?');
+const _ownPackage = 'package:project_next/';
+
+/// Emails become `[email]`, numbers `#` (weights, dates, ids). Only our own stack frames are kept, without
+/// the frame index; frames from the SDK, other packages or `file://` paths (which can hold the device user's
+/// name) are dropped. File:line positions in our own code stay: they are code locations, not user data.
+Map<String, Object?> scrubEntry(Map<String, dynamic> e) {
+  final msg = (e['message'] as String? ?? '')
+      .replaceAll(_email, '[email]')
+      .replaceAll(_digits, '#');
+  final frames = <String>[];
+  for (final raw in (e['stack'] as List? ?? const []).cast<Object?>()) {
+    final line = '$raw'.trim();
+    if (!line.contains(_ownPackage) || line.contains('file://')) continue;
+    final m = _ownFrame.firstMatch(line);
+    if (m == null) continue;
+    final fn = line
+        .replaceFirst(RegExp(r'^#\d+\s+'), '')
+        .split(' (')
+        .first
+        .replaceAll(_email, '[email]');
+    frames.add('$fn (${m.group(1)})');
+    if (frames.length >= CrashLog.maxFrames) break;
+  }
+  return {
+    'at': e['at'],
+    'type': '${e['type']}'.replaceAll(_digits, '#'),
+    'message': msg.length > CrashLog.maxMessage
+        ? msg.substring(0, CrashLog.maxMessage)
+        : msg,
+    'stack': frames,
+  };
 }
 
 const _storage = FlutterSecureStorage();
