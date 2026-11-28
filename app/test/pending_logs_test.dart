@@ -242,4 +242,19 @@ void main() {
       );
     },
   );
+
+  test('sign out clears the phone\'s unsynced logs (never sent under the next account)', () async {
+    final store = MemoryPendingLogStore();
+    final c = ProviderContainer(
+      overrides: [pendingLogStoreProvider.overrideWithValue(store)],
+    );
+    addTearDown(c.dispose);
+    await c.read(pendingLogsProvider.notifier).keep('k1', {
+      'activity_type': 'RUN',
+    }, DateTime(2026, 11, 28, 3));
+    expect(_stored(store), hasLength(1));
+    await c.read(pendingLogsProvider.notifier).clearForSignOut();
+    expect(_stored(store), isEmpty);
+    expect(await c.read(pendingLogsProvider.future), isEmpty);
+  });
 }

@@ -135,6 +135,10 @@ class PendingLogs extends AsyncNotifier<List<PendingLog>> {
     await _save(logs);
   }
 
+  /// Leaving the account (sign out, account deleted): the unsynced entries belong to that account and must
+  /// never be sent later under whoever signs in next on this phone.
+  Future<void> clearForSignOut() => _save(const []);
+
   Future<void> remove(String key) async {
     await _save([...await future]..removeWhere((p) => p.key == key));
   }

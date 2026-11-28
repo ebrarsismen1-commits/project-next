@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import '../core/format.dart';
 
 import '../core/api.dart';
+import '../core/pending_logs.dart' show pendingLogsProvider;
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -176,6 +177,8 @@ class _ProfileBody extends ConsumerWidget {
           label: l.accountSignOut,
           fullWidth: true,
           onPressed: () async {
+            // The phone's unsynced logs belong to this account; drop them before anyone else signs in.
+            await ref.read(pendingLogsProvider.notifier).clearForSignOut();
             await ref.read(sessionProvider.notifier).signOut();
             if (context.mounted) context.go('/welcome');
           },
@@ -459,6 +462,8 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
           label: l.actionDone,
           fullWidth: true,
           onPressed: () async {
+            // The phone's unsynced logs belong to this account; drop them before anyone else signs in.
+            await ref.read(pendingLogsProvider.notifier).clearForSignOut();
             await ref.read(sessionProvider.notifier).signOut();
             if (context.mounted) context.go('/welcome');
           },
@@ -513,6 +518,8 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
           label: l.restoreContinueDeletion,
           fullWidth: true,
           onPressed: () async {
+            // The phone's unsynced logs belong to this account; drop them before anyone else signs in.
+            await ref.read(pendingLogsProvider.notifier).clearForSignOut();
             await ref.read(sessionProvider.notifier).signOut();
             if (context.mounted) context.go('/welcome');
           },

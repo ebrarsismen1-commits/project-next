@@ -558,15 +558,19 @@ class LvLaneWeek extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        _day(context, days[i]),
-                        maxLines: 1,
-                        style: pistStyle(
-                          LevelTypePist.label,
-                          color: days[i].isToday
-                              ? c.inkPrimary
-                              : c.inkSecondary,
-                        ).copyWith(letterSpacing: 0.5),
+                      // ar day names (الخميس) are wider than a seventh of the row: shrink, never clip.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          _day(context, days[i]),
+                          maxLines: 1,
+                          style: pistStyle(
+                            LevelTypePist.label,
+                            color: days[i].isToday
+                                ? c.inkPrimary
+                                : c.inkSecondary,
+                          ).copyWith(letterSpacing: 0.5),
+                        ),
                       ),
                       FittedBox(
                         fit: BoxFit.scaleDown,
