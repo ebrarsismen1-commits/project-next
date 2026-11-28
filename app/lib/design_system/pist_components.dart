@@ -931,6 +931,54 @@ class _LvSkeletonState extends State<LvSkeleton>
   }
 }
 
+/// Pist §4.1 (R2-P1-1): a day total at data size, never a hero. pist.label kicker (the day, uppercased per
+/// locale), then the figure in pist.stat (34) with its unit in Plex. No amber, no volt (Fuel).
+class LvDayTotal extends StatelessWidget {
+  const LvDayTotal({
+    required this.label,
+    required this.number,
+    required this.unit,
+    super.key,
+  });
+  final String label, number, unit;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LevelColors.of(context);
+    final loc = Localizations.localeOf(context);
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            upperFor(loc, label),
+            semanticsLabel: label,
+            style: pistStyle(LevelTypePist.label, color: c.inkSecondary),
+          ),
+          const SizedBox(height: LevelSpace.s4),
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.end,
+            spacing: LevelSpace.s8,
+            children: [
+              Text(
+                number,
+                style: pistStyle(LevelTypePist.stat, color: c.inkPrimary),
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(bottom: 4),
+                child: Text(
+                  unit,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Pist §4.2 "your par" block: the one painted numeral on Profile. A 2×14 amber finish-line glyph before a
 /// pist.label kicker, then the weekly par in pist.stat with its unit in Plex. No lap (Home owns the lap).
 class LvParBlock extends StatelessWidget {

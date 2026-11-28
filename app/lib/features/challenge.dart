@@ -713,8 +713,10 @@ class _CrewGoal extends StatelessWidget {
               child: Text(
                 reachedDay != null
                     ? l.crewGoalReached(reachedDay)
-                    : '${l.crewGoalPledge(metricValue(l, loc, unit, c['pledge_per_week'] as num?))}'
-                          '${c['state'] == 'ACTIVE' ? ' · ${l.challengeDaysLeft(daysLeft(c))}' : ''}',
+                    // Pist review R2 P2-5: days left is already in the header; not repeated here.
+                    : l.crewGoalPledge(
+                        metricValue(l, loc, unit, c['pledge_per_week'] as num?),
+                      ),
                 style: t.bodySmall,
               ),
             ),

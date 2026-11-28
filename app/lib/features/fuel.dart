@@ -27,12 +27,15 @@ final fuelProvider = FutureProvider.autoDispose
       final results = await Future.wait([
         api.get('/fuel/logs', {'date': day}),
         api.get('/fuel/foods'),
+        api.get('/me'),
       ]);
       final foods = (results[1] as Map)['items'] as List;
       return {
         'summary': (summaryList as List).first,
         'logs': results[0],
         'foods': {for (final f in foods) f['id']: f},
+        // DD-016 / R-MIN: minors get no calorie emphasis (the total stays a plain row).
+        'minor': (results[2] as Map)['is_minor'] == true,
       };
     });
 
@@ -164,6 +167,7 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
                     return [
                       _FuelDay(
                         summary: d['summary'] as Map,
+                        minor: d['minor'] == true,
                         empty: logs.isEmpty,
                         day: day,
                         onSelect: (picked) => setState(() => day = picked),
@@ -227,6 +231,7 @@ class _FuelDay extends StatelessWidget {
     required this.summary,
     required this.empty,
     required this.day,
+    this.minor = false,
     required this.onSelect,
     required this.dayLabel,
     required this.canGoForward,
@@ -234,7 +239,7 @@ class _FuelDay extends StatelessWidget {
     required this.onForward,
   });
   final Map summary;
-  final bool empty, canGoForward;
+  final bool empty, canGoForward, minor;
   final DateTime day;
   final ValueChanged<DateTime> onSelect;
   final String dayLabel;
@@ -260,6 +265,7 @@ class _FuelDay extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final c = LevelColors.of(context);
     final n = LevelNumerics.of(context);
+    final t = Theme.of(context).textTheme;
     final nf = appDecimal(Localizations.localeOf(context).toLanguageTag());
     final kcal = bidi(context, nf.format((summary['kcal'] as num).round()));
     final p = (summary['protein'] as num).toDouble();
@@ -295,15 +301,19 @@ class _FuelDay extends StatelessWidget {
             body: l.fuelEmptyBody,
           ),
         ] else ...[
-          MediaQuery.withClampedTextScaling(
-            maxScaleFactor: 1.2,
-            child: LvValue(
-              text: l.unitKcal(kcal),
+          // Pist R2-P1-1 (D-017, P-2 amended): Fuel never has a hero numeral. The day total is data size
+          // (pist.stat, 34) under a pist.label kicker; minors get a plain Plex row with no emphasis.
+          if (minor)
+            Text(
+              '$dayLabel · ${l.unitKcal(kcal)}',
+              style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600),
+            )
+          else
+            LvDayTotal(
+              label: dayLabel,
               number: kcal,
-              style: n.hero,
-              unitStyle: n.unitLarge,
+              unit: l.unitKcal('').trim(),
             ),
-          ),
           const SizedBox(height: LevelSpace.s20),
           LvMacroSplitBar(protein: p, carbs: cb, fat: f),
           const SizedBox(height: LevelSpace.s8),

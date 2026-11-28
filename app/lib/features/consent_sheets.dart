@@ -63,7 +63,8 @@ class HealthPrimerView extends StatelessWidget {
           LvIcon(
             read ? LvIcons.check : LvIcons.minus,
             size: 22,
-            color: read ? c.brandPrimary : c.inkTertiary,
+            // Pist review R2 P2-2: the read list is ink, never volt.
+            color: read ? c.inkPrimary : c.inkTertiary,
           ),
           const SizedBox(width: LevelSpace.s12),
           Expanded(child: Text(text, style: t.bodyLarge)),

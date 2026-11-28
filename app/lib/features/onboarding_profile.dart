@@ -431,9 +431,8 @@ class _ParIntroScreenState extends ConsumerState<ParIntroScreen> {
             width: 32,
             child: Text(
               '$i',
-              style: n.score.copyWith(
-                color: c.isDark ? c.brandPrimary : c.inkPrimary,
-              ),
+              // Pist review R2 P2-3: rule numerals are Big Shoulders in ink, never volt.
+              style: n.score.copyWith(color: c.inkPrimary),
             ),
           ),
           const SizedBox(width: LevelSpace.s8),

@@ -565,11 +565,12 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
       );
     }
 
+    const side = EdgeInsetsDirectional.symmetric(horizontal: 24);
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(
-        24,
+        0,
         16,
-        24,
+        0,
         24 + MediaQuery.viewInsetsOf(context).bottom,
       ),
       // Scrolls at large text sizes (AX5 overflowed by 854 px, Phase 5 sweep).
@@ -579,10 +580,17 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.logTitle, style: Theme.of(context).textTheme.titleLarge),
+            Padding(
+              padding: side,
+              child: Text(
+                l.logTitle,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
             // D-073 / Brand: the limit message sits at the top, is scrolled to and announced (live region).
+            // Pist review R2 P2-4 (§3.5): the banner is a full-bleed strip between lane lines, edge to edge.
             if (limitError != null) ...[
-              const LvNotSyncedBadge(),
+              const Padding(padding: side, child: LvNotSyncedBadge()),
               const SizedBox(height: LevelSpace.s8),
               LvBanner.error(
                 key: const Key('logLimitBanner'),
@@ -590,43 +598,55 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
               ),
             ],
             const SizedBox(height: LevelSpace.s16),
-            Text(l.logFamily, style: Theme.of(context).textTheme.labelLarge),
-            const SizedBox(height: LevelSpace.s8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final t in _orderedFamilies())
-                  LvChoiceChip(
-                    label: Text(sportLabel(l, t)),
-                    selected: type == t,
-                    onSelected: (_) => setState(() => type = t),
+            Padding(
+              padding: side,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    l.logFamily,
+                    style: Theme.of(context).textTheme.labelLarge,
                   ),
-              ],
-            ),
-            const SizedBox(height: LevelSpace.s16),
-            stepper(
-              l.logDuration,
-              l.unitMinutes(minutes),
-              () => setState(() => minutes = (minutes - 5).clamp(5, 600)),
-              () => setState(() => minutes = (minutes + 5).clamp(5, 600)),
-            ),
-            stepper(
-              l.logDistance,
-              // `km` holds the value in the user's unit (S-015): miles when imperial.
-              unitsImperial
-                  ? l.unitMi(bidi(context, appDecimal1(loc).format(km)))
-                  : l.unitKm(bidi(context, appDecimal1(loc).format(km))),
-              () => setState(() => km = (km - 0.5).clamp(0, 300)),
-              () => setState(() => km = (km + 0.5).clamp(0, 300)),
-            ),
-            const SizedBox(height: LevelSpace.s16),
-            LvButton.primary(
-              key: const Key('saveActivity'),
-              label: l.logSave,
-              fullWidth: true,
-              loading: busy,
-              onPressed: _save,
+                  const SizedBox(height: LevelSpace.s8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final t in _orderedFamilies())
+                        LvChoiceChip(
+                          label: Text(sportLabel(l, t)),
+                          selected: type == t,
+                          onSelected: (_) => setState(() => type = t),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: LevelSpace.s16),
+                  stepper(
+                    l.logDuration,
+                    l.unitMinutes(minutes),
+                    () => setState(() => minutes = (minutes - 5).clamp(5, 600)),
+                    () => setState(() => minutes = (minutes + 5).clamp(5, 600)),
+                  ),
+                  stepper(
+                    l.logDistance,
+                    // `km` holds the value in the user's unit (S-015): miles when imperial.
+                    unitsImperial
+                        ? l.unitMi(bidi(context, appDecimal1(loc).format(km)))
+                        : l.unitKm(bidi(context, appDecimal1(loc).format(km))),
+                    () => setState(() => km = (km - 0.5).clamp(0, 300)),
+                    () => setState(() => km = (km + 0.5).clamp(0, 300)),
+                  ),
+                  const SizedBox(height: LevelSpace.s16),
+                  LvButton.primary(
+                    key: const Key('saveActivity'),
+                    label: l.logSave,
+                    fullWidth: true,
+                    loading: busy,
+                    onPressed: _save,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
