@@ -196,6 +196,12 @@ Every state is neutral. None uses volt or amber, and none uses red except the `e
 
 ## 9. Open questions (governance / Challenge)
 
+> **Decided 2026-11-28 (governance, D-076 details):**
+> - **Q1 = (a).** A recording counts only toward distance- and minute-based pars and challenges. Home steps keep coming from Apple Health, with no client-side conversion.
+> - **Q3:** a recording is not a manual create, so the D-073 limit doesn't apply; its own plausibility checks do.
+> - **Q2 and Q4** are with Challenge (dedupe precedence vs Apple Watch, and per-sport speed thresholds). The UI follows Challenge's answer.
+> - **Counsel items** (route retention, no storage for minors) are on the Founder's legal list.
+
 - **Q1: what a recording counts toward.**
   - The Home par is `steps_par_week`, and GPS gives distance and time, not steps.
   - Options: (a) it counts only toward distance- and minute-based pars and challenges, and the Home steps par gets the steps that Apple Health already records; (b) a server-side conversion.
