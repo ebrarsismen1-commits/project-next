@@ -3075,5 +3075,13 @@
   "sourceGpsRecording": "Live recording",
   "@sourceGpsRecording": {
     "description": "[S-300 row meta] D-076. Source label for an in-app GPS recording; sits like 'Apple Health' / 'Added by you' before ' · date'. Matches the entry name recEntryLive."
+  },
+  "settingsCrashReports": "Send crash reports",
+  "@settingsCrashReports": {
+    "description": "[Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send."
+  },
+  "settingsCrashReportsBody": "Off unless you turn it on. When on, the app sends what went wrong and where in the app, so we can fix it. Your health data and account details are never included. Turning it off deletes the reports stored on this phone.",
+  "@settingsCrashReportsBody": {
+    "description": "[Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send."
   }
 }
