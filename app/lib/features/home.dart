@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -136,6 +137,18 @@ final homeProvider = FutureProvider.autoDispose<Map<String, dynamic>>((
     'me': results[2],
   };
 });
+
+/// Store captures (Brand): a debug build can fix the greeting's hour with --dart-define=CAPTURE_HOUR=9 so the
+/// kicker matches the 09:41 status bar. Only the greeting uses it; a release build ignores it.
+const _captureHour = int.fromEnvironment('CAPTURE_HOUR', defaultValue: -1);
+
+DateTime greetingClock(
+  DateTime now, {
+  int captureHour = _captureHour,
+  bool release = kReleaseMode,
+}) => release || captureHour < 0 || captureHour > 23
+    ? now
+    : DateTime(now.year, now.month, now.day, captureHour);
 
 String greeting(AppLocalizations l, String name, DateTime now) {
   final h = now.hour;
@@ -279,7 +292,7 @@ class _HomeBody extends ConsumerWidget {
                           // name is user text, so it stays as typed in the pageTitle face.
                           : Semantics(
                               header: true,
-                              label: greeting(l, name, now),
+                              label: greeting(l, name, greetingClock(now)),
                               excludeSemantics: true,
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -288,7 +301,7 @@ class _HomeBody extends ConsumerWidget {
                                     key: const Key('greetingLabel'),
                                     upperFor(
                                       Localizations.localeOf(context),
-                                      greetingLabel(l, now),
+                                      greetingLabel(l, greetingClock(now)),
                                     ),
                                     style: pistStyle(
                                       LevelTypePist.label,

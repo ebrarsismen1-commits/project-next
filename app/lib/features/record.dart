@@ -25,6 +25,24 @@ import 'track.dart' show trackProvider;
 const _sports = ['RUN', 'WALK', 'RIDE'];
 const locationPurpose = 'LOCATION_RECORDING';
 
+/// GPS unit labels in the user's unit (S-015), taken from the copy keys (Brand P2: TR imperial reads "mil",
+/// "/mil", "mil/sa"), without the placeholder or the bidi isolates the ar strings carry.
+({String dist, String pace, String speed}) gpsUnits(AppLocalizations l) {
+  String label(String formatted) =>
+      formatted.replaceAll(RegExp('[\u2066-\u2069]'), '').trim();
+  return unitsImperial
+      ? (
+          dist: label(l.unitMi('')),
+          pace: label(l.recPaceValueMi('')),
+          speed: label(l.recSpeedValueMph('')),
+        )
+      : (
+          dist: label(l.unitKm('')),
+          pace: label(l.recPaceValue('')),
+          speed: label(l.recSpeedValue('')),
+        );
+}
+
 /// Server activity type for a recording sport (the same values HealthKit imports use).
 String apiActivityType(String sport) => switch (sport) {
   'WALK' => 'walking',
@@ -397,16 +415,9 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
   // D-079 (US launch): GPS follows the units preference (S-015): miles, /mi and mph when imperial; splits and the
   // VoiceOver announcement go per mile. Display only: the server always gets metres.
   double get _unitM => unitsImperial ? metresPerMile : 1000;
-  // Unit labels come from the copy keys (Brand P2: TR imperial reads "mil", "/mil", "mil/sa"), without the
-  // placeholder or the bidi isolates the ar strings carry.
-  static String _unitLabel(String formatted) =>
-      formatted.replaceAll(RegExp('[\u2066-\u2069]'), '').trim();
-  String _distUnit(AppLocalizations l) =>
-      _unitLabel(unitsImperial ? l.unitMi('') : l.unitKm(''));
-  String _paceUnit(AppLocalizations l) =>
-      _unitLabel(unitsImperial ? l.recPaceValueMi('') : l.recPaceValue(''));
-  String _speedUnit(AppLocalizations l) =>
-      _unitLabel(unitsImperial ? l.recSpeedValueMph('') : l.recSpeedValue(''));
+  String _distUnit(AppLocalizations l) => gpsUnits(l).dist;
+  String _paceUnit(AppLocalizations l) => gpsUnits(l).pace;
+  String _speedUnit(AppLocalizations l) => gpsUnits(l).speed;
 
   String _dist(double m) {
     final loc = Localizations.localeOf(context).toLanguageTag();

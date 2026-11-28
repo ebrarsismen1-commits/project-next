@@ -9,6 +9,7 @@ import 'package:project_next/design_system/level_theme.dart';
 import 'package:project_next/features/onboarding.dart' show RegionScreen;
 import 'package:project_next/features/onboarding_profile.dart' show initialUnits;
 import 'package:project_next/features/track.dart' show gpsDistance;
+import 'package:project_next/features/record.dart' show gpsUnits;
 import 'package:project_next/l10n/gen/app_localizations.dart';
 
 void main() {
@@ -38,6 +39,24 @@ void main() {
     });
     test('non-GPS rows keep minutes', () {
       expect(gpsDistance({...run, 'source': 'DEVICE:healthkit'}, 'en'), isNull);
+    });
+  });
+
+  group('GPS unit labels come from the copy (Brand P2)', () {
+    test('imperial: en mi, /mi, mph; tr mil, /mil, mil/sa', () {
+      unitsImperial = true;
+      addTearDown(() => unitsImperial = false);
+      final en = gpsUnits(lookupAppLocalizations(const Locale('en')));
+      expect((en.dist, en.pace, en.speed), ('mi', '/mi', 'mph'));
+      final tr = gpsUnits(lookupAppLocalizations(const Locale('tr')));
+      expect((tr.dist, tr.pace, tr.speed), ('mil', '/mil', 'mil/sa'));
+    });
+    test('metric: en km, /km, km/h; tr km/sa; ar without bidi isolates', () {
+      final en = gpsUnits(lookupAppLocalizations(const Locale('en')));
+      expect((en.dist, en.pace, en.speed), ('km', '/km', 'km/h'));
+      expect(gpsUnits(lookupAppLocalizations(const Locale('tr'))).speed, 'km/sa');
+      final ar = gpsUnits(lookupAppLocalizations(const Locale('ar')));
+      expect((ar.dist, ar.pace, ar.speed), ('km', '/km', 'km/h'));
     });
   });
 
