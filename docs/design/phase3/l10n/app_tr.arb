@@ -641,5 +641,8 @@
   "recSpeedValue": "{speed} km/sa",
   "sourceGpsRecording": "Canlı kayıt",
   "settingsCrashReports": "Çökme raporlarını gönder",
-  "settingsCrashReportsBody": "Sen açmadıkça kapalı. Açıksa uygulama neyin, uygulamanın neresinde ters gittiğini gönderir; böylece düzeltebiliriz. Sağlık verilerin ve hesap bilgilerin asla eklenmez. Kapatınca bu telefonda tutulan raporlar silinir."
+  "settingsCrashReportsBody": "Sen açmadıkça kapalı. Açıksa uygulama neyin, uygulamanın neresinde ters gittiğini gönderir; böylece düzeltebiliriz. Sağlık verilerin ve hesap bilgilerin asla eklenmez. Kapatınca bu telefonda tutulan raporlar silinir.",
+  "greetingMorningLabel": "Günaydın",
+  "greetingAfternoonLabel": "İyi günler",
+  "greetingEveningLabel": "İyi akşamlar"
 }

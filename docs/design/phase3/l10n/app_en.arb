@@ -3083,5 +3083,17 @@
   "settingsCrashReportsBody": "Off unless you turn it on. When on, the app sends what went wrong and where in the app, so we can fix it. Your health data and account details are never included. Turning it off deletes the reports stored on this phone.",
   "@settingsCrashReportsBody": {
     "description": "[Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send."
+  },
+  "greetingMorningLabel": "Good morning",
+  "@greetingMorningLabel": {
+    "description": "[S-100] Two-line greeting kicker (pist.label, uppercased by the app, tr-aware). The name follows on its own line in pageTitle, as typed. Never joined with the name in one string."
+  },
+  "greetingAfternoonLabel": "Good afternoon",
+  "@greetingAfternoonLabel": {
+    "description": "[S-100] Two-line greeting kicker (pist.label, uppercased by the app, tr-aware). The name follows on its own line in pageTitle, as typed. Never joined with the name in one string."
+  },
+  "greetingEveningLabel": "Good evening",
+  "@greetingEveningLabel": {
+    "description": "[S-100] Two-line greeting kicker (pist.label, uppercased by the app, tr-aware). The name follows on its own line in pageTitle, as typed. Never joined with the name in one string."
   }
 }

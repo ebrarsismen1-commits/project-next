@@ -23,8 +23,8 @@ It uses Pist colours only: volt for "you", amber only for par. It reads at 29 pt
 |---|---|
 | `src/*.svg` | Masters: `icon-default`, `icon-dark` (transparent), `icon-tinted` (white on transparent), `launch-mark` |
 | `AppIcon.appiconset/` | **Drop-in replacement** for `app/ios/Runner/Assets.xcassets/AppIcon.appiconset`. Same filenames and Contents.json as the Flutter template. 1024 has no alpha (App Store rule). |
-| `ios18/` | Optional iOS 18 single-size set with **dark** and **tinted** variants. Use `ios18/Contents.json` with the 1024 from AppIcon plus the two variants, if E2 moves to the single-size format. |
-| `LaunchImage.imageset/` | Drop-in for `Assets.xcassets/LaunchImage.imageset`: the empty lap with the amber tick, transparent, at 200/400/600 px (200 pt square). |
+| `ios18/` | **Do not use** (2026-11-29). The rasterizer filled the transparent background white, so these dark and tinted variants are wrong. E2 kept the multi-size set, so they aren't needed. Re-export them with real transparency if the project ever adopts them. |
+| `LaunchImage.imageset/` | Drop-in for `Assets.xcassets/LaunchImage.imageset`: the empty lap with the amber tick, **opaque on `#0B0D0C`** (fixed 2026-11-29: the first export had a white fill), at 200/400/600 px (200 pt square). It matches the storyboard background, so it's seamless. |
 
 ## Launch screen (LaunchScreen.storyboard)
 
