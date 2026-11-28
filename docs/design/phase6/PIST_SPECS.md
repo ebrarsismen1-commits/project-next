@@ -20,7 +20,7 @@ The D-074 constraints still apply:
 
 **P-1 Lines, not boxes.** Grouping comes from lane lines (`border.lane`) and dashed day rules (`border.dashed`), never from filled cards or grey icon tiles. A surface fill (`surface`) is used only for sheets and the runner dot.
 
-**P-2 One painted numeral per screen.** Each screen gets at most one big Big Shoulders figure (`typography.pist.lap`, `hero` or `stat`). Everything else uses Plex.
+**P-2 One hero numeral per screen** (amended 2026-11-28, review round 1). A screen gets at most one hero-size Big Shoulders figure (≥ 48 pt: `pist.lap`, `pist.hero`, `numeric.mega` / `hero` / `display`). Data-size Big Shoulders (≤ 34 pt: `pist.stat`, `position`, `pct`, `rowValue`, `dayCell`) is allowed in strips, boards and rows. A screen with no hero (Profile, for example) marks its key figure by placement and a label, not by size: on Profile, the par block sits first with the amber glyph, and the stat strip follows.
 
 **P-3 Painted labels.** Section kickers use `typography.pist.label`: uppercase, +0.14em, `ink.tertiary`. Screen titles use `pageTitle`, uppercase. Uppercasing must be locale-aware (tr: i→İ).
 
