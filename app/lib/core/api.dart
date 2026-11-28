@@ -35,8 +35,12 @@ class SessionState {
     this.consentsDone = false,
     this.onboardingDone = true,
     this.pendingPurge,
+    this.userId,
   });
   final String? token;
+
+  /// Server user id (`/me.id`), kept with the token. Scopes data stored on the phone (D-073 pending logs).
+  final String? userId;
   final String? region;
   final bool consentsDone;
 
@@ -53,7 +57,9 @@ class SessionState {
     bool? onboardingDone,
     DateTime? pendingPurge,
     bool clearPendingPurge = false,
+    String? userId,
   }) => SessionState(
+    userId: userId ?? this.userId,
     token: token ?? this.token,
     region: region ?? this.region,
     consentsDone: consentsDone ?? this.consentsDone,
@@ -76,15 +82,19 @@ class SessionController extends Notifier<SessionState> {
       if (t != null) {
         // Quitting mid-onboarding resumes there; an unreachable API falls back to Home.
         var done = true;
+        // Offline launch: the id stored with the token still scopes the phone's pending logs.
+        var uid = await _storage.read(key: 'user_id');
         try {
           final me = await Api(t).get('/me') as Map;
           done = me['onboarding_done'] != false;
+          uid = me['id'] as String? ?? uid;
           applyPrefs(me);
         } catch (_) {}
         state = state.copyWith(
           token: t,
           consentsDone: true,
           onboardingDone: done,
+          userId: uid,
         );
       }
     } catch (_) {
@@ -95,27 +105,32 @@ class SessionController extends Notifier<SessionState> {
   Future<void> setToken(String token, {required bool newAccount}) async {
     var done = !newAccount;
     DateTime? purge;
-    if (!newAccount) {
-      // An existing account that quit mid-onboarding resumes at S-015; one inside its deletion
-      // window is offered S-004 restore (D-066).
-      try {
-        final me = await Api(token).get('/me') as Map;
+    String? uid;
+    try {
+      final me = await Api(token).get('/me') as Map;
+      uid = me['id'] as String?;
+      if (!newAccount) {
+        // An existing account that quit mid-onboarding resumes at S-015; one inside its deletion
+        // window is offered S-004 restore (D-066).
         done = me['onboarding_done'] != false;
         if (me['status'] == 'PENDING_DELETION' && me['purge_after'] != null) {
           purge = DateTime.parse(me['purge_after'] as String).toLocal();
         }
         applyPrefs(me);
-      } catch (_) {}
-    }
-    state = state.copyWith(
+      }
+    } catch (_) {}
+    // A different account on this phone never inherits the previous one's id.
+    state = SessionState(
       token: token,
+      region: state.region,
       consentsDone: !newAccount,
       onboardingDone: done,
       pendingPurge: purge,
-      clearPendingPurge: purge == null,
+      userId: uid,
     );
     try {
       await _storage.write(key: 'access_token', value: token);
+      if (uid != null) await _storage.write(key: 'user_id', value: uid);
     } catch (_) {}
   }
 
@@ -128,6 +143,7 @@ class SessionController extends Notifier<SessionState> {
     state = const SessionState();
     try {
       await _storage.delete(key: 'access_token');
+      await _storage.delete(key: 'user_id');
     } catch (_) {}
   }
 }

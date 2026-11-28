@@ -51,6 +51,7 @@ Widget _app(Widget child, FakeApi api, MemoryPendingLogStore store) =>
       overrides: [
         apiProvider.overrideWithValue(api),
         pendingLogStoreProvider.overrideWithValue(store),
+        currentUserIdProvider.overrideWithValue('u1'),
       ],
       child: MaterialApp(
         locale: const Locale('tr'),
@@ -134,7 +135,10 @@ void main() {
     final store = MemoryPendingLogStore();
     final api = FakeApi((_) => null);
     final c = ProviderContainer(
-      overrides: [pendingLogStoreProvider.overrideWithValue(store)],
+      overrides: [
+        pendingLogStoreProvider.overrideWithValue(store),
+        currentUserIdProvider.overrideWithValue('u1'),
+      ],
     );
     addTearDown(c.dispose);
     final logs = c.read(pendingLogsProvider.notifier);
@@ -175,7 +179,10 @@ void main() {
     final store = MemoryPendingLogStore();
     final api = FakeApi((_) => null);
     final c = ProviderContainer(
-      overrides: [pendingLogStoreProvider.overrideWithValue(store)],
+      overrides: [
+        pendingLogStoreProvider.overrideWithValue(store),
+        currentUserIdProvider.overrideWithValue('u1'),
+      ],
     );
     addTearDown(c.dispose);
     final logs = c.read(pendingLogsProvider.notifier);
@@ -246,7 +253,10 @@ void main() {
   test('sign out clears the phone\'s unsynced logs (never sent under the next account)', () async {
     final store = MemoryPendingLogStore();
     final c = ProviderContainer(
-      overrides: [pendingLogStoreProvider.overrideWithValue(store)],
+      overrides: [
+        pendingLogStoreProvider.overrideWithValue(store),
+        currentUserIdProvider.overrideWithValue('u1'),
+      ],
     );
     addTearDown(c.dispose);
     await c.read(pendingLogsProvider.notifier).keep('k1', {
@@ -256,5 +266,99 @@ void main() {
     await c.read(pendingLogsProvider.notifier).clearForSignOut();
     expect(_stored(store), isEmpty);
     expect(await c.read(pendingLogsProvider.future), isEmpty);
+  });
+
+  test(
+    'another account on this phone never sees or sends the entries',
+    () async {
+      final store = MemoryPendingLogStore();
+      final a = ProviderContainer(
+        overrides: [
+          pendingLogStoreProvider.overrideWithValue(store),
+          currentUserIdProvider.overrideWithValue('u1'),
+        ],
+      );
+      addTearDown(a.dispose);
+      await a.read(pendingLogsProvider.notifier).keep('k1', {
+        'activity_type': 'RUN',
+      }, DateTime(2026, 11, 27, 22));
+      expect(_stored(store).single['owner'], 'u1');
+
+      final b = ProviderContainer(
+        overrides: [
+          pendingLogStoreProvider.overrideWithValue(store),
+          currentUserIdProvider.overrideWithValue('u2'),
+        ],
+      );
+      addTearDown(b.dispose);
+      expect(await b.read(pendingLogsProvider.future), isEmpty); // never shown
+      final api = FakeApi((_) => null);
+      // A day later the retry is due, but not for u2.
+      expect(
+        await b
+            .read(pendingLogsProvider.notifier)
+            .retryDue(api, DateTime(2026, 11, 28, 9)),
+        0,
+      );
+      expect(api.calls, isEmpty); // never sent
+      await b.read(pendingLogsProvider.notifier).clearForSignOut();
+      expect(
+        _stored(store),
+        hasLength(1),
+      ); // u2 leaving does not touch u1's entry
+    },
+  );
+
+  test('a 401 forced sign-out keeps the entries for the same user', () async {
+    final store = MemoryPendingLogStore();
+    final c = ProviderContainer(
+      overrides: [
+        pendingLogStoreProvider.overrideWithValue(store),
+        currentUserIdProvider.overrideWithValue('u1'),
+      ],
+    );
+    addTearDown(c.dispose);
+    await c.read(pendingLogsProvider.notifier).keep('k1', {
+      'activity_type': 'RUN',
+    }, DateTime(2026, 11, 27, 22));
+    // What apiProvider does when re-auth fails: SessionController.signOut(), nothing else.
+    await c.read(sessionProvider.notifier).signOut();
+    expect(_stored(store), hasLength(1));
+
+    final again = ProviderContainer(
+      overrides: [
+        pendingLogStoreProvider.overrideWithValue(store),
+        currentUserIdProvider.overrideWithValue('u1'),
+      ],
+    );
+    addTearDown(again.dispose);
+    expect(await again.read(pendingLogsProvider.future), hasLength(1));
+    final api = FakeApi((_) => null);
+    expect(
+      await again
+          .read(pendingLogsProvider.notifier)
+          .retryDue(api, DateTime(2026, 11, 28, 9)),
+      1,
+    );
+    expect(api.calls, hasLength(1));
+  });
+
+  test('an entry saved before tagging (no owner) is never sent', () async {
+    final store = MemoryPendingLogStore()
+      ..value =
+          '[{"key":"old","body":{"activity_type":"RUN"},"rejected_on":"2026-11-27"}]';
+    final c = ProviderContainer(
+      overrides: [
+        pendingLogStoreProvider.overrideWithValue(store),
+        currentUserIdProvider.overrideWithValue('u1'),
+      ],
+    );
+    addTearDown(c.dispose);
+    expect(await c.read(pendingLogsProvider.future), isEmpty);
+    final api = FakeApi((_) => null);
+    await c
+        .read(pendingLogsProvider.notifier)
+        .retryDue(api, DateTime(2026, 11, 28, 9));
+    expect(api.calls, isEmpty);
   });
 }
