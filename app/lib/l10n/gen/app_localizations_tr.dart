@@ -928,7 +928,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsCrashReportsBody =>
-      'Varsayılan olarak kapalı. Açıksa uygulama neyin ters gittiğini (hata türü ve uygulamada nerede olduğu; sağlık verisi yok) gönderir, böylece düzeltebiliriz. Kapatınca bu telefonda tutulan raporlar silinir.';
+      'Sen açmadıkça kapalı. Açıksa uygulama neyin, uygulamanın neresinde ters gittiğini gönderir; böylece düzeltebiliriz. Sağlık verilerin ve hesap bilgilerin asla eklenmez. Kapatınca bu telefonda tutulan raporlar silinir.';
 
   @override
   String get settingsConsents => 'Onayların';

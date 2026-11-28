@@ -13,7 +13,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // T-2: a release build with a bad flavor config (no https API, DEV stub) stops here.
   checkConfig();
-  // T-6: keep errors on the phone; they leave it only if the user opted in (Settings → Your consents).
+  // T-6: only with "Send crash reports" on (default off) are errors kept, scrubbed on the phone, and sent.
   FlutterError.onError = (details) {
     FlutterError.presentError(details);
     crashLog.record(details.exception, details.stack ?? StackTrace.empty);
