@@ -2757,5 +2757,319 @@
   "fuelEmptyTitleOtherDay": "Nothing logged on this day",
   "@fuelEmptyTitleOtherDay": {
     "description": "[S-400] Empty state when the selected day is not today (fuelEmptyTitle says 'today'). No judgement."
+  },
+  "recEntryLive": "Record live (GPS)",
+  "@recEntryLive": {
+    "description": "[GPS] D-076. [Track + sheet] D-076"
+  },
+  "recEntryLiveSub": "Time, distance and route as you move",
+  "@recEntryLiveSub": {
+    "description": "[GPS] D-076."
+  },
+  "recEntryManual": "Add manually",
+  "@recEntryManual": {
+    "description": "[GPS] D-076."
+  },
+  "recKicker": "LIVE RECORDING",
+  "@recKicker": {
+    "description": "[GPS] D-076. [S-320/321] pist.label; already uppercase (tr-safe)"
+  },
+  "recStart": "Start",
+  "@recStart": {
+    "description": "[GPS] D-076. [S-320] volt pill 64"
+  },
+  "recGpsSearching": "Finding GPS…",
+  "@recGpsSearching": {
+    "description": "[GPS] D-076."
+  },
+  "recGpsReady": "GPS ready",
+  "@recGpsReady": {
+    "description": "[GPS] D-076."
+  },
+  "recGpsWeak": "Weak GPS. Distance may come out short.",
+  "@recGpsWeak": {
+    "description": "[GPS] D-076. neutral info strip"
+  },
+  "recGpsLost": "GPS lost. Time keeps running, and distance picks up when the signal returns.",
+  "@recGpsLost": {
+    "description": "[GPS] D-076."
+  },
+  "recStartWithoutGps": "Start without GPS (time only)",
+  "@recStartWithoutGps": {
+    "description": "[GPS] D-076."
+  },
+  "recPrivacyLine": "Only you see your route.",
+  "@recPrivacyLine": {
+    "description": "[GPS] D-076. adults"
+  },
+  "recPrivacyLineMinor": "Your route isn't saved. Only time and distance are kept.",
+  "@recPrivacyLineMinor": {
+    "description": "[GPS] D-076. 16–17 (R-MIN)"
+  },
+  "recLabelDistance": "DISTANCE",
+  "@recLabelDistance": {
+    "description": "[GPS] D-076. pist.label"
+  },
+  "recLabelTime": "TIME",
+  "@recLabelTime": {
+    "description": "[GPS] D-076. pist.label"
+  },
+  "recLabelPace": "PACE",
+  "@recLabelPace": {
+    "description": "[GPS] D-076. pist.label"
+  },
+  "recLabelSpeed": "SPEED",
+  "@recLabelSpeed": {
+    "description": "[GPS] D-076. pist.label, Bisiklet"
+  },
+  "recParProgress": "Today's par share: {done} of {cap}",
+  "@recParProgress": {
+    "description": "[GPS] D-076. [S-321] values pre-formatted with unit, isolated",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "recParCapped": "Today's share is full. The rest stays in your log.",
+  "@recParCapped": {
+    "description": "[GPS] D-076."
+  },
+  "recParAfterSave": "Counts toward your par when you save.",
+  "@recParAfterSave": {
+    "description": "[GPS] D-076. when unit cannot be shown live (GPS_RECORDING Q1)"
+  },
+  "recPause": "Pause",
+  "@recPause": {
+    "description": "[GPS] D-076."
+  },
+  "recResume": "Resume",
+  "@recResume": {
+    "description": "[GPS] D-076."
+  },
+  "recPausedBanner": "Paused",
+  "@recPausedBanner": {
+    "description": "[GPS] D-076. also Live Activity"
+  },
+  "recFinish": "Finish",
+  "@recFinish": {
+    "description": "[GPS] D-076."
+  },
+  "recFinishHold": "Hold to finish",
+  "@recFinishHold": {
+    "description": "[GPS] D-076."
+  },
+  "recFinishConfirmTitle": "Finish recording?",
+  "@recFinishConfirmTitle": {
+    "description": "[GPS] D-076. assistive-tech path instead of hold"
+  },
+  "recFinishConfirmBody": "You'll see a summary before anything is saved.",
+  "@recFinishConfirmBody": {
+    "description": "[GPS] D-076."
+  },
+  "recCancel": "Cancel",
+  "@recCancel": {
+    "description": "[GPS] D-076."
+  },
+  "recLock": "Lock screen",
+  "@recLock": {
+    "description": "[GPS] D-076. in-app touch lock"
+  },
+  "recUnlockHold": "Hold to unlock",
+  "@recUnlockHold": {
+    "description": "[GPS] D-076."
+  },
+  "recKeepAwake": "Keep screen on while recording",
+  "@recKeepAwake": {
+    "description": "[GPS] D-076. recording setting, default off"
+  },
+  "recShowRoute": "Show route",
+  "@recShowRoute": {
+    "description": "[GPS] D-076. AX3+ collapsed route"
+  },
+  "recLiveActivityTitle": "Recording: {sport}",
+  "@recLiveActivityTitle": {
+    "description": "[GPS] D-076. Live Activity. No suffix on {sport} (DD-036)",
+    "placeholders": {
+      "sport": {
+        "type": "String"
+      }
+    }
+  },
+  "recSummaryTitle": "Recording finished",
+  "@recSummaryTitle": {
+    "description": "[GPS] D-076. [S-322] neutral, no praise"
+  },
+  "recSplitsTitle": "SPLITS",
+  "@recSplitsTitle": {
+    "description": "[GPS] D-076. pist.label"
+  },
+  "recRoutePrivateNote": "Only you see this route. Crews and challenges only see the totals.",
+  "@recRoutePrivateNote": {
+    "description": "[GPS] D-076."
+  },
+  "recRouteMinorNote": "Your route wasn't saved. Only time and distance are kept.",
+  "@recRouteMinorNote": {
+    "description": "[GPS] D-076."
+  },
+  "recCountedTowardPar": "Counts toward your par: {amount}",
+  "@recCountedTowardPar": {
+    "description": "[GPS] D-076. server-computed, unit included",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recCountedCapped": "Up to {cap} counts today. The rest stays in your log.",
+  "@recCountedCapped": {
+    "description": "[GPS] D-076.",
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "recCountsForChallenge": "Counts for {challenge}",
+  "@recCountsForChallenge": {
+    "description": "[GPS] D-076. no suffix on variable",
+    "placeholders": {
+      "challenge": {
+        "type": "String"
+      }
+    }
+  },
+  "recSpeedFiltered": "Some parts were unusually fast for this activity, so they weren't added to the distance.",
+  "@recSpeedFiltered": {
+    "description": "[GPS] D-076. ANTI_CHEAT; neutral, no numbers"
+  },
+  "recSave": "Save",
+  "@recSave": {
+    "description": "[GPS] D-076."
+  },
+  "recDiscard": "Discard",
+  "@recDiscard": {
+    "description": "[GPS] D-076. destructive text"
+  },
+  "recDiscardConfirmTitle": "Discard this recording?",
+  "@recDiscardConfirmTitle": {
+    "description": "[GPS] D-076."
+  },
+  "recDiscardConfirmBody": "Time, distance and route will be deleted. This can't be undone.",
+  "@recDiscardConfirmBody": {
+    "description": "[GPS] D-076."
+  },
+  "recRouteDelete": "Delete route only",
+  "@recRouteDelete": {
+    "description": "[GPS] D-076. adults; keeps the activity"
+  },
+  "recTooShort": "This recording is too short to save.",
+  "@recTooShort": {
+    "description": "[GPS] D-076."
+  },
+  "recPrimerTitle": "Record your route while you move",
+  "@recPrimerTitle": {
+    "description": "[GPS] D-076. [S-323] location primer, before the OS prompt"
+  },
+  "recPrimerBody": "We use your location only while a recording is running, to measure distance and draw your route.",
+  "@recPrimerBody": {
+    "description": "[GPS] D-076."
+  },
+  "recPrimerPoint1": "Only during a recording you start",
+  "@recPrimerPoint1": {
+    "description": "[GPS] D-076."
+  },
+  "recPrimerPoint2": "Only you see your route",
+  "@recPrimerPoint2": {
+    "description": "[GPS] D-076."
+  },
+  "recPrimerPoint2Minor": "Your route isn't saved",
+  "@recPrimerPoint2Minor": {
+    "description": "[GPS] D-076. 16–17"
+  },
+  "recPrimerPoint3": "Never used for ads, and you can turn it off in Settings",
+  "@recPrimerPoint3": {
+    "description": "[GPS] D-076."
+  },
+  "recPermDeniedTitle": "Location is off",
+  "@recPermDeniedTitle": {
+    "description": "[GPS] D-076."
+  },
+  "recPermDeniedBody": "To measure distance, allow location \"While Using the App\" in Settings. You can still record time without it.",
+  "@recPermDeniedBody": {
+    "description": "[GPS] D-076. iOS label wording must match the system"
+  },
+  "recPermOpenSettings": "Open Settings",
+  "@recPermOpenSettings": {
+    "description": "[GPS] D-076."
+  },
+  "recPreciseOffBody": "Precise Location is off, so distance can be far off.",
+  "@recPreciseOffBody": {
+    "description": "[GPS] D-076."
+  },
+  "recPreciseAllowOnce": "Use precise location for this recording",
+  "@recPreciseAllowOnce": {
+    "description": "[GPS] D-076. requests temporary full accuracy (PreciseRoute)"
+  },
+  "recConsentOff": "Live recording is off in your consents.",
+  "@recConsentOff": {
+    "description": "[GPS] D-076. links to Onaylarım"
+  },
+  "recLowBattery": "Battery is low. Recording continues, and GPS uses extra power.",
+  "@recLowBattery": {
+    "description": "[GPS] D-076."
+  },
+  "recErrorInterrupted": "The recording stopped unexpectedly. We kept everything up to the last location.",
+  "@recErrorInterrupted": {
+    "description": "[GPS] D-076."
+  },
+  "recResumeAfterCrash": "Resume recording",
+  "@recResumeAfterCrash": {
+    "description": "[GPS] D-076."
+  },
+  "recErrorSaveFailed": "Couldn't save. Your recording is kept on this phone and we'll try again.",
+  "@recErrorSaveFailed": {
+    "description": "[GPS] D-076. then Not-synced states (D-073)"
+  },
+  "consentPurposeLocation": "Location during live recordings",
+  "@consentPurposeLocation": {
+    "description": "[GPS] D-076. [S-014] PENDING COUNSEL (D-053/D-054). Default off."
+  },
+  "consentPurposeLocationBody": "Used only while you record an activity, to measure distance and draw your route. Only you see your route. For under-18s, routes aren't stored.",
+  "@consentPurposeLocationBody": {
+    "description": "[GPS] D-076. PENDING COUNSEL"
+  },
+  "recSplitAnnounce": "{km, plural, =1{1 kilometre} other{{km} kilometres}}. Pace {pace} per kilometre.",
+  "@recSplitAnnounce": {
+    "description": "[GPS] D-076. Pre-formatted, isolated number",
+    "placeholders": {
+      "km": {
+        "type": "int"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "recPaceValue": "{pace} /km",
+  "@recPaceValue": {
+    "description": "[GPS] D-076. Pre-formatted, isolated number",
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "recSpeedValue": "{speed} km/h",
+  "@recSpeedValue": {
+    "description": "[GPS] D-076. Pre-formatted, isolated number",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
   }
 }
