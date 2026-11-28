@@ -575,9 +575,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sourceHealthConnect => '⁦Health Connect⁩';
 
   @override
-  String get sourceGpsRecording => '⁦Live recording⁩';
-
-  @override
   String get sourceManual => '⁦Added by you⁩';
 
   @override
@@ -908,9 +905,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileBadges => '⁦Badges⁩';
 
   @override
-  String get profileYourPar => '⁦Your par⁩';
-
-  @override
   String get profileSettings => '⁦Settings⁩';
 
   @override
@@ -934,13 +928,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsPrivacy => '⁦Privacy & visibility⁩';
-
-  @override
-  String get settingsCrashReports => '⁦Send crash reports⁩';
-
-  @override
-  String get settingsCrashReportsBody =>
-      '⁦Off unless you turn it on. When on, the app sends what went wrong and where in the app, so we can fix it. Your health data and account details are never included. Turning it off deletes the reports stored on this phone.⁩';
 
   @override
   String get settingsConsents => '⁦Your consents⁩';
@@ -1161,6 +1148,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get regionTurkey => '⁦Türkiye⁩';
+
+  @override
+  String get regionUnitedStates => 'United States';
 
   @override
   String get regionEurope => '⁦Europe⁩';
@@ -2076,12 +2066,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get joinErrorConsentAction => '⁦Review permissions⁩';
 
   @override
-  String get devSignIn => '⁦Continue with DEV sign-in (local build only)⁩';
-
-  @override
-  String get legalTextPending => '⁦[Approved legal text pending]⁩';
-
-  @override
   String get logLimitCreate =>
       '⁦You\'ve reached today\'s limit for logging activities. You can log more tomorrow.⁩';
 
@@ -2349,6 +2333,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get sourceGpsRecording => '⁦Live recording⁩';
+
+  @override
+  String get settingsCrashReports => '⁦Send crash reports⁩';
+
+  @override
+  String get settingsCrashReportsBody =>
+      '⁦Off unless you turn it on. When on, the app sends what went wrong and where in the app, so we can fix it. Your health data and account details are never included. Turning it off deletes the reports stored on this phone.⁩';
+
+  @override
   String get greetingMorningLabel => '⁦Good morning⁩';
 
   @override
@@ -2356,4 +2350,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get greetingEveningLabel => '⁦Good evening⁩';
+
+  @override
+  String recPaceValueMi(String pace) {
+    return '$pace /mi';
+  }
+
+  @override
+  String recSpeedValueMph(String speed) {
+    return '$speed mph';
+  }
+
+  @override
+  String recSplitAnnounceMi(int mi, String pace) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mi,
+      locale: localeName,
+      other: '$mi miles',
+      one: '1 mile',
+    );
+    return '$_temp0. Pace $pace per mile.';
+  }
+
+  @override
+  String get profileYourPar => '⁦Your par⁩';
+
+  @override
+  String get devSignIn => '⁦Continue with DEV sign-in (local build only)⁩';
+
+  @override
+  String get legalTextPending => '⁦[Approved legal text pending]⁩';
 }

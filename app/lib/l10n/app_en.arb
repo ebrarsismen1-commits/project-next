@@ -672,9 +672,9 @@
       }
     }
   },
-  "unitKcal": "{value} kcal",
+  "unitKcal": "{value} cal",
   "@unitKcal": {
-    "description": "[units]",
+    "description": "[units] US English: 'cal' (food-label convention). TR stays 'kcal'. en_GB later may use 'kcal'.",
     "placeholders": {
       "value": {
         "type": "String"
@@ -737,10 +737,6 @@
   "sourceHealthConnect": "Health Connect",
   "@sourceHealthConnect": {
     "description": "[S-311]"
-  },
-  "sourceGpsRecording": "Live recording",
-  "@sourceGpsRecording": {
-    "description": "[S-110] Track row source for an in-app GPS recording (D-076). Brand copy (source noun, matches recEntryLive)."
   },
   "sourceManual": "Added by you",
   "@sourceManual": {
@@ -982,7 +978,7 @@
   "@fuelEmptyTitle": {
     "description": "[S-400]"
   },
-  "fuelEmptyBody": "Add what you eat when it suits you. No targets, no judgement.",
+  "fuelEmptyBody": "Add what you eat when it suits you. No targets, no judgment.",
   "@fuelEmptyBody": {
     "description": "[S-400]"
   },
@@ -1007,7 +1003,7 @@
   "@foodSearchRecents": {
     "description": "[S-410]"
   },
-  "foodSearchFavourites": "Favourites",
+  "foodSearchFavourites": "Favorites",
   "@foodSearchFavourites": {
     "description": "[S-410]"
   },
@@ -1096,7 +1092,7 @@
   "@createFoodServing": {
     "description": "[S-421]"
   },
-  "createFoodEnergy": "Energy (kcal)",
+  "createFoodEnergy": "Energy (cal)",
   "@createFoodEnergy": {
     "description": "[S-421]"
   },
@@ -1186,10 +1182,6 @@
   "@profileBadges": {
     "description": "[S-500]"
   },
-  "profileYourPar": "Your par",
-  "@profileYourPar": {
-    "description": "[S-500] Pist §4.2 kicker over the current weekly step par (shown uppercase)."
-  },
   "profileSettings": "Settings",
   "@profileSettings": {
     "description": "[S-500]"
@@ -1230,14 +1222,6 @@
   "settingsPrivacy": "Privacy & visibility",
   "@settingsPrivacy": {
     "description": "[S-520]"
-  },
-  "settingsCrashReports": "Send crash reports",
-  "@settingsCrashReports": {
-    "description": "[Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send."
-  },
-  "settingsCrashReportsBody": "Off unless you turn it on. When on, the app sends what went wrong and where in the app, so we can fix it. Your health data and account details are never included. Turning it off deletes the reports stored on this phone.",
-  "@settingsCrashReportsBody": {
-    "description": "[Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send."
   },
   "settingsConsents": "Your consents",
   "@settingsConsents": {
@@ -1367,7 +1351,7 @@
   "@exportTitle": {
     "description": "[S-535]"
   },
-  "exportBody": "We'll prepare a file (JSON) with your account, activity, food logs, challenges, crews and settings.",
+  "exportBody": "We'll prepare a file (JSON) with your account, activity, recorded routes (GPX), food logs, challenges, crews and settings.",
   "@exportBody": {
     "description": "[S-535]"
   },
@@ -1543,6 +1527,10 @@
   "regionTurkey": "Türkiye",
   "@regionTurkey": {
     "description": "[S-010] Region list must match counsel/E per D-025"
+  },
+  "regionUnitedStates": "United States",
+  "@regionUnitedStates": {
+    "description": "[onboarding] S-010 region option (D-079, governance B-2). Code US; imperial is preselected at S-015. App-side key pending Brand's design ARB."
   },
   "regionEurope": "Europe",
   "@regionEurope": {
@@ -2479,7 +2467,7 @@
   "@crewNameLabel": {
     "description": "[S-252] Phase 4."
   },
-  "crewColorLabel": "Crest colour",
+  "crewColorLabel": "Crest color",
   "@crewColorLabel": {
     "description": "[S-252] Phase 4."
   },
@@ -2741,14 +2729,6 @@
   "joinErrorConsentAction": "Review permissions",
   "@joinErrorConsentAction": {
     "description": "[Opens the consent sheet] Phase 5"
-  },
-  "devSignIn": "Continue with DEV sign-in (local build only)",
-  "@devSignIn": {
-    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
-  },
-  "legalTextPending": "[Approved legal text pending]",
-  "@legalTextPending": {
-    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
   },
   "logLimitCreate": "You've reached today's limit for logging activities. You can log more tomorrow.",
   "@logLimitCreate": {
@@ -3066,9 +3046,9 @@
   "@consentPurposeLocationBody": {
     "description": "[GPS] D-076. PENDING COUNSEL"
   },
-  "recSplitAnnounce": "{km, plural, =1{1 kilometre} other{{km} kilometres}}. Pace {pace} per kilometre.",
+  "recSplitAnnounce": "{km, plural, =1{1 kilometer} other{{km} kilometers}}. Pace {pace} per kilometer.",
   "@recSplitAnnounce": {
-    "description": "[GPS] D-076. Pre-formatted, isolated number",
+    "description": "[GPS] D-076. Pre-formatted, isolated number Metric only; imperial uses the *Mi/*Mph key (units from S-015).",
     "placeholders": {
       "km": {
         "type": "int"
@@ -3080,7 +3060,7 @@
   },
   "recPaceValue": "{pace} /km",
   "@recPaceValue": {
-    "description": "[GPS] D-076. Pre-formatted, isolated number",
+    "description": "[GPS] D-076. Pre-formatted, isolated number Metric only; imperial uses the *Mi/*Mph key (units from S-015).",
     "placeholders": {
       "pace": {
         "type": "String"
@@ -3089,23 +3069,77 @@
   },
   "recSpeedValue": "{speed} km/h",
   "@recSpeedValue": {
-    "description": "[GPS] D-076. Pre-formatted, isolated number",
+    "description": "[GPS] D-076. Pre-formatted, isolated number Metric only; imperial uses the *Mi/*Mph key (units from S-015).",
     "placeholders": {
       "speed": {
         "type": "String"
       }
     }
   },
+  "sourceGpsRecording": "Live recording",
+  "@sourceGpsRecording": {
+    "description": "[S-300 row meta] D-076. Source label for an in-app GPS recording; sits like 'Apple Health' / 'Added by you' before ' · date'. Matches the entry name recEntryLive."
+  },
+  "settingsCrashReports": "Send crash reports",
+  "@settingsCrashReports": {
+    "description": "[Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send."
+  },
+  "settingsCrashReportsBody": "Off unless you turn it on. When on, the app sends what went wrong and where in the app, so we can fix it. Your health data and account details are never included. Turning it off deletes the reports stored on this phone.",
+  "@settingsCrashReportsBody": {
+    "description": "[Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send."
+  },
   "greetingMorningLabel": "Good morning",
   "@greetingMorningLabel": {
-    "description": "[S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name."
+    "description": "[S-100] Two-line greeting kicker (pist.label, uppercased by the app, tr-aware). The name follows on its own line in pageTitle, as typed. Never joined with the name in one string."
   },
   "greetingAfternoonLabel": "Good afternoon",
   "@greetingAfternoonLabel": {
-    "description": "[S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name."
+    "description": "[S-100] Two-line greeting kicker (pist.label, uppercased by the app, tr-aware). The name follows on its own line in pageTitle, as typed. Never joined with the name in one string."
   },
   "greetingEveningLabel": "Good evening",
   "@greetingEveningLabel": {
-    "description": "[S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name."
+    "description": "[S-100] Two-line greeting kicker (pist.label, uppercased by the app, tr-aware). The name follows on its own line in pageTitle, as typed. Never joined with the name in one string."
+  },
+  "recPaceValueMi": "{pace} /mi",
+  "@recPaceValueMi": {
+    "description": "[GPS] D-076/D-079. Pace when units = imperial. Pre-formatted, isolated.",
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "recSpeedValueMph": "{speed} mph",
+  "@recSpeedValueMph": {
+    "description": "[GPS] Speed (Ride) when imperial.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "recSplitAnnounceMi": "{mi, plural, =1{1 mile} other{{mi} miles}}. Pace {pace} per mile.",
+  "@recSplitAnnounceMi": {
+    "description": "[GPS] VoiceOver split announcement when imperial; splits are per mile.",
+    "placeholders": {
+      "mi": {
+        "type": "int"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "profileYourPar": "Your par",
+  "@profileYourPar": {
+    "description": "[S-500] Pist §4.2 kicker over the current weekly step par (shown uppercase)."
+  },
+  "devSignIn": "Continue with DEV sign-in (local build only)",
+  "@devSignIn": {
+    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+  },
+  "legalTextPending": "[Approved legal text pending]",
+  "@legalTextPending": {
+    "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
   }
 }

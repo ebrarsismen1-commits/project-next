@@ -263,6 +263,7 @@ class RegionScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final regions = {
       'TR': l.regionTurkey,
+      'US': l.regionUnitedStates, // D-079 launch market (governance B-2)
       'EU': l.regionEurope,
       'AMERICAS': l.regionAmericas,
       'ARAB': l.regionArab,

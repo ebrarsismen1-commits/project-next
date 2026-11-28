@@ -3,7 +3,7 @@ API_DIR := services/api
 APP_DIR := app
 COMPOSE := docker compose -f infra/local/docker-compose.yml
 
-.PHONY: help setup db-up db-down db-reset migrate api dev test lint seed-demo seed-review app-get app-test app-run app-ipa
+.PHONY: help setup db-up db-down db-reset migrate api dev test lint seed-demo seed-review seed-store app-get app-test app-run app-ipa
 
 help:
 	@echo "make dev        # Postgres + migrations + API on http://127.0.0.1:8000"
@@ -45,6 +45,10 @@ seed-demo:
 # T-11: App Review account (local, DEV stub): Crew, invite code, ACTIVE mixed-sport challenge. Safe to re-run.
 seed-review:
 	cd $(API_DIR) && uv run python scripts/seed_review.py --locale $${LOCALE:-en}
+
+# Store screenshots (local, DEV stub): store-safe names, never the review account. Safe to re-run.
+seed-store:
+	cd $(API_DIR) && uv run python scripts/seed_store.py --locale $${LOCALE:-en}
 
 app-get:
 	cd $(APP_DIR) && flutter pub get

@@ -434,6 +434,10 @@ class _Board extends ConsumerWidget {
     for (final e in ranked) {
       ties[e['rank_group'] as int] = (ties[e['rank_group'] as int] ?? 0) + 1;
     }
+    final percents = boardPercents(
+      Localizations.localeOf(context).toLanguageTag(),
+      [for (final e in ranked) (e['completion'] ?? 0) as num],
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -441,8 +445,13 @@ class _Board extends ConsumerWidget {
         LvLaneBoard(
           finishLabel: l.parLabel,
           lanes: [
-            for (final e in ranked)
-              BoardRow(c: c, e: e, shared: (ties[e['rank_group']] ?? 0) > 1),
+            for (final (i, e) in ranked.indexed)
+              BoardRow(
+                c: c,
+                e: e,
+                shared: (ties[e['rank_group']] ?? 0) > 1,
+                pctText: percents[i],
+              ),
           ],
         ),
         if (unranked.isNotEmpty) ...[
@@ -462,10 +471,14 @@ class BoardRow extends ConsumerWidget {
     required this.c,
     required this.e,
     this.shared = false,
+    this.pctText,
     super.key,
   });
   final Map<String, dynamic> c, e;
   final bool shared;
+
+  /// The board's tie-aware % for this row (D-030); plain [pct] when absent.
+  final String? pctText;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -498,7 +511,7 @@ class BoardRow extends ConsumerWidget {
       initials: initialsOf(name),
       me: me,
       fraction: frac,
-      pctText: bidi(context, pct(loc, frac)),
+      pctText: bidi(context, pctText ?? pct(loc, frac)),
       unitLine: parLine,
       chips: [
         if (me) LvMarkerChip(label: l.boardYou, tone: MarkerTone.you),

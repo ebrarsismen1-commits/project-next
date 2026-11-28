@@ -528,7 +528,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String unitKcal(String value) {
-    return '$value kcal';
+    return '$value cal';
   }
 
   @override
@@ -571,9 +571,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourceHealthConnect => 'Health Connect';
-
-  @override
-  String get sourceGpsRecording => 'Live recording';
 
   @override
   String get sourceManual => 'Added by you';
@@ -755,7 +752,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fuelEmptyBody =>
-      'Add what you eat when it suits you. No targets, no judgement.';
+      'Add what you eat when it suits you. No targets, no judgment.';
 
   @override
   String fuelDailyReference(String kcal) {
@@ -772,7 +769,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodSearchRecents => 'Recent';
 
   @override
-  String get foodSearchFavourites => 'Favourites';
+  String get foodSearchFavourites => 'Favorites';
 
   @override
   String foodSearchNoResults(String query) {
@@ -840,7 +837,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createFoodServing => 'Serving size';
 
   @override
-  String get createFoodEnergy => 'Energy (kcal)';
+  String get createFoodEnergy => 'Energy (cal)';
 
   @override
   String get createFoodProtein => 'Protein (g)';
@@ -906,9 +903,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileBadges => 'Badges';
 
   @override
-  String get profileYourPar => 'Your par';
-
-  @override
   String get profileSettings => 'Settings';
 
   @override
@@ -932,13 +926,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivacy => 'Privacy & visibility';
-
-  @override
-  String get settingsCrashReports => 'Send crash reports';
-
-  @override
-  String get settingsCrashReportsBody =>
-      'Off unless you turn it on. When on, the app sends what went wrong and where in the app, so we can fix it. Your health data and account details are never included. Turning it off deletes the reports stored on this phone.';
 
   @override
   String get settingsConsents => 'Your consents';
@@ -1036,7 +1023,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportBody =>
-      'We\'ll prepare a file (JSON) with your account, activity, food logs, challenges, crews and settings.';
+      'We\'ll prepare a file (JSON) with your account, activity, recorded routes (GPX), food logs, challenges, crews and settings.';
 
   @override
   String get exportRequest => 'Prepare my file';
@@ -1159,6 +1146,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get regionTurkey => 'Türkiye';
+
+  @override
+  String get regionUnitedStates => 'United States';
 
   @override
   String get regionEurope => 'Europe';
@@ -1868,7 +1858,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crewNameLabel => 'Crew name';
 
   @override
-  String get crewColorLabel => 'Crest colour';
+  String get crewColorLabel => 'Crest color';
 
   @override
   String get crewFeed => 'Crew activity';
@@ -2070,12 +2060,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joinErrorConsentAction => 'Review permissions';
-
-  @override
-  String get devSignIn => 'Continue with DEV sign-in (local build only)';
-
-  @override
-  String get legalTextPending => '[Approved legal text pending]';
 
   @override
   String get logLimitCreate =>
@@ -2328,10 +2312,10 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       km,
       locale: localeName,
-      other: '$km kilometres',
-      one: '1 kilometre',
+      other: '$km kilometers',
+      one: '1 kilometer',
     );
-    return '$_temp0. Pace $pace per kilometre.';
+    return '$_temp0. Pace $pace per kilometer.';
   }
 
   @override
@@ -2345,6 +2329,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sourceGpsRecording => 'Live recording';
+
+  @override
+  String get settingsCrashReports => 'Send crash reports';
+
+  @override
+  String get settingsCrashReportsBody =>
+      'Off unless you turn it on. When on, the app sends what went wrong and where in the app, so we can fix it. Your health data and account details are never included. Turning it off deletes the reports stored on this phone.';
+
+  @override
   String get greetingMorningLabel => 'Good morning';
 
   @override
@@ -2352,4 +2346,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get greetingEveningLabel => 'Good evening';
+
+  @override
+  String recPaceValueMi(String pace) {
+    return '$pace /mi';
+  }
+
+  @override
+  String recSpeedValueMph(String speed) {
+    return '$speed mph';
+  }
+
+  @override
+  String recSplitAnnounceMi(int mi, String pace) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mi,
+      locale: localeName,
+      other: '$mi miles',
+      one: '1 mile',
+    );
+    return '$_temp0. Pace $pace per mile.';
+  }
+
+  @override
+  String get profileYourPar => 'Your par';
+
+  @override
+  String get devSignIn => 'Continue with DEV sign-in (local build only)';
+
+  @override
+  String get legalTextPending => '[Approved legal text pending]';
 }

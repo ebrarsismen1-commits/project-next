@@ -566,9 +566,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sourceHealthConnect => 'Health Connect';
 
   @override
-  String get sourceGpsRecording => 'Canlı kayıt';
-
-  @override
   String get sourceManual => 'Senin eklediğin';
 
   @override
@@ -896,9 +893,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileBadges => 'Rozetler';
 
   @override
-  String get profileYourPar => 'Par hedefin';
-
-  @override
   String get profileSettings => 'Ayarlar';
 
   @override
@@ -922,13 +916,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsPrivacy => 'Gizlilik ve görünürlük';
-
-  @override
-  String get settingsCrashReports => 'Çökme raporlarını gönder';
-
-  @override
-  String get settingsCrashReportsBody =>
-      'Sen açmadıkça kapalı. Açıksa uygulama neyin, uygulamanın neresinde ters gittiğini gönderir; böylece düzeltebiliriz. Sağlık verilerin ve hesap bilgilerin asla eklenmez. Kapatınca bu telefonda tutulan raporlar silinir.';
 
   @override
   String get settingsConsents => 'Onayların';
@@ -1026,7 +1013,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get exportBody =>
-      'Hesabın, aktivitelerin, beslenme kayıtların, mücadelelerin, ekiplerin ve ayarlarınla bir dosya (JSON) hazırlarız.';
+      'Hesabın, aktivitelerin, kaydedilen rotaların (GPX), beslenme kayıtların, mücadelelerin, ekiplerin ve ayarlarınla bir dosya (JSON) hazırlarız.';
 
   @override
   String get exportRequest => 'Dosyamı hazırla';
@@ -1149,6 +1136,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get regionTurkey => 'Türkiye';
+
+  @override
+  String get regionUnitedStates => 'Amerika Birleşik Devletleri';
 
   @override
   String get regionEurope => 'Avrupa';
@@ -2048,12 +2038,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get joinErrorConsentAction => 'İzinleri gözden geçir';
 
   @override
-  String get devSignIn => 'DEV girişiyle devam et (yalnızca yerel derleme)';
-
-  @override
-  String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
-
-  @override
   String get logLimitCreate =>
       'Bugün için aktivite kaydı sınırına ulaştın. Yarın yeniden kaydedebilirsin.';
 
@@ -2315,6 +2299,16 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get sourceGpsRecording => 'Canlı kayıt';
+
+  @override
+  String get settingsCrashReports => 'Çökme raporlarını gönder';
+
+  @override
+  String get settingsCrashReportsBody =>
+      'Sen açmadıkça kapalı. Açıksa uygulama neyin, uygulamanın neresinde ters gittiğini gönderir; böylece düzeltebiliriz. Sağlık verilerin ve hesap bilgilerin asla eklenmez. Kapatınca bu telefonda tutulan raporlar silinir.';
+
+  @override
   String get greetingMorningLabel => 'Günaydın';
 
   @override
@@ -2322,4 +2316,28 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get greetingEveningLabel => 'İyi akşamlar';
+
+  @override
+  String recPaceValueMi(String pace) {
+    return '$pace /mil';
+  }
+
+  @override
+  String recSpeedValueMph(String speed) {
+    return '$speed mil/sa';
+  }
+
+  @override
+  String recSplitAnnounceMi(int mi, String pace) {
+    return '$mi mil. Mil başına tempo $pace.';
+  }
+
+  @override
+  String get profileYourPar => 'Par hedefin';
+
+  @override
+  String get devSignIn => 'DEV girişiyle devam et (yalnızca yerel derleme)';
+
+  @override
+  String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
 }

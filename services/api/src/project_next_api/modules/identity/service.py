@@ -147,7 +147,49 @@ async def export_user(s: AsyncSession, user_id) -> dict:
             "appeals": await q(
                 "select object_type, object_id, state, created_at, resolved_at from arena.appeals where user_id=:u"
             ),
+            # D-076 / S-535: recorded routes as GPX 1.1 (owner-only; minors' routes are never stored).
+            "routes": await _routes(s, user_id),
         }
+    )
+
+
+async def _routes(s: AsyncSession, user_id) -> list[dict]:
+    rows = (
+        await s.execute(
+            text(
+                "select g.activity_id, a.activity_type, a.started_at, g.points from track.gps_routes g"
+                " join track.activities a on a.id = g.activity_id"
+                " where g.user_id=:u and a.deleted_at is null order by a.started_at"
+            ),
+            {"u": user_id},
+        )
+    ).all()
+    return [
+        {
+            "activity_id": str(r.activity_id),
+            "activity_type": r.activity_type,
+            "started_at": r.started_at.isoformat(),
+            "gpx": _gpx(r.activity_type, r.points),
+        }
+        for r in rows
+    ]
+
+
+def _gpx(activity_type: str, points: list[dict]) -> str:
+    """GPX 1.1 with one track and one segment. Only numbers and our own activity type go in: no user text."""
+
+    def t(ms: int) -> str:
+        return datetime.fromtimestamp(ms / 1000, tz=UTC).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
+
+    kind = "".join(ch for ch in activity_type if ch.isalnum() or ch == "_")
+    pts = "".join(
+        f'<trkpt lat="{float(p["lat"]):.7f}" lon="{float(p["lon"]):.7f}"><time>{t(int(p["t"]))}</time></trkpt>'
+        for p in points
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<gpx version="1.1" creator="Project Next" xmlns="http://www.topografix.com/GPX/1/1">'
+        f"<trk><type>{kind}</type><trkseg>{pts}</trkseg></trk></gpx>"
     )
 
 

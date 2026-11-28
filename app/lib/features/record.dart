@@ -212,14 +212,16 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
   void _announceKm() {
     final r = rec?.recording;
     if (r == null) return;
-    final km = (r.distanceMetres / 1000).floor();
+    final km = (r.distanceMetres / _unitM).floor();
     if (km > _kmAnnounced) {
       _kmAnnounced = km;
       HapticFeedback.lightImpact();
       final l = AppLocalizations.of(context);
       // ignore: deprecated_member_use (sendAnnouncement needs a FlutterView; one window here)
       SemanticsService.announce(
-        l.recSplitAnnounce(km, _paceText(r.paceSecPerKm)),
+        unitsImperial
+            ? l.recSplitAnnounceMi(km, _paceText(r.paceSecPerKm))
+            : l.recSplitAnnounce(km, _paceText(r.paceSecPerKm)),
         Directionality.of(context),
       );
     }
@@ -392,12 +394,26 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
 
   // --- formatting ---
 
+  // D-079 (US launch): GPS follows the units preference (S-015): miles, /mi and mph when imperial; splits and the
+  // VoiceOver announcement go per mile. Display only: the server always gets metres.
+  double get _unitM => unitsImperial ? metresPerMile : 1000;
+  // Unit labels come from the copy keys (Brand P2: TR imperial reads "mil", "/mil", "mil/sa"), without the
+  // placeholder or the bidi isolates the ar strings carry.
+  static String _unitLabel(String formatted) =>
+      formatted.replaceAll(RegExp('[\u2066-\u2069]'), '').trim();
+  String _distUnit(AppLocalizations l) =>
+      _unitLabel(unitsImperial ? l.unitMi('') : l.unitKm(''));
+  String _paceUnit(AppLocalizations l) =>
+      _unitLabel(unitsImperial ? l.recPaceValueMi('') : l.recPaceValue(''));
+  String _speedUnit(AppLocalizations l) =>
+      _unitLabel(unitsImperial ? l.recSpeedValueMph('') : l.recSpeedValue(''));
+
   String _dist(double m) {
     final loc = Localizations.localeOf(context).toLanguageTag();
     final f = appDecimal(loc)
       ..minimumFractionDigits = 2
       ..maximumFractionDigits = 2;
-    return f.format(m / 1000);
+    return f.format(m / _unitM);
   }
 
   String _clock(Duration d) {
@@ -406,11 +422,15 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
     return h > 0 ? '$h:${two(m)}:${two(s)}' : '${two(m)}:${two(s)}';
   }
 
-  String _paceText(double? secPerKm) {
-    if (secPerKm == null || secPerKm.isInfinite || secPerKm > 3600) {
+  /// Pace per the user's distance unit, from seconds per km.
+  String _paceText(double? secPerKm) =>
+      _mmss(secPerKm == null ? null : secPerKm * _unitM / 1000);
+
+  String _mmss(double? secPerUnit) {
+    if (secPerUnit == null || secPerUnit.isInfinite || secPerUnit > 3600) {
       return '–:–';
     }
-    final s = secPerKm.round();
+    final s = secPerUnit.round();
     return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
   }
 
@@ -439,7 +459,7 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
   String _speedText(double? secPerKm) {
     if (secPerKm == null || secPerKm <= 0) return '–';
     final loc = Localizations.localeOf(context).toLanguageTag();
-    return appDecimal1(loc).format(3600 / secPerKm);
+    return appDecimal1(loc).format(3600 / (secPerKm * _unitM / 1000));
   }
 
   List<List<LatLon>> _lane(GpsRecording r) => [
@@ -703,11 +723,11 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
     final paused = r.state == RecordingState.paused;
     final ride = r.sport == 'RIDE';
     final values = [
-      (l.recLabelDistance, _dist(r.distanceMetres), 'km'),
+      (l.recLabelDistance, _dist(r.distanceMetres), _distUnit(l)),
       (l.recLabelTime, _clock(_elapsed), ''),
       ride
-          ? (l.recLabelSpeed, _speedText(r.paceSecPerKm), 'km/h')
-          : (l.recLabelPace, _paceText(_livePace(r)), '/km'),
+          ? (l.recLabelSpeed, _speedText(r.paceSecPerKm), _speedUnit(l))
+          : (l.recLabelPace, _paceText(_livePace(r)), _paceUnit(l)),
     ];
     final hero = values[_heroMode];
     final stats = [
@@ -868,9 +888,9 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
     final tooShort =
         elapsed.inSeconds < 60 || (r.raw.isNotEmpty && r.distanceMetres < 50);
     final start = appDigits(DateFormat.Hm(loc)).format(r.startedAt.toLocal());
-    // Splits (≥ 1 km): time at each full km along the accepted points.
+    // Splits (≥ 1 km, or 1 mi when imperial): time at each full unit along the accepted points.
     final splits = <Duration>[];
-    if (r.distanceMetres >= 1000) {
+    if (r.distanceMetres >= _unitM) {
       var acc = 0.0;
       var lastKmTime = r.startedAt;
       for (final seg in r.segments) {
@@ -881,7 +901,7 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
             seg[i].lat,
             seg[i].lon,
           );
-          if (acc >= (splits.length + 1) * 1000) {
+          if (acc >= (splits.length + 1) * _unitM) {
             splits.add(seg[i].time.difference(lastKmTime));
             lastKmTime = seg[i].time;
           }
@@ -912,7 +932,7 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
               style: pistStyle(LevelTypePist.hero, color: c.inkPrimary),
             ),
             const SizedBox(width: 6),
-            Text('km', style: t.titleMedium),
+            Text(_distUnit(l), style: t.titleMedium),
           ],
         ),
         const SizedBox(height: LevelSpace.s12),
@@ -930,12 +950,12 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
                   ? LvDayTotal(
                       label: l.recLabelSpeed,
                       number: _speedText(r.paceSecPerKm),
-                      unit: 'km/h',
+                      unit: _speedUnit(l),
                     )
                   : LvDayTotal(
                       label: l.recLabelPace,
                       number: _paceText(r.paceSecPerKm),
-                      unit: '/km',
+                      unit: _paceUnit(l),
                     ),
             ),
           ],
@@ -983,7 +1003,13 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
                   Text(
                     bidi(
                       context,
-                      l.recPaceValue(_paceText(splits[i].inSeconds.toDouble())),
+                      unitsImperial
+                          ? l.recPaceValueMi(
+                              _mmss(splits[i].inSeconds.toDouble()),
+                            )
+                          : l.recPaceValue(
+                              _mmss(splits[i].inSeconds.toDouble()),
+                            ),
                     ),
                     style: t.bodyMedium,
                   ),

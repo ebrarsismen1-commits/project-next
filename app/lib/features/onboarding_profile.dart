@@ -173,6 +173,15 @@ class _Chip extends StatelessWidget {
   }
 }
 
+/// S-015 starting unit (governance B-3): a US account still in onboarding starts on imperial; otherwise the stored
+/// choice. The server stores 'metric' by default, so "not chosen yet" is read as "onboarding not done".
+String initialUnits(Map me) {
+  if (me['data_region'] == 'US' && me['onboarding_done'] != true) {
+    return 'imperial';
+  }
+  return (me['units'] as String?) ?? 'metric';
+}
+
 /// S-015 About you: display name, units, digits. No weight, height or body goal (spec §4.1).
 class AboutScreen extends ConsumerStatefulWidget {
   const AboutScreen({super.key});
@@ -194,7 +203,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
       final m = me as Map;
       setState(() {
         name.text = (m['display_name'] as String?) ?? '';
-        units = (m['units'] as String?) ?? 'metric';
+        units = initialUnits(m);
         digits = (m['digit_style'] as String?) ?? 'western';
       });
     }, onError: (_) {});

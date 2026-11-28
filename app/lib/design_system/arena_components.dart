@@ -634,3 +634,29 @@ String metricValue(AppLocalizations l, String? loc, String? unit, num? v) {
 
 String pct(String? loc, num fraction) =>
     appPercent(loc).format(fraction.clamp(0, 1));
+
+/// D-030 tie display: board percents, one per row. Rows whose different engine values round to the same whole %
+/// get one decimal (two if still equal), so the order stays truthful. Equal values keep the plain % and the shared
+/// rank shows the tie.
+List<String> boardPercents(String? loc, List<num> fractions) {
+  final f = [for (final x in fractions) x.clamp(0, 1).toDouble()];
+  String fmt(double v, int digits) =>
+      (appPercent(loc)
+            ..minimumFractionDigits = digits
+            ..maximumFractionDigits = digits)
+          .format(v);
+  return [
+    for (var i = 0; i < f.length; i++)
+      () {
+        var digits = 0;
+        bool clash(int d) => [
+          for (var j = 0; j < f.length; j++)
+            if (f[j] != f[i] && fmt(f[j], d) == fmt(f[i], d)) j,
+        ].isNotEmpty;
+        while (digits < 2 && clash(digits)) {
+          digits++;
+        }
+        return fmt(f[i], digits);
+      }(),
+  ];
+}

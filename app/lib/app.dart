@@ -33,6 +33,27 @@ List<Locale> get shippedLocales => kReleaseMode && !_enableAr
           .toList()
     : AppLocalizations.supportedLocales;
 
+/// "en_GB" / "en-GB" / "tr" → Locale (the screenshot override can carry a region).
+Locale parseLocale(String s) {
+  final p = s.split(RegExp('[_-]'));
+  return p.length > 1 ? Locale(p[0], p[1]) : Locale(p[0]);
+}
+
+/// D-078 (EU launch): the UI language is one we ship, but dates and numbers follow the device's region, so an
+/// English UI on a UK phone reads "Sunday 29 November", "25 Nov – 8 Dec". The first device language we ship wins,
+/// with its region; an unsupported language falls back to English (never to the first supported locale).
+Locale resolveAppLocale(List<Locale>? device, Iterable<Locale> supported) {
+  final langs = {for (final l in supported) l.languageCode};
+  for (final d in device ?? const <Locale>[]) {
+    if (langs.contains(d.languageCode)) {
+      return d.countryCode == null
+          ? Locale(d.languageCode)
+          : Locale(d.languageCode, d.countryCode);
+    }
+  }
+  return const Locale('en');
+}
+
 const _onboarding = {'/welcome', '/sign-in', '/region', '/age', '/under16'};
 
 /// Where a session may be: signed out → welcome flow; consents → S-014; unfinished onboarding →
@@ -206,13 +227,14 @@ class ProjectNextApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
-    final forced = _forcedLocale.isEmpty ? null : Locale(_forcedLocale);
+    final forced = _forcedLocale.isEmpty ? null : parseLocale(_forcedLocale);
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (c) => AppLocalizations.of(c).homeTitle,
       routerConfig: router,
       locale: forced,
       supportedLocales: shippedLocales,
+      localeListResolutionCallback: resolveAppLocale,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

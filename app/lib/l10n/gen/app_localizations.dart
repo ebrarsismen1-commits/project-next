@@ -1000,10 +1000,10 @@ abstract class AppLocalizations {
   /// **'{value} km'**
   String unitKm(String value);
 
-  /// [units]
+  /// [units] US English: 'cal' (food-label convention). TR stays 'kcal'. en_GB later may use 'kcal'.
   ///
   /// In en, this message translates to:
-  /// **'{value} kcal'**
+  /// **'{value} cal'**
   String unitKcal(String value);
 
   /// [S-310]
@@ -1083,12 +1083,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Health Connect'**
   String get sourceHealthConnect;
-
-  /// [S-110] Track row source for an in-app GPS recording (D-076). Brand copy (source noun, matches recEntryLive).
-  ///
-  /// In en, this message translates to:
-  /// **'Live recording'**
-  String get sourceGpsRecording;
 
   /// [S-311]
   ///
@@ -1363,7 +1357,7 @@ abstract class AppLocalizations {
   /// [S-400]
   ///
   /// In en, this message translates to:
-  /// **'Add what you eat when it suits you. No targets, no judgement.'**
+  /// **'Add what you eat when it suits you. No targets, no judgment.'**
   String get fuelEmptyBody;
 
   /// [S-431] Adults, opt-in only. Never remaining/over
@@ -1393,7 +1387,7 @@ abstract class AppLocalizations {
   /// [S-410]
   ///
   /// In en, this message translates to:
-  /// **'Favourites'**
+  /// **'Favorites'**
   String get foodSearchFavourites;
 
   /// [S-410]
@@ -1519,7 +1513,7 @@ abstract class AppLocalizations {
   /// [S-421]
   ///
   /// In en, this message translates to:
-  /// **'Energy (kcal)'**
+  /// **'Energy (cal)'**
   String get createFoodEnergy;
 
   /// [S-421]
@@ -1636,12 +1630,6 @@ abstract class AppLocalizations {
   /// **'Badges'**
   String get profileBadges;
 
-  /// [S-500] Pist §4.2 kicker over the current weekly step par (shown uppercase).
-  ///
-  /// In en, this message translates to:
-  /// **'Your par'**
-  String get profileYourPar;
-
   /// [S-500]
   ///
   /// In en, this message translates to:
@@ -1683,18 +1671,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy & visibility'**
   String get settingsPrivacy;
-
-  /// [Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send.
-  ///
-  /// In en, this message translates to:
-  /// **'Send crash reports'**
-  String get settingsCrashReports;
-
-  /// [Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send.
-  ///
-  /// In en, this message translates to:
-  /// **'Off unless you turn it on. When on, the app sends what went wrong and where in the app, so we can fix it. Your health data and account details are never included. Turning it off deletes the reports stored on this phone.'**
-  String get settingsCrashReportsBody;
 
   /// [S-520]
   ///
@@ -1879,7 +1855,7 @@ abstract class AppLocalizations {
   /// [S-535]
   ///
   /// In en, this message translates to:
-  /// **'We\'ll prepare a file (JSON) with your account, activity, food logs, challenges, crews and settings.'**
+  /// **'We\'ll prepare a file (JSON) with your account, activity, recorded routes (GPX), food logs, challenges, crews and settings.'**
   String get exportBody;
 
   /// [S-535]
@@ -2085,6 +2061,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Türkiye'**
   String get regionTurkey;
+
+  /// [onboarding] S-010 region option (D-079, governance B-2). Code US; imperial is preselected at S-015. App-side key pending Brand's design ARB.
+  ///
+  /// In en, this message translates to:
+  /// **'United States'**
+  String get regionUnitedStates;
 
   /// [S-010]
   ///
@@ -3181,7 +3163,7 @@ abstract class AppLocalizations {
   /// [S-252] Phase 4.
   ///
   /// In en, this message translates to:
-  /// **'Crest colour'**
+  /// **'Crest color'**
   String get crewColorLabel;
 
   /// [S-251] Phase 4.
@@ -3507,18 +3489,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review permissions'**
   String get joinErrorConsentAction;
-
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
-  ///
-  /// In en, this message translates to:
-  /// **'Continue with DEV sign-in (local build only)'**
-  String get devSignIn;
-
-  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
-  ///
-  /// In en, this message translates to:
-  /// **'[Approved legal text pending]'**
-  String get legalTextPending;
 
   /// [S-310 error rate_limited create] D-073/G-7: shown inline on save; keep the form input. No number, no reason.
   ///
@@ -3952,41 +3922,95 @@ abstract class AppLocalizations {
   /// **'Used only while you record an activity, to measure distance and draw your route. Only you see your route. For under-18s, routes aren\'t stored.'**
   String get consentPurposeLocationBody;
 
-  /// [GPS] D-076. Pre-formatted, isolated number
+  /// [GPS] D-076. Pre-formatted, isolated number Metric only; imperial uses the *Mi/*Mph key (units from S-015).
   ///
   /// In en, this message translates to:
-  /// **'{km, plural, =1{1 kilometre} other{{km} kilometres}}. Pace {pace} per kilometre.'**
+  /// **'{km, plural, =1{1 kilometer} other{{km} kilometers}}. Pace {pace} per kilometer.'**
   String recSplitAnnounce(int km, String pace);
 
-  /// [GPS] D-076. Pre-formatted, isolated number
+  /// [GPS] D-076. Pre-formatted, isolated number Metric only; imperial uses the *Mi/*Mph key (units from S-015).
   ///
   /// In en, this message translates to:
   /// **'{pace} /km'**
   String recPaceValue(String pace);
 
-  /// [GPS] D-076. Pre-formatted, isolated number
+  /// [GPS] D-076. Pre-formatted, isolated number Metric only; imperial uses the *Mi/*Mph key (units from S-015).
   ///
   /// In en, this message translates to:
   /// **'{speed} km/h'**
   String recSpeedValue(String speed);
 
-  /// [S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name.
+  /// [S-300 row meta] D-076. Source label for an in-app GPS recording; sits like 'Apple Health' / 'Added by you' before ' · date'. Matches the entry name recEntryLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live recording'**
+  String get sourceGpsRecording;
+
+  /// [Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send crash reports'**
+  String get settingsCrashReports;
+
+  /// [Settings → Your consents] T-6. Device preference, default OFF, not a consent purpose. PENDING COUNSEL. The claim 'account details are never included' requires on-device scrubbing before send.
+  ///
+  /// In en, this message translates to:
+  /// **'Off unless you turn it on. When on, the app sends what went wrong and where in the app, so we can fix it. Your health data and account details are never included. Turning it off deletes the reports stored on this phone.'**
+  String get settingsCrashReportsBody;
+
+  /// [S-100] Two-line greeting kicker (pist.label, uppercased by the app, tr-aware). The name follows on its own line in pageTitle, as typed. Never joined with the name in one string.
   ///
   /// In en, this message translates to:
   /// **'Good morning'**
   String get greetingMorningLabel;
 
-  /// [S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name.
+  /// [S-100] Two-line greeting kicker (pist.label, uppercased by the app, tr-aware). The name follows on its own line in pageTitle, as typed. Never joined with the name in one string.
   ///
   /// In en, this message translates to:
   /// **'Good afternoon'**
   String get greetingAfternoonLabel;
 
-  /// [S-100] Home greeting kicker, two-line greeting (PIST_SPECS P-3): the label above the name. Same words as the greeting without the name.
+  /// [S-100] Two-line greeting kicker (pist.label, uppercased by the app, tr-aware). The name follows on its own line in pageTitle, as typed. Never joined with the name in one string.
   ///
   /// In en, this message translates to:
   /// **'Good evening'**
   String get greetingEveningLabel;
+
+  /// [GPS] D-076/D-079. Pace when units = imperial. Pre-formatted, isolated.
+  ///
+  /// In en, this message translates to:
+  /// **'{pace} /mi'**
+  String recPaceValueMi(String pace);
+
+  /// [GPS] Speed (Ride) when imperial.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed} mph'**
+  String recSpeedValueMph(String speed);
+
+  /// [GPS] VoiceOver split announcement when imperial; splits are per mile.
+  ///
+  /// In en, this message translates to:
+  /// **'{mi, plural, =1{1 mile} other{{mi} miles}}. Pace {pace} per mile.'**
+  String recSplitAnnounceMi(int mi, String pace);
+
+  /// [S-500] Pist §4.2 kicker over the current weekly step par (shown uppercase).
+  ///
+  /// In en, this message translates to:
+  /// **'Your par'**
+  String get profileYourPar;
+
+  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with DEV sign-in (local build only)'**
+  String get devSignIn;
+
+  /// Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB).
+  ///
+  /// In en, this message translates to:
+  /// **'[Approved legal text pending]'**
+  String get legalTextPending;
 }
 
 class _AppLocalizationsDelegate

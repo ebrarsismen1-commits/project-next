@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:project_next/core/api.dart';
+import 'package:project_next/core/format.dart' show unitsImperial;
 import 'package:project_next/design_system/level_theme.dart';
 import 'package:project_next/design_system/record_components.dart';
 import 'package:project_next/features/record.dart';
@@ -267,4 +268,51 @@ void main() {
       expect((body['summary'] as Map)['distance_m'], closeTo(400, 5));
     },
   );
+
+  // D-079 (US): S-321 and S-322 follow the units preference. 400 m reads 0.25 mi with pace per mile.
+  testWidgets('imperial: live and summary show mi and /mi, the server still gets metres', (t) async {
+    unitsImperial = true;
+    addTearDown(() => unitsImperial = false);
+    final api = _Api(minor: false);
+    await _flow(t, api);
+    final t0 = DateTime.now().toUtc().millisecondsSinceEpoch;
+    for (var i = 0; i <= 40; i++) {
+      _sink!.success({
+        'lat': 40.99,
+        'lon': 29.03 + i * 0.0001186,
+        'acc': 5.0,
+        'speed': 3.0,
+        'alt': 0.0,
+        'ts': t0 + i * 3000,
+        'simulated': false,
+        'accessory': null,
+      });
+    }
+    await t.pump(const Duration(seconds: 61));
+    expect(find.text('mi'), findsWidgets);
+    expect(find.text('/mi'), findsWidgets);
+    expect(find.text('km'), findsNothing);
+    await t.tap(find.byKey(const Key('recFinish')));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.tap(find.descendant(of: find.byType(Dialog), matching: find.text('Finish')));
+    for (var i = 0; i < 4; i++) {
+      await t.pump(const Duration(milliseconds: 500));
+    }
+    expect(find.text('Recording finished'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate((w) => w is LvFixedDigits && w.text == '0.25'),
+      findsOneWidget,
+    ); // 400 m / 1609.344
+    expect(find.text('mi'), findsOneWidget);
+    expect(find.text('/mi'), findsOneWidget);
+    expect(find.text('km'), findsNothing);
+    await t.ensureVisible(find.byKey(const Key('recSave')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('recSave')));
+    for (var i = 0; i < 4; i++) {
+      await t.pump(const Duration(milliseconds: 500));
+    }
+    final body = api.posts.lastWhere((p) => p.$1 == '/track/gps-activities').$2! as Map;
+    expect((body['summary'] as Map)['distance_m'], closeTo(400, 5));
+  });
 }
