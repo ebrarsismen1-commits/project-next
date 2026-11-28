@@ -42,3 +42,54 @@ Reviewer: Brand/Design. Source: `docs/engineering/screenshots/v2`, newest set (N
 - **Other screens:** Crew Goal detail, a challenge in its FINAL state, the badges grid with at least 1 badge, empty and skeleton states.
 - **Light mode** for S-221, S-300, S-400 and S-500.
 - **AX5 lane board** for S-221 (the rows below the hero).
+
+---
+
+# Round 2 (29 new captures, Nov 28, 03:52–04:04)
+
+**Reviewed:**
+- Onboarding: S-001, S-002, S-010, S-011, S-014, S-015, S-016, S-017 (both versions), S-018 with the lap reveal.
+- Fuel: S-400 with entries (dark and light), S-410 add food, S-400 day header at AX5.
+- Track: S-300 not synced, S-300 week rows at AX5, S-310 log with km, S-310 limit.
+- Arena: S-221 board at AX5, S-222 Crew Goal, S-230 FINAL.
+- Light mode: S-221, S-300, S-500.
+- Also: S-100 new account and server week (tr and ar), S-200 empty.
+
+## Round 1 fixes verified
+
+| Item | Status |
+|---|---|
+| P1-1 decimal comma | ✅ S-310 shows "0,0 km" |
+| P1-2 AX5 lane cells | ✅ Track week rows scale to 2.0×. Fuel shows a single day header ("27 Kasım Cuma") with back and forward buttons |
+| P2-2 sheet scrim | ✅ S-310 sheets cover the tab bar |
+| P2-3 AX5 top-align | ✅ the S-300 heart is top-aligned |
+| AX5 lane board | ✅ S-221 rows have two lines, with position inline and the finish tick per row |
+| ISO week | ✅ the ar server-week capture starts on Monday (top row) |
+| P2-1 % colour | ⚠️ Light mode is ✅ (ink2). The only new dark capture (S-100 server week, ar, 03:52) still has a volt "%". Please re-capture dark S-100 and S-221 to confirm. |
+| P2-4 par glyph at AX5 | not captured |
+
+## Round 2 findings
+
+**P0:** none.
+
+**P1**
+
+| # | Screen | Finding | Fix |
+|---|---|---|---|
+| R2-P1-1 | S-400 Fuel (dark, light, AX5) | **The daily kcal total is a hero numeral** ("1.260 kcal" at about 96 pt). That makes calories the headline of the screen, a number to hit or beat. It goes against D-017 (Fuel is never performance) and the DD-016 tone for 16–17-year-olds. | **Fuel has no hero numeral.** Show the total at `pist.stat` (34) under a `pist.label` "BUGÜN", on the same line as the macro grams, or as Plex 600 17 in the summary row. I've amended PIST_SPECS P-2 and §4.1. Minors get no calorie emphasis at all (R-MIN). |
+
+**P2**
+
+1. **S-016 chips.** The selected "Koşu" chip still has a volt-container fill. E2 reports it fixed, so this capture is probably stale. Please re-capture. The target is an outline chip: 1.5 ink border, with a check.
+2. **S-017 checks.** The "Okuduklarımız" checks are volt. Use `ink.primary`, since volt is only for "you" and the active state, and a list of what we read is neither.
+3. **S-018 rule numerals.** "1 2 3" are big volt figures. Use `pist.laneNumber` in `ink.tertiary`, or Big Shoulders in `ink.primary` (§3.2); volt is not for ordinals.
+4. **S-310 limit banner.** It renders as a filled, rounded box. The spec is a full-bleed strip with a 3 px edge bar and top and bottom lane lines (§3.5). This is cosmetic.
+5. **S-222.** "10 gün kaldı" appears twice, in the header and under the lane. Keep only the header one.
+6. **S-002.** The Apple and Google buttons are dev placeholders (provider setup is pending). The release must use the official Sign in with Apple and Google button styles (§4.3). This is a reminder, not a regression.
+7. **ar homeHeroProgress.** It still shows "55,500 steps of 40,072". The fix (isolated "{done} / {par}") was sent to E2; see AR_COPYWRITER_LIST §3.
+
+**Accepted as not capturable:** "too old" (tested only) and badges with at least one badge (no stub data). Capture them when real data exists.
+
+## Sign-off
+
+**Pist is signed off for the build** once R2-P1-1 is fixed and dark S-100, S-221 and S-016 are re-captured. The P2s can follow in a normal sweep.

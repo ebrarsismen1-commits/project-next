@@ -20,7 +20,7 @@ The D-074 constraints still apply:
 
 **P-1 Lines, not boxes.** Grouping comes from lane lines (`border.lane`) and dashed day rules (`border.dashed`), never from filled cards or grey icon tiles. A surface fill (`surface`) is used only for sheets and the runner dot.
 
-**P-2 One hero numeral per screen** (amended 2026-11-28, review round 1). A screen gets at most one hero-size Big Shoulders figure (≥ 48 pt: `pist.lap`, `pist.hero`, `numeric.mega` / `hero` / `display`). Data-size Big Shoulders (≤ 34 pt: `pist.stat`, `position`, `pct`, `rowValue`, `dayCell`) is allowed in strips, boards and rows. A screen with no hero (Profile, for example) marks its key figure by placement and a label, not by size: on Profile, the par block sits first with the amber glyph, and the stat strip follows.
+**P-2 One hero numeral per screen** (amended 2026-11-28, review round 1). A screen gets at most one hero-size Big Shoulders figure (≥ 48 pt: `pist.lap`, `pist.hero`, `numeric.mega` / `hero` / `display`). Data-size Big Shoulders (≤ 34 pt: `pist.stat`, `position`, `pct`, `rowValue`, `dayCell`) is allowed in strips, boards and rows. **Fuel never has a hero numeral** (review round 2, D-017): its daily total is data-size at most. A screen with no hero (Profile, for example) marks its key figure by placement and a label, not by size: on Profile, the par block sits first with the amber glyph, and the stat strip follows.
 
 **P-3 Painted labels.** Section kickers use `typography.pist.label`: uppercase, +0.14em, `ink.tertiary`. Screen titles use `pageTitle`, uppercase. Uppercasing must be locale-aware (tr: i→İ).
 
@@ -137,6 +137,7 @@ Banners are full-bleed strips. The banner sits at the top of the content (or of 
 
 Fuel keeps Pist's type and line grammar but drops every race graphic.
 
+- **No hero numeral:** the day total is `pist.stat` (34) under a `pist.label` "BUGÜN", never lap or hero size. Calories are never the headline (D-017, DD-016).
 - **Grain and lanes:** no grain. No laps or lanes. No finish lines, no amber, and no volt anywhere, including the tab edge and number, which are ink in Fuel (FuelScope).
 - **Day screen:**
   - Title "BESLENME" in `pageTitle`, and a date strip as 7 cells, using the same cell grammar as Track. Today gets a 1.5 px `ink.primary` outline instead of volt.
