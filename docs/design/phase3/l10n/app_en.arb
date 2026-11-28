@@ -3125,5 +3125,9 @@
         "type": "String"
       }
     }
+  },
+  "regionUnitedStates": "United States",
+  "@regionUnitedStates": {
+    "description": "[S-010] D-079 launch region (code US). Region list must match counsel (D-025). Preselects Imperial at S-015."
   }
 }

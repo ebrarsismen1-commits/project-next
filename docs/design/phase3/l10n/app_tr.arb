@@ -647,5 +647,6 @@
   "greetingEveningLabel": "İyi akşamlar",
   "recPaceValueMi": "{pace} /mil",
   "recSpeedValueMph": "{speed} mil/sa",
-  "recSplitAnnounceMi": "{mi} mil. Mil başına tempo {pace}."
+  "recSplitAnnounceMi": "{mi} mil. Mil başına tempo {pace}.",
+  "regionUnitedStates": "Amerika Birleşik Devletleri"
 }
