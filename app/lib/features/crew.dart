@@ -101,7 +101,7 @@ class CrewDetailScreen extends ConsumerWidget {
                     LvCrewCrest(
                       crewId: id,
                       name: crew['name'] as String,
-                      size: 72,
+                      size: 56,
                     ),
                     const SizedBox(width: LevelSpace.s16),
                     Expanded(
@@ -909,7 +909,7 @@ class _CrewCreateState extends ConsumerState<CrewCreateScreen> {
                 child: LvCrewCrest(
                   crewId: name.text,
                   name: name.text,
-                  size: 72,
+                  size: 56,
                 ),
               ),
             ],

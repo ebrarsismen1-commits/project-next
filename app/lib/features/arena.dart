@@ -1427,7 +1427,7 @@ class _JoinState extends ConsumerState<JoinChallengeScreen> {
               LvCrewCrest(
                 crewId: c['crew_id'] as String,
                 name: crewName,
-                size: 56,
+                size: 40,
               ),
               const SizedBox(width: LevelSpace.s12),
               Expanded(

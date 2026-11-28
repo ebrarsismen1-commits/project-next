@@ -178,7 +178,14 @@ Fuel keeps Pist's type and line grammar but drops every race graphic.
 
 ### 4.4 Crews
 
-- **Crew home:** the crest (KIT identity, D-036) at 56 pt, the name in `pageTitle`, and members as a row of 24 pt runner dots with initials. Your dot is volt.
+- **Crest (`LvCrewCrest`, E2 proposal, approved 2026-11-28):**
+  - A square on `surfaceSunken`, radius 3, with a 1 px `pist.laneLine` border.
+  - The KIT crew colour (D-036) appears only as a 3 px edge bar on the start side, mirrored in RTL. It reads as the crew's lane colour, with no fill.
+  - Initials are Big Shoulders **800** (a bundled weight) in `ink.primary`, at 0.45× the crest size.
+  - Sizes: 32 in lists, 40 on challenge headers, 56 on crew home.
+  - The crest is decorative (`excludeSemantics`); the crew name next to it carries the label.
+  - The crew palette never uses volt or amber (the clay rule, DD-021).
+- **Crew home:** the crest at 56 pt, the name in `pageTitle`, and members as a row of 24 pt runner dots with initials. Your dot is volt.
 - **Crew Goal:**
   - A **single lane** across the screen, filled in `ink.primary`, not volt (a shared result, not "you").
   - The end mark is `ink.secondary`, not amber; a Crew Goal is not a par (DD-039).

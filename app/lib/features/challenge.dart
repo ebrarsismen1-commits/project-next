@@ -168,7 +168,7 @@ class _Body extends ConsumerWidget {
                   LvCrewCrest(
                     crewId: c['crew_id'] as String,
                     name: (c['crew_name'] ?? '') as String,
-                    size: 20,
+                    size: 40,
                   ),
                   const SizedBox(width: 6),
                   Text(

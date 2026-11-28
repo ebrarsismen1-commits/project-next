@@ -23,12 +23,15 @@ String initialsOf(String? name) {
       .toUpperCase();
 }
 
-/// Square crest, radius 6, KIT colour + initials in `onCrew` (≥ 7.3:1 dark, ≥ 4.88:1 light).
+/// Pist §4.4 crest (Brand ruling): an ink initial on surfaceSunken, radius 3, a 1 px laneLine border; the
+/// KIT colour (D-036) appears only as a 3 px start-side edge bar (mirrored in RTL). The KIT palette excludes
+/// volt and amber, so the bar never reads as "you" or par. Sizes: 32 in lists, 40 on challenge headers,
+/// 56 on crew home. Decorative: the crew name beside it carries the label.
 class LvCrewCrest extends StatelessWidget {
   const LvCrewCrest({
     required this.crewId,
     required this.name,
-    this.size = 40,
+    this.size = 32,
     super.key,
   });
   final String crewId, name;
@@ -37,24 +40,46 @@ class LvCrewCrest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
     return ExcludeSemantics(
       child: Container(
         width: size,
         height: size,
-        alignment: Alignment.center,
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: crewKit(c, crewId),
-          borderRadius: BorderRadius.circular(6),
+          color: c.surfaceSunken,
+          borderRadius: BorderRadius.circular(3),
+          border: Border.all(color: p.laneLine),
         ),
-        child: Text(
-          initialsOf(name),
-          textScaler: TextScaler.noScaling,
-          style: TextStyle(
-            color: c.onCrew,
-            fontWeight: FontWeight.w800,
-            fontSize: size * 0.36,
-            letterSpacing: 0.2,
-          ),
+        child: Stack(
+          children: [
+            PositionedDirectional(
+              start: 0,
+              top: 0,
+              bottom: 0,
+              width: 3,
+              child: ColoredBox(color: crewKit(c, crewId)),
+            ),
+            Center(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 3),
+                child: Text(
+                  initialsOf(name),
+                  maxLines: 1,
+                  textScaler: TextScaler.noScaling,
+                  // Big Shoulders 800 (bundled; 600 would be synthesised) at 0.45× the crest.
+                  style: pistStyle(LevelTypePist.position, color: c.inkPrimary)
+                      .copyWith(
+                        fontSize: size * 0.45,
+                        fontWeight: FontWeight.w800,
+                        fontVariations: const [FontVariation('wght', 800)],
+                        height: 1,
+                        letterSpacing: 0,
+                      ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
