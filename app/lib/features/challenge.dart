@@ -151,7 +151,10 @@ class _Body extends ConsumerWidget {
           maxScaleFactor: 1.6,
           child: Semantics(
             header: true,
-            child: LvPageTitle(c['name'] as String),
+            child: LvPageTitle(
+              c['name'] as String,
+              asTyped: [c['name'] as String], // user-entered: never uppercased
+            ),
           ),
         ),
         const SizedBox(height: LevelSpace.s8),

@@ -636,9 +636,17 @@ class LvGrain extends StatelessWidget {
 /// Pist P-3 kicker: a painted label (uppercase, locale-aware, +0.14em, ink.tertiary) followed by a dashed day
 /// rule (border.dashed 6/4). Used for meal groups (Fuel) and activity day groups (Track).
 class LvKicker extends StatelessWidget {
-  const LvKicker(this.label, {this.trailing, super.key});
+  const LvKicker(
+    this.label, {
+    this.trailing,
+    this.asTyped = const [],
+    super.key,
+  });
   final String label;
   final Widget? trailing;
+
+  /// Parts of [label] the user typed: shown as typed, never uppercased.
+  final List<String> asTyped;
 
   @override
   Widget build(BuildContext context) {
@@ -651,7 +659,7 @@ class LvKicker extends StatelessWidget {
         children: [
           ExcludeSemantics(
             child: Text(
-              upperFor(Localizations.localeOf(context), label),
+              upperExcept(Localizations.localeOf(context), label, asTyped),
               style: pistStyle(LevelTypePist.label, color: c.inkTertiary),
             ),
           ),
@@ -1046,12 +1054,15 @@ class LvParBlock extends StatelessWidget {
 /// Pist P-3 screen title: pageTitle (Big Shoulders), uppercased for the locale (tr: i→İ). Screen readers get
 /// the original casing. Sheets, onboarding questions and calm flows (deletion, consent) don't use it.
 class LvPageTitle extends StatelessWidget {
-  const LvPageTitle(this.text, {super.key});
+  const LvPageTitle(this.text, {this.asTyped = const [], super.key});
   final String text;
+
+  /// Parts of [text] the user typed (challenge, crew, person names): shown as typed, never uppercased.
+  final List<String> asTyped;
 
   @override
   Widget build(BuildContext context) => Text(
-    upperFor(Localizations.localeOf(context), text),
+    upperExcept(Localizations.localeOf(context), text, asTyped),
     semanticsLabel: text,
     style: Theme.of(context).textTheme.headlineMedium,
   );

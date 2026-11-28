@@ -44,7 +44,7 @@ seed-demo:
 
 # T-11: App Review account (local, DEV stub): Crew, invite code, ACTIVE mixed-sport challenge. Safe to re-run.
 seed-review:
-	cd $(API_DIR) && uv run python scripts/seed_review.py
+	cd $(API_DIR) && uv run python scripts/seed_review.py --locale $${LOCALE:-en}
 
 app-get:
 	cd $(APP_DIR) && flutter pub get

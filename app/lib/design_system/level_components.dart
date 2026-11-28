@@ -827,7 +827,13 @@ class LvProfileHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Semantics(header: true, child: LvPageTitle(name)),
+              Semantics(
+                header: true,
+                child: LvPageTitle(
+                  name,
+                  asTyped: [name],
+                ), // a person's name: as typed
+              ),
               if (memberSince != null)
                 Text(
                   memberSince!,

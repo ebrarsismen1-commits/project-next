@@ -56,7 +56,9 @@ class CrashLog {
         scrubEntry({
           'at': DateTime.now().toUtc().toIso8601String(),
           'type': error.runtimeType.toString(),
-          'message': error.toString(),
+          // Brand: free text (names, foods, crews) never leaves the phone. Only our own API errors carry a
+          // message, and only their code; every other exception is sent as its type alone.
+          'message': error is ApiError ? 'code:${error.code}' : '',
           'stack': stack.toString().split('\n'),
         }),
       ];
@@ -108,14 +110,16 @@ final _email = RegExp(r'[\w.+-]+@[\w-]+(\.[\w-]+)+');
 final _digits = RegExp(r'\d+(?:[.,]\d+)?');
 final _ownFrame = RegExp(r'\(?(package:project_next/[^\s)]*)\)?');
 const _ownPackage = 'package:project_next/';
+final _ownCode = RegExp(r'^code:[a-z][a-z0-9_]{0,63}$');
 
 /// Emails become `[email]`, numbers `#` (weights, dates, ids). Only our own stack frames are kept, without
 /// the frame index; frames from the SDK, other packages or `file://` paths (which can hold the device user's
 /// name) are dropped. File:line positions in our own code stay: they are code locations, not user data.
 Map<String, Object?> scrubEntry(Map<String, dynamic> e) {
-  final msg = (e['message'] as String? ?? '')
-      .replaceAll(_email, '[email]')
-      .replaceAll(_digits, '#');
+  // Allow-list: only "code:<our_error_code>" survives; anything else (e.g. free text stored by an older
+  // build) is dropped, so no name or other user text can leave the phone.
+  final raw = e['message'] as String? ?? '';
+  final msg = _ownCode.hasMatch(raw) ? raw : '';
   final frames = <String>[];
   for (final raw in (e['stack'] as List? ?? const []).cast<Object?>()) {
     final line = '$raw'.trim();

@@ -33,7 +33,7 @@ void main() {
 
   tearDown(() => dir.delete(recursive: true));
 
-  test('records type, a scrubbed truncated message and our own frames, newest last, at most 20', () async {
+  test('records the type and our own frames, newest last, at most 20', () async {
     await log.setOptIn(true);
     for (var i = 0; i < 25; i++) {
       await log.record(
@@ -44,8 +44,7 @@ void main() {
     final e = await log.entries();
     expect(e.length, 20);
     expect(e.last['type'], 'StateError');
-    expect((e.last['message'] as String).length, lessThanOrEqualTo(300));
-    expect((e.last['message'] as String), startsWith('Bad state: e#'));
+    expect(e.last['message'], ''); // not one of ours: the type only, never the free text
     expect((e.last['stack'] as List).length, 20);
   });
 
@@ -74,7 +73,7 @@ void main() {
   test('the payload leaving the phone holds no email, no digits in messages, and only our own frames', () async {
     await log.setOptIn(true);
     await log.record(
-      StateError('user deniz.y@example.com weighed 81.5 kg on 2026-11-28, id 0193e1a2'),
+      StateError("Crew 'Sabah Ekibi' of Deniz not found; deniz.y@example.com weighed 81.5 kg on 2026-11-28"),
       StackTrace.fromString(
         '#0      Record._save (package:project_next/features/record.dart:300:5)\n'
         '#1      main (file:///Users/deniz/Developer/app/lib/main.dart:12:3)\n'
@@ -89,10 +88,29 @@ void main() {
     expect(sent, isNot(contains('example.com')));
     expect(sent, isNot(contains('Users')));
     expect(sent, isNot(contains('deniz')));
+    expect(sent, isNot(contains('Deniz')));
+    expect(sent, isNot(contains('Sabah')));
+    expect(sent, isNot(contains('81')));
     final entry = ((api.posts.single.$2 as Map)['entries'] as List).single as Map;
-    expect(entry['message'] as String, isNot(matches(RegExp(r'\d'))));
-    expect(entry['message'], contains('[email]'));
+    expect(entry['message'], ''); // free text never leaves the phone
     expect(entry['stack'], ['Record._save (package:project_next/features/record.dart:300:5)']);
+  });
+
+  test('our own API errors send their code only; older stored free text is dropped on the way out', () async {
+    await log.setOptIn(true);
+    await log.record(ApiError(404, 'not_found'), StackTrace.empty);
+    // An entry written by an older build that still held free text.
+    final f = File('${dir.path}/crash_log.json');
+    final old = (jsonDecode(await f.readAsString()) as List)
+      ..add({'at': 'x', 'type': 'StateError', 'message': 'Bad state: Deniz', 'stack': []});
+    await f.writeAsString(jsonEncode(old));
+    final api = _Api();
+    expect(await log.sendIfOptedIn(api), isTrue);
+    final entries = ((api.posts.single.$2 as Map)['entries'] as List).cast<Map>();
+    expect(entries.first['type'], 'ApiError');
+    expect(entries.first['message'], 'code:not_found');
+    expect(entries.last['message'], '');
+    expect(jsonEncode(api.posts.single.$2), isNot(contains('Deniz')));
   });
 
   test('turning it off deletes what was kept', () async {

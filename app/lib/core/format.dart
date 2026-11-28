@@ -95,3 +95,20 @@ String upperFor(Locale locale, String s) {
   }
   return s.toUpperCase();
 }
+
+/// [upperFor] for our own label text only: every substring in [asTyped] (challenge, crew and person names the
+/// user typed) keeps its casing. Governance rule: never apply locale uppercasing to user-entered text.
+String upperExcept(Locale locale, String s, List<String> asTyped) {
+  final marks = <String, String>{};
+  var i = 0;
+  for (final t in asTyped) {
+    if (t.isEmpty || !s.contains(t)) continue;
+    // Private-use code points: untouched by toUpperCase and never in user text we display.
+    final token = '\u{F0000}${i++}\u{F0001}';
+    marks[token] = t;
+    s = s.replaceAll(t, token);
+  }
+  s = upperFor(locale, s);
+  marks.forEach((token, t) => s = s.replaceAll(token, t));
+  return s;
+}

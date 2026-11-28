@@ -265,6 +265,7 @@ class _HomeBody extends ConsumerWidget {
                         header: true,
                         child: LvPageTitle(
                           name.isEmpty ? l.homeTitle : greeting(l, name, now),
+                          asTyped: [name], // the person's name, as typed
                         ),
                       ),
                     ),
