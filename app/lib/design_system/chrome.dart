@@ -242,10 +242,9 @@ class _Lane extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       fontSize: 13,
                       height: 1,
-                      // Idle lanes use the Pist lane-number token (Brand v2.0), not the divider colour.
-                      color: on
-                          ? edge
-                          : LevelPistColors.of(context).laneNumberIdle,
+                      // Governance: AA even for decorative text, so idle lanes use inkTertiary (6.04:1); this
+                      // overrides Brand's laneNumberIdle (#666D68, 3.67:1).
+                      color: on ? edge : LevelColors.of(context).inkTertiary,
                     ),
                   ),
                 ),
