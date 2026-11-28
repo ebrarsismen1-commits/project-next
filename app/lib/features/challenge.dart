@@ -96,7 +96,7 @@ class ChallengeDetailScreen extends ConsumerWidget {
         ],
       ),
       body: data.when(
-        loading: () => const Center(child: LvSpinner()),
+        loading: () => const SingleChildScrollView(child: LvSkeleton()),
         error: (_, _) => Padding(
           padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
           child: LvBanner.error(

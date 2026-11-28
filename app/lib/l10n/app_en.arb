@@ -1182,6 +1182,10 @@
   "@profileBadges": {
     "description": "[S-500]"
   },
+  "profileYourPar": "Your par",
+  "@profileYourPar": {
+    "description": "[S-500] Pist §4.2 kicker over the current weekly step par (shown uppercase)."
+  },
   "profileSettings": "Settings",
   "@profileSettings": {
     "description": "[S-500]"

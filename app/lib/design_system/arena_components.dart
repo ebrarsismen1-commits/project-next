@@ -86,12 +86,13 @@ class LvCrewCrest extends StatelessWidget {
   }
 }
 
-/// 32 px initials avatar; "you" gets a 2 px volt ring.
+/// Pist §4.4 runner dot: a 24 pt circle with initials. Others are runnerOther; you are runnerYou (volt in
+/// dark; ink with volt initials in light, where volt is only text on ink). Decorative: the name carries it.
 class LvAvatar extends StatelessWidget {
   const LvAvatar({
     required this.name,
     this.me = false,
-    this.size = 32,
+    this.size = 24,
     super.key,
   });
   final String? name;
@@ -100,8 +101,9 @@ class LvAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
     final ini = initialsOf(name);
+    final fg = me ? p.onRunnerYou : p.onRunnerOther;
     return ExcludeSemantics(
       child: Container(
         width: size,
@@ -109,18 +111,20 @@ class LvAvatar extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: c.surfaceSunken,
-          border: me ? Border.all(color: c.brandPrimary, width: 2) : null,
+          color: me ? p.runnerYou : p.runnerOther,
         ),
         child: ini.isEmpty
-            ? LvIcon(LvIcons.person, size: size * 0.55, color: c.inkSecondary)
+            ? LvIcon(LvIcons.person, size: size * 0.6, color: fg)
             : Text(
                 ini,
+                maxLines: 1,
                 textScaler: TextScaler.noScaling,
-                style: TextStyle(
-                  color: c.inkPrimary,
-                  fontWeight: FontWeight.w700,
-                  fontSize: size * 0.36,
+                style: pistStyle(LevelTypePist.position, color: fg).copyWith(
+                  fontSize: size * 0.45,
+                  fontWeight: FontWeight.w800,
+                  fontVariations: const [FontVariation('wght', 800)],
+                  height: 1,
+                  letterSpacing: 0,
                 ),
               ),
       ),

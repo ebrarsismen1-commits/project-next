@@ -136,7 +136,7 @@ class _ArenaScreenState extends ConsumerState<ArenaScreen> {
       body: SafeArea(
         bottom: false,
         child: data.when(
-          loading: () => const Center(child: LvSpinner()),
+          loading: () => const SingleChildScrollView(child: LvSkeleton()),
           error: (e, _) => Padding(
             padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
             child: LvBanner.error(
@@ -648,10 +648,10 @@ class _CreateState extends ConsumerState<CreateChallengeScreen> {
       body: SafeArea(
         top: false,
         child: crews.when(
-          loading: () => const Center(child: LvSpinner()),
+          loading: () => const SingleChildScrollView(child: LvSkeleton()),
           error: (_, _) => Center(child: Text(l.errorBody)),
           data: (cs) => templates.when(
-            loading: () => const Center(child: LvSpinner()),
+            loading: () => const SingleChildScrollView(child: LvSkeleton()),
             error: (_, _) => Center(child: Text(l.errorBody)),
             data: (ts) {
               crewId ??= cs.isEmpty ? null : cs.first['id'] as String;

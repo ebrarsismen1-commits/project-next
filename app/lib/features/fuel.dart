@@ -122,9 +122,11 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
                 const LvPrivacyLine(),
                 ...data.when(
                   loading: () => [
-                    const Padding(
-                      padding: EdgeInsets.all(48),
-                      child: Center(child: LvSpinner()),
+                    const LvSkeleton(
+                      rows: 4,
+                      padding: EdgeInsetsDirectional.symmetric(
+                        vertical: LevelSpace.s16,
+                      ),
                     ),
                   ],
                   error: (e, _) => [

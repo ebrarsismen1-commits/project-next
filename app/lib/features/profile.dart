@@ -27,7 +27,9 @@ final profileProvider = FutureProvider.autoDispose<Map<String, dynamic>>((
     'from_date': isoDate(DateTime(today.year, today.month)),
     'to_date': isoDate(today),
   }) as List;
-  return {'me': me, 'xp': xp, 'month': month};
+  // Pist §4.2 "your par": the current weekly step par (null while calibrating).
+  final home = await api.get('/home/summary', {'day': isoDate(today)}) as Map;
+  return {'me': me, 'xp': xp, 'month': month, 'par': home['steps_par_week']};
 });
 
 /// S-500 Profile (REDESIGN_V1_1 §4.4).
@@ -42,7 +44,7 @@ class ProfileScreen extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: data.when(
-          loading: () => const Center(child: LvSpinner()),
+          loading: () => const SingleChildScrollView(child: LvSkeleton()),
           error: (e, _) => Padding(
             padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
             child: LvBanner.error(
@@ -96,6 +98,14 @@ class _ProfileBody extends ConsumerWidget {
                       .format(DateTime.parse(since)),
                 ),
         ),
+        if (d['par'] != null) ...[
+          const SizedBox(height: LevelSpace.s24),
+          LvParBlock(
+            label: l.profileYourPar,
+            number: bidi(context, nf.format(d['par'] as num)),
+            unit: l.unitSteps(0).replaceFirst(nf.format(0), '').trim(),
+          ),
+        ],
         const SizedBox(height: LevelSpace.s24),
         // Stats this month (§4.4 item 2): activity only.
         LvSection(
@@ -126,7 +136,8 @@ class _ProfileBody extends ConsumerWidget {
           children: [
             Row(
               children: [
-                const LvIconTile(icon: LvIcons.badge),
+                // Pist §4.2: a locked badge is ink.tertiary.
+                LvIconTile(icon: LvIcons.badge, color: c.inkTertiary),
                 const SizedBox(width: LevelSpace.s12),
                 Expanded(
                   child: Text(
@@ -145,13 +156,13 @@ class _ProfileBody extends ConsumerWidget {
             LvListGroup(
               children: [
                 LvListRow(
-                  leading: const LvIconTile(icon: LvIcons.consents),
+                  leading: const LvIconTile(icon: LvIcons.consents, size: 24),
                   title: l.settingsConsents,
                   onTap: () => context.push('/profile/consents'),
                 ),
                 LvListRow(
                   key: const Key('exportRow'),
-                  leading: const LvIconTile(icon: LvIcons.download),
+                  leading: const LvIconTile(icon: LvIcons.download, size: 24),
                   title: l.accountExport,
                   onTap: () => context.push('/profile/export'),
                 ),

@@ -60,9 +60,17 @@ String templateUnit(String Function(String) template) {
 
 /// 40 × 40 leading tile on `surfaceSunken`, radius 6, 22 px icon (v1.2 §4).
 class LvIconTile extends StatelessWidget {
-  const LvIconTile({required this.icon, this.color, super.key});
+  const LvIconTile({
+    required this.icon,
+    this.color,
+    this.size = LevelPistSize.activityIcon,
+    super.key,
+  });
   final LvIconData icon;
   final Color? color;
+
+  /// Activity rows use 26; settings rows use 24 (Pist §4.2).
+  final double size;
   @override
   Widget build(BuildContext context) {
     final c = LevelColors.of(context);
@@ -71,11 +79,7 @@ class LvIconTile extends StatelessWidget {
       child: SizedBox(
         width: 32,
         height: 32,
-        child: LvIcon(
-          icon,
-          size: LevelPistSize.activityIcon,
-          color: color ?? c.inkPrimary,
-        ),
+        child: LvIcon(icon, size: size, color: color ?? c.inkPrimary),
       ),
     );
   }
@@ -219,7 +223,7 @@ class LvParHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = LevelColors.of(context);
+    final c = pistHeroColors(context);
     final n = LevelNumerics.of(context);
     final l = AppLocalizations.of(context);
     final t = Theme.of(context).textTheme;
@@ -879,6 +883,22 @@ class LvNotSyncedBadge extends StatelessWidget {
   }
 }
 
+/// Pist light mode is mono (§4 table): no ink block, lanes in ink at 12 %, "you" (the fill) in ink and the
+/// finish line in #A87400. Dark keeps the hero tokens. Used by the Home lap and the par-step lap.
+LevelColors pistHeroColors(BuildContext context) {
+  final c = LevelColors.of(context);
+  if (c.isDark) return c;
+  final p = LevelPistColors.of(context);
+  return c.copyWith(
+    heroSurface: c.bg,
+    heroInk: c.inkPrimary,
+    heroInkMuted: c.inkSecondary,
+    heroTrack: p.laneLine,
+    heroFill: p.runnerYou,
+    heroPar: p.finishLine,
+  );
+}
+
 /// D-075 Pist: a top-down running lap (stadium shape). The lap starts and ends at the amber finish line
 /// (par). The volt arc and runner show this week's progress. Animates on first build unless the user asked
 /// for reduced motion.
@@ -992,7 +1012,7 @@ class _LapPainter extends CustomPainter {
     final inner = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = track.withValues(alpha: 0.9);
+      ..color = track.withValues(alpha: track.a * 0.9);
     canvas.save();
     canvas.translate(_w * 1.6, _w * 1.6);
     canvas.scale(

@@ -818,6 +818,158 @@ class LvRowValue extends StatelessWidget {
   }
 }
 
+/// Pist §4 loading: skeleton lanes. Rows of 2 px `skeleton` lines in the shape of list rows (a title line
+/// and a shorter meta line). A slow shimmer to skeletonHighlight; static under Reduce Motion. One live
+/// "loading" label for screen readers; the lines themselves are decorative.
+class LvSkeleton extends StatefulWidget {
+  const LvSkeleton({this.rows = 6, this.padding, super.key});
+  final int rows;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  State<LvSkeleton> createState() => _LvSkeletonState();
+}
+
+class _LvSkeletonState extends State<LvSkeleton>
+    with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.of(context).disableAnimations) {
+      _c.stop();
+      _c.value = 0;
+    } else if (!_c.isAnimating) {
+      _c.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LevelColors.of(context);
+    return Semantics(
+      label: AppLocalizations.of(context).loading,
+      liveRegion: true,
+      child: ExcludeSemantics(
+        child: Padding(
+          padding:
+              widget.padding ??
+              const EdgeInsetsDirectional.symmetric(
+                horizontal: LevelSpace.gutter,
+                vertical: LevelSpace.s24,
+              ),
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (context, _) {
+              final line = Color.lerp(
+                c.skeleton,
+                c.skeletonHighlight,
+                _c.value,
+              )!;
+              Widget bar(double f) => FractionallySizedBox(
+                alignment: AlignmentDirectional.centerStart,
+                widthFactor: f,
+                child: SizedBox(height: 2, child: ColoredBox(color: line)),
+              );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var i = 0; i < widget.rows; i++)
+                    SizedBox(
+                      height: 64,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          bar(i.isEven ? 0.62 : 0.48),
+                          const SizedBox(height: LevelSpace.s12),
+                          bar(i.isEven ? 0.34 : 0.4),
+                        ],
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Pist §4.2 "your par" block: the one painted numeral on Profile. A 2×14 amber finish-line glyph before a
+/// pist.label kicker, then the weekly par in pist.stat with its unit in Plex. No lap (Home owns the lap).
+class LvParBlock extends StatelessWidget {
+  const LvParBlock({
+    required this.label,
+    required this.number,
+    required this.unit,
+    super.key,
+  });
+  final String label, number, unit;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LevelColors.of(context);
+    final p = LevelPistColors.of(context);
+    final loc = Localizations.localeOf(context);
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ExcludeSemantics(
+                child: SizedBox(
+                  width: 2,
+                  height: 14,
+                  child: ColoredBox(color: p.finishLine),
+                ),
+              ),
+              const SizedBox(width: LevelSpace.s8),
+              Flexible(
+                child: Text(
+                  upperFor(loc, label),
+                  semanticsLabel: label,
+                  style: pistStyle(LevelTypePist.label, color: c.inkSecondary),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: LevelSpace.s8),
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.end,
+            spacing: LevelSpace.s8,
+            children: [
+              Text(
+                number,
+                style: pistStyle(LevelTypePist.stat, color: c.inkPrimary),
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(bottom: 4),
+                child: Text(
+                  unit,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Pist P-3 screen title: pageTitle (Big Shoulders), uppercased for the locale (tr: i→İ). Screen readers get
 /// the original casing. Sheets, onboarding questions and calm flows (deletion, consent) don't use it.
 class LvPageTitle extends StatelessWidget {

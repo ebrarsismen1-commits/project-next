@@ -238,11 +238,12 @@ void main() {
     )));
     // D-075 Pist: the par is the amber finish line painted on the lap.
     final lap = t.widget<LvLapTrack>(find.byType(LvLapTrack));
-    expect(lap.par, LevelColors.light.heroPar);
+    // Pist light is mono: the finish line is #A87400 (light par), no ink block.
+    expect(lap.par, LevelColors.light.par);
     expect(lap.fraction, .54);
     await t.pumpWidget(harness(const LvParHero(state: LvParHeroState.calibrating, calibrationDone: 2, calibrationDaysLeft: 9)));
     expect(find.byType(LvLapTrack), findsNothing);
-    expect(paintedColors(t), isNot(contains(LevelColors.light.heroPar)));
+    expect(paintedColors(t), isNot(contains(LevelColors.light.par)));
     expect(find.text('Your par is on its way'), findsOneWidget);
   });
 

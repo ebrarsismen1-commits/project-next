@@ -185,7 +185,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
       body: SafeArea(
         bottom: false,
         child: data.when(
-          loading: () => const Center(child: LvSpinner()),
+          loading: () => const SingleChildScrollView(child: LvSkeleton()),
           error: (e, _) => Padding(
             padding: const EdgeInsetsDirectional.all(16),
             child: LvBanner.error(

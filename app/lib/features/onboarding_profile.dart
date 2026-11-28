@@ -414,7 +414,7 @@ class _ParIntroScreenState extends ConsumerState<ParIntroScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final c = LevelColors.of(context);
+    final c = pistHeroColors(context);
     final n = LevelNumerics.of(context);
     final t = Theme.of(context).textTheme;
     Widget step(int i, String text) => Padding(

@@ -1630,6 +1630,12 @@ abstract class AppLocalizations {
   /// **'Badges'**
   String get profileBadges;
 
+  /// [S-500] Pist §4.2 kicker over the current weekly step par (shown uppercase).
+  ///
+  /// In en, this message translates to:
+  /// **'Your par'**
+  String get profileYourPar;
+
   /// [S-500]
   ///
   /// In en, this message translates to:

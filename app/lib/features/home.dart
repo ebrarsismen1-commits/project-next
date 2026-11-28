@@ -143,9 +143,7 @@ class HomeScreen extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: data.when(
-          loading: () => Center(
-            child: Semantics(label: l.loading, child: const LvSpinner()),
-          ),
+          loading: () => const SingleChildScrollView(child: LvSkeleton()),
           error: (e, _) => Padding(
             padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
             child: LvBanner.error(

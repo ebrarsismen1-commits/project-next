@@ -893,6 +893,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileBadges => 'Rozetler';
 
   @override
+  String get profileYourPar => 'Par hedefin';
+
+  @override
   String get profileSettings => 'Ayarlar';
 
   @override

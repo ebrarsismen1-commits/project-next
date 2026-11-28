@@ -62,7 +62,7 @@ class CrewDetailScreen extends ConsumerWidget {
         ),
       ),
       body: data.when(
-        loading: () => const Center(child: LvSpinner()),
+        loading: () => const SingleChildScrollView(child: LvSkeleton()),
         error: (_, _) => Padding(
           padding: const EdgeInsetsDirectional.all(LevelSpace.gutter),
           child: LvBanner.error(
@@ -123,6 +123,21 @@ class CrewDetailScreen extends ConsumerWidget {
                       ),
                     ),
                   ],
+                ),
+                // Pist §4.4: members as a row of 24 pt runner dots; yours is volt. The list below names them.
+                const SizedBox(height: LevelSpace.s12),
+                ExcludeSemantics(
+                  child: Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final m in members)
+                        LvAvatar(
+                          name: m['display_name'] as String?,
+                          me: m['is_me'] == true,
+                        ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: LevelSpace.s20),
                 Builder(
@@ -316,39 +331,66 @@ class _FeedRowState extends ConsumerState<_FeedRow> {
       _ => l.feedCrewGoalReached,
     };
     final at = DateTime.parse(f['at'] as String).toLocal();
+    // Pist §4.4: system events use the activity-row grammar with a 20 pt icon.
+    final icon = switch (f['kind']) {
+      'JOINED' => LvIcons.person,
+      'CHALLENGE_STARTED' || 'CHALLENGE_ENDED' => LvIcons.challenge,
+      _ => LvIcons.checkCircle,
+    };
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(vertical: LevelSpace.s8),
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(text, style: t.bodyLarge),
-          Text(appDigits(DateFormat.MMMd(loc)).format(at), style: t.bodySmall),
-          Wrap(
-            spacing: 6,
-            children: [
-              for (final k in reactionGlyphs.keys)
-                LvReactionPill(
-                  kind: k,
-                  count: counts[k] ?? 0,
-                  mine: mine.contains(k),
-                  onTap: f['is_me'] == true || mine.contains(k)
-                      ? null
-                      : () async {
-                          setState(() {
-                            mine.add(k);
-                            counts[k] = (counts[k] ?? 0) + 1;
-                          });
-                          await ref.read(apiProvider).post(
-                            '/crews/${widget.crewId}/reactions',
-                            {
-                              'target_type': 'FEED_EVENT',
-                              'target_id': f['id'],
-                              'kind': k,
-                            },
-                          );
-                        },
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              top: 2,
+              end: LevelSpace.s12,
+            ),
+            child: LvIcon(
+              icon,
+              size: 20,
+              color: LevelColors.of(context).inkSecondary,
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(text, style: t.bodyLarge),
+                Text(
+                  appDigits(DateFormat.MMMd(loc)).format(at),
+                  style: t.bodySmall,
                 ),
-            ],
+                Wrap(
+                  spacing: 6,
+                  children: [
+                    for (final k in reactionGlyphs.keys)
+                      LvReactionPill(
+                        kind: k,
+                        count: counts[k] ?? 0,
+                        mine: mine.contains(k),
+                        onTap: f['is_me'] == true || mine.contains(k)
+                            ? null
+                            : () async {
+                                setState(() {
+                                  mine.add(k);
+                                  counts[k] = (counts[k] ?? 0) + 1;
+                                });
+                                await ref.read(apiProvider).post(
+                                  '/crews/${widget.crewId}/reactions',
+                                  {
+                                    'target_type': 'FEED_EVENT',
+                                    'target_id': f['id'],
+                                    'kind': k,
+                                  },
+                                );
+                              },
+                      ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -607,7 +649,7 @@ Future<void> showInviteSheet(
                 grouped,
                 key: const Key('inviteCode'),
                 textAlign: TextAlign.center,
-                style: LevelNumerics.of(ctx).code,
+                style: pistCode(28, color: LevelColors.of(ctx).inkPrimary),
               ),
             ),
           ),
@@ -773,8 +815,7 @@ class _CrewJoinState extends ConsumerState<CrewJoinScreen> {
                 controller: controller,
                 textCapitalization: TextCapitalization.characters,
                 maxLength: 9,
-                style: LevelNumerics.of(context).display
-                    .copyWith(letterSpacing: 2),
+                style: pistCode(22, color: LevelColors.of(context).inkPrimary),
                 onChanged: (_) {
                   if (_code.length == 8) _look();
                 },

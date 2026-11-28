@@ -903,6 +903,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileBadges => 'Badges';
 
   @override
+  String get profileYourPar => 'Your par';
+
+  @override
   String get profileSettings => 'Settings';
 
   @override

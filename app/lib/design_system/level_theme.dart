@@ -521,6 +521,17 @@ class LevelPistColors {
 
 /// A Pist display style (tokens v2.0 typography.pist, Big Shoulders Display). The variable font defaults to
 /// wght 100, so the weight is always set; glyphs it lacks (Arabic) fall back to IBM Plex Sans Arabic.
+/// Pist §4.3/§4.4 codes (crew join and invite): IBM Plex Mono 600 with +0.2em tracking. Callers keep the
+/// code LTR and isolated.
+TextStyle pistCode(double size, {required Color color}) => TextStyle(
+  fontFamily: 'IBMPlexMono',
+  fontSize: size,
+  fontWeight: FontWeight.w600,
+  letterSpacing: size * 0.2,
+  height: 1.2,
+  color: color,
+);
+
 TextStyle pistStyle(LevelTypeSpec s, {required Color color}) => TextStyle(
   fontFamily: 'BigShouldersDisplay',
   fontFamilyFallback: const ['IBMPlexSansArabic', 'IBMPlexSans'],
