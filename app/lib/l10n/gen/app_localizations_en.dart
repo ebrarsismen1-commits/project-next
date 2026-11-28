@@ -573,6 +573,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceHealthConnect => 'Health Connect';
 
   @override
+  String get sourceGpsRecording => 'Recorded with GPS';
+
+  @override
   String get sourceManual => 'Added by you';
 
   @override

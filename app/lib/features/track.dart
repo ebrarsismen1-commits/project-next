@@ -369,7 +369,11 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                                   a['activity_type'] as String,
                                 ),
                                 subtitle:
-                                    '${a['source'] == 'MANUAL' ? l.sourceManual : l.sourceAppleHealth} · '
+                                    '${switch (a['source']) {
+                                      'MANUAL' => l.sourceManual,
+                                      'APP:gps' => l.sourceGpsRecording,
+                                      _ => l.sourceAppleHealth,
+                                    }} · '
                                     '${appDigits(DateFormat.MMMd(loc)).add_Hm().format(DateTime.parse(a['started_at'] as String).toLocal())}',
                                 valueText: l.unitMinutes(
                                   ((a['duration_s'] as num) / 60).round(),

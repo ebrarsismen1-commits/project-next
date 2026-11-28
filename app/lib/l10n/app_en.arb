@@ -738,6 +738,10 @@
   "@sourceHealthConnect": {
     "description": "[S-311]"
   },
+  "sourceGpsRecording": "Recorded with GPS",
+  "@sourceGpsRecording": {
+    "description": "[S-110] Track row source for an in-app GPS recording (D-076). Provisional E2 copy, pending Brand."
+  },
   "sourceManual": "Added by you",
   "@sourceManual": {
     "description": "[S-311]"

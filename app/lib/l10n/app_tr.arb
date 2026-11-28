@@ -164,6 +164,7 @@
   "logErrorDuration": "Bir süre gir",
   "sourceAppleHealth": "Apple Health",
   "sourceHealthConnect": "Health Connect",
+  "sourceGpsRecording": "GPS ile kaydedildi",
   "sourceManual": "Senin eklediğin",
   "activityCountedIn": "{count, plural, =0{Hiçbir mücadelede sayılmıyor} other{{count} mücadelede sayılıyor}}",
   "activityMerged": "İki kez sayılmasın diye eşleşen bir Sağlık antrenmanıyla birleştirildi.",

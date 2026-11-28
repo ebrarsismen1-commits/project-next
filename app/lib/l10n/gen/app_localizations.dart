@@ -1084,6 +1084,12 @@ abstract class AppLocalizations {
   /// **'Health Connect'**
   String get sourceHealthConnect;
 
+  /// [S-110] Track row source for an in-app GPS recording (D-076). Provisional E2 copy, pending Brand.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded with GPS'**
+  String get sourceGpsRecording;
+
   /// [S-311]
   ///
   /// In en, this message translates to:
