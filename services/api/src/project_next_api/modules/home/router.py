@@ -14,6 +14,16 @@ from project_next_api.modules.track.router import daily_summary
 
 router = APIRouter(prefix="/home", tags=["Home"])
 
+def par_week_bounds(day: date) -> tuple[date, date]:
+    """The par week is the server's week, the same in every language: ISO Monday..Sunday around `day`.
+
+    Clients must use these bounds for the weekly % and the week chart, never the device locale's week start
+    (governance ruling on Pist flag (a): an ar device on a Saturday sees the same week and % as tr).
+    """
+    start = day - timedelta(days=day.weekday())
+    return start, start + timedelta(days=6)
+
+
 CALIBRATION_DAYS = 4  # days with steps needed before a personal reference exists (placeholder until C2)
 PAR_MIN_HISTORY_DAYS = 28  # CD-043 §6
 PAR_FLOOR_HISTORY_DAYS = 56  # CD-043 §3
@@ -98,8 +108,11 @@ async def home_summary(day: date, u: CurrentUser = Depends(current_user), s: Asy
             {"u": u.id, "a": day - timedelta(days=6), "b": day},
         )
     ).scalar_one()
+    week_start, week_end = par_week_bounds(day)
     return {
         "local_date": day.isoformat(),
+        "week_start": week_start.isoformat(),
+        "week_end": week_end.isoformat(),
         "track": track,
         "fuel": fuel,
         "xp": {"total": xp["total"], "level": xp["level"], "today_behaviour": xp["today_behaviour"]},

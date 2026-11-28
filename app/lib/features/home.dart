@@ -19,19 +19,27 @@ DateTime weekStart(DateTime today, int firstDayOfWeekIndex) {
   return d.subtract(Duration(days: offset));
 }
 
-/// Daily summaries for the calendar week up to today (future days are not requested).
-Future<List> fetchWeek(Api api, int firstDayOfWeekIndex) async {
+/// The par week is the server's week, the same in every language (governance ruling, Pist flag (a)):
+/// `/home/summary` returns `week_start`. The device locale's first weekday is never used for it, so an
+/// `ar` phone on a Saturday shows the same week and % as `tr`. Older servers without the field fall back
+/// to the same ISO Monday rule.
+DateTime parWeekStart(Map summary, DateTime today) {
+  final s = summary['week_start'] as String?;
+  return s != null ? DateTime.parse(s) : weekStart(today, 1);
+}
+
+/// Daily summaries for the par week up to today (future days are not requested).
+Future<List> fetchWeek(Api api, DateTime start) async {
   final today = DateTime.now();
   return await api.get('/track/daily-summary', {
-    'from_date': isoDate(weekStart(today, firstDayOfWeekIndex)),
+    'from_date': isoDate(start),
     'to_date': isoDate(today),
   }) as List;
 }
 
-/// 7 chart days for the current calendar week from daily summaries.
-List<WeekDayValue> weekDays(List week, int firstDayOfWeekIndex) {
-  final today = DateTime.now();
-  final start = weekStart(today, firstDayOfWeekIndex);
+/// 7 chart days for the par week starting at [start], from daily summaries.
+List<WeekDayValue> weekDays(List week, DateTime start, {DateTime? now}) {
+  final today = now ?? DateTime.now();
   final byDate = {
     for (final d in week)
       d['local_date'] as String: ((d['steps'] as num?) ?? 0).toDouble(),
@@ -104,24 +112,29 @@ int xpBetween(Map xp, DateTime from, DateTime to) {
       .fold<int>(0, (s, e) => s + (e['amount'] as num).toInt());
 }
 
-final homeProvider = FutureProvider.autoDispose
-    .family<Map<String, dynamic>, int>((ref, firstDayOfWeekIndex) async {
-      final api = ref.watch(apiProvider);
-      final today = DateTime.now();
-      final results = await Future.wait([
-        api.get('/home/summary', {'day': isoDate(today)}),
-        fetchWeek(api, firstDayOfWeekIndex),
-        api.get('/progression/xp'),
-        api.get('/me'),
-      ]);
-      applyPrefs(results[3] as Map); // S-015/S-016 preferences (digits, units)
-      return {
-        ...(results[0] as Map<String, dynamic>),
-        'week': results[1],
-        'xpLedger': results[2],
-        'me': results[3],
-      };
-    });
+final homeProvider = FutureProvider.autoDispose<Map<String, dynamic>>((
+  ref,
+) async {
+  final api = ref.watch(apiProvider);
+  final today = DateTime.now();
+  final summary = await api.get('/home/summary', {
+    'day': isoDate(today),
+  }) as Map<String, dynamic>;
+  final start = parWeekStart(summary, today);
+  final results = await Future.wait([
+    fetchWeek(api, start),
+    api.get('/progression/xp'),
+    api.get('/me'),
+  ]);
+  applyPrefs(results[2] as Map); // S-015/S-016 preferences (digits, units)
+  return {
+    ...summary,
+    'weekStart': start,
+    'week': results[0],
+    'xpLedger': results[1],
+    'me': results[2],
+  };
+});
 
 String greeting(AppLocalizations l, String name, DateTime now) {
   final h = now.hour;
@@ -137,8 +150,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final firstDay = MaterialLocalizations.of(context).firstDayOfWeekIndex;
-    final data = ref.watch(homeProvider(firstDay));
+    final data = ref.watch(homeProvider);
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -154,7 +166,7 @@ class HomeScreen extends ConsumerWidget {
           ),
           data: (d) => RefreshIndicator(
             onRefresh: () async => ref.invalidate(homeProvider),
-            child: _HomeBody(d: d, firstDay: firstDay),
+            child: _HomeBody(d: d),
           ),
         ),
       ),
@@ -163,9 +175,8 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _HomeBody extends ConsumerWidget {
-  const _HomeBody({required this.d, required this.firstDay});
+  const _HomeBody({required this.d});
   final Map<String, dynamic> d;
-  final int firstDay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -179,7 +190,7 @@ class _HomeBody extends ConsumerWidget {
     final xp = d['xpLedger'] as Map;
     final track = d['track'] as Map;
     final week = d['week'] as List;
-    final days = weekDays(week, firstDay);
+    final days = weekDays(week, d['weekStart'] as DateTime);
     final todayIdx = days.indexWhere((x) => x.isToday);
     final stepsOk = d['steps_history_days'] != null;
     final weekSteps = days.fold<double>(0, (s, x) => s + x.value);

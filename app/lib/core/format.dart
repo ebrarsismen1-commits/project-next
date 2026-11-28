@@ -24,6 +24,12 @@ NumberFormat appDecimal(String? loc) =>
     NumberFormat.decimalPattern(_numLocale(loc));
 NumberFormat appCompact(String? loc) =>
     NumberFormat.compact(locale: _numLocale(loc));
+/// One decimal in the locale's separator: tr "0,0", en "0.0" (DD-032). Use for every km/mi value; never
+/// `toStringAsFixed`, which is always a dot.
+NumberFormat appDecimal1(String? loc) => NumberFormat.decimalPatternDigits(
+  locale: _numLocale(loc),
+  decimalDigits: 1,
+);
 NumberFormat appPercent(String? loc) =>
     NumberFormat.percentPattern(_numLocale(loc));
 

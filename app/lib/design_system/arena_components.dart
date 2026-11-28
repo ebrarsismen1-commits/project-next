@@ -1,7 +1,6 @@
 // Arena and Crews components (Brand ARENA_CREWS_V1_2 §1). Amber marks par only; volt marks only
 // you and actions; KIT colours appear only on crests; the Crew Goal meter is ink (shared goal).
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' show NumberFormat;
 
 import '../core/format.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -627,10 +626,7 @@ String metricValue(AppLocalizations l, String? loc, String? unit, num? v) {
       return swap(l.unitSessions(value.round()), value.round());
     case 'km':
       final km = unitsImperial ? value * 1000 / metresPerMile : value;
-      final s = NumberFormat.decimalPatternDigits(
-        locale: loc,
-        decimalDigits: 1,
-      ).format(km);
+      final s = appDecimal1(loc).format(km);
       return unitsImperial ? l.unitMi(s) : l.unitKm(s);
     case 'days':
       return l.createPledgeDays(value.round());

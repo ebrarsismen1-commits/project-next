@@ -13,32 +13,43 @@ import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'consent_sheets.dart';
 import 'home.dart'
-    show daySemantic, fetchWeek, stepsText, weekDays, weekReference;
+    show
+        daySemantic,
+        fetchWeek,
+        parWeekStart,
+        stepsText,
+        weekDays,
+        weekReference;
 
-final trackProvider = FutureProvider.autoDispose
-    .family<Map<String, dynamic>, int>((ref, firstDayOfWeekIndex) async {
-      final api = ref.watch(apiProvider);
-      // D-073: logs kept after a daily-limit reject go out again once the local date has moved on.
-      try {
-        await ref
-            .read(pendingLogsProvider.notifier)
-            .retryDue(api, DateTime.now());
-      } catch (_) {}
-      final results = await Future.wait([
-        fetchWeek(api, firstDayOfWeekIndex),
-        api.get('/track/activities'),
-        api.get('/home/summary', {'day': isoDate(DateTime.now())}),
-        api.get('/me/consents'),
-      ]);
-      return {
-        'week': results[0],
-        'activities': results[1],
-        'summary': results[2],
-        'healthConsent': (results[3] as List).any(
-          (c) => c['purpose'] == 'HEALTH_STEPS' && c['granted'] == true,
-        ),
-      };
-    });
+final trackProvider = FutureProvider.autoDispose<Map<String, dynamic>>((
+  ref,
+) async {
+  final api = ref.watch(apiProvider);
+  // D-073: logs kept after a daily-limit reject go out again once the local date has moved on.
+  try {
+    await ref.read(pendingLogsProvider.notifier).retryDue(api, DateTime.now());
+  } catch (_) {}
+  final today = DateTime.now();
+  // The par week comes from the server (same in every language), not the locale.
+  final summary = await api.get('/home/summary', {
+    'day': isoDate(today),
+  }) as Map<String, dynamic>;
+  final start = parWeekStart(summary, today);
+  final results = await Future.wait([
+    fetchWeek(api, start),
+    api.get('/track/activities'),
+    api.get('/me/consents'),
+  ]);
+  return {
+    'week': results[0],
+    'weekStart': start,
+    'activities': results[1],
+    'summary': summary,
+    'healthConsent': (results[2] as List).any(
+      (c) => c['purpose'] == 'HEALTH_STEPS' && c['granted'] == true,
+    ),
+  };
+});
 
 const _families = <String, String>{
   'walking': 'sportWalking',
@@ -177,8 +188,7 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
     final l = AppLocalizations.of(context);
     final n = LevelNumerics.of(context);
     final t = Theme.of(context).textTheme;
-    final firstDay = MaterialLocalizations.of(context).firstDayOfWeekIndex;
-    final data = ref.watch(trackProvider(firstDay));
+    final data = ref.watch(trackProvider);
     final loc = Localizations.localeOf(context).toLanguageTag();
     final nf = appDecimal(loc);
     return Scaffold(
@@ -195,7 +205,10 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
             ),
           ),
           data: (d) {
-            final days = weekDays(d['week'] as List, firstDay);
+            final days = weekDays(
+              d['week'] as List,
+              d['weekStart'] as DateTime,
+            );
             final summary = d['summary'] as Map;
             final all = d['activities'] as List;
             final pending =
@@ -504,6 +517,7 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final loc = Localizations.localeOf(context).toLanguageTag();
     Widget stepper(
       String label,
       String value,
@@ -601,8 +615,8 @@ class _LogActivitySheetState extends ConsumerState<LogActivitySheet> {
               l.logDistance,
               // `km` holds the value in the user's unit (S-015): miles when imperial.
               unitsImperial
-                  ? l.unitMi(km.toStringAsFixed(1))
-                  : l.unitKm(km.toStringAsFixed(1)),
+                  ? l.unitMi(bidi(context, appDecimal1(loc).format(km)))
+                  : l.unitKm(bidi(context, appDecimal1(loc).format(km))),
               () => setState(() => km = (km - 0.5).clamp(0, 300)),
               () => setState(() => km = (km + 0.5).clamp(0, 300)),
             ),
