@@ -32,7 +32,7 @@
 ## 0. Summary (for the Founder)
 
 1. **Launch Turkey first, then the EU and UK, then the US. Arabic comes last.**
-   - The TR texts are counsel-approved, the Founder's network is in Turkey, E1 runs there, and learning is cheap there.
+   - The Founder's network is in Turkey, E1 runs there (its research consent texts were reported reviewed by counsel, D-053/D-054), and learning is cheap there. The **app's** legal texts are still pending counsel for every market, Turkey included: privacy notice, KVKK consents, guardian text, location consent and retention (RELEASE_READINESS F-3).
    - The EU waits for counsel's confirmation of the GDPR texts (E1 checklist Q5/Q7) and Apple's EU trader-status setup.
    - Arabic waits for a copywriter (F-9).
 2. **Keep the beta free (D-021). At public launch, Premium never touches scoring.**
@@ -59,7 +59,7 @@
 
 | Constraint | Status | Effect | Label |
 |---|---|---|---|
-| Counsel approval of consent and privacy texts | TR texts reported approved (D-053/D-054). Whether the international texts (GDPR, US, Gulf) are covered is **unconfirmed** (E1 checklist Q5/Q7) | Turkey can go first. The EU and US wait for written confirmation | [V] decision log |
+| Counsel approval of consent and privacy texts | Only the **research and interview** consent texts were reported reviewed (D-053/D-054); whether their international versions are covered is **unconfirmed** (E1 checklist Q5/Q7). The **app's** privacy notice, KVKK consents, guardian text, location consent and retention texts are **pending counsel** (F-3) | Blocks every public storefront until F-3 is done. Turkey still goes first because one jurisdiction's app texts are the smallest counsel job; the EU and US add GDPR and US reviews | [V] decision log |
 | Privacy-policy URL and hosting | F-3 and F-4 are open | Blocks **any** public storefront, Turkey included | [V] RELEASE_READINESS |
 | App name and trademark | F-2 / OQ-009 are open; D-032 forbids public use of a name before clearance | Blocks a public listing in every country. A trademark search per launch region adds cost, so fewer regions first is cheaper | [V] |
 | EU distribution | Apple requires developers to declare **trader status** under the EU Digital Services Act before an app can be distributed in EU storefronts. A trader's address and contact details are shown publicly | Founder decision: an individual's details are published, or a company is set up first | [S] Apple developer news, 2024–25. Check in App Store Connect |
@@ -72,7 +72,7 @@
 
 | Option | For | Against | Verdict |
 |---|---|---|---|
-| **A. Turkey only first** | Counsel-approved TR texts; the Founder's network; E1 and university channels; TR-localised listing; probably the cheapest installs (unmeasured); no competitor in the scan is localised for TR [H] | Smaller paying market; TRY prices are low in USD terms | **Recommended for the public v1** |
+| **A. Turkey only first** | One jurisdiction for the pending app legal texts (F-3); the Founder's network; E1 and university channels; TR-localised listing; probably the cheapest installs (unmeasured); no competitor in the scan is localised for TR [H] | Smaller paying market; TRY prices are low in USD terms | **Recommended for the public v1** |
 | B. Turkey and the EU together | A bigger market; the EN listing exists | GDPR text confirmation, DSA trader status, EU trademark search, EN screenshots still to capture (T-7); support load in two languages | Second step, about 4–8 weeks after Turkey if the gates in §1.3 pass |
 | C. Global day one (D-025) | Maximum reach | Every legal gate at once; no localisation for most markets; spend spreads too thin to learn | Not recommended. D-025 stays the destination, not day one |
 
