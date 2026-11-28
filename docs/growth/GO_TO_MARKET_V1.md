@@ -1,6 +1,7 @@
 # Go-to-market v1: markets, pricing, growth and ad budget (iOS)
 
 - **Maintainer:** Growth (G) · **Date:** 2026-11-29 · **Status:** `Proposed`. Every price, budget and target here is a **hypothesis** for Founder discussion. Nothing is approved, published or spent.
+- **Update 2026-11-29 (D-078):** the Founder chose **Turkey + EU together** for the first public launch. **§8 is the launch plan** and overrides the Turkey-first sequence in §0.1, §1.2–1.3, the budget split in §4.2 and the KPIs in §5. The rest (principles, Premium boundary, pricing experiments, stop/scale rules) still applies.
 - **Founder request (via governance):** "growthla beraber büyüme stratejisini ve abonelik fiyatlarını, hangi ülkenin mağazalarına çıkılacağını, reklam giderlerini vs konuşun".
 - **Binding decisions:**
   - D-021: freemium; the private beta is free; prices only after experiments.
@@ -31,7 +32,7 @@
 
 ## 0. Summary (for the Founder)
 
-1. **Launch Turkey first, then the EU and UK, then the US. Arabic comes last.**
+1. **~~Launch Turkey first~~ → Turkey + EU together (D-078, see §8).** UK and US later; Arabic last. *Original Growth recommendation, kept for the record:* Turkey first, then the EU and UK, then the US.
    - The Founder's network is in Turkey, E1 runs there (its research consent texts were reported reviewed by counsel, D-053/D-054), and learning is cheap there. The **app's** legal texts are still pending counsel for every market, Turkey included: privacy notice, KVKK consents, guardian text, location consent and retention (RELEASE_READINESS F-3).
    - The EU waits for counsel's confirmation of the GDPR texts (E1 checklist Q5/Q7) and Apple's EU trader-status setup.
    - Arabic waits for a copywriter (F-9).
@@ -277,7 +278,7 @@ Day 0 is the day the TestFlight external beta opens. Every target is [H]; we jud
 
 ## 6. Founder decisions this document asks for
 
-1. Market sequence: **Turkey first** (recommended), Turkey + EU, or global.
+1. ~~Market sequence~~: **decided, Turkey + EU (D-078).** The open TR+EU decisions are in §8.8.
 2. Premium boundary (§2.2): approve the principles (never pay-to-win; invitees never pay).
 3. Whether to start the pricing experiments P1–P3 in the beta (no money taken).
 4. Budget scenario after the gate: Bootstrap, Modest or Push. Separately, the ₺5k Apple Ads measurement test (an account is needed after F-1).
@@ -305,3 +306,125 @@ Day 0 is the day the TestFlight external beta opens. Every target is [H]; we jud
 - [Apple — App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) (1.4.1, 5.1.3)
 - [Cycling Weekly — Strava shared plan](https://cyclingweekly.com/news/strava-rolls-out-shared-subscription-plan-which-can-be-shared-among-any-4-friends-family-members-or-teammates)
 - To verify in App Store Connect before relying on them: EU DSA trader-status requirement; current age-rating tiers.
+
+---
+
+## 8. Turkey + EU launch plan (D-078)
+
+### 8.1 Which EU storefronts, and why
+
+**Make the app available in all 27 EU storefronts; focus marketing on 4 countries [H].**
+- Making the app available in more EU storefronts costs nothing extra. The DSA trader status and the GDPR texts cover the whole EU at once.
+- Spending effort only where it can be measured keeps the budget learnable.
+
+| Focus tier | Countries | Why | Label |
+|---|---|---|---|
+| **Tier 1 (marketing focus)** | **Germany, Netherlands** | The largest populations of Turkish origin in the EU (Germany about 3 m, Netherlands about 0.4 m), so the TR UI and the Founder's network bridge in. Large iOS markets. The planned EU hosting is in Frankfurt (F-4) | [S] Destatis / CBS figures as widely reported; check before external use |
+| Tier 1b | Austria, Belgium | Turkish-origin communities; small extra cost through the same campaigns | [S] |
+| Tier 2 (organic only at first) | Ireland, Sweden, Denmark, Finland | High English proficiency, so the EN listing works without localisation | [S] EF English Proficiency Index |
+| Available, not marketed | Other EU storefronts | No localisation and no focus | — |
+
+### 8.2 Language plan
+
+| Surface | Turkey | EU, at launch | EU, next |
+|---|---|---|---|
+| App UI | TR | **EN**, with TR selectable for the diaspora (the app follows the device or in-app language) | DE (first EU localisation, since Germany is tier 1 and English use is lower there [H]) |
+| Store listing | TR (STORE_LISTING_DRAFT v2) | **EN** listing in every EU storefront | DE listing in the German and Austrian storefronts |
+| Legal texts | TR (KVKK) | EN (GDPR), from the same counsel job (F-3) | DE, if counsel requires a local language (kit Q7) |
+| Screenshots | `__dark_tr` captures | **`__dark_en` captures, still to be made (T-7)** | DE captures |
+
+Apple shows a listing only in the languages each storefront supports. A Turkish-language phone in Germany will probably see the EN (or DE) listing, not the TR one [S]. Check this in App Store Connect before relying on TR for diaspora acquisition.
+
+### 8.3 EUR prices and how they coexist with TR
+
+- **How App Store pricing works [S, Apple pricing docs]:**
+  - Each subscription has a base storefront price. Apple generates equivalents for every other storefront and lets us override any storefront manually.
+  - Apple is the merchant of record: it collects and remits VAT and handles the EU 14-day withdrawal right.
+  - Euro storefronts generally share the same EUR price point.
+- **Proposal [H]:**
+  - Set the **Turkey prices manually** (D-021 band).
+  - Set **one manual EUR price for all euro storefronts**.
+  - Let Apple auto-generate the non-euro EU storefronts (PL, SE, DK, CZ, HU, RO, BG) and review them once.
+  - Never let the TR price be derived from the EUR price.
+
+| Plan | Turkey (test band) | Euro storefronts (test band) | Note |
+|---|---|---|---|
+| Monthly | ₺79.90 / 99.90 / 129.90 | **€6.99 / 8.99 / 10.99** | EU anchors: Strava €10.99, Hevy €4.49 [V] |
+| Annual (lead) | ₺499.90 / 649.90 / 799.90 | **€39.99 / 49.99 / 59.99** | Strava €74.99, Hevy €26.49 [V] |
+| Crew Pass (5 people) | ≈ ₺1,049.90 | ≈ €79.99 | ≈ 1.6× the middle annual price |
+| Trial | 7 days, annual only | 7 days, annual only | Same everywhere, for clean comparison |
+
+- **Price gap and arbitrage:** at today's rates the TR band is far below the EUR band, the same pattern as Strava and MFP (COMPETITOR_MATRIX §2c). Purchases are bound to the Apple account's country, and changing that needs a local payment method, so arbitrage is limited [S].
+- **Testing:** the EUR band is untested. P2 (Van Westendorp) needs ≥ 100 EU responses, which in practice only happens after launch (see §8.6). Until then the EUR price is a mechanical derivation, not evidence.
+
+### 8.4 EU ASO and partnership channels
+
+| Channel | EU proposal | Needs |
+|---|---|---|
+| ASO | EN keywords (multisport, fitness challenge, crew, friends, steps, running, cycling, walking, gps); a DE keyword set with the DE listing; custom product pages for runners, walkers and gym users | Name cleared (F-2/EU trademark) |
+| Diaspora | Turkish student associations and community groups in Germany and the Netherlands that the Founder is already part of; same rules as E1 (no cold outreach) | Founder approval per channel |
+| University sport (Hochschulsport, Dutch student sports clubs) | Crew per club, inter-club Par Challenge | Founder approval; EN materials |
+| Running clubs (Berlin, Amsterdam, Vienna) | Mixed-pace Crew challenges using GPS (D-076) | Founder approval per club; no brand-name partners claimed without a signed agreement |
+| Corporate wellness | Later; needs a DPA under GDPR | After product–market fit signals |
+
+### 8.5 Budget scenarios, re-cut for TR + EU (monthly; ₺0 / €0 until the Founder approves each line, D-022)
+
+EU CPI is assumed at **€2.5–4** [E]. It is derived from the Apple Ads Health & Fitness CPT for the UK ($1.35) and US ($1.59–1.88) [S] at about 50 % tap-to-install [E]. No German or Dutch figure was found. The TR CPI assumption ($0.8–1.5) is from §4.2. Both are placeholders until measured.
+
+| | **Bootstrap** | **Modest** | **Push** |
+|---|---|---|---|
+| TR | ₺0 | ≈ ₺12,000 (Apple Ads TR) | ≈ ₺30,000 (Apple Ads + TikTok/Meta + micro-creators) |
+| EU | €0 | ≈ €1,000 (Apple Ads DE + NL, EN listing) | ≈ €3,000 (Apple Ads DE/NL/AT/BE + micro-creators in the diaspora and run-crew niches) |
+| Expected paid installs [E] | 0 | TR ≈ 240–440; EU ≈ 250–400 | TR ≈ 600–1,100; EU ≈ 750–1,200 |
+| First test (before either scenario) | — | **TR ₺5,000 + EU €500 over 14 days**, measurement only | — |
+
+The stop/scale rules (§4.3) apply **per region**. One region can scale while the other stops. EU paid spend also waits for the DE or EN listing and the EN screenshots.
+
+### 8.6 Beta: Turkey only, or with EU testers?
+
+**Recommendation [H]: a Turkey-core beta plus a small EU tester group (10–20 people, in 2–3 Crews), added once the GDPR app texts are approved.**
+
+| Option | For | Against |
+|---|---|---|
+| Turkey only | Matches E1; one legal regime during the beta | The EN copy, GDPR flows, EU hosting latency and EUR pricing are untested on launch day |
+| **Turkey + small EU group (recommended)** | Tests EN onboarding, the GDPR consent flow and the Frankfurt hosting before the public launch; gives the first EU price-survey responses | Needs the GDPR app texts (F-3) before the EU testers join; recruiting only through the Founder's network |
+| Full EU beta | More EU signal | Spreads a ~50-person beta too thin; the loop only shows inside Crews |
+
+- **E1:** the approved international quota already includes 2 Europe interviews (D-055). Recommend **raising it to 4–6 EU interviews**, mainly in Germany and the Netherlands. This needs a new Founder approval (D-022). The incentive is the same O1 voucher, about ₺200 in local value, up to +4 × ₺200.
+- EU testers are 18+ during research (RK-022), even though the GDPR consent age is at most 16 in every member state (Art. 8) [V].
+
+### 8.7 90-day KPIs per region (all [H]; day 0 = beta opens)
+
+| KPI | Turkey | EU | Note |
+|---|---|---|---|
+| Beta users by day 30 | ≈ 40–50 (5–8 Crews) | ≈ 10–20 (2–3 Crews) | Crew-first |
+| Activation (joined or created a Crew within 7 days) | ≥ 60 % | ≥ 60 % | Same bar |
+| Challenge completion | ≥ 50 % | ≥ 50 % | E3 threshold |
+| Fairness rating | ≥ 3.8/5 | ≥ 3.8/5 | EU sample is small; anecdotal |
+| D30 retention, Crew members | ≥ 15 % | ≥ 15 % (directional) | EU n < 30 means directional only |
+| Price research | P1 reserve ≥ 5 %; P2 ≥ 100 responses | P2 starts; ≥ 100 responses only after launch | |
+| Day 60 go/no-go | Public TR + EU launch together (D-078), if every gate in §8.8 is met | | |
+| Days 60–90 | First CPI per region (test budgets); store rating ≥ 4.5 per storefront group; paywall conversion per region | | |
+
+### 8.8 Extra prerequisites for TR + EU (critical path, Founder actions)
+
+| # | Item | Why | Status |
+|---|---|---|---|
+| EU-1 | **GDPR app texts**, in one counsel job with KVKK (F-3): privacy notice, Art. 9 explicit consent for health and fitness data, location consent, retention, the guardian text (Turkey only, see EU-6), the EN versions | Required to publish in the EU | Founder (counsel) |
+| EU-2 | **GDPR Art. 27 EU representative**: a controller outside the EU that offers services to people in the EU must appoint one, unless an exemption applies | A likely **recurring cost** (a representative service); counsel to confirm | Founder (counsel + spend) [V] GDPR Art. 27 |
+| EU-3 | **DSA trader status** in App Store Connect: individual or company, with public address, phone and email | Apple won't distribute in EU storefronts without it | Founder [S] |
+| EU-4 | **EU trademark search** (EUIPO) covering the name and the icon mark (F-2, D-032) | An EU-wide conflict would force a rename after launch | Founder (possibly paid) |
+| EU-5 | **EU hosting** (F-4, Frankfurt proposed) and a DPA with the host | Data location and a GDPR processor contract | Founder |
+| EU-6 | **Age:** our 16+ gate is at or above the GDPR Art. 8 digital-consent age in every member state (13–16), so EU 16–17-year-olds need no guardian consent for the information-society service itself; counsel confirms, including health data | Keeps the EU onboarding simple | Counsel [V] Art. 8, interpretation [H] |
+| EU-7 | **EN screenshots and EN listing** (T-7) | The EU listing has no captures yet | Brand / E2 |
+| EU-8 | E1 EU quota raised to 4–6 (optional) | Positioning evidence from the EU | Founder approval |
+
+### 8.9 Sources added for §8
+
+The two Apple help links are from memory and **not opened in this session**. Check them before citing.
+
+- [GDPR text (EUR-Lex), Art. 8, 9, 13, 27](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- [Apple — Set a price for subscriptions / storefront pricing](https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-pricing-for-auto-renewable-subscriptions)
+- [Apple — DSA trader requirements](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements)
+- [EF English Proficiency Index](https://www.ef.com/wwen/epi/)
+- Population figures of Turkish origin (Destatis, CBS): to be checked before any external use.

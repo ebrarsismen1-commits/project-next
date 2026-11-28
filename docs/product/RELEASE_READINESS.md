@@ -20,6 +20,7 @@ Status values: **Done** · **In progress** · **Not started** · **Founder** (ne
 | F-7 | **App Store Connect answers**: privacy "nutrition label", age rating, Health/Fitness category, export compliance | Submission form; the drafts come from PrivacyInfo.xcprivacy and the compliance matrix | Founder (governance drafts) |
 | F-8 | **E1 evidence** or a waiver before the public beta (D-070) | Product validation gate | Founder |
 | F-10 | **EU DSA trader status** (individual or company; contact details shown publicly in EU storefronts), D-078 | Required for EU storefronts | Founder |
+| F-11 | **GDPR Art. 27 EU representative** (likely needed for a non-EU controller; recurring cost) and a hosting DPA, counsel to confirm (D-078) | Required for EU storefronts | Founder |
 | F-9 | Arabic copywriter (optional for a TR/EN beta; ar is hidden in release, A-4) | Arabic launch | Founder (can defer) |
 
 ## B. Team work (no Founder action needed)
