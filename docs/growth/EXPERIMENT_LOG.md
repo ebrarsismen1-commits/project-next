@@ -32,3 +32,4 @@ Every experiment is logged **before** it starts (hypothesis + pass threshold) an
 | 2026-11-25 | E3 session-unit daily cap rule filled in from C (ceil, par − 1 term, par 1 → 1) | CD-026 / CD-033 (C), D-042 |
 | 2026-11-26 | E1 status: consent cleared on Founder report; recruiting request (channels, 24 interviews, screener, ₺200 voucher option, ~4-week timeline) drafted for Founder. No consent text changed | D-053, D-054, D-022 |
 | 2026-11-26 | E1 recruiting approved; one-page Turkish Founder checklist added (pre-flight, form build with S1 gate, channel map, day-14 quota check) | D-055 |
+| 2026-11-29 | GO_TO_MARKET_V1 drafted: TR-first sequence, freemium boundary (never pay-to-win), D-021 price bands as hypotheses, pricing experiments P1–P5, 3 ad scenarios with stop/scale rules, 90-day KPIs. No spend, no publication | Founder request via governance; D-021, D-022 |
