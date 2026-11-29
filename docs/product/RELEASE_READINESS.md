@@ -11,8 +11,8 @@ Status values: **Done** · **In progress** · **Not started** · **Founder** (ne
 
 | # | Item | Why it blocks release | Status |
 |---|---|---|---|
-| F-1 | **Apple Developer Program** enrolment (paid, yearly) | Needed for TestFlight, App Store Connect, Sign in with Apple keys and push | Founder |
-| F-2 | **App name and trademark check** (OQ-009) | Sets the bundle ID, the store listing and the icon wordmark (D-032) | Founder |
+| F-1 | **Apple Developer Program** enrolment (paid, yearly) | Needed for TestFlight, App Store Connect, Sign in with Apple keys and push | **Done**: team BD7CG2C5RV; App ID `dev.projectnext.app` and the App Store Connect app (Apple ID 6840634142) exist (D-082) |
+| F-2 | **App name and trademark check** (OQ-009; store name now "OnPar: Cross-Sport Challenges", D-082, with a known OnPar conflict to clear) | Sets the bundle ID, the store listing and the icon wordmark (D-032) | Founder |
 | F-3 | **Counsel-approved legal texts**: privacy notice (needs a public URL), KVKK/GDPR consents, guardian text for 16–17, location consent (D-076), route retention, 12-month audit retention (G-9), purge ledger (D-077), crash-report toggle as a device preference rather than a consent purpose (T-6) | App Store requires a privacy policy URL; the release build fails while placeholders remain (A-3 gate) | Founder |
 | F-4 | **Hosting decision** (ADR-0008): production API + Postgres in the EU/TR region, a domain and TLS | The app needs a reachable HTTPS backend; today it is localhost only | Founder |
 | F-5 | **Google Cloud OAuth client** (Google sign-in) and **Apple Services ID/key** | Real sign-in replaces the DEV stub (ADR-0006) | Founder (after F-1) |
