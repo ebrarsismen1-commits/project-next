@@ -1,6 +1,12 @@
 # API deploy package (T-5)
 
-**Status:** built and tested locally only. There is no external deployment until the Founder picks hosting (RELEASE_READINESS F-4, ADR-0008).
+**Status:** a free **staging** deployment is live (D-083):
+
+- API: Render web service `onpar-api`, Frankfurt, free plan, at https://onpar-api.onrender.com. It builds from `services/api` on branch `docs/phase-0-governance`; redeploy manually in the Render dashboard after pushing.
+- Database: Supabase project `onpar` (eu-central-1), reached through the session pooler `aws-0-eu-central-1.pooler.supabase.com:5432` as user `pn_owner.<project ref>`. The role `pn_owner` was created with `CREATEROLE` and `CREATE` on database `postgres` and schema `public`.
+- Secrets are only in the Render environment, never in git.
+- The app build for it is `flutter build ios --release --dart-define-from-file=config/staging.json --dart-define=AUTH_APPLE=true`.
+- Production hosting is still open (RELEASE_READINESS F-4).
 
 ## What is in the package
 
