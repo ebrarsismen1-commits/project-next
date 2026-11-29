@@ -4,3 +4,4 @@
 /* D-076 live GPS recording (Brand GPS_RECORDING.md §8). When In Use only; no Always key. */
 "NSLocationWhenInUseUsageDescription" = "Your location is used only while you record an activity, to measure distance and draw your route. Only you can see your route.";
 "PreciseRoute" = "Precise location makes this recording's distance and route accurate.";
+"NSHealthUpdateUsageDescription" = "This app never writes to Health. It only reads your steps, workouts and distance, so nothing is saved to Health on your behalf.";

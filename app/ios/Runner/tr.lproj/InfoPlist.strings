@@ -4,3 +4,4 @@
 /* D-076 live GPS recording (Brand GPS_RECORDING.md §8). When In Use only; no Always key. */
 "NSLocationWhenInUseUsageDescription" = "Konumun yalnızca bir aktivite kaydederken, mesafeyi ölçmek ve rotanı çizmek için kullanılır. Rotanı yalnızca sen görebilirsin.";
 "PreciseRoute" = "Kesin konum, bu kaydın mesafesini ve rotasını doğru ölçer.";
+"NSHealthUpdateUsageDescription" = "Bu uygulama Sağlık'a hiçbir zaman yazmaz. Yalnızca adımlarını, antrenmanlarını ve mesafeni okur; senin adına Sağlık'a bir şey kaydedilmez.";

@@ -1,2 +1,3 @@
 /* PLACEHOLDER until the Arabic copy lands (Brand A-4): English text. */
 "NSHealthShareUsageDescription" = "Reads your steps, workouts and distance so they count in your history and in the challenges you join. Read-only: nothing is written to Health. Never used for ads or sold.";
+"NSHealthUpdateUsageDescription" = "This app never writes to Health. It only reads your steps, workouts and distance, so nothing is saved to Health on your behalf.";

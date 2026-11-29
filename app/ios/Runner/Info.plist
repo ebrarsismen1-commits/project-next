@@ -30,6 +30,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -39,6 +41,8 @@
 	</dict>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Reads your steps, workouts and distance so they count in your history and in the challenges you join. Read-only: nothing is written to Health. Never used for ads or sold.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>This app never writes to Health. It only reads your steps, workouts and distance, so nothing is saved to Health on your behalf.</string>
 	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
 	<dict>
 		<key>PreciseRoute</key>
