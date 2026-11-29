@@ -39,6 +39,7 @@ Status values: **Done** · **In progress** · **Not started** · **Founder** (ne
 | T-9 | Phase 5 audit leftovers: G-5 fairness harness (the anchor result is open), G-9 after F-3 | Challenge + E2 | In progress |
 | T-12 | **Breach notification runbook** (FTC Health Breach Notification Rule, KVKK 72 h): who decides, timelines, templates (D-079) | Governance + E2 | Not started |
 | T-13 | **US 18+ gate (D-081)**: sign-up refuses US-region under-18s and stores nothing; a 16–17 account cannot switch to `US`; app copy for the US refusal; tests | E2 | Done |
+| T-14 | **Photo meal analysis infrastructure (D-084)**: analyzer interface + fake, `/fuel/photo-analyses` endpoint behind a flag, consent purpose, app capture → review → confirm flow, tests. The real AI provider waits on the Founder | E2 | In progress |
 | T-10 | Full regression on a **real iPhone** (HealthKit + GPS outdoors), per [DEVICE_CHECKLIST_T10.md](../engineering/DEVICE_CHECKLIST_T10.md) | Founder holds the device; E2 runs it | Checklist ready; run pending |
 
 ## C. Done (evidence in the git history)
