@@ -10,6 +10,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from project_next_api.core.errors import ApiError
 
 MIN_AGE_YEARS = 16  # D-027
+# D-081 (Founder: "ABD'de 18+"): a US account needs 18+. Other regions keep 16+ (D-027) with R-MIN for 16-17.
+MIN_AGE_BY_REGION = {"US": 18}
+REGIONS = ("TR", "US", "EU", "AMERICAS", "ARAB")  # S-010
 DELETION_WINDOW = timedelta(days=30)  # R-023
 
 
@@ -21,12 +24,23 @@ def parse_birth_year_month(v: str) -> date:
         raise ApiError(422, "validation_failed", "birth_year_month must be YYYY-MM") from e
 
 
-def passes_age_gate(birth: date, today: date | None = None) -> bool:
-    """Conservative: without a day of birth, someone born in the current month 16 years ago
-    is treated as not yet 16 (a few days' delay rather than letting a 15-year-old in)."""
+def normalize_region(v: str) -> str:
+    r = (v or "").strip().upper()
+    if r not in REGIONS:
+        raise ApiError(422, "validation_failed", f"region must be one of {', '.join(REGIONS)}")
+    return r
+
+
+def min_age(region: str) -> int:
+    return MIN_AGE_BY_REGION.get(region, MIN_AGE_YEARS)
+
+
+def passes_age_gate(birth: date, today: date | None = None, years: int = MIN_AGE_YEARS) -> bool:
+    """Conservative: without a day of birth, someone born in the current month 16 (or 18) years ago
+    is treated as not yet that age (a few days' delay rather than letting a younger person in)."""
     today = today or datetime.now(UTC).date()
     months = (today.year * 12 + today.month) - (birth.year * 12 + birth.month)
-    return months > MIN_AGE_YEARS * 12
+    return months > years * 12
 
 
 async def find_identity(s: AsyncSession, provider: str, subject: str):

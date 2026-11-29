@@ -2376,4 +2376,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalTextPending => '[Approved legal text pending]';
+
+  @override
+  String get under18UsBody =>
+      'You must be 18 or older to use this app in the United States. Nothing you entered has been saved.';
 }

@@ -51,14 +51,19 @@ async def _sign_in_or_create(s: AsyncSession, response: Response, provider: str,
     if not body.birth_year_month:
         raise ApiError(422, "age_gate_required", "Birth month and year are required to create an account")
     birth = svc.parse_birth_year_month(body.birth_year_month)
-    if not svc.passes_age_gate(birth):
-        raise ApiError(403, "age_gate_failed", "You must be 16 or older to use this app")  # nothing stored
+    region = svc.normalize_region(body.region)
+    years = svc.min_age(region)
+    if not svc.passes_age_gate(birth, years=years):
+        # Nothing stored. D-081: the US gate (18+) has its own code so the app shows US copy.
+        if years != svc.MIN_AGE_YEARS:
+            raise ApiError(403, "age_gate_failed_region", f"You must be {years} or older to use this app in {region}")
+        raise ApiError(403, "age_gate_failed", "You must be 16 or older to use this app")
     uid = await svc.create_account(
         s,
         provider,
         subject,
         birth,
-        region=body.region,
+        region=region,
         locale=body.locale,
         tz=body.timezone,
         display_name=body.display_name,
@@ -215,6 +220,14 @@ async def update_me(
     body: MeUpdate, u: CurrentUser = Depends(current_user), s: AsyncSession = Depends(get_session, scope="function")
 ):
     fields = body.model_dump(exclude_none=True)
+    if "data_region" in fields:
+        fields["data_region"] = region = svc.normalize_region(fields["data_region"])
+        # D-081: a 16-17 account cannot move into a region with a higher minimum age (US 18+).
+        birth = (
+            await s.execute(text("select birth_year_month from identity.users where id=:u"), {"u": u.id})
+        ).scalar_one()
+        if not svc.passes_age_gate(birth, years=svc.min_age(region)):
+            raise ApiError(403, "age_gate_failed_region", f"You must be {svc.min_age(region)} or older in {region}")
     for k, v in fields.items():
         if k == "sport_shortcuts":
             v = sorted(set(v))

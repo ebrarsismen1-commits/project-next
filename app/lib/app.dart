@@ -54,7 +54,14 @@ Locale resolveAppLocale(List<Locale>? device, Iterable<Locale> supported) {
   return const Locale('en');
 }
 
-const _onboarding = {'/welcome', '/sign-in', '/region', '/age', '/under16'};
+const _onboarding = {
+  '/welcome',
+  '/sign-in',
+  '/region',
+  '/age',
+  '/under16',
+  '/under18-us',
+};
 
 /// Where a session may be: signed out → welcome flow; consents → S-014; unfinished onboarding →
 /// S-015..S-018 (quitting resumes there); otherwise the app. Pure, so it is unit-tested.
@@ -83,6 +90,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/region', builder: (_, _) => const RegionScreen()),
       GoRoute(path: '/age', builder: (_, _) => const AgeGateScreen()),
       GoRoute(path: '/under16', builder: (_, _) => const Under16Screen()),
+      // D-081: a US account needs 18+.
+      GoRoute(
+        path: '/under18-us',
+        builder: (_, _) => const Under16Screen(us: true),
+      ),
       GoRoute(path: '/consents', builder: (_, _) => const ConsentScreen()),
       GoRoute(path: '/restore', builder: (_, _) => const RestoreScreen()),
       GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),

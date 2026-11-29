@@ -2340,4 +2340,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get legalTextPending => '[Onaylı yasal metin bekleniyor]';
+
+  @override
+  String get under18UsBody =>
+      'Amerika Birleşik Devletleri\'nde bu uygulamayı kullanmak için 18 yaşında veya daha büyük olmalısın. Girdiğin hiçbir bilgi kaydedilmedi.';
 }

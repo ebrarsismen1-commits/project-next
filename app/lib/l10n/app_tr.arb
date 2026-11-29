@@ -651,5 +651,6 @@
   "recSplitAnnounceMi": "{mi} mil. Mil başına tempo {pace}.",
   "profileYourPar": "Par hedefin",
   "devSignIn": "DEV girişiyle devam et (yalnızca yerel derleme)",
-  "legalTextPending": "[Onaylı yasal metin bekleniyor]"
+  "legalTextPending": "[Onaylı yasal metin bekleniyor]",
+  "under18UsBody": "Amerika Birleşik Devletleri'nde bu uygulamayı kullanmak için 18 yaşında veya daha büyük olmalısın. Girdiğin hiçbir bilgi kaydedilmedi."
 }

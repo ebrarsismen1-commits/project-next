@@ -3129,5 +3129,9 @@
   "regionUnitedStates": "United States",
   "@regionUnitedStates": {
     "description": "[S-010] D-079 launch region (code US). Region list must match counsel (D-025). Preselects Imperial at S-015."
+  },
+  "under18UsBody": "You must be 18 or older to use this app in the United States. Nothing you entered has been saved.",
+  "@under18UsBody": {
+    "description": "[S-012] D-081 US refusal: a US account needs 18+ (other regions 16+). Shown when sign-up answers age_gate_failed_region. Nothing is stored. Copy pending Brand and counsel (US-1..US-7)."
   }
 }

@@ -354,7 +354,10 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
           .setToken(r['access_token'] as String, newAccount: true);
       if (mounted) context.go('/consents');
     } on ApiError catch (e) {
-      if (mounted && e.code == 'age_gate_failed') context.go('/under16');
+      if (mounted) {
+        final to = ageGateRefusalRoute(e.code);
+        if (to != null) context.go(to);
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -422,16 +425,25 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
   }
 }
 
-/// S-012 Under 16: nothing stored; Back returns to Welcome.
+/// Where a refused sign-up goes: under 16 anywhere → S-012; D-081 a US account under 18 → the US variant.
+String? ageGateRefusalRoute(String code) => switch (code) {
+  'age_gate_failed' => '/under16',
+  'age_gate_failed_region' => '/under18-us',
+  _ => null,
+};
+
+/// S-012 Under 16: nothing stored; Back returns to Welcome. [us] is the D-081 variant (US needs 18+); the
+/// S-013 guardian step is never offered for it.
 class Under16Screen extends StatelessWidget {
-  const Under16Screen({super.key});
+  const Under16Screen({super.key, this.us = false});
+  final bool us;
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
       body: LvNeutralNotice(
         title: l.under16Title,
-        body: l.under16Body,
+        body: us ? l.under18UsBody : l.under16Body,
         primary: LvButton.outline(
           label: l.actionBack,
           fullWidth: true,

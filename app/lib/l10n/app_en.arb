@@ -3141,5 +3141,9 @@
   "legalTextPending": "[Approved legal text pending]",
   "@legalTextPending": {
     "description": "Added by Engineering for the Phase 3 slice — pending Brand copy review (not in docs/design ARB)."
+  },
+  "under18UsBody": "You must be 18 or older to use this app in the United States. Nothing you entered has been saved.",
+  "@under18UsBody": {
+    "description": "[S-012] D-081 US refusal: a US account needs 18+ (other regions 16+). Shown when sign-up answers age_gate_failed_region. Nothing is stored. Copy pending Brand and counsel (US-1..US-7)."
   }
 }

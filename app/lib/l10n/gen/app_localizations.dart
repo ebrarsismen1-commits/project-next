@@ -4011,6 +4011,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'[Approved legal text pending]'**
   String get legalTextPending;
+
+  /// [S-012] D-081 US refusal: a US account needs 18+ (other regions 16+). Shown when sign-up answers age_gate_failed_region. Nothing is stored. Copy pending Brand and counsel (US-1..US-7).
+  ///
+  /// In en, this message translates to:
+  /// **'You must be 18 or older to use this app in the United States. Nothing you entered has been saved.'**
+  String get under18UsBody;
 }
 
 class _AppLocalizationsDelegate

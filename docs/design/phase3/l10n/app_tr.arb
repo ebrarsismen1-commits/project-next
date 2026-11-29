@@ -648,5 +648,6 @@
   "recPaceValueMi": "{pace} /mil",
   "recSpeedValueMph": "{speed} mil/sa",
   "recSplitAnnounceMi": "{mi} mil. Mil başına tempo {pace}.",
-  "regionUnitedStates": "Amerika Birleşik Devletleri"
+  "regionUnitedStates": "Amerika Birleşik Devletleri",
+  "under18UsBody": "Amerika Birleşik Devletleri'nde bu uygulamayı kullanmak için 18 yaşında veya daha büyük olmalısın. Girdiğin hiçbir bilgi kaydedilmedi."
 }
