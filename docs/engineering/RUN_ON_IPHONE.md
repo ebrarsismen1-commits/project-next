@@ -8,7 +8,17 @@ For a personal test install. It isn't the TestFlight or App Store path, which ne
 - Clone the repo: `git clone https://github.com/ebrarsismen1-commits/project-next.git` (private repo).
 - **Xcode → Settings → Accounts → + → Apple ID.** A free Apple ID works for a 7-day install. The paid Developer Program is needed only for TestFlight and the App Store.
 
-## 2. Signing with your own Apple account
+## 2. Signing
+
+**If you are a member of the project's team** (invited in App Store Connect with access to Certificates, Identifiers & Profiles):
+
+1. Accept the email invite with your own Apple ID.
+2. In Xcode → Settings → Accounts, sign in with that Apple ID. The team "ebrar nur sismen (BD7CG2C5RV)" appears.
+3. Open `app/ios/Runner.xcworkspace`. Team BD7CG2C5RV and bundle ID `dev.projectnext.app` are already set, so change nothing.
+4. Connect the iPhone by cable the first time. Xcode registers the device to the team and makes the profile.
+5. The install doesn't expire after 7 days.
+
+**With any other Apple account** (free or another team):
 
 1. Open `app/ios/Runner.xcworkspace` in Xcode.
 2. Go to **Runner target → Signing & Capabilities**.
