@@ -5,10 +5,12 @@ import 'package:intl/intl.dart';
 import '../core/format.dart';
 
 import '../core/api.dart';
+import '../core/meal_photo.dart';
 import '../design_system/level_theme.dart';
 import '../design_system/widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'consent_sheets.dart';
+import 'fuel_photo.dart';
 
 /// One Fuel day, keyed by ISO date.
 final fuelProvider = FutureProvider.autoDispose
@@ -28,6 +30,7 @@ final fuelProvider = FutureProvider.autoDispose
         api.get('/fuel/logs', {'date': day}),
         api.get('/fuel/foods'),
         api.get('/me'),
+        mealPhotoAvailable(api),
       ]);
       final foods = (results[1] as Map)['items'] as List;
       return {
@@ -36,6 +39,8 @@ final fuelProvider = FutureProvider.autoDispose
         'foods': {for (final f in foods) f['id']: f},
         // DD-016 / R-MIN: minors get no calorie emphasis (the total stays a plain row).
         'minor': (results[2] as Map)['is_minor'] == true,
+        // D-084: "Add from photo" only when the server has a provider and the account is not a minor.
+        'photo': results[3] == true && (results[2] as Map)['is_minor'] != true,
       };
     });
 
@@ -47,6 +52,15 @@ String mealLabel(AppLocalizations l, String m) => switch (m) {
   'DINNER' => l.mealDinner,
   _ => l.mealSnacks,
 };
+
+/// A log's name: the catalogue food's, or the confirmed name of a photo estimate with no catalogue match.
+String logName(BuildContext context, Map log, Map foods) {
+  final f = foods[log['food_id']];
+  if (log['name'] is String && (log['name'] as String).isNotEmpty) {
+    return log['name'] as String;
+  }
+  return f is Map ? foodName(context, f) : '';
+}
 
 String foodName(BuildContext context, Map f) =>
     Localizations.localeOf(context).languageCode == 'tr'
@@ -82,6 +96,16 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
       ),
     );
     if (added == true) ref.invalidate(fuelProvider);
+  }
+
+  Future<void> _addFromPhoto() async {
+    final added = await startPhotoAdd(
+      context,
+      ref,
+      meal: _defaultMeal(),
+      day: day,
+    );
+    if (added) ref.invalidate(fuelProvider);
   }
 
   @override
@@ -165,6 +189,16 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
                     final logs = d['logs'] as List;
                     final foods = d['foods'] as Map;
                     return [
+                      if (d['photo'] == true) ...[
+                        const SizedBox(height: LevelSpace.s12),
+                        LvButton.outline(
+                          key: const Key('fuelAddFromPhoto'),
+                          label: l.fuelAddFromPhoto,
+                          icon: LvIcons.camera,
+                          fullWidth: true,
+                          onPressed: _addFromPhoto,
+                        ),
+                      ],
                       _FuelDay(
                         summary: d['summary'] as Map,
                         minor: d['minor'] == true,
@@ -414,13 +448,18 @@ class _MealGroup extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                foodName(context, foods[e['food_id']] as Map),
+                                logName(context, e, foods),
                                 style: t.rowName,
                               ),
                               const SizedBox(height: 2),
                               Wrap(
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
+                                  if (e['source'] == 'PHOTO_ESTIMATE')
+                                    Text(
+                                      '${l.fuelEstimateTag} · ',
+                                      style: t.bodySmall,
+                                    ),
                                   Text(
                                     '${nf.format((e['grams'] as num).round())} g · ',
                                     style: t.bodySmall,

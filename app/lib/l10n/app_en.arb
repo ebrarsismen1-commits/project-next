@@ -3145,5 +3145,100 @@
   "under18UsBody": "You must be 18 or older to use this app in the United States. Nothing you entered has been saved.",
   "@under18UsBody": {
     "description": "[S-012] D-081 US refusal: a US account needs 18+ (other regions 16+). Shown when sign-up answers age_gate_failed_region. Nothing is stored. Copy pending Brand and counsel (US-1..US-7)."
+  },
+  "fuelAddFromPhoto": "Add from photo",
+  "@fuelAddFromPhoto": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). S-400 entry, shown only when the server has the feature on and the account is not a minor"
+  },
+  "photoSourceCamera": "Take a photo",
+  "@photoSourceCamera": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). source sheet"
+  },
+  "photoSourceLibrary": "Choose a photo",
+  "@photoSourceLibrary": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). source sheet; PHPicker, no photo-library permission"
+  },
+  "photoConsentTitle": "Estimate meals from a photo",
+  "@photoConsentTitle": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). MEAL_PHOTO_ANALYSIS consent sheet title"
+  },
+  "photoConsentBody": "Your photo is sent to our analysis provider to suggest items, then discarded. It is never stored. Nothing is logged until you confirm.",
+  "@photoConsentBody": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). consent sheet summary; the provider is named once the Founder chooses it (D-084 rule 3)"
+  },
+  "photoAnalyzing": "Estimating…",
+  "@photoAnalyzing": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). while the photo is analysed"
+  },
+  "photoReviewTitle": "Check the estimate",
+  "@photoReviewTitle": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). review screen title"
+  },
+  "photoReviewBody": "These are estimates from your photo, not measurements. Edit or remove items, then confirm.",
+  "@photoReviewBody": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). review screen intro; no health or weight-loss claims (D-084 rule 6)"
+  },
+  "photoEstimateConfidence": "Estimate · confidence {percent}",
+  "@photoEstimateConfidence": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). per item; percent is a formatted percentage",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "photoItemName": "Name",
+  "@photoItemName": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). item name field"
+  },
+  "photoItemGrams": "Grams",
+  "@photoItemGrams": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). item grams field"
+  },
+  "photoRemoveItem": "Remove {name}",
+  "@photoRemoveItem": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). remove button tooltip",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoConfirm": "Add to {meal}",
+  "@photoConfirm": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). the one confirm button",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "photoNoItems": "No items left. Cancel, or try another photo.",
+  "@photoNoItems": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). all items removed"
+  },
+  "photoNothingFound": "No food found in this photo. Try another photo, or search instead.",
+  "@photoNothingFound": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). empty result"
+  },
+  "photoLimitReached": "You've reached today's photo limit. Try again tomorrow, or search instead.",
+  "@photoLimitReached": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). 429 daily cap"
+  },
+  "photoCameraUnavailable": "The camera isn't available. Choose a photo instead.",
+  "@photoCameraUnavailable": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). no camera (simulator)"
+  },
+  "fuelEstimateTag": "Estimate",
+  "@fuelEstimateTag": {
+    "description": "[S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). S-400 row tag for a PHOTO_ESTIMATE log"
+  },
+  "consentPurposeMealPhoto": "Meal estimates from photos",
+  "@consentPurposeMealPhoto": {
+    "description": "[S-520] D-084 MEAL_PHOTO_ANALYSIS in privacy choices; listed once the user has answered the photo consent."
+  },
+  "photoItemInvalid": "Each item needs a name and its grams (up to 3,000 g).",
+  "@photoItemInvalid": {
+    "description": "[S-41x] D-084 review: why Confirm is disabled when an item has no name or grams."
   }
 }

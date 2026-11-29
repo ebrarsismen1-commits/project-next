@@ -2344,4 +2344,77 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get under18UsBody =>
       'Amerika Birleşik Devletleri\'nde bu uygulamayı kullanmak için 18 yaşında veya daha büyük olmalısın. Girdiğin hiçbir bilgi kaydedilmedi.';
+
+  @override
+  String get fuelAddFromPhoto => 'Fotoğraftan ekle';
+
+  @override
+  String get photoSourceCamera => 'Fotoğraf çek';
+
+  @override
+  String get photoSourceLibrary => 'Fotoğraf seç';
+
+  @override
+  String get photoConsentTitle => 'Fotoğraftan öğün tahmini';
+
+  @override
+  String get photoConsentBody =>
+      'Fotoğrafın, öğe önermesi için analiz sağlayıcımıza gönderilir ve ardından silinir. Hiçbir zaman saklanmaz. Sen onaylamadan hiçbir şey kaydedilmez.';
+
+  @override
+  String get photoAnalyzing => 'Tahmin ediliyor…';
+
+  @override
+  String get photoReviewTitle => 'Tahmini kontrol et';
+
+  @override
+  String get photoReviewBody =>
+      'Bunlar fotoğrafından yapılan tahminler, ölçüm değil. Öğeleri düzenle ya da kaldır, sonra onayla.';
+
+  @override
+  String photoEstimateConfidence(String percent) {
+    return 'Tahmin · güven $percent';
+  }
+
+  @override
+  String get photoItemName => 'Ad';
+
+  @override
+  String get photoItemGrams => 'Gram';
+
+  @override
+  String photoRemoveItem(String name) {
+    return '$name öğesini kaldır';
+  }
+
+  @override
+  String photoConfirm(String meal) {
+    return '$meal öğününe ekle';
+  }
+
+  @override
+  String get photoNoItems =>
+      'Öğe kalmadı. Vazgeç ya da başka bir fotoğraf dene.';
+
+  @override
+  String get photoNothingFound =>
+      'Bu fotoğrafta yiyecek bulunamadı. Başka bir fotoğraf dene ya da arayarak ekle.';
+
+  @override
+  String get photoLimitReached =>
+      'Bugünkü fotoğraf sınırına ulaştın. Yarın yeniden dene ya da arayarak ekle.';
+
+  @override
+  String get photoCameraUnavailable =>
+      'Kamera kullanılamıyor. Bunun yerine bir fotoğraf seç.';
+
+  @override
+  String get fuelEstimateTag => 'Tahmin';
+
+  @override
+  String get consentPurposeMealPhoto => 'Fotoğraftan öğün tahmini';
+
+  @override
+  String get photoItemInvalid =>
+      'Her öğenin bir adı ve gramı olmalı (en çok 3.000 g).';
 }

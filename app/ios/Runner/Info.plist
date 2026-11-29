@@ -39,6 +39,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Takes a photo of your meal so the app can suggest items to log. The photo is used only for the estimate and is never stored. Nothing is logged until you confirm.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Reads your steps, workouts and distance so they count in your history and in the challenges you join. Read-only: nothing is written to Health. Never used for ads or sold.</string>
 	<key>NSHealthUpdateUsageDescription</key>

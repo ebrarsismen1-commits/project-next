@@ -2380,4 +2380,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get under18UsBody =>
       'You must be 18 or older to use this app in the United States. Nothing you entered has been saved.';
+
+  @override
+  String get fuelAddFromPhoto => 'Add from photo';
+
+  @override
+  String get photoSourceCamera => 'Take a photo';
+
+  @override
+  String get photoSourceLibrary => 'Choose a photo';
+
+  @override
+  String get photoConsentTitle => 'Estimate meals from a photo';
+
+  @override
+  String get photoConsentBody =>
+      'Your photo is sent to our analysis provider to suggest items, then discarded. It is never stored. Nothing is logged until you confirm.';
+
+  @override
+  String get photoAnalyzing => 'Estimating…';
+
+  @override
+  String get photoReviewTitle => 'Check the estimate';
+
+  @override
+  String get photoReviewBody =>
+      'These are estimates from your photo, not measurements. Edit or remove items, then confirm.';
+
+  @override
+  String photoEstimateConfidence(String percent) {
+    return 'Estimate · confidence $percent';
+  }
+
+  @override
+  String get photoItemName => 'Name';
+
+  @override
+  String get photoItemGrams => 'Grams';
+
+  @override
+  String photoRemoveItem(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String photoConfirm(String meal) {
+    return 'Add to $meal';
+  }
+
+  @override
+  String get photoNoItems => 'No items left. Cancel, or try another photo.';
+
+  @override
+  String get photoNothingFound =>
+      'No food found in this photo. Try another photo, or search instead.';
+
+  @override
+  String get photoLimitReached =>
+      'You\'ve reached today\'s photo limit. Try again tomorrow, or search instead.';
+
+  @override
+  String get photoCameraUnavailable =>
+      'The camera isn\'t available. Choose a photo instead.';
+
+  @override
+  String get fuelEstimateTag => 'Estimate';
+
+  @override
+  String get consentPurposeMealPhoto => 'Meal estimates from photos';
+
+  @override
+  String get photoItemInvalid =>
+      'Each item needs a name and its grams (up to 3,000 g).';
 }

@@ -5,3 +5,6 @@
 "NSLocationWhenInUseUsageDescription" = "Your location is used only while you record an activity, to measure distance and draw your route. Only you can see your route.";
 "PreciseRoute" = "Precise location makes this recording's distance and route accurate.";
 "NSHealthUpdateUsageDescription" = "This app never writes to Health. It only reads your steps, workouts and distance, so nothing is saved to Health on your behalf.";
+
+/* D-084 photo meal analysis: camera purpose string (copy pending Brand). */
+"NSCameraUsageDescription" = "Takes a photo of your meal so the app can suggest items to log. The photo is used only for the estimate and is never stored. Nothing is logged until you confirm.";

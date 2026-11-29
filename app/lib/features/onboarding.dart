@@ -472,6 +472,7 @@ String consentLabel(AppLocalizations l, String p) => switch (p) {
   'HEALTH_WORKOUTS' => l.consentPurposeHealthWorkouts,
   'HEALTH_DISTANCE' => l.consentPurposeHealthDistance,
   'LOCATION_RECORDING' => l.consentPurposeLocation,
+  'MEAL_PHOTO_ANALYSIS' => l.consentPurposeMealPhoto,
   _ => l.consentPurposeAnalytics,
 };
 

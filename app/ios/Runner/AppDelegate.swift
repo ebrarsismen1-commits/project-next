@@ -2,6 +2,7 @@ import AuthenticationServices
 import CoreLocation
 import CryptoKit
 import Flutter
+import PhotosUI
 import UIKit
 
 @main
@@ -38,9 +39,133 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ProjectNextAuth") {
       auth = AuthBridge(messenger: registrar.messenger())
     }
+    // D-084 photo meal analysis (lib/core/meal_photo.dart): camera or PHPicker (no photo-library permission),
+    // EXIF stripped and downscaled here before the app uploads anything. No package.
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ProjectNextMealPhoto") {
+      mealPhoto = MealPhotoBridge(messenger: registrar.messenger())
+    }
   }
 
   private var auth: AuthBridge?
+  private var mealPhoto: MealPhotoBridge?
+}
+
+/// D-084: one meal photo from the camera (UIImagePickerController) or the photo picker (PHPickerViewController,
+/// which runs out of process and needs no photo-library permission). The image is redrawn into a new bitmap at
+/// most 1024 px on its long side and encoded as JPEG, so no EXIF, GPS or other metadata survives. Returns the
+/// JPEG bytes, or nil when the user cancels.
+final class MealPhotoBridge: NSObject, PHPickerViewControllerDelegate, UIImagePickerControllerDelegate,
+  UINavigationControllerDelegate
+{
+  static let maxSide: CGFloat = 1024
+  static let maxBytes = 5 * 1024 * 1024
+  private var pending: FlutterResult?
+
+  init(messenger: FlutterBinaryMessenger) {
+    super.init()
+    FlutterMethodChannel(name: "project_next/meal_photo", binaryMessenger: messenger)
+      .setMethodCallHandler { [weak self] call, result in
+        guard call.method == "pick", let self,
+          let source = (call.arguments as? [String: Any])?["source"] as? String
+        else {
+          result(FlutterMethodNotImplemented)
+          return
+        }
+        if self.pending != nil {
+          result(FlutterError(code: "busy", message: nil, details: nil))
+          return
+        }
+        self.pick(source, result)
+      }
+  }
+
+  private func pick(_ source: String, _ result: @escaping FlutterResult) {
+    guard let top = Self.topController() else {
+      result(FlutterError(code: "no_window", message: nil, details: nil))
+      return
+    }
+    if source == "camera" {
+      guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
+        result(FlutterError(code: "camera_unavailable", message: nil, details: nil))
+        return
+      }
+      pending = result
+      let picker = UIImagePickerController()
+      picker.sourceType = .camera
+      picker.delegate = self
+      top.present(picker, animated: true)
+    } else {
+      pending = result
+      var config = PHPickerConfiguration()  // no PHPhotoLibrary: no library permission prompt
+      config.filter = .images
+      config.selectionLimit = 1
+      let picker = PHPickerViewController(configuration: config)
+      picker.delegate = self
+      top.present(picker, animated: true)
+    }
+  }
+
+  func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+    picker.dismiss(animated: true)
+    guard let item = results.first?.itemProvider, item.canLoadObject(ofClass: UIImage.self) else {
+      finish(nil)
+      return
+    }
+    item.loadObject(ofClass: UIImage.self) { [weak self] object, _ in
+      DispatchQueue.main.async { self?.finish(object as? UIImage) }
+    }
+  }
+
+  func imagePickerController(
+    _ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
+  ) {
+    picker.dismiss(animated: true)
+    finish(info[.originalImage] as? UIImage)
+  }
+
+  func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+    picker.dismiss(animated: true)
+    finish(nil)
+  }
+
+  private func finish(_ image: UIImage?) {
+    guard let result = pending else { return }
+    pending = nil
+    guard let image, let data = Self.cleanJpeg(image) else {
+      result(nil)
+      return
+    }
+    result(FlutterStandardTypedData(bytes: data))
+  }
+
+  /// A fresh bitmap (orientation applied, scale 1) re-encoded as JPEG: no source metadata is carried over.
+  static func cleanJpeg(_ image: UIImage) -> Data? {
+    let w = image.size.width, h = image.size.height
+    guard w > 0, h > 0 else { return nil }
+    let k = min(1, maxSide / max(w, h))
+    let size = CGSize(width: (w * k).rounded(), height: (h * k).rounded())
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    format.opaque = true
+    let drawn = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+      image.draw(in: CGRect(origin: .zero, size: size))
+    }
+    var quality: CGFloat = 0.8
+    var data = drawn.jpegData(compressionQuality: quality)
+    while let d = data, d.count > maxBytes, quality > 0.3 {
+      quality -= 0.15
+      data = drawn.jpegData(compressionQuality: quality)
+    }
+    return data
+  }
+
+  private static func topController() -> UIViewController? {
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    let window = scenes.flatMap(\.windows).first { $0.isKeyWindow } ?? scenes.first?.windows.first
+    var top = window?.rootViewController
+    while let next = top?.presentedViewController { top = next }
+    return top
+  }
 }
 
 /// ADR-0006: Sign in with Apple (AuthenticationServices) and Google (OAuth 2.0 authorization code + PKCE in an

@@ -11,6 +11,9 @@ abstract final class LvIcons {
   static const activityOther = LvIconData.drawn(_activityOther);
   static const add = LvIconData.drawn(_add);
   static const apple = LvIconData.material(Icons.apple);
+  // D-084 photo meal analysis (no drawn glyph yet; Brand may replace these).
+  static const camera = LvIconData.material(Icons.photo_camera_outlined);
+  static const photoLibrary = LvIconData.material(Icons.photo_library_outlined);
   static const back = LvIconData.drawn(_back, matchTextDirection: true);
   static const badge = LvIconData.drawn(_badge);
   static const calendar = LvIconData.drawn(_calendar);

@@ -128,7 +128,12 @@ async def export_user(s: AsyncSession, user_id) -> dict:
                 "select local_date, source_device_key, steps_union from track.daily_steps where user_id=:u"
             ),
             "food_logs": await q(
-                "select local_date, meal, food_id, grams, kcal, protein, carb, fat from fuel.food_logs where user_id=:u"
+                "select local_date, meal, food_id, name, source, grams, kcal, protein, carb, fat from fuel.food_logs"
+                " where user_id=:u"
+            ),
+            # D-084: the daily photo-analysis counts (the photos themselves are never stored).
+            "photo_analysis_usage": await q(
+                "select day, analyses from fuel.photo_analysis_usage where user_id=:u order by day"
             ),
             "nutrition_target": await q(
                 "select enabled, kcal, protein_g, carb_g, fat_g from fuel.nutrition_targets where user_id=:u"

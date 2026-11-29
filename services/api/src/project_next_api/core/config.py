@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     auth_google_audiences: list[str] = []
     # S-431 optional adult nutrition reference: OFF until the RK-026 review sets the minimum (D-059, RV-2).
     feature_fuel_reference: bool = False
+    # D-084 photo meal analysis: "none" (off; the endpoint answers 404 feature_disabled) or "fake" (deterministic,
+    # dev/test/staging). A real provider adapter is added once the Founder picks one (F-3); its key is a secret.
+    meal_photo_provider: Literal["none", "fake"] = "none"
+    meal_photo_daily_cap: int = 20
     # Arena scheduler: seconds between ticks (0 = off; tests drive `arena.service.tick` directly).
     arena_tick_seconds: int = 60
     # D-077 purge ledger: HMAC key for user ids (required when deployed; never the JWT secret there), and an
@@ -45,6 +49,8 @@ class Settings(BaseSettings):
             raise ValueError("auth_apple_enabled needs auth_apple_audiences")
         if self.auth_google_enabled and not self.auth_google_audiences:
             raise ValueError("auth_google_enabled needs auth_google_audiences")
+        if self.environment == "production" and self.meal_photo_provider == "fake":
+            raise ValueError("the fake meal photo analyzer may not run in production (D-084)")
         if len(self.jwt_secret) < 32:
             raise ValueError("jwt_secret must be at least 32 characters")
         if self.deployed:

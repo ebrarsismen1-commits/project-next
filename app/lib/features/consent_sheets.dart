@@ -245,3 +245,65 @@ Future<bool> showFuelConsent(BuildContext context) async {
   );
   return ok == true;
 }
+
+/// D-084 MEAL_PHOTO_ANALYSIS consent, asked before the first photo, on top of the Fuel consent. The legal body
+/// is pending counsel (F-3) and names the provider once the Founder chooses one; LvLegalSlot keeps release gate
+/// A-3 red until then.
+Future<bool> showMealPhotoConsent(BuildContext context) async {
+  final l = AppLocalizations.of(context);
+  final ok = await showLvSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (ctx) => FuelScope(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(24, 0, 24, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l.photoConsentTitle,
+                      style: Theme.of(ctx).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      l.photoConsentBody,
+                      style: Theme.of(ctx).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 12),
+                    const LvLegalSlot(),
+                    const SizedBox(height: 8),
+                    Text(
+                      l.primerChangeLater,
+                      style: Theme.of(ctx).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            LvButton.neutral(
+              key: const Key('photoConsentContinue'),
+              label: l.actionContinue,
+              fullWidth: true,
+              onPressed: () => Navigator.pop(ctx, true),
+            ),
+            const SizedBox(height: 8),
+            LvButton.text(
+              label: l.actionNotNow,
+              fullWidth: true,
+              onPressed: () => Navigator.pop(ctx, false),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+  return ok == true;
+}

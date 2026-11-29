@@ -4017,6 +4017,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You must be 18 or older to use this app in the United States. Nothing you entered has been saved.'**
   String get under18UsBody;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). S-400 entry, shown only when the server has the feature on and the account is not a minor
+  ///
+  /// In en, this message translates to:
+  /// **'Add from photo'**
+  String get fuelAddFromPhoto;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). source sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get photoSourceCamera;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). source sheet; PHPicker, no photo-library permission
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get photoSourceLibrary;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). MEAL_PHOTO_ANALYSIS consent sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate meals from a photo'**
+  String get photoConsentTitle;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). consent sheet summary; the provider is named once the Founder chooses it (D-084 rule 3)
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo is sent to our analysis provider to suggest items, then discarded. It is never stored. Nothing is logged until you confirm.'**
+  String get photoConsentBody;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). while the photo is analysed
+  ///
+  /// In en, this message translates to:
+  /// **'Estimating…'**
+  String get photoAnalyzing;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). review screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Check the estimate'**
+  String get photoReviewTitle;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). review screen intro; no health or weight-loss claims (D-084 rule 6)
+  ///
+  /// In en, this message translates to:
+  /// **'These are estimates from your photo, not measurements. Edit or remove items, then confirm.'**
+  String get photoReviewBody;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). per item; percent is a formatted percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate · confidence {percent}'**
+  String photoEstimateConfidence(String percent);
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). item name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get photoItemName;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). item grams field
+  ///
+  /// In en, this message translates to:
+  /// **'Grams'**
+  String get photoItemGrams;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). remove button tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String photoRemoveItem(String name);
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). the one confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {meal}'**
+  String photoConfirm(String meal);
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). all items removed
+  ///
+  /// In en, this message translates to:
+  /// **'No items left. Cancel, or try another photo.'**
+  String get photoNoItems;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). empty result
+  ///
+  /// In en, this message translates to:
+  /// **'No food found in this photo. Try another photo, or search instead.'**
+  String get photoNothingFound;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). 429 daily cap
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached today\'s photo limit. Try again tomorrow, or search instead.'**
+  String get photoLimitReached;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). no camera (simulator)
+  ///
+  /// In en, this message translates to:
+  /// **'The camera isn\'t available. Choose a photo instead.'**
+  String get photoCameraUnavailable;
+
+  /// [S-41x] D-084 photo meal analysis (T-14). Copy pending Brand; legal body pending counsel (F-3). S-400 row tag for a PHOTO_ESTIMATE log
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get fuelEstimateTag;
+
+  /// [S-520] D-084 MEAL_PHOTO_ANALYSIS in privacy choices; listed once the user has answered the photo consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal estimates from photos'**
+  String get consentPurposeMealPhoto;
+
+  /// [S-41x] D-084 review: why Confirm is disabled when an item has no name or grams.
+  ///
+  /// In en, this message translates to:
+  /// **'Each item needs a name and its grams (up to 3,000 g).'**
+  String get photoItemInvalid;
 }
 
 class _AppLocalizationsDelegate

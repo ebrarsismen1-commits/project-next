@@ -244,7 +244,12 @@ class _ConsentsSettingsScreenState
         children: [
           const LvLegalSlot(),
           const SizedBox(height: 8),
-          for (final p in settingsConsentPurposes)
+          // D-084: the photo consent is listed once answered, so it can be turned off again.
+          for (final p in [
+            ...settingsConsentPurposes,
+            if (values.containsKey('MEAL_PHOTO_ANALYSIS'))
+              'MEAL_PHOTO_ANALYSIS',
+          ])
             LvToggleRow(
               title: consentLabel(l, p),
               subtitle: (values[p] ?? false) ? l.consentsOn : l.consentsOff,
