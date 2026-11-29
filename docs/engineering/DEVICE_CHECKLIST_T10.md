@@ -2,6 +2,8 @@
 
 **Status:** not run. The Founder holds the device; E2 runs it (RELEASE_READINESS T-10). Record each item with a capture or a short screen recording in `docs/engineering/screenshots/v2/device/`, and note the iOS version and device model.
 
+How to install the app on the phone: [RUN_ON_IPHONE.md](RUN_ON_IPHONE.md).
+
 These items can't be proven on the simulator. Each one names who asked for it.
 
 ## Launch and look
