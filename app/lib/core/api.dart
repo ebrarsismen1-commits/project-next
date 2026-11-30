@@ -1,4 +1,8 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show ValueNotifier, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -43,8 +47,12 @@ class SessionState {
     this.onboardingDone = true,
     this.pendingPurge,
     this.userId,
+    this.refreshToken,
   });
   final String? token;
+
+  /// T-15: the rotating refresh token (ADR-0006). Each use returns a new one; the old one stops working.
+  final String? refreshToken;
 
   /// Server user id (`/me.id`), kept with the token. Scopes data stored on the phone (D-073 pending logs).
   final String? userId;
@@ -65,9 +73,11 @@ class SessionState {
     DateTime? pendingPurge,
     bool clearPendingPurge = false,
     String? userId,
+    String? refreshToken,
   }) => SessionState(
     userId: userId ?? this.userId,
     token: token ?? this.token,
+    refreshToken: refreshToken ?? this.refreshToken,
     region: region ?? this.region,
     consentsDone: consentsDone ?? this.consentsDone,
     onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -83,33 +93,111 @@ class SessionController extends Notifier<SessionState> {
   @override
   SessionState build() => const SessionState();
 
-  Future<void> restore() async {
+  /// App start: the stored session is used at once (no network wait). An expired access token is refreshed
+  /// first, then /me is read; that part waits at most [restoreWait] so a server that is waking up (Render free tier,
+  /// ~50 s) never holds the launch screen. A network error never signs out (T-15).
+  Future<void> restore({
+    Duration restoreWait = const Duration(seconds: 4),
+  }) async {
     try {
       final t = await _storage.read(key: 'access_token');
-      if (t != null) {
-        // Quitting mid-onboarding resumes there; an unreachable API falls back to Home.
-        var done = true;
-        // Offline launch: the id stored with the token still scopes the phone's pending logs.
-        var uid = await _storage.read(key: 'user_id');
-        try {
-          final me = await Api(t).get('/me') as Map;
-          done = me['onboarding_done'] != false;
-          uid = me['id'] as String? ?? uid;
-          applyPrefs(me);
-        } catch (_) {}
-        state = state.copyWith(
-          token: t,
-          consentsDone: true,
-          onboardingDone: done,
-          userId: uid,
-        );
-      }
+      if (t == null) return;
+      final rt = await _storage.read(key: 'refresh_token');
+      // Offline launch: the id stored with the token still scopes the phone's pending logs.
+      final uid = await _storage.read(key: 'user_id');
+      state = state.copyWith(
+        token: t,
+        refreshToken: rt,
+        consentsDone: true,
+        onboardingDone: true,
+        userId: uid,
+      );
     } catch (_) {
-      /* keychain unavailable in tests */
+      return; // keychain unavailable in tests
+    }
+    await _hydrate().timeout(restoreWait, onTimeout: () {});
+  }
+
+  Future<void> _hydrate() async {
+    try {
+      if (accessTokenExpired(state.token) && state.refreshToken != null) {
+        await refresh();
+        if (!state.signedIn) return;
+      }
+      final api = Api(state.token, onUnauthorized: reauthorize);
+      final me = await api.get('/me') as Map;
+      // Quitting mid-onboarding resumes there.
+      state = state.copyWith(
+        onboardingDone: me['onboarding_done'] != false,
+        userId: me['id'] as String?,
+      );
+      applyPrefs(me);
+    } catch (_) {
+      /* offline or waking up: keep the session; screens retry */
     }
   }
 
-  Future<void> setToken(String token, {required bool newAccount}) async {
+  /// T-15 policy for a 401, shared by every client (parallel 401s share one refresh). `session_revoked` (D-066)
+  /// signs out at once; otherwise refresh, and sign out only if the server rejects the refresh token. Network
+  /// errors propagate and keep the session. DEV builds (local only) fall back to the DEV stub sign-in.
+  Future<String?> reauthorize(String code) async {
+    if (code == 'session_revoked') {
+      await signOut();
+      return null;
+    }
+    return _reauthInFlight ??= _reauth().whenComplete(
+      () => _reauthInFlight = null,
+    );
+  }
+
+  Future<String?> _reauth() async {
+    final fresh = await refresh();
+    if (fresh != null) return fresh;
+    if (devAuthEnabled) {
+      try {
+        final r = await devSignIn(Api(null));
+        final token = r['access_token'] as String;
+        await setToken(
+          token,
+          newAccount: false,
+          refreshToken: r['refresh_token'] as String?,
+        );
+        return token;
+      } catch (_) {}
+    }
+    await signOut();
+    return null;
+  }
+
+  /// T-15: exchange the refresh token. Returns the new access token, or null when the server rejected it (401:
+  /// expired, revoked, reused). Network and timeout errors are rethrown and never sign out.
+  Future<String?> refresh() async {
+    final rt = state.refreshToken;
+    if (rt == null) return null;
+    final Map r;
+    try {
+      r = await ref.read(authApiProvider).post('/auth/refresh', {
+        'refresh_token': rt,
+      }) as Map;
+    } on ApiError catch (e) {
+      if (e.status == 401 || e.status == 422) return null;
+      rethrow;
+    }
+    final access = r['access_token'] as String;
+    final next = r['refresh_token'] as String;
+    state = state.copyWith(token: access, refreshToken: next);
+    try {
+      await _storage.write(key: 'access_token', value: access);
+      await _storage.write(key: 'refresh_token', value: next);
+    } catch (_) {}
+    return access;
+  }
+
+  Future<void> setToken(
+    String token, {
+    required bool newAccount,
+    String? refreshToken,
+  }) async {
     var done = !newAccount;
     DateTime? purge;
     String? uid;
@@ -129,6 +217,7 @@ class SessionController extends Notifier<SessionState> {
     // A different account on this phone never inherits the previous one's id.
     state = SessionState(
       token: token,
+      refreshToken: refreshToken,
       region: state.region,
       consentsDone: !newAccount,
       onboardingDone: done,
@@ -137,6 +226,11 @@ class SessionController extends Notifier<SessionState> {
     );
     try {
       await _storage.write(key: 'access_token', value: token);
+      if (refreshToken != null) {
+        await _storage.write(key: 'refresh_token', value: refreshToken);
+      } else {
+        await _storage.delete(key: 'refresh_token');
+      }
       if (uid != null) await _storage.write(key: 'user_id', value: uid);
     } catch (_) {}
   }
@@ -150,6 +244,7 @@ class SessionController extends Notifier<SessionState> {
     state = const SessionState();
     try {
       await _storage.delete(key: 'access_token');
+      await _storage.delete(key: 'refresh_token');
       await _storage.delete(key: 'user_id');
     } catch (_) {}
   }
@@ -164,9 +259,19 @@ class Api {
     : _dio = Dio(
         BaseOptions(
           baseUrl: apiBaseUrl,
-          connectTimeout: const Duration(seconds: 5),
+          // T-15: the free staging instance cold-starts in ~50 s; the app shows "Connecting…" meanwhile.
+          connectTimeout: const Duration(seconds: 60),
+          receiveTimeout: const Duration(seconds: 60),
+          sendTimeout: const Duration(seconds: 60),
         ),
-      );
+      ) {
+    if (testAdapter != null) _dio.httpClientAdapter = testAdapter!;
+  }
+
+  /// Tests answer requests in memory (dio's own adapter interface; no network, no package).
+  @visibleForTesting
+  static HttpClientAdapter? testAdapter;
+
   String? _token;
   final Dio _dio;
 
@@ -203,6 +308,25 @@ class Api {
     Future<Response<dynamic>> Function() call, {
     bool retried = false,
   }) async {
+    var slow = false;
+    final timer = retried
+        ? null
+        : Timer(slowRequestAfter, () {
+            slow = true;
+            slowRequests.value++;
+          });
+    try {
+      return await _send(call, retried: retried);
+    } finally {
+      timer?.cancel();
+      if (slow) slowRequests.value--;
+    }
+  }
+
+  Future<dynamic> _send(
+    Future<Response<dynamic>> Function() call, {
+    bool retried = false,
+  }) async {
     try {
       return (await call()).data;
     } on DioException catch (e) {
@@ -231,36 +355,43 @@ class Api {
 
 Future<String?>? _reauthInFlight;
 
+/// T-15: requests still waiting after [slowRequestAfter] (a server waking up). The app shows "Connecting…".
+final slowRequests = ValueNotifier<int>(0);
+const slowRequestAfter = Duration(milliseconds: 2500);
+
+/// The client for `/auth/refresh` (no access token, no re-auth loop). Tests replace it.
+final authApiProvider = Provider<Api>((_) => Api(null));
+
+/// The access token's `exp` has passed (or is within [skew]). Unreadable tokens count as expired.
+bool accessTokenExpired(
+  String? jwt, {
+  DateTime? now,
+  Duration skew = const Duration(seconds: 30),
+}) {
+  if (jwt == null) return true;
+  try {
+    final part = jwt.split('.')[1];
+    final claims = json.decode(
+      utf8.decode(base64Url.decode(base64Url.normalize(part))),
+    ) as Map;
+    final exp = DateTime.fromMillisecondsSinceEpoch(
+      (claims['exp'] as num).toInt() * 1000,
+      isUtc: true,
+    );
+    return !exp.isAfter((now ?? DateTime.now().toUtc()).add(skew));
+  } catch (_) {
+    return true;
+  }
+}
+
+@visibleForTesting
+void resetReauthForTest() => _reauthInFlight = null;
+
 final apiProvider = Provider<Api>((ref) {
   final session = ref.read(sessionProvider.notifier);
-  Future<String?> reauth() async {
-    // DEV builds re-run the DEV stub sign-in (local only). Release builds sign out cleanly
-    // instead of leaving screens stuck on 401s.
-    if (devAuthEnabled) {
-      try {
-        final r = await devSignIn(Api(null));
-        final token = r['access_token'] as String;
-        await session.setToken(token, newAccount: false);
-        return token;
-      } catch (_) {}
-    }
-    await session.signOut();
-    return null;
-  }
-
   return Api(
     ref.watch(sessionProvider).token,
-    // Parallel 401s share one re-auth.
-    onUnauthorized: (code) async {
-      // D-066: a deletion request revoked this session; only a fresh sign-in may restore it.
-      if (code == 'session_revoked') {
-        await session.signOut();
-        return null;
-      }
-      return _reauthInFlight ??= reauth().whenComplete(
-        () => _reauthInFlight = null,
-      );
-    },
+    onUnauthorized: session.reauthorize,
   );
 });
 

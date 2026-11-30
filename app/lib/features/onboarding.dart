@@ -171,7 +171,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       final r = await attempt();
       await ref
           .read(sessionProvider.notifier)
-          .setToken(r['access_token'] as String, newAccount: false);
+          .setToken(
+            r['access_token'] as String,
+            newAccount: false,
+            refreshToken: r['refresh_token'] as String?,
+          );
       if (mounted) context.go('/home');
     } on ApiError catch (e) {
       if (!mounted) return;
@@ -351,7 +355,11 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
           : await devSignIn(ref.read(apiProvider), account);
       await ref
           .read(sessionProvider.notifier)
-          .setToken(r['access_token'] as String, newAccount: true);
+          .setToken(
+            r['access_token'] as String,
+            newAccount: true,
+            refreshToken: r['refresh_token'] as String?,
+          );
       if (mounted) context.go('/consents');
     } on ApiError catch (e) {
       if (mounted) {

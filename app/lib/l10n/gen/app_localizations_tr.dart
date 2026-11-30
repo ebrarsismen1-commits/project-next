@@ -2417,4 +2417,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get photoItemInvalid =>
       'Her öğenin bir adı ve gramı olmalı (en çok 3.000 g).';
+
+  @override
+  String get connectingServer => 'Sunucuya bağlanılıyor…';
 }

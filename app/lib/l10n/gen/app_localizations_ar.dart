@@ -2456,4 +2456,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get photoItemInvalid =>
       'Each item needs a name and its grams (up to 3,000 g).';
+
+  @override
+  String get connectingServer => 'Connecting to the server…';
 }

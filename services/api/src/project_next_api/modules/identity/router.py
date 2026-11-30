@@ -47,7 +47,7 @@ async def _sign_in_or_create(s: AsyncSession, response: Response, provider: str,
         tv = (
             await s.execute(text("select token_version from identity.users where id=:u"), {"u": existing.id})
         ).scalar_one()
-        return {"access_token": issue_access_token(existing.id, tv), "expires_in": 900, "created": False}
+        return await _tokens(s, existing.id, tv, created=False)
     if not body.birth_year_month:
         raise ApiError(422, "age_gate_required", "Birth month and year are required to create an account")
     birth = svc.parse_birth_year_month(body.birth_year_month)
@@ -69,7 +69,47 @@ async def _sign_in_or_create(s: AsyncSession, response: Response, provider: str,
         display_name=body.display_name,
     )
     response.status_code = 201
-    return {"access_token": issue_access_token(uid), "expires_in": 900, "created": True}
+    return await _tokens(s, uid, 0, created=True)
+
+
+async def _tokens(s: AsyncSession, uid, tv: int, created: bool | None = None) -> dict:
+    """T-15: every sign-in and refresh returns a short access token and a rotating refresh token."""
+    out = {
+        "access_token": issue_access_token(uid, tv),
+        "expires_in": get_settings().access_token_minutes * 60,
+        "refresh_token": await svc.issue_refresh_token(s, uid, tv),
+        "refresh_expires_in": get_settings().refresh_token_days * 86400,
+    }
+    if created is not None:
+        out["created"] = created
+    return out
+
+
+class RefreshIn(BaseModel):
+    refresh_token: str = Field(min_length=20, max_length=200)
+
+
+# Mounted with the Profile router (always on): the app refreshes whatever provider it signed in with.
+@router.post("/auth/refresh", tags=["Auth"])
+async def refresh(body: RefreshIn, s: AsyncSession = Depends(get_session, scope="function")):
+    """Exchange a refresh token for a new access token and a new refresh token (the old one stops working).
+    Reusing an old token revokes its whole family. Any rejection is 401 `refresh_invalid`: sign in again."""
+    try:
+        uid, tv, new = await svc.rotate_refresh_token(s, body.refresh_token)
+    except svc.RefreshRejected as e:
+        if e.family_id is not None:
+            # Commit the revocation in its own transaction: the request's own session rolls back on the 401.
+            from project_next_api.core.db import session_scope
+
+            async with session_scope() as s2:
+                await svc.revoke_family(s2, e.family_id)
+        raise ApiError(401, "refresh_invalid", "Please sign in again") from None
+    return {
+        "access_token": issue_access_token(uid, tv),
+        "expires_in": get_settings().access_token_minutes * 60,
+        "refresh_token": new,
+        "refresh_expires_in": get_settings().refresh_token_days * 86400,
+    }
 
 
 @dev_auth_router.post("/auth/dev")

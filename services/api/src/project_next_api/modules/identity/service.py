@@ -329,3 +329,88 @@ async def purge_user(s: AsyncSession, uid, record_ledger: bool = True) -> None:
         )
     # Apple/Google grant revocation happens at request time (ADR-0006 §5); the DEV stub has nothing to revoke.
     await s.execute(text("delete from identity.users where id=:u"), {"u": uid})
+
+
+# ------------------------------------------------------------------------------------- T-15 refresh tokens
+
+
+def _token_hash(raw: str) -> str:
+    import hashlib
+
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+async def issue_refresh_token(s: AsyncSession, user_id, token_version: int, family_id=None) -> str:
+    """A new opaque refresh token (only its SHA-256 is stored). A sign-in starts a family; a refresh continues it."""
+    from project_next_api.core.config import get_settings
+
+    raw = secrets.token_urlsafe(48)
+    await s.execute(
+        text(
+            "insert into identity.sessions (id, user_id, refresh_token_hash, family_id, expires_at, token_version)"
+            " values (:i, :u, :h, :f, :e, :tv)"
+        ),
+        {
+            "i": uuid.uuid7(),
+            "u": user_id,
+            "h": _token_hash(raw),
+            "f": family_id or uuid.uuid7(),
+            "e": datetime.now(UTC) + timedelta(days=get_settings().refresh_token_days),
+            "tv": token_version,
+        },
+    )
+    return raw
+
+
+class RefreshRejected(Exception):
+    """The refresh token is unknown, expired, revoked or reused. `revoke_family` is set on reuse."""
+
+    def __init__(self, reason: str, family_id=None):
+        super().__init__(reason)
+        self.reason = reason
+        self.family_id = family_id
+
+
+async def rotate_refresh_token(s: AsyncSession, raw: str) -> tuple:
+    """Exchange a refresh token: (user_id, token_version, new raw token). Each token works once; presenting a
+    rotated one again means it was copied, so the whole family is revoked (the caller commits that)."""
+    row = (
+        await s.execute(
+            text(
+                "select se.id, se.user_id, se.family_id, se.expires_at, se.revoked_at, se.rotated_at,"
+                " se.token_version, u.token_version as user_tv, u.status"
+                " from identity.sessions se join identity.users u on u.id = se.user_id"
+                " where se.refresh_token_hash = :h"
+            ),
+            {"h": _token_hash(raw)},
+        )
+    ).one_or_none()
+    if row is None:
+        raise RefreshRejected("unknown")
+    if row.rotated_at is not None:
+        raise RefreshRejected("reused", row.family_id)
+    if row.revoked_at is not None or row.status == "DELETED" or row.token_version != row.user_tv:
+        raise RefreshRejected("revoked")
+    if row.expires_at <= datetime.now(UTC):
+        raise RefreshRejected("expired")
+    # Atomic: of two parallel uses of one token, only one rotates it; the other counts as reuse.
+    done = (
+        await s.execute(
+            text(
+                "update identity.sessions set rotated_at = now() where id = :i and rotated_at is null"
+                " and revoked_at is null returning id"
+            ),
+            {"i": row.id},
+        )
+    ).first()
+    if done is None:
+        raise RefreshRejected("reused", row.family_id)
+    new = await issue_refresh_token(s, row.user_id, row.user_tv, row.family_id)
+    return row.user_id, row.user_tv, new
+
+
+async def revoke_family(s: AsyncSession, family_id) -> None:
+    await s.execute(
+        text("update identity.sessions set revoked_at = now() where family_id = :f and revoked_at is null"),
+        {"f": family_id},
+    )

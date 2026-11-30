@@ -4137,6 +4137,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each item needs a name and its grams (up to 3,000 g).'**
   String get photoItemInvalid;
+
+  /// [global] T-15: calm banner while a request waits on a server that is waking up (not an error; screens keep their retry).
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the server…'**
+  String get connectingServer;
 }
 
 class _AppLocalizationsDelegate

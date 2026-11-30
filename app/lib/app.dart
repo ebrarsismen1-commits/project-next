@@ -9,6 +9,7 @@ import 'core/api.dart';
 import 'design_system/level_theme.dart';
 import 'design_system/chrome.dart';
 import 'design_system/icons.dart';
+import 'design_system/widgets.dart' show LvBanner;
 import 'features/arena.dart';
 import 'features/challenge.dart';
 import 'features/crew.dart';
@@ -261,9 +262,54 @@ class ProjectNextApp extends ConsumerWidget {
           value: b == Brightness.dark
               ? SystemUiOverlayStyle.light
               : SystemUiOverlayStyle.dark,
-          child: Theme(data: levelTheme(b, locale), child: child!),
+          child: Theme(
+            data: levelTheme(b, locale),
+            child: ConnectingBanner(child: child!),
+          ),
         );
       },
     );
   }
+}
+
+/// T-15: while any request has waited more than a moment (a server waking up), a calm sync banner sits at the top.
+/// Never an error and never a sign-out; it goes away when the request finishes.
+class ConnectingBanner extends StatelessWidget {
+  const ConnectingBanner({required this.child, super.key});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(
+    valueListenable: slowRequests,
+    builder: (context, n, _) => Stack(
+      children: [
+        child,
+        if (n > 0)
+          PositionedDirectional(
+            top: 0,
+            start: 0,
+            end: 0,
+            child: SafeArea(
+              bottom: false,
+              child: Material(
+                type: MaterialType.transparency,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: LevelSpace.gutter,
+                    vertical: LevelSpace.s8,
+                  ),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: LvBanner.sync(
+                      key: const Key('connectingBanner'),
+                      message: AppLocalizations.of(context).connectingServer,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
 }

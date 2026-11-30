@@ -3240,5 +3240,9 @@
   "photoItemInvalid": "Each item needs a name and its grams (up to 3,000 g).",
   "@photoItemInvalid": {
     "description": "[S-41x] D-084 review: why Confirm is disabled when an item has no name or grams."
+  },
+  "connectingServer": "Connecting to the server…",
+  "@connectingServer": {
+    "description": "[global] T-15: calm banner while a request waits on a server that is waking up (not an error; screens keep their retry)."
   }
 }

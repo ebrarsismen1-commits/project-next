@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     db_app_role: str = "pn_app"  # sessions run as this least-privilege role (XP-13)
     jwt_secret: str  # required; the local value comes from .env (see .env.example)
     access_token_minutes: int = 15
+    # T-15: opaque refresh tokens, rotated on every use; the 30-day expiry slides with each rotation.
+    refresh_token_days: int = 30
     # DEV-ONLY sign-in stub (ADR-0006 is pending; Apple/Google setup is a Founder action).
     dev_auth_enabled: bool = False
     # ADR-0006 real sign-in (T-3). Off until the Founder's Apple / Google setup exists (F-1, F-5). Audiences: the

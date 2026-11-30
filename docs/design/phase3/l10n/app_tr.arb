@@ -669,5 +669,6 @@
   "photoCameraUnavailable": "Kamera kullanılamıyor. Bunun yerine bir fotoğraf seç.",
   "fuelEstimateTag": "Tahmin",
   "consentPurposeMealPhoto": "Fotoğraftan öğün tahmini",
-  "photoItemInvalid": "Her öğenin bir adı ve gramı olmalı (en çok 3.000 g)."
+  "photoItemInvalid": "Her öğenin bir adı ve gramı olmalı (en çok 3.000 g).",
+  "connectingServer": "Sunucuya bağlanılıyor…"
 }
